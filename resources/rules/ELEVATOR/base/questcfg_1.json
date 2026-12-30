@@ -1,0 +1,184 @@
+{
+    "questcfg_global": {
+        "floor_board": true,
+        "max_active": 12
+    },
+    "questcfg": {
+        "lost": {
+            "pool": 1,
+            "title": "⟪008822⟫",
+            "kind": "submit",
+            "need": 2,
+            "match": {
+                "names": "elevatorPool10"
+            },
+            "desc": "⟪008823⟫"
+        },
+        "snack": {
+            "pool": 1,
+            "title": "⟪008824⟫",
+            "kind": "use",
+            "need": 2,
+            "match": {
+                "names": "elevatorPool11"
+            },
+            "desc": "⟪008825⟫"
+        },
+        "purify": {
+            "pool": 2,
+            "title": "⟪008826⟫",
+            "kind": "purify",
+            "need": 1,
+            "npc": "⟪007997⟫",
+            "item": "purify",
+            "hp_threshold": 20,
+            "conflict_group": "ruins",
+            "desc": "⟪026144⟫"
+        },
+        "recycle": {
+            "pool": 2,
+            "title": "⟪008829⟫",
+            "kind": "submit",
+            "need": 2,
+            "match": {
+                "names": "elevatorPool12"
+            },
+            "conflict_group": "ruins",
+            "desc": "⟪008830⟫"
+        },
+        "comfort": {
+            "pool": 3,
+            "title": "⟪008831⟫",
+            "kind": "comfort",
+            "need": 1,
+            "npc": "⟪007999⟫",
+            "item": "comfort",
+            "desc": "⟪008832⟫"
+        },
+        "books": {
+            "pool": 3,
+            "title": "⟪008833⟫",
+            "kind": "submit",
+            "need": 1,
+            "match": {
+                "names": "elevatorPool13"
+            },
+            "desc": "⟪008834⟫"
+        },
+        "escort": {
+            "pool": 4,
+            "title": "⟪008835⟫",
+            "kind": "escort",
+            "need": 2,
+            "npc": "⟪008836⟫",
+            "conflict_group": "waste",
+            "desc": "⟪008837⟫"
+        },
+        "soldiers": {
+            "pool": 4,
+            "title": "⟪008838⟫",
+            "kind": "kill",
+            "need": 2,
+            "kill_count": {
+                "type": [
+                    96,
+                    97
+                ],
+                "pool": 4
+            },
+            "conflict_group": "waste",
+            "desc": "⟪008839⟫"
+        },
+        "feed": {
+            "pool": 5,
+            "title": "⟪008840⟫",
+            "kind": "use",
+            "need": 2,
+            "match": {
+                "names": "elevatorPool11"
+            },
+            "desc": "⟪008841⟫"
+        },
+        "cipher": {
+            "pool": 5,
+            "title": "⟪008842⟫",
+            "kind": "puzzle",
+            "need": 1,
+            "word": "life game",
+            "desc": "⟪008843⟫"
+        },
+        "survey": {
+            "pool": 6,
+            "title": "⟪008844⟫",
+            "kind": "explore",
+            "need": 2,
+            "conflict_group": "white",
+            "desc": "⟪008845⟫"
+        },
+        "break": {
+            "pool": 6,
+            "title": "⟪008846⟫",
+            "kind": "kill",
+            "need": 2,
+            "kill_count": {
+                "type": [
+                    96,
+                    97
+                ],
+                "pool": 6
+            },
+            "conflict_group": "white",
+            "desc": "⟪008847⟫"
+        },
+        "cheer": {
+            "pool": 7,
+            "title": "⟪008848⟫",
+            "kind": "cheer",
+            "need": 3,
+            "npc": "⟪008849⟫",
+            "desc": "⟪008850⟫"
+        },
+        "collect": {
+            "pool": 7,
+            "title": "⟪008851⟫",
+            "kind": "collect",
+            "need": 3,
+            "npc": "⟪008852⟫",
+            "desc": "⟪008853⟫"
+        },
+        "errors": {
+            "pool": 8,
+            "title": "⟪008854⟫",
+            "kind": "kill",
+            "need": 2,
+            "kill_count": {
+                "type": [
+                    96,
+                    97
+                ],
+                "pool": 8
+            },
+            "conflict_group": "mine",
+            "desc": "⟪008855⟫"
+        },
+        "prospector": {
+            "pool": 8,
+            "title": "⟪008856⟫",
+            "kind": "escort",
+            "need": 2,
+            "npc": "⟪008857⟫",
+            "conflict_group": "mine",
+            "desc": "⟪008858⟫"
+        },
+        "ore": {
+            "pool": 8,
+            "title": "⟪008859⟫",
+            "kind": "submit",
+            "need": 2,
+            "match": {
+                "names": "elevatorPool14"
+            },
+            "desc": "⟪008860⟫"
+        }
+    }
+}

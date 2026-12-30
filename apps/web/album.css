@@ -1,0 +1,69 @@
+/* Keep the album's original covers and foils. The horizontal ornaments
+   should never intercept a click on the owner's folded display case. */
+.ac-brand::before,.ac-brand::after{pointer-events:none}
+#ach-album .ac-owner,#ach-album .ac-owner>div,#ach-album .ac-brand,#ach-album .ac-stats{min-width:0}
+#ach-album .ac-owner{flex-wrap:wrap;row-gap:6px;overflow-wrap:anywhere}
+#ach-album .ac-owner .sc-pin{max-width:100%;flex-basis:100%}
+#ach-album .ac-owner .sc-pin .sc-rack{justify-content:flex-start;flex:0 1 auto}
+#ach-album [data-expand]{white-space:normal}
+#ach-album .ac-tab{white-space:normal;overflow-wrap:anywhere;text-wrap:balance;padding-inline:3px}
+#ach-album :is(.ac-cover,.ac-heading,.ac-claim,.ac-reward,.ac-name,.ac-desc,.ac-face,.ac-line,.ac-line span,.ac-intro b){
+  white-space:normal;overflow-wrap:anywhere;min-width:0
+}
+#ach-album .ac-name strong{min-width:0}
+#ach-album .ac-claim,#ach-album .ac-meter{flex-wrap:wrap}
+#ach-album .ac-meter b{min-width:0}
+#ach-album .ac-copy{max-width:100%}
+#ach-album .ac-stats span{white-space:normal}
+#ach-album .ac-heading .ac-filters{flex-wrap:wrap}
+#ach-album .ac-line svg{flex-shrink:0}
+#ach-album .sc-actions{max-width:100%;flex-wrap:wrap}
+#ach-album .sc-label{white-space:normal}
+html:lang(en) .ac-brand h1{letter-spacing:.025em;margin:0;font-size:clamp(22px,2.4vw,30px)}
+html:lang(en) .ac-brand::before,html:lang(en) .ac-brand::after{width:26px}
+html:lang(en) .ac-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+html:lang(en) .ac-stats>span{padding-inline:7px}
+html:lang(en) .ac-tabs{grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;padding-block:6px}
+html:lang(en) #ach-album .ac-tab{padding:7px 4px;line-height:1.2;font-size:13px;border-radius:4px;border-bottom:1px solid #a488565e}
+html:lang(en) #ach-album .ac-tab[aria-pressed=true]{box-shadow:inset 0 2px #c88d47}
+html:lang(en) .ac-tabs .ac-tab:first-child{grid-column:span 2}
+html:lang(en) .ac-name strong{letter-spacing:0}
+html:lang(en) .ac-name{flex-wrap:wrap}
+html:lang(en) .ac-seal{font-size:10px;letter-spacing:-.03em}
+html:lang(en) .ac-tier{white-space:normal;overflow-wrap:anywhere}
+html:lang(en) .ac-line{font-size:12px}
+html:lang(en) .sc-label,html:lang(en) .sc-kicker{letter-spacing:.08em}
+@media (max-width:1100px){
+  html:lang(en) .ac-tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+  html:lang(en) .ac-tabs .ac-tab:first-child{grid-column:auto}
+  html:lang(en) .ac-lines{grid-template-columns:repeat(4,minmax(0,1fr))}
+  html:lang(en) .ac-brand::before,html:lang(en) .ac-brand::after{display:none}
+}
+@media (min-width:761px) and (max-width:970px){
+  html:lang(en) .ac-cover{grid-template-columns:1fr minmax(0,28%) 1fr}
+  html:lang(en) .ac-cell .ac-front{column-gap:5px}
+  html:lang(en) .ac-stats>span{padding-inline:3px}
+}
+@media (max-width:760px){
+  #ach-album .ac-cover{grid-template-columns:minmax(0,1fr) minmax(0,44%)}
+  #ach-album .ac-owner>div:not(.sc-pin){flex:1}
+  #ach-album .ac-heading{flex-wrap:wrap}
+  #ach-album .ac-cell .ac-desc{hyphens:auto}
+  #ach-album .ac-line{flex-wrap:wrap;justify-content:center;text-align:center;gap:3px}
+  #ach-album .ac-reward span{white-space:normal}
+  html:lang(en) #ach-album .ac-seal{font-size:10px}
+  html:lang(en) #ach-album .ac-cell .ac-front{padding:10px 6px}
+  html:lang(en) #ach-album .ac-name strong{font-size:16px}
+  html:lang(en) #ach-album .ac-tier{letter-spacing:0;font-size:11px}
+  html:lang(en) #ach-album .ac-line span{font-size:11px}
+}
+@media (max-width:560px){
+  html:lang(en) .ac-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+  html:lang(en) #ach-album .ac-tab {padding:5px 2px;font-size:12px;min-height:32px}
+  html:lang(en) .ac-brand h1{font-size:19px}
+  html:lang(en) .ac-brand div{font-size:11px;letter-spacing:0}
+  html:lang(en) #ach-album .ac-cell .ac-name strong{font-size:14px;hyphens:auto}
+  #ach-album .ac-line{flex-direction:column}
+  #ach-album .ac-cell .ac-tier{margin:0}
+  #ach-album .ac-cell .ac-copy{width:100%}
+}

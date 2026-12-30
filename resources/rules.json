@@ -1,0 +1,3142 @@
+[
+  {
+    "id": "BUFFALO/bots",
+    "keys": [
+      "bot_action_phase",
+      "bot_moveto_phase",
+      "bot_can_get_itemlist",
+      "bot_stfid",
+      "bot_mixid",
+      "bot_player_list"
+    ]
+  },
+  {
+    "id": "BUFFALO/base/addnpc_quest_1",
+    "keys": [
+      "quest_anpcinfo"
+    ]
+  },
+  {
+    "id": "BUFFALO/achievement_1",
+    "keys": [
+      "ach_type",
+      "diary_type",
+      "hidden_ach_type",
+      "ach_list"
+    ]
+  },
+  {
+    "id": "BUFFALO/addnpc_1",
+    "keys": [
+      "anpcinfo"
+    ]
+  },
+  {
+    "id": "BUFFALO/audio_1",
+    "keys": [
+      "event_bgm",
+      "pls_bgm",
+      "regular_bgm",
+      "bgmbook"
+    ]
+  },
+  {
+    "id": "BUFFALO/build_titles",
+    "keys": [
+      "build_title_defs",
+      "build_skill_defs"
+    ]
+  },
+  {
+    "id": "BUFFALO/buildcfg_1",
+    "keys": [
+      "buildcfg"
+    ]
+  },
+  {
+    "id": "BUFFALO/club22cfg",
+    "keys": [
+      "fireseed_enhance_multipliers",
+      "fireseed_deploy_modes",
+      "fireseed_ember_slots",
+      "fireseed_ember_types"
+    ]
+  },
+  {
+    "id": "BUFFALO/clubskills_1",
+    "keys": [
+      "club_skillslist",
+      "cskills_blist",
+      "cskills_tags",
+      "cskills"
+    ]
+  },
+  {
+    "id": "BUFFALO/combatcfg_1",
+    "keys": [
+      "counter_obbs",
+      "rangeinfo",
+      "hitrate_obbs",
+      "hitrate_max_obbs",
+      "hitrate_r",
+      "dmg_fluc",
+      "skill_dmg",
+      "def_kind",
+      "weather_attack_modifier",
+      "weather_defend_modifier",
+      "weather_find_r",
+      "weather_hide_r",
+      "weather_active_r",
+      "pose_attack_modifier",
+      "pose_defend_modifier",
+      "pose_find_modifier",
+      "pose_hide_modifier",
+      "pose_active_modifier",
+      "pose_counter_modifier",
+      "tactic_attack_modifier",
+      "tactic_defend_modifier",
+      "tactic_hide_modifier",
+      "tactic_active_modifier",
+      "tactic_counter_modifier",
+      "pls_attack_modifier",
+      "pls_defend_modifier",
+      "pls_find_modifier",
+      "pls_hide_modifier",
+      "infatt",
+      "infatt_rev",
+      "infobbs",
+      "wepimprate",
+      "specialrate",
+      "ex_attack",
+      "ex_def_kind",
+      "ex_good_wep",
+      "ex_good_club",
+      "ex_dmg_def",
+      "ex_base_dmg",
+      "ex_max_dmg",
+      "ex_wep_dmg",
+      "ex_skill_dmg",
+      "ex_dmg_fluc",
+      "ex_inf",
+      "ex_inf_punish",
+      "ex_inf_r",
+      "ex_max_inf_r",
+      "ex_skill_inf_r",
+      "inf_att_p",
+      "inf_def_p",
+      "inf_htr_p",
+      "inf_active_p",
+      "inf_counter_p"
+    ]
+  },
+  {
+    "id": "BUFFALO/daily_bingo",
+    "keys": [
+      "tasks",
+      "rewards"
+    ]
+  },
+  {
+    "id": "BUFFALO/dialogue_1",
+    "keys": [
+      "dialogues",
+      "dialogue_icon",
+      "dialogue_log",
+      "dialogue_branch"
+    ]
+  },
+  {
+    "id": "BUFFALO/dissociation_1",
+    "keys": [
+      "dissociation"
+    ]
+  },
+  {
+    "id": "BUFFALO/elementmix_1",
+    "keys": [
+      "no_itm_to_e_list",
+      "no_itmk_to_e_list",
+      "no_itmsk_to_e_list",
+      "split_itm_fix",
+      "split_spitm_fix",
+      "split_spcorpse_fix",
+      "split_itmk_r",
+      "split_itmsk_fix",
+      "temp_etags",
+      "flip_d_tag",
+      "flip_s_tag",
+      "emix_fixlist",
+      "rand_emix_fixlist",
+      "dommix_list",
+      "submix_list",
+      "random_submix_list",
+      "repeat_subtags",
+      "emix_luck_info",
+      "emix_tips_arr",
+      "emix_name_brackets_arr",
+      "emix_name_prefix_arr",
+      "emix_name_meta_arr",
+      "emix_name_tail_arr",
+      "itmk_to_itmsk_tags",
+      "emix_slip"
+    ]
+  },
+  {
+    "id": "BUFFALO/ending_npc_1",
+    "keys": [
+      "er_base",
+      "er_new",
+      "er_animals",
+      "er_old"
+    ]
+  },
+  {
+    "id": "BUFFALO/ending_skills_1",
+    "keys": [
+      "er_skills"
+    ]
+  },
+  {
+    "id": "BUFFALO/evonpc_1",
+    "keys": [
+      "enpcinfo"
+    ]
+  },
+  {
+    "id": "BUFFALO/fcg_titles",
+    "keys": [
+      "fcg_title_defs"
+    ]
+  },
+  {
+    "id": "BUFFALO/fcgskills_1",
+    "keys": [
+      "fcg_skill_defs"
+    ]
+  },
+  {
+    "id": "BUFFALO/fishing",
+    "keys": [
+      "fishing_check_interval",
+      "fishing_max_checks",
+      "fishing_base_catch_rate",
+      "fishing_first_catch_bonus",
+      "fishing_spot_tier1",
+      "fishing_spot_tier2",
+      "fishing_spot_tier2_mult",
+      "fishing_spot_depleted_mult",
+      "fishing_rest3_severe_bonus",
+      "fishing_stat_chance",
+      "fishing_chaos_chance",
+      "fishing_anywhere_items",
+      "fishing_straight_hook_empty_rate",
+      "fishing_dryland_mode",
+      "fishing_dryland_empty_rate",
+      "fishing_fishfolk_eat_bonus",
+      "fishing_rods",
+      "fishing_cookable_fish",
+      "fishing_edible_fish_foods",
+      "fishing_items",
+      "fishing_spirit_items",
+      "fishing_song_cards",
+      "fishing_ex_items",
+      "fishing_places",
+      "fishing_bay_places",
+      "fishing_time_bonus",
+      "fishing_weather_bonus",
+      "fishing_place_intro",
+      "fishing_fireseed_lines",
+      "fishing_stall_lines"
+    ]
+  },
+  {
+    "id": "BUFFALO/flash_titles",
+    "keys": [
+      "flash_title_defs",
+      "flash_skill_defs"
+    ]
+  },
+  {
+    "id": "BUFFALO/gamecfg_1",
+    "keys": [
+      "ending_routes_v2",
+      "talent_point_prices",
+      "talent_price_step",
+      "talent_reset_prices",
+      "areahour",
+      "areaadd",
+      "areawarntime",
+      "arealimit",
+      "areaesc",
+      "isduel",
+      "hotkeyon",
+      "npcchaton",
+      "npc_away_from_deepzones",
+      "antiAFKertime",
+      "corpseprotect",
+      "allow_destory_corpse",
+      "rpup_destory_corpse",
+      "no_destory_corpse_type",
+      "coldtimeon",
+      "showcoldtimer",
+      "movecoldtime",
+      "searchcoldtime",
+      "itemusecoldtime",
+      "allow_semo",
+      "smeo_max",
+      "winratemingames",
+      "gamblingon",
+      "validlimit",
+      "combolimit",
+      "deathlimit",
+      "deathdeno",
+      "deathnume",
+      "baseexp",
+      "splimit",
+      "hplimit",
+      "mrage",
+      "moneylimit",
+      "movesp",
+      "movehp",
+      "sleep_time",
+      "heal_time",
+      "rage_time",
+      "inf_sp",
+      "inf_sp_2",
+      "team_sp",
+      "teamj_sp",
+      "teamlimit",
+      "event_obbs",
+      "trap_min_obbs",
+      "trap_max_obbs",
+      "item_obbs",
+      "enemy_obbs",
+      "corpse_obbs",
+      "active_obbs",
+      "counter_obbs",
+      "chase_obbs",
+      "dfight_obbs",
+      "chase_active_obbs",
+      "chase_escape_obbs",
+      "inf_move_sp",
+      "inf_search_sp",
+      "inf_move_hp",
+      "inf_search_hp",
+      "hack_obbs",
+      "elec_cap",
+      "achievement_count",
+      "reset_daily_cd",
+      "gshoplist",
+      "credits2_values",
+      "sponsor_title",
+      "gnpctype",
+      "gnpcsub",
+      "no_self_sponsored",
+      "rsgame_bots",
+      "max_rooms",
+      "ip_max_rooms",
+      "login_exit_room",
+      "need_update_db_structrue",
+      "u_templateid_url"
+    ]
+  },
+  {
+    "id": "BUFFALO/itmlist_1",
+    "keys": [
+      "item_namelist"
+    ]
+  },
+  {
+    "id": "BUFFALO/laika_titles",
+    "keys": [
+      "laika_title_defs",
+      "laika_skill_defs"
+    ]
+  },
+  {
+    "id": "BUFFALO/mianhuping",
+    "keys": [
+      "binglai_recipes"
+    ]
+  },
+  {
+    "id": "BUFFALO/mixitem_1",
+    "keys": [
+      "mixinfo"
+    ]
+  },
+  {
+    "id": "BUFFALO/mixitem_10",
+    "keys": [
+      "mixinfo"
+    ]
+  },
+  {
+    "id": "BUFFALO/npc_1",
+    "keys": [
+      "npcinit",
+      "npcinfo",
+      "npcdescription"
+    ]
+  },
+  {
+    "id": "BUFFALO/queue_vnmixitem_1",
+    "keys": [
+      "carr"
+    ]
+  },
+  {
+    "id": "BUFFALO/raid_titles",
+    "keys": [
+      "raid_title_defs",
+      "raid_skill_defs"
+    ]
+  },
+  {
+    "id": "BUFFALO/random00_1",
+    "keys": [
+      "itmlow",
+      "itmmedium",
+      "itmhigh",
+      "antimeta"
+    ]
+  },
+  {
+    "id": "BUFFALO/randomFSW_1",
+    "keys": [
+      "selfjoke",
+      "jokeonothers",
+      "superjoke"
+    ]
+  },
+  {
+    "id": "BUFFALO/randomFS_1",
+    "keys": [
+      "lesserdata",
+      "item",
+      "constructs",
+      "material",
+      "sundata"
+    ]
+  },
+  {
+    "id": "BUFFALO/randomKEY_1",
+    "keys": [
+      "itmlow",
+      "itmmedium",
+      "itmhigh",
+      "antimeta"
+    ]
+  },
+  {
+    "id": "BUFFALO/randomO1_1",
+    "keys": [
+      "itmlow",
+      "itmmedium",
+      "itmhigh",
+      "antimeta"
+    ]
+  },
+  {
+    "id": "BUFFALO/randomWC_1",
+    "keys": [
+      "itmlow",
+      "itmmedium",
+      "itmhigh",
+      "antimeta"
+    ]
+  },
+  {
+    "id": "BUFFALO/randomWD_1",
+    "keys": [
+      "itmlow",
+      "itmmedium",
+      "itmhigh",
+      "antimeta"
+    ]
+  },
+  {
+    "id": "BUFFALO/randomWF_1",
+    "keys": [
+      "itmlow",
+      "itmmedium",
+      "itmhigh",
+      "antimeta"
+    ]
+  },
+  {
+    "id": "BUFFALO/randomWG_1",
+    "keys": [
+      "itmlow",
+      "itmmedium",
+      "itmhigh",
+      "antimeta"
+    ]
+  },
+  {
+    "id": "BUFFALO/randomWK_1",
+    "keys": [
+      "itmlow",
+      "itmmedium",
+      "itmhigh",
+      "antimeta"
+    ]
+  },
+  {
+    "id": "BUFFALO/randomWP_1",
+    "keys": [
+      "itmlow",
+      "itmmedium",
+      "itmhigh",
+      "antimeta"
+    ]
+  },
+  {
+    "id": "BUFFALO/randomitem_1",
+    "keys": [
+      "itmlow",
+      "itmmedium",
+      "itmhigh",
+      "antimeta"
+    ]
+  },
+  {
+    "id": "BUFFALO/resources_1",
+    "keys": [
+      "action_list",
+      "horizoninfo",
+      "gstate",
+      "gwin",
+      "week",
+      "clubinfo",
+      "rswtharr",
+      "wthinfo",
+      "sexinfo",
+      "raceinfo",
+      "hpinfo",
+      "spinfo",
+      "rageinfo",
+      "wepeinfo",
+      "poseinfo",
+      "tacinfo",
+      "apose",
+      "atac",
+      "hidding_typelist",
+      "sentinel_typelist",
+      "typeinfo",
+      "killmsginfo",
+      "stateinfo",
+      "lwinfo",
+      "infinfo",
+      "attinfo",
+      "skillinfo",
+      "restinfo",
+      "noiseinfo",
+      "exdmgname",
+      "exdmginf",
+      "infwords",
+      "chatinfo",
+      "npcchat",
+      "iteminfo",
+      "itemspkinfo",
+      "r_elements_info",
+      "deepzones",
+      "depots",
+      "shops",
+      "hospitals",
+      "plsinfo",
+      "hplsinfo",
+      "xyinfo",
+      "areainfo",
+      "dinfo",
+      "_INFO",
+      "_ERROR"
+    ]
+  },
+  {
+    "id": "BUFFALO/setitems_1",
+    "keys": [
+      "set_items",
+      "set_items_info"
+    ]
+  },
+  {
+    "id": "BUFFALO/talent_1",
+    "keys": [
+      "talent_trees",
+      "talent_race_rules",
+      "names",
+      "descs"
+    ]
+  },
+  {
+    "id": "BUFFALO/talent_titles",
+    "keys": [
+      "talent_quotes"
+    ]
+  },
+  {
+    "id": "BUFFALO/title_entry",
+    "keys": [
+      "items",
+      "cards",
+      "cards__2",
+      "cards__3"
+    ]
+  },
+  {
+    "id": "BUFFALO/titles_1",
+    "keys": [
+      "titles_list",
+      "title_desc",
+      "title_valid",
+      "title_quotes"
+    ]
+  },
+  {
+    "id": "BUFFALO/tooltip_1",
+    "keys": [
+      "posetips",
+      "tactips",
+      "tps_names",
+      "tps_name",
+      "tips",
+      "kinds",
+      "tps_name_lore",
+      "tps_ik",
+      "tps_isk"
+    ]
+  },
+  {
+    "id": "BUFFALO/vncreation_1",
+    "keys": [
+      "vncreation_npc_count",
+      "vncreation_cfg"
+    ]
+  },
+  {
+    "id": "BUFFALO/vnworld_1",
+    "keys": [
+      "vn_iteminfo",
+      "vn_gm_iteminfo",
+      "vn_itemspkinfo",
+      "vn_gm_itemspkinfo",
+      "vrclassinfo",
+      "check_tips",
+      "check_infos"
+    ]
+  },
+  {
+    "id": "BUFFALO/wheelchair",
+    "keys": [
+      "wheelchair_skills"
+    ]
+  },
+  {
+    "id": "BUFFALO/base/club21cfg",
+    "keys": [
+      "itmsk_extract_rate",
+      "itms_extract_rate",
+      "itms_infinite_extract_rate",
+      "itme_extract_rate",
+      "insert_rate",
+      "merge_rate",
+      "item_name_fragment_list",
+      "name_fragment_rate",
+      "name_fragment_available_num"
+    ]
+  },
+  {
+    "id": "BUFFALO/base/fcg_shop",
+    "keys": [
+      "fcg_shop_seed"
+    ]
+  },
+  {
+    "id": "BUFFALO/base/mixitem_1",
+    "keys": [
+      "mixinfo"
+    ]
+  },
+  {
+    "id": "BUFFALO/base/questcfg_1",
+    "keys": [
+      "questcfg_global",
+      "questcfg"
+    ]
+  },
+  {
+    "id": "BUFFALO/base/questitem_1",
+    "keys": [
+      "questiteminfo"
+    ]
+  },
+  {
+    "id": "BUFFALO/base/resources",
+    "keys": [
+      "gstate",
+      "gwin",
+      "week",
+      "clubinfo",
+      "wthinfo",
+      "sexinfo",
+      "hpinfo",
+      "spinfo",
+      "rageinfo",
+      "wepeinfo",
+      "poseinfo",
+      "tacinfo",
+      "typeinfo",
+      "killmsginfo",
+      "stateinfo",
+      "lwinfo",
+      "infinfo",
+      "attinfo",
+      "skillinfo",
+      "restinfo",
+      "noiseinfo",
+      "exdmgname",
+      "exdmginf",
+      "infwords",
+      "chatinfo",
+      "npcchat",
+      "iteminfo",
+      "itemspkinfo",
+      "shops",
+      "hospitals",
+      "plsinfo",
+      "xyinfo",
+      "areainfo",
+      "_INFO",
+      "_ERROR"
+    ]
+  },
+  {
+    "id": "BUFFALO/base/resources_1",
+    "keys": [
+      "gstate",
+      "gwin",
+      "week",
+      "clubinfo",
+      "wthinfo",
+      "sexinfo",
+      "raceinfo",
+      "hpinfo",
+      "spinfo",
+      "rageinfo",
+      "wepeinfo",
+      "poseinfo",
+      "tacinfo",
+      "typeinfo",
+      "killmsginfo",
+      "stateinfo",
+      "lwinfo",
+      "infinfo",
+      "attinfo",
+      "skillinfo",
+      "restinfo",
+      "noiseinfo",
+      "exdmgname",
+      "exdmginf",
+      "infwords",
+      "chatinfo",
+      "npcchat",
+      "iteminfo",
+      "itemspkinfo",
+      "shops",
+      "hospitals",
+      "plsinfo",
+      "xyinfo",
+      "areainfo",
+      "dinfo",
+      "syschatinfo",
+      "_INFO",
+      "_ERROR"
+    ]
+  },
+  {
+    "id": "ACBRA_2009/addnpc_1",
+    "keys": [
+      "npcinit",
+      "anpcinfo"
+    ]
+  },
+  {
+    "id": "ACBRA_2009/combatcfg_1",
+    "keys": [
+      "counter_obbs",
+      "hitrate_obbs",
+      "hitrate_r",
+      "skill_dmg",
+      "infatt",
+      "infobbs"
+    ]
+  },
+  {
+    "id": "ACBRA_2009/evonpc_1",
+    "keys": [
+      "enpcinfo"
+    ]
+  },
+  {
+    "id": "ACBRA_2009/gamecfg_1",
+    "keys": [
+      "areahour",
+      "areaadd",
+      "areawarntime",
+      "arealimit",
+      "areaesc",
+      "isduel",
+      "hotkeyon",
+      "npcchaton",
+      "npc_away_from_deepzones",
+      "antiAFKertime",
+      "corpseprotect",
+      "allow_destory_corpse",
+      "rpup_destory_corpse",
+      "no_destory_corpse_type",
+      "coldtimeon",
+      "showcoldtimer",
+      "movecoldtime",
+      "searchcoldtime",
+      "itemusecoldtime",
+      "allow_semo",
+      "smeo_max",
+      "winratemingames",
+      "gamblingon",
+      "validlimit",
+      "combolimit",
+      "deathlimit",
+      "deathdeno",
+      "deathnume",
+      "baseexp",
+      "splimit",
+      "hplimit",
+      "mrage",
+      "moneylimit",
+      "movesp",
+      "movehp",
+      "sleep_time",
+      "heal_time",
+      "rage_time",
+      "inf_sp",
+      "inf_sp_2",
+      "team_sp",
+      "teamj_sp",
+      "teamlimit",
+      "event_obbs",
+      "item_obbs",
+      "enemy_obbs",
+      "corpse_obbs",
+      "active_obbs",
+      "counter_obbs",
+      "chase_obbs",
+      "dfight_obbs",
+      "chase_active_obbs",
+      "chase_escape_obbs",
+      "inf_move_sp",
+      "inf_search_sp",
+      "inf_move_hp",
+      "inf_search_hp",
+      "hack_obbs",
+      "elec_cap",
+      "achievement_count",
+      "reset_daily_cd",
+      "gshoplist",
+      "credits2_values",
+      "sponsor_title",
+      "gnpctype",
+      "gnpcsub",
+      "no_self_sponsored",
+      "rsgame_bots",
+      "max_rooms",
+      "ip_max_rooms",
+      "login_exit_room",
+      "need_update_db_structrue",
+      "u_templateid_url"
+    ]
+  },
+  {
+    "id": "ACBRA_2009/mixitem_1",
+    "keys": [
+      "mixinfo"
+    ]
+  },
+  {
+    "id": "ACBRA_2009/npc_1",
+    "keys": [
+      "npcinit",
+      "npcinfo"
+    ]
+  },
+  {
+    "id": "ACBRA_2009/resources_1",
+    "keys": [
+      "action_list",
+      "horizoninfo",
+      "gstate",
+      "gwin",
+      "week",
+      "clubinfo",
+      "rswtharr",
+      "wthinfo",
+      "sexinfo",
+      "raceinfo",
+      "hpinfo",
+      "spinfo",
+      "rageinfo",
+      "wepeinfo",
+      "poseinfo",
+      "tacinfo",
+      "apose",
+      "atac",
+      "hidding_typelist",
+      "sentinel_typelist",
+      "typeinfo",
+      "killmsginfo",
+      "stateinfo",
+      "lwinfo",
+      "infinfo",
+      "attinfo",
+      "skillinfo",
+      "restinfo",
+      "noiseinfo",
+      "exdmgname",
+      "exdmginf",
+      "infwords",
+      "chatinfo",
+      "npcchat",
+      "iteminfo",
+      "itemspkinfo",
+      "plsinfo",
+      "xyinfo",
+      "areainfo",
+      "hplsinfo",
+      "_ERROR"
+    ]
+  },
+  {
+    "id": "ACDTS_2011/addnpc_1",
+    "keys": [
+      "npcinfo"
+    ]
+  },
+  {
+    "id": "ACDTS_2011/combatcfg_1",
+    "keys": [
+      "counter_obbs",
+      "rangeinfo",
+      "hitrate_obbs",
+      "hitrate_max_obbs",
+      "hitrate_r",
+      "dmg_fluc",
+      "skill_dmg",
+      "infatt",
+      "infobbs",
+      "wepimprate",
+      "ex_attack",
+      "ex_good_wep",
+      "ex_good_club",
+      "ex_dmg_def",
+      "ex_base_dmg",
+      "ex_max_dmg",
+      "ex_wep_dmg",
+      "ex_skill_dmg",
+      "ex_dmg_fluc",
+      "ex_inf",
+      "ex_inf_punish",
+      "ex_inf_r",
+      "ex_max_inf_r",
+      "ex_skill_inf_r",
+      "inf_att_p",
+      "inf_def_p",
+      "inf_htr_p",
+      "inf_active_p",
+      "inf_counter_p"
+    ]
+  },
+  {
+    "id": "ACDTS_2011/evonpc_1",
+    "keys": [
+      "npcinfo"
+    ]
+  },
+  {
+    "id": "ACDTS_2011/gamecfg_1",
+    "keys": [
+      "areahour",
+      "areaadd",
+      "arealimit",
+      "areaesc",
+      "isduel",
+      "validlimit",
+      "combolimit",
+      "deathlimit",
+      "baseexp",
+      "splimit",
+      "hplimit",
+      "mrage",
+      "moneylimit",
+      "sleep_time",
+      "heal_time",
+      "inf_sp",
+      "inf_sp_2",
+      "team_sp",
+      "teamj_sp",
+      "teamlimit",
+      "event_obbs",
+      "trap_min_obbs",
+      "trap_max_obbs",
+      "item_obbs",
+      "enemy_obbs",
+      "corpse_obbs",
+      "active_obbs",
+      "counter_obbs",
+      "inf_move_sp",
+      "inf_search_sp",
+      "inf_move_hp",
+      "inf_search_hp",
+      "hack_obbs",
+      "allow_semo",
+      "smeo_max"
+    ]
+  },
+  {
+    "id": "ACDTS_2011/mixitem_1",
+    "keys": [
+      "mixinfo"
+    ]
+  },
+  {
+    "id": "ACDTS_2011/npc_1",
+    "keys": [
+      "npcinit",
+      "npcinfo"
+    ]
+  },
+  {
+    "id": "ACDTS_2011/resources_1",
+    "keys": [
+      "action_list",
+      "horizoninfo",
+      "gstate",
+      "gwin",
+      "week",
+      "clubinfo",
+      "rswtharr",
+      "wthinfo",
+      "sexinfo",
+      "raceinfo",
+      "hpinfo",
+      "spinfo",
+      "rageinfo",
+      "wepeinfo",
+      "poseinfo",
+      "tacinfo",
+      "apose",
+      "atac",
+      "hidding_typelist",
+      "sentinel_typelist",
+      "typeinfo",
+      "killmsginfo",
+      "stateinfo",
+      "lwinfo",
+      "infinfo",
+      "attinfo",
+      "skillinfo",
+      "restinfo",
+      "noiseinfo",
+      "exdmgname",
+      "exdmginf",
+      "infwords",
+      "chatinfo",
+      "npcchat",
+      "iteminfo",
+      "itemspkinfo",
+      "shops",
+      "hospitals",
+      "plsinfo",
+      "xyinfo",
+      "areainfo",
+      "hplsinfo",
+      "_INFO",
+      "_ERROR"
+    ]
+  },
+  {
+    "id": "ACDTS_298SP4/addnpc_1",
+    "keys": [
+      "npcinit",
+      "anpcinfo"
+    ]
+  },
+  {
+    "id": "ACDTS_298SP4/combatcfg_1",
+    "keys": [
+      "counter_obbs",
+      "rangeinfo",
+      "hitrate_obbs",
+      "hitrate_max_obbs",
+      "hitrate_r",
+      "dmg_fluc",
+      "skill_dmg",
+      "infatt",
+      "infobbs",
+      "wepimprate",
+      "specialrate",
+      "ex_attack",
+      "ex_good_wep",
+      "ex_good_club",
+      "ex_dmg_def",
+      "ex_base_dmg",
+      "ex_max_dmg",
+      "ex_wep_dmg",
+      "ex_skill_dmg",
+      "ex_dmg_fluc",
+      "ex_inf",
+      "ex_inf_punish",
+      "ex_inf_r",
+      "ex_max_inf_r",
+      "ex_skill_inf_r",
+      "inf_att_p",
+      "inf_def_p",
+      "inf_htr_p",
+      "inf_active_p",
+      "inf_counter_p"
+    ]
+  },
+  {
+    "id": "ACDTS_298SP4/evonpc_1",
+    "keys": [
+      "enpcinfo"
+    ]
+  },
+  {
+    "id": "ACDTS_298SP4/gamecfg_1",
+    "keys": [
+      "areahour",
+      "areaadd",
+      "areawarntime",
+      "arealimit",
+      "areaesc",
+      "isduel",
+      "npcchaton",
+      "npccanchat",
+      "antiAFKertime",
+      "corpseprotect",
+      "coldtimeon",
+      "showcoldtimer",
+      "movecoldtime",
+      "searchcoldtime",
+      "itemusecoldtime",
+      "winratemingames",
+      "validlimit",
+      "combolimit",
+      "deathlimit",
+      "deathdeno",
+      "deathnume",
+      "baseexp",
+      "splimit",
+      "hplimit",
+      "mrage",
+      "moneylimit",
+      "sleep_time",
+      "heal_time",
+      "inf_sp",
+      "inf_sp_2",
+      "team_sp",
+      "teamj_sp",
+      "teamlimit",
+      "event_obbs",
+      "trap_min_obbs",
+      "trap_max_obbs",
+      "item_obbs",
+      "enemy_obbs",
+      "corpse_obbs",
+      "active_obbs",
+      "counter_obbs",
+      "inf_move_sp",
+      "inf_search_sp",
+      "inf_move_hp",
+      "inf_search_hp",
+      "hack_obbs",
+      "elec_cap",
+      "allow_semo",
+      "smeo_max"
+    ]
+  },
+  {
+    "id": "ACDTS_298SP4/mixitem_1",
+    "keys": [
+      "mixinfo"
+    ]
+  },
+  {
+    "id": "ACDTS_298SP4/npc_1",
+    "keys": [
+      "npcinit",
+      "npcinfo"
+    ]
+  },
+  {
+    "id": "ACDTS_298SP4/resources_1",
+    "keys": [
+      "action_list",
+      "horizoninfo",
+      "rswtharr",
+      "raceinfo",
+      "gstate",
+      "gwin",
+      "week",
+      "clubinfo",
+      "wthinfo",
+      "sexinfo",
+      "hpinfo",
+      "spinfo",
+      "rageinfo",
+      "wepeinfo",
+      "poseinfo",
+      "tacinfo",
+      "apose",
+      "atac",
+      "hidding_typelist",
+      "sentinel_typelist",
+      "typeinfo",
+      "killmsginfo",
+      "stateinfo",
+      "lwinfo",
+      "infinfo",
+      "attinfo",
+      "skillinfo",
+      "restinfo",
+      "noiseinfo",
+      "exdmgname",
+      "exdmginf",
+      "infwords",
+      "chatinfo",
+      "npcchat",
+      "iteminfo",
+      "itemspkinfo",
+      "shops",
+      "hospitals",
+      "plsinfo",
+      "hplsinfo",
+      "xyinfo",
+      "areainfo",
+      "dinfo",
+      "_INFO",
+      "_ERROR"
+    ]
+  },
+  {
+    "id": "ACDTS_298SP4_AR/addnpc_1",
+    "keys": [
+      "npcinit",
+      "anpcinfo"
+    ]
+  },
+  {
+    "id": "ACDTS_298SP4_AR/combatcfg_1",
+    "keys": [
+      "counter_obbs",
+      "rangeinfo",
+      "hitrate_obbs",
+      "hitrate_max_obbs",
+      "hitrate_r",
+      "dmg_fluc",
+      "skill_dmg",
+      "infatt",
+      "infobbs",
+      "wepimprate",
+      "specialrate",
+      "ex_attack",
+      "ex_good_wep",
+      "ex_good_club",
+      "ex_dmg_def",
+      "ex_base_dmg",
+      "ex_max_dmg",
+      "ex_wep_dmg",
+      "ex_skill_dmg",
+      "ex_dmg_fluc",
+      "ex_inf",
+      "ex_inf_punish",
+      "ex_inf_r",
+      "ex_max_inf_r",
+      "ex_skill_inf_r",
+      "inf_att_p",
+      "inf_def_p",
+      "inf_htr_p",
+      "inf_active_p",
+      "inf_counter_p"
+    ]
+  },
+  {
+    "id": "ACDTS_298SP4_AR/evonpc_1",
+    "keys": [
+      "enpcinfo"
+    ]
+  },
+  {
+    "id": "ACDTS_298SP4_AR/gamecfg_1",
+    "keys": [
+      "areahour",
+      "areaadd",
+      "areawarntime",
+      "arealimit",
+      "areaesc",
+      "isduel",
+      "npcchaton",
+      "npccanchat",
+      "antiAFKertime",
+      "corpseprotect",
+      "coldtimeon",
+      "showcoldtimer",
+      "movecoldtime",
+      "searchcoldtime",
+      "itemusecoldtime",
+      "winratemingames",
+      "validlimit",
+      "combolimit",
+      "deathlimit",
+      "deathdeno",
+      "deathnume",
+      "baseexp",
+      "splimit",
+      "hplimit",
+      "mrage",
+      "moneylimit",
+      "sleep_time",
+      "heal_time",
+      "inf_sp",
+      "inf_sp_2",
+      "team_sp",
+      "teamj_sp",
+      "teamlimit",
+      "event_obbs",
+      "trap_min_obbs",
+      "trap_max_obbs",
+      "item_obbs",
+      "enemy_obbs",
+      "corpse_obbs",
+      "active_obbs",
+      "counter_obbs",
+      "inf_move_sp",
+      "inf_search_sp",
+      "inf_move_hp",
+      "inf_search_hp",
+      "hack_obbs",
+      "elec_cap",
+      "allow_semo",
+      "smeo_max"
+    ]
+  },
+  {
+    "id": "ACDTS_298SP4_AR/mixitem_1",
+    "keys": [
+      "mixinfo"
+    ]
+  },
+  {
+    "id": "ACDTS_298SP4_AR/npc_1",
+    "keys": [
+      "npcinit",
+      "npcinfo"
+    ]
+  },
+  {
+    "id": "ACDTS_298SP4_AR/resources_1",
+    "keys": [
+      "action_list",
+      "horizoninfo",
+      "rswtharr",
+      "raceinfo",
+      "gstate",
+      "gwin",
+      "week",
+      "clubinfo",
+      "wthinfo",
+      "sexinfo",
+      "hpinfo",
+      "spinfo",
+      "rageinfo",
+      "wepeinfo",
+      "poseinfo",
+      "tacinfo",
+      "apose",
+      "atac",
+      "hidding_typelist",
+      "sentinel_typelist",
+      "typeinfo",
+      "killmsginfo",
+      "stateinfo",
+      "lwinfo",
+      "infinfo",
+      "attinfo",
+      "skillinfo",
+      "restinfo",
+      "noiseinfo",
+      "exdmgname",
+      "exdmginf",
+      "infwords",
+      "chatinfo",
+      "npcchat",
+      "iteminfo",
+      "itemspkinfo",
+      "shops",
+      "hospitals",
+      "plsinfo",
+      "xyinfo",
+      "hplsinfo",
+      "areainfo",
+      "dinfo",
+      "_INFO",
+      "_ERROR"
+    ]
+  },
+  {
+    "id": "ACDTS_298SP4_AR/extra/ruleset_functions",
+    "keys": [
+      "numeric_fields"
+    ]
+  },
+  {
+    "id": "ANOTHER/gamecfg_1",
+    "keys": [
+      "baseexp",
+      "areahour",
+      "areaadd",
+      "areawarntime",
+      "arealimit",
+      "areaesc",
+      "isduel",
+      "antiAFKertime",
+      "validlimit",
+      "combolimit",
+      "deathlimit",
+      "coldtimeon",
+      "event_obbs",
+      "rsgame_bots",
+      "gamblingon",
+      "gshoplist",
+      "allow_destory_corpse",
+      "npcchaton"
+    ]
+  },
+  {
+    "id": "ANOTHER/resources_1",
+    "keys": [
+      "plsinfo",
+      "areainfo",
+      "xyinfo",
+      "gstate",
+      "gwin",
+      "clubinfo",
+      "typeinfo",
+      "shops",
+      "hospitals",
+      "rswtharr"
+    ]
+  },
+  {
+    "id": "ANOTHER/titles_1",
+    "keys": [
+      "titles_list",
+      "title_desc"
+    ]
+  },
+  {
+    "id": "ANOTHER/extra/another.config",
+    "keys": [
+      "maps",
+      "edges",
+      "special",
+      "npcbase",
+      "roles"
+    ]
+  },
+  {
+    "id": "ANOTHER/extra/another.items.config",
+    "keys": [
+      "items"
+    ]
+  },
+  {
+    "id": "ANOTHER/extra/another.talents",
+    "keys": [
+      "talents"
+    ]
+  },
+  {
+    "id": "ANOTHER/extra/another.ui",
+    "keys": [
+      "slots"
+    ]
+  },
+  {
+    "id": "ELEVATOR/gamecfg_1",
+    "keys": [
+      "validlimit",
+      "rsgame_bots",
+      "gshoplist",
+      "coldtimeon",
+      "corpseprotect",
+      "elevator_budget_base",
+      "elevator_budget_min",
+      "elevator_door_open",
+      "elevator_door_close",
+      "elevator_travel_unit",
+      "elevator_vote_window",
+      "elevator_limit_finite",
+      "elevator_limit_endless",
+      "elevator_join_window"
+    ]
+  },
+  {
+    "id": "ELEVATOR/resources_1",
+    "keys": [
+      "plsinfo",
+      "hplsinfo",
+      "areainfo"
+    ]
+  },
+  {
+    "id": "ELEVATOR/extra/elevator.config",
+    "keys": [
+      "cfg",
+      "zero"
+    ]
+  },
+  {
+    "id": "ELEVATOR/extra/elevator.content",
+    "keys": [
+      "interactions",
+      "names",
+      "copy",
+      "texts"
+    ]
+  },
+  {
+    "id": "ELEVATOR/extra/elevator.events",
+    "keys": [
+      "notes"
+    ]
+  },
+  {
+    "id": "ELEVATOR/extra/elevator.skills.config",
+    "keys": [
+      "defs"
+    ]
+  },
+  {
+    "id": "ELEVATOR/extra/randrecipe.func",
+    "keys": [
+      "names"
+    ]
+  },
+  {
+    "id": "ELEVATOR/base/questcfg_1",
+    "keys": [
+      "questcfg_global",
+      "questcfg"
+    ]
+  },
+  {
+    "id": "ELEVATOR/base/questitem_1",
+    "keys": [
+      "questiteminfo"
+    ]
+  },
+  {
+    "id": "FCG/audio_1",
+    "keys": [
+      "bgm_Query",
+      "Force_Loop",
+      "event_bgm_list"
+    ]
+  },
+  {
+    "id": "FCG/base/cards",
+    "keys": [
+      "cards"
+    ]
+  },
+  {
+    "id": "FCG/base/npc_decks",
+    "keys": [
+      "npc_decks"
+    ]
+  },
+  {
+    "id": "FLASH/gamecfg_1",
+    "keys": [
+      "validlimit",
+      "corpseprotect",
+      "flash_config"
+    ]
+  },
+  {
+    "id": "FLASH/extra/flash.content",
+    "keys": [
+      "lines",
+      "texts"
+    ]
+  },
+  {
+    "id": "FLASH/base/questcfg_1",
+    "keys": [
+      "questcfg_global",
+      "questcfg"
+    ]
+  },
+  {
+    "id": "LAIKAADVENT/base/addnpc_quest_1",
+    "keys": [
+      "quest_anpcinfo"
+    ]
+  },
+  {
+    "id": "LAIKAADVENT/achievement_1",
+    "keys": [
+      "ach_type",
+      "diary_type",
+      "hidden_ach_type",
+      "ach_list"
+    ]
+  },
+  {
+    "id": "LAIKAADVENT/addnpc_1",
+    "keys": [
+      "anpcinfo"
+    ]
+  },
+  {
+    "id": "LAIKAADVENT/audio_1",
+    "keys": [
+      "event_bgm",
+      "pls_bgm",
+      "regular_bgm",
+      "bgmbook"
+    ]
+  },
+  {
+    "id": "LAIKAADVENT/club22cfg",
+    "keys": [
+      "fireseed_enhance_multipliers",
+      "fireseed_deploy_modes"
+    ]
+  },
+  {
+    "id": "LAIKAADVENT/clubskills_1",
+    "keys": [
+      "club_skillslist",
+      "cskills_blist",
+      "cskills_tags",
+      "cskills"
+    ]
+  },
+  {
+    "id": "LAIKAADVENT/combatcfg_1",
+    "keys": [
+      "counter_obbs",
+      "rangeinfo",
+      "hitrate_obbs",
+      "hitrate_max_obbs",
+      "hitrate_r",
+      "dmg_fluc",
+      "skill_dmg",
+      "def_kind",
+      "weather_attack_modifier",
+      "weather_defend_modifier",
+      "weather_find_r",
+      "weather_hide_r",
+      "weather_active_r",
+      "pose_attack_modifier",
+      "pose_defend_modifier",
+      "pose_find_modifier",
+      "pose_hide_modifier",
+      "pose_active_modifier",
+      "pose_counter_modifier",
+      "tactic_attack_modifier",
+      "tactic_defend_modifier",
+      "tactic_hide_modifier",
+      "tactic_active_modifier",
+      "tactic_counter_modifier",
+      "pls_attack_modifier",
+      "pls_defend_modifier",
+      "pls_find_modifier",
+      "pls_hide_modifier",
+      "infatt",
+      "infatt_rev",
+      "infobbs",
+      "wepimprate",
+      "specialrate",
+      "ex_attack",
+      "ex_def_kind",
+      "ex_good_wep",
+      "ex_good_club",
+      "ex_dmg_def",
+      "ex_base_dmg",
+      "ex_max_dmg",
+      "ex_wep_dmg",
+      "ex_skill_dmg",
+      "ex_dmg_fluc",
+      "ex_inf",
+      "ex_inf_punish",
+      "ex_inf_r",
+      "ex_max_inf_r",
+      "ex_skill_inf_r",
+      "inf_att_p",
+      "inf_def_p",
+      "inf_htr_p",
+      "inf_active_p",
+      "inf_counter_p"
+    ]
+  },
+  {
+    "id": "LAIKAADVENT/dialogue_1",
+    "keys": [
+      "dialogues",
+      "dialogue_icon",
+      "dialogue_log",
+      "dialogue_branch"
+    ]
+  },
+  {
+    "id": "LAIKAADVENT/elementmix_1",
+    "keys": [
+      "no_itm_to_e_list",
+      "no_itmk_to_e_list",
+      "no_itmsk_to_e_list",
+      "split_itm_fix",
+      "split_spitm_fix",
+      "split_spcorpse_fix",
+      "split_itmk_r",
+      "split_itmsk_fix",
+      "temp_etags",
+      "flip_d_tag",
+      "flip_s_tag",
+      "emix_fixlist",
+      "rand_emix_fixlist",
+      "dommix_list",
+      "submix_list",
+      "random_submix_list",
+      "repeat_subtags",
+      "emix_luck_info",
+      "emix_tips_arr",
+      "emix_name_brackets_arr",
+      "emix_name_prefix_arr",
+      "emix_name_meta_arr",
+      "emix_name_tail_arr",
+      "itmk_to_itmsk_tags",
+      "emix_slip"
+    ]
+  },
+  {
+    "id": "LAIKAADVENT/evonpc_1",
+    "keys": [
+      "enpcinfo"
+    ]
+  },
+  {
+    "id": "LAIKAADVENT/fishing",
+    "keys": [
+      "fishing_items",
+      "fishing_places",
+      "fishing_time_bonus",
+      "fishing_weather_bonus"
+    ]
+  },
+  {
+    "id": "LAIKAADVENT/gamecfg_1",
+    "keys": [
+      "areahour",
+      "areaadd",
+      "areawarntime",
+      "arealimit",
+      "areaesc",
+      "isduel",
+      "hotkeyon",
+      "npcchaton",
+      "npc_away_from_deepzones",
+      "antiAFKertime",
+      "corpseprotect",
+      "allow_destory_corpse",
+      "rpup_destory_corpse",
+      "no_destory_corpse_type",
+      "coldtimeon",
+      "showcoldtimer",
+      "movecoldtime",
+      "searchcoldtime",
+      "itemusecoldtime",
+      "allow_semo",
+      "smeo_max",
+      "winratemingames",
+      "gamblingon",
+      "validlimit",
+      "combolimit",
+      "deathlimit",
+      "deathdeno",
+      "deathnume",
+      "baseexp",
+      "splimit",
+      "hplimit",
+      "mrage",
+      "moneylimit",
+      "movesp",
+      "movehp",
+      "sleep_time",
+      "heal_time",
+      "rage_time",
+      "inf_sp",
+      "inf_sp_2",
+      "team_sp",
+      "teamj_sp",
+      "teamlimit",
+      "event_obbs",
+      "trap_min_obbs",
+      "trap_max_obbs",
+      "item_obbs",
+      "enemy_obbs",
+      "corpse_obbs",
+      "active_obbs",
+      "counter_obbs",
+      "chase_obbs",
+      "dfight_obbs",
+      "chase_active_obbs",
+      "chase_escape_obbs",
+      "inf_move_sp",
+      "inf_search_sp",
+      "inf_move_hp",
+      "inf_search_hp",
+      "hack_obbs",
+      "elec_cap",
+      "achievement_count",
+      "reset_daily_cd",
+      "gshoplist",
+      "credits2_values",
+      "sponsor_title",
+      "gnpctype",
+      "gnpcsub",
+      "no_self_sponsored",
+      "rsgame_bots",
+      "max_rooms",
+      "ip_max_rooms",
+      "login_exit_room",
+      "need_update_db_structrue",
+      "u_templateid_url"
+    ]
+  },
+  {
+    "id": "LAIKAADVENT/itmlist_1",
+    "keys": [
+      "item_namelist"
+    ]
+  },
+  {
+    "id": "LAIKAADVENT/mixitem_1",
+    "keys": [
+      "mixinfo"
+    ]
+  },
+  {
+    "id": "LAIKAADVENT/mixitem_10",
+    "keys": [
+      "mixinfo"
+    ]
+  },
+  {
+    "id": "LAIKAADVENT/npc_1",
+    "keys": [
+      "npcinit",
+      "npcinfo",
+      "npcdescription"
+    ]
+  },
+  {
+    "id": "LAIKAADVENT/queue_vnmixitem_1",
+    "keys": [
+      "carr"
+    ]
+  },
+  {
+    "id": "LAIKAADVENT/random00_1",
+    "keys": [
+      "itmlow",
+      "itmmedium",
+      "itmhigh",
+      "antimeta"
+    ]
+  },
+  {
+    "id": "LAIKAADVENT/randomFSW_1",
+    "keys": [
+      "selfjoke",
+      "jokeonothers",
+      "superjoke"
+    ]
+  },
+  {
+    "id": "LAIKAADVENT/randomFS_1",
+    "keys": [
+      "lesserdata",
+      "item",
+      "constructs",
+      "material",
+      "sundata"
+    ]
+  },
+  {
+    "id": "LAIKAADVENT/randomO1_1",
+    "keys": [
+      "itmlow",
+      "itmmedium",
+      "itmhigh",
+      "antimeta"
+    ]
+  },
+  {
+    "id": "LAIKAADVENT/randomWC_1",
+    "keys": [
+      "itmlow",
+      "itmmedium",
+      "itmhigh",
+      "antimeta"
+    ]
+  },
+  {
+    "id": "LAIKAADVENT/randomWD_1",
+    "keys": [
+      "itmlow",
+      "itmmedium",
+      "itmhigh",
+      "antimeta"
+    ]
+  },
+  {
+    "id": "LAIKAADVENT/randomWF_1",
+    "keys": [
+      "itmlow",
+      "itmmedium",
+      "itmhigh",
+      "antimeta"
+    ]
+  },
+  {
+    "id": "LAIKAADVENT/randomWG_1",
+    "keys": [
+      "itmlow",
+      "itmmedium",
+      "itmhigh",
+      "antimeta"
+    ]
+  },
+  {
+    "id": "LAIKAADVENT/randomWK_1",
+    "keys": [
+      "itmlow",
+      "itmmedium",
+      "itmhigh",
+      "antimeta"
+    ]
+  },
+  {
+    "id": "LAIKAADVENT/randomWP_1",
+    "keys": [
+      "itmlow",
+      "itmmedium",
+      "itmhigh",
+      "antimeta"
+    ]
+  },
+  {
+    "id": "LAIKAADVENT/randomitem_1",
+    "keys": [
+      "itmlow",
+      "itmmedium",
+      "itmhigh",
+      "antimeta"
+    ]
+  },
+  {
+    "id": "LAIKAADVENT/resources_1",
+    "keys": [
+      "action_list",
+      "horizoninfo",
+      "gstate",
+      "gwin",
+      "week",
+      "clubinfo",
+      "rswtharr",
+      "wthinfo",
+      "sexinfo",
+      "raceinfo",
+      "hpinfo",
+      "spinfo",
+      "rageinfo",
+      "wepeinfo",
+      "poseinfo",
+      "tacinfo",
+      "apose",
+      "atac",
+      "hidding_typelist",
+      "sentinel_typelist",
+      "typeinfo",
+      "killmsginfo",
+      "stateinfo",
+      "lwinfo",
+      "infinfo",
+      "attinfo",
+      "skillinfo",
+      "restinfo",
+      "noiseinfo",
+      "exdmgname",
+      "exdmginf",
+      "infwords",
+      "chatinfo",
+      "npcchat",
+      "iteminfo",
+      "itemspkinfo",
+      "r_elements_info",
+      "deepzones",
+      "depots",
+      "shops",
+      "hospitals",
+      "plsinfo",
+      "hplsinfo",
+      "xyinfo",
+      "areainfo",
+      "dinfo",
+      "syschatinfo",
+      "_INFO",
+      "_ERROR"
+    ]
+  },
+  {
+    "id": "LAIKAADVENT/setitems_1",
+    "keys": [
+      "set_items",
+      "set_items_info"
+    ]
+  },
+  {
+    "id": "LAIKAADVENT/titles_1",
+    "keys": [
+      "titles_list",
+      "title_desc",
+      "title_valid"
+    ]
+  },
+  {
+    "id": "LAIKAADVENT/tooltip_1",
+    "keys": [
+      "posetips",
+      "tactips",
+      "tps_names",
+      "tps_name",
+      "tps_name_lore",
+      "tps_ik",
+      "tps_isk"
+    ]
+  },
+  {
+    "id": "LAIKAADVENT/vnworld_1",
+    "keys": [
+      "vn_iteminfo",
+      "vn_gm_iteminfo",
+      "vn_itemspkinfo",
+      "vn_gm_itemspkinfo",
+      "vrclassinfo",
+      "check_tips",
+      "check_infos"
+    ]
+  },
+  {
+    "id": "LAIKAADVENT/extra/ruleset.func",
+    "keys": [
+      "fields"
+    ]
+  },
+  {
+    "id": "LAIKAADVENT/base/laika_1",
+    "keys": [
+      "laika_mode_config"
+    ]
+  },
+  {
+    "id": "LAIKAADVENT/base/questcfg_1",
+    "keys": [
+      "questcfg_global",
+      "questcfg"
+    ]
+  },
+  {
+    "id": "LAIKAADVENT/base/questitem_1",
+    "keys": [
+      "questiteminfo"
+    ]
+  },
+  {
+    "id": "RAIDCAGEDBIRD/achievement_1",
+    "keys": [
+      "ach_type",
+      "diary_type",
+      "hidden_ach_type",
+      "ach_list"
+    ]
+  },
+  {
+    "id": "RAIDCAGEDBIRD/addnpc_1",
+    "keys": [
+      "anpcinfo",
+      "raid_container_subs"
+    ]
+  },
+  {
+    "id": "RAIDCAGEDBIRD/audio_1",
+    "keys": [
+      "event_bgm",
+      "pls_bgm",
+      "regular_bgm",
+      "bgmbook"
+    ]
+  },
+  {
+    "id": "RAIDCAGEDBIRD/club22cfg",
+    "keys": [
+      "fireseed_enhance_multipliers",
+      "fireseed_deploy_modes"
+    ]
+  },
+  {
+    "id": "RAIDCAGEDBIRD/clubskills_1",
+    "keys": [
+      "club_skillslist",
+      "cskills_blist",
+      "cskills_tags",
+      "cskills"
+    ]
+  },
+  {
+    "id": "RAIDCAGEDBIRD/combatcfg_1",
+    "keys": [
+      "counter_obbs",
+      "rangeinfo",
+      "hitrate_obbs",
+      "hitrate_max_obbs",
+      "hitrate_r",
+      "dmg_fluc",
+      "skill_dmg",
+      "def_kind",
+      "weather_attack_modifier",
+      "weather_defend_modifier",
+      "weather_find_r",
+      "weather_hide_r",
+      "weather_active_r",
+      "pose_attack_modifier",
+      "pose_defend_modifier",
+      "pose_find_modifier",
+      "pose_hide_modifier",
+      "pose_active_modifier",
+      "pose_counter_modifier",
+      "tactic_attack_modifier",
+      "tactic_defend_modifier",
+      "tactic_hide_modifier",
+      "tactic_active_modifier",
+      "tactic_counter_modifier",
+      "pls_attack_modifier",
+      "pls_defend_modifier",
+      "pls_find_modifier",
+      "pls_hide_modifier",
+      "infatt",
+      "infatt_rev",
+      "infobbs",
+      "wepimprate",
+      "specialrate",
+      "ex_attack",
+      "ex_def_kind",
+      "ex_good_wep",
+      "ex_good_club",
+      "ex_dmg_def",
+      "ex_base_dmg",
+      "ex_max_dmg",
+      "ex_wep_dmg",
+      "ex_skill_dmg",
+      "ex_dmg_fluc",
+      "ex_inf",
+      "ex_inf_punish",
+      "ex_inf_r",
+      "ex_max_inf_r",
+      "ex_skill_inf_r",
+      "inf_att_p",
+      "inf_def_p",
+      "inf_htr_p",
+      "inf_active_p",
+      "inf_counter_p"
+    ]
+  },
+  {
+    "id": "RAIDCAGEDBIRD/dialogue_1",
+    "keys": [
+      "dialogues",
+      "dialogue_icon",
+      "dialogue_log",
+      "dialogue_branch"
+    ]
+  },
+  {
+    "id": "RAIDCAGEDBIRD/elementmix_1",
+    "keys": [
+      "no_itm_to_e_list",
+      "no_itmk_to_e_list",
+      "no_itmsk_to_e_list",
+      "split_itm_fix",
+      "split_spitm_fix",
+      "split_spcorpse_fix",
+      "split_itmk_r",
+      "split_itmsk_fix",
+      "temp_etags",
+      "flip_d_tag",
+      "flip_s_tag",
+      "emix_fixlist",
+      "rand_emix_fixlist",
+      "dommix_list",
+      "submix_list",
+      "random_submix_list",
+      "repeat_subtags",
+      "emix_luck_info",
+      "emix_tips_arr",
+      "emix_name_brackets_arr",
+      "emix_name_prefix_arr",
+      "emix_name_meta_arr",
+      "emix_name_tail_arr",
+      "itmk_to_itmsk_tags",
+      "emix_slip"
+    ]
+  },
+  {
+    "id": "RAIDCAGEDBIRD/evonpc_1",
+    "keys": [
+      "enpcinfo"
+    ]
+  },
+  {
+    "id": "RAIDCAGEDBIRD/fishing",
+    "keys": [
+      "fishing_items",
+      "fishing_places",
+      "fishing_time_bonus",
+      "fishing_weather_bonus"
+    ]
+  },
+  {
+    "id": "RAIDCAGEDBIRD/gamecfg_1",
+    "keys": [
+      "areahour",
+      "areaadd",
+      "areawarntime",
+      "arealimit",
+      "areaesc",
+      "isduel",
+      "hotkeyon",
+      "npcchaton",
+      "npc_away_from_deepzones",
+      "antiAFKertime",
+      "corpseprotect",
+      "allow_destory_corpse",
+      "rpup_destory_corpse",
+      "no_destory_corpse_type",
+      "coldtimeon",
+      "showcoldtimer",
+      "movecoldtime",
+      "searchcoldtime",
+      "itemusecoldtime",
+      "allow_semo",
+      "smeo_max",
+      "winratemingames",
+      "gamblingon",
+      "validlimit",
+      "combolimit",
+      "deathlimit",
+      "deathdeno",
+      "deathnume",
+      "baseexp",
+      "splimit",
+      "hplimit",
+      "mrage",
+      "moneylimit",
+      "movesp",
+      "movehp",
+      "sleep_time",
+      "heal_time",
+      "rage_time",
+      "inf_sp",
+      "inf_sp_2",
+      "team_sp",
+      "teamj_sp",
+      "teamlimit",
+      "event_obbs",
+      "trap_min_obbs",
+      "trap_max_obbs",
+      "item_obbs",
+      "enemy_obbs",
+      "corpse_obbs",
+      "active_obbs",
+      "counter_obbs",
+      "chase_obbs",
+      "dfight_obbs",
+      "chase_active_obbs",
+      "chase_escape_obbs",
+      "inf_move_sp",
+      "inf_search_sp",
+      "inf_move_hp",
+      "inf_search_hp",
+      "hack_obbs",
+      "elec_cap",
+      "achievement_count",
+      "reset_daily_cd",
+      "gshoplist",
+      "credits2_values",
+      "sponsor_title",
+      "gnpctype",
+      "gnpcsub",
+      "no_self_sponsored",
+      "rsgame_bots",
+      "max_rooms",
+      "ip_max_rooms",
+      "login_exit_room",
+      "need_update_db_structrue",
+      "u_templateid_url"
+    ]
+  },
+  {
+    "id": "RAIDCAGEDBIRD/itmlist_1",
+    "keys": [
+      "item_namelist"
+    ]
+  },
+  {
+    "id": "RAIDCAGEDBIRD/mixitem_1",
+    "keys": [
+      "mixinfo"
+    ]
+  },
+  {
+    "id": "RAIDCAGEDBIRD/mixitem_10",
+    "keys": [
+      "mixinfo"
+    ]
+  },
+  {
+    "id": "RAIDCAGEDBIRD/npc_1",
+    "keys": [
+      "npcinit",
+      "npcinfo",
+      "npcdescription"
+    ]
+  },
+  {
+    "id": "RAIDCAGEDBIRD/queue_vnmixitem_1",
+    "keys": [
+      "carr"
+    ]
+  },
+  {
+    "id": "RAIDCAGEDBIRD/raid_1",
+    "keys": [
+      "raid_mode_config"
+    ]
+  },
+  {
+    "id": "RAIDCAGEDBIRD/random00_1",
+    "keys": [
+      "itmlow",
+      "itmmedium",
+      "itmhigh",
+      "antimeta"
+    ]
+  },
+  {
+    "id": "RAIDCAGEDBIRD/randomFSW_1",
+    "keys": [
+      "selfjoke",
+      "jokeonothers",
+      "superjoke"
+    ]
+  },
+  {
+    "id": "RAIDCAGEDBIRD/randomFS_1",
+    "keys": [
+      "lesserdata",
+      "item",
+      "constructs",
+      "material",
+      "sundata"
+    ]
+  },
+  {
+    "id": "RAIDCAGEDBIRD/randomO1_1",
+    "keys": [
+      "itmlow",
+      "itmmedium",
+      "itmhigh",
+      "antimeta"
+    ]
+  },
+  {
+    "id": "RAIDCAGEDBIRD/randomWC_1",
+    "keys": [
+      "itmlow",
+      "itmmedium",
+      "itmhigh",
+      "antimeta"
+    ]
+  },
+  {
+    "id": "RAIDCAGEDBIRD/randomWD_1",
+    "keys": [
+      "itmlow",
+      "itmmedium",
+      "itmhigh",
+      "antimeta"
+    ]
+  },
+  {
+    "id": "RAIDCAGEDBIRD/randomWF_1",
+    "keys": [
+      "itmlow",
+      "itmmedium",
+      "itmhigh",
+      "antimeta"
+    ]
+  },
+  {
+    "id": "RAIDCAGEDBIRD/randomWG_1",
+    "keys": [
+      "itmlow",
+      "itmmedium",
+      "itmhigh",
+      "antimeta"
+    ]
+  },
+  {
+    "id": "RAIDCAGEDBIRD/randomWK_1",
+    "keys": [
+      "itmlow",
+      "itmmedium",
+      "itmhigh",
+      "antimeta"
+    ]
+  },
+  {
+    "id": "RAIDCAGEDBIRD/randomWP_1",
+    "keys": [
+      "itmlow",
+      "itmmedium",
+      "itmhigh",
+      "antimeta"
+    ]
+  },
+  {
+    "id": "RAIDCAGEDBIRD/randomitem_1",
+    "keys": [
+      "itmlow",
+      "itmmedium",
+      "itmhigh",
+      "antimeta"
+    ]
+  },
+  {
+    "id": "RAIDCAGEDBIRD/resources_1",
+    "keys": [
+      "action_list",
+      "horizoninfo",
+      "gstate",
+      "gwin",
+      "week",
+      "clubinfo",
+      "rswtharr",
+      "wthinfo",
+      "sexinfo",
+      "raceinfo",
+      "hpinfo",
+      "spinfo",
+      "rageinfo",
+      "wepeinfo",
+      "poseinfo",
+      "tacinfo",
+      "apose",
+      "atac",
+      "hidding_typelist",
+      "sentinel_typelist",
+      "typeinfo",
+      "killmsginfo",
+      "stateinfo",
+      "lwinfo",
+      "infinfo",
+      "attinfo",
+      "skillinfo",
+      "restinfo",
+      "noiseinfo",
+      "exdmgname",
+      "exdmginf",
+      "infwords",
+      "chatinfo",
+      "npcchat",
+      "iteminfo",
+      "itemspkinfo",
+      "r_elements_info",
+      "deepzones",
+      "depots",
+      "shops",
+      "hospitals",
+      "plsinfo",
+      "hplsinfo",
+      "xyinfo",
+      "areainfo",
+      "dinfo",
+      "syschatinfo",
+      "_INFO",
+      "_ERROR"
+    ]
+  },
+  {
+    "id": "RAIDCAGEDBIRD/setitems_1",
+    "keys": [
+      "set_items",
+      "set_items_info"
+    ]
+  },
+  {
+    "id": "RAIDCAGEDBIRD/titles_1",
+    "keys": [
+      "titles_list",
+      "title_desc",
+      "title_valid"
+    ]
+  },
+  {
+    "id": "RAIDCAGEDBIRD/tooltip_1",
+    "keys": [
+      "posetips",
+      "tactips",
+      "tps_names",
+      "tps_name",
+      "tps_name_lore",
+      "tps_ik",
+      "tps_isk"
+    ]
+  },
+  {
+    "id": "RAIDCAGEDBIRD/vnworld_1",
+    "keys": [
+      "vn_iteminfo",
+      "vn_gm_iteminfo",
+      "vn_itemspkinfo",
+      "vn_gm_itemspkinfo",
+      "vrclassinfo",
+      "check_tips",
+      "check_infos"
+    ]
+  },
+  {
+    "id": "RAIDCAGEDBIRD/extra/raid.event",
+    "keys": [
+      "defaults",
+      "reset"
+    ]
+  },
+  {
+    "id": "YELLOWKNIFE/base/addnpc_quest_1",
+    "keys": [
+      "quest_anpcinfo"
+    ]
+  },
+  {
+    "id": "YELLOWKNIFE/achievement_1",
+    "keys": [
+      "ach_type",
+      "diary_type",
+      "hidden_ach_type",
+      "ach_list"
+    ]
+  },
+  {
+    "id": "YELLOWKNIFE/addnpc_1",
+    "keys": [
+      "anpcinfo"
+    ]
+  },
+  {
+    "id": "YELLOWKNIFE/audio_1",
+    "keys": [
+      "event_bgm",
+      "pls_bgm",
+      "regular_bgm",
+      "bgmbook"
+    ]
+  },
+  {
+    "id": "YELLOWKNIFE/club22cfg",
+    "keys": [
+      "fireseed_enhance_multipliers",
+      "fireseed_deploy_modes"
+    ]
+  },
+  {
+    "id": "YELLOWKNIFE/clubskills_1",
+    "keys": [
+      "club_skillslist",
+      "cskills_blist",
+      "cskills_tags",
+      "cskills"
+    ]
+  },
+  {
+    "id": "YELLOWKNIFE/combatcfg_1",
+    "keys": [
+      "counter_obbs",
+      "rangeinfo",
+      "hitrate_obbs",
+      "hitrate_max_obbs",
+      "hitrate_r",
+      "dmg_fluc",
+      "skill_dmg",
+      "def_kind",
+      "weather_attack_modifier",
+      "weather_defend_modifier",
+      "weather_find_r",
+      "weather_hide_r",
+      "weather_active_r",
+      "pose_attack_modifier",
+      "pose_defend_modifier",
+      "pose_find_modifier",
+      "pose_hide_modifier",
+      "pose_active_modifier",
+      "pose_counter_modifier",
+      "tactic_attack_modifier",
+      "tactic_defend_modifier",
+      "tactic_hide_modifier",
+      "tactic_active_modifier",
+      "tactic_counter_modifier",
+      "pls_attack_modifier",
+      "pls_defend_modifier",
+      "pls_find_modifier",
+      "pls_hide_modifier",
+      "infatt",
+      "infatt_rev",
+      "infobbs",
+      "wepimprate",
+      "specialrate",
+      "ex_attack",
+      "ex_def_kind",
+      "ex_good_wep",
+      "ex_good_club",
+      "ex_dmg_def",
+      "ex_base_dmg",
+      "ex_max_dmg",
+      "ex_wep_dmg",
+      "ex_skill_dmg",
+      "ex_dmg_fluc",
+      "ex_inf",
+      "ex_inf_punish",
+      "ex_inf_r",
+      "ex_max_inf_r",
+      "ex_skill_inf_r",
+      "inf_att_p",
+      "inf_def_p",
+      "inf_htr_p",
+      "inf_active_p",
+      "inf_counter_p"
+    ]
+  },
+  {
+    "id": "YELLOWKNIFE/dialogue_1",
+    "keys": [
+      "dialogues",
+      "dialogue_icon",
+      "dialogue_log",
+      "dialogue_branch"
+    ]
+  },
+  {
+    "id": "YELLOWKNIFE/elementmix_1",
+    "keys": [
+      "no_itm_to_e_list",
+      "no_itmk_to_e_list",
+      "no_itmsk_to_e_list",
+      "split_itm_fix",
+      "split_spitm_fix",
+      "split_spcorpse_fix",
+      "split_itmk_r",
+      "split_itmsk_fix",
+      "temp_etags",
+      "flip_d_tag",
+      "flip_s_tag",
+      "emix_fixlist",
+      "rand_emix_fixlist",
+      "dommix_list",
+      "submix_list",
+      "random_submix_list",
+      "repeat_subtags",
+      "emix_luck_info",
+      "emix_tips_arr",
+      "emix_name_brackets_arr",
+      "emix_name_prefix_arr",
+      "emix_name_meta_arr",
+      "emix_name_tail_arr",
+      "itmk_to_itmsk_tags",
+      "emix_slip"
+    ]
+  },
+  {
+    "id": "YELLOWKNIFE/evonpc_1",
+    "keys": [
+      "enpcinfo"
+    ]
+  },
+  {
+    "id": "YELLOWKNIFE/fishing",
+    "keys": [
+      "fishing_items",
+      "fishing_places",
+      "fishing_time_bonus",
+      "fishing_weather_bonus"
+    ]
+  },
+  {
+    "id": "YELLOWKNIFE/gamecfg_1",
+    "keys": [
+      "areahour",
+      "areaadd",
+      "areawarntime",
+      "arealimit",
+      "areaesc",
+      "isduel",
+      "hotkeyon",
+      "npcchaton",
+      "npc_away_from_deepzones",
+      "antiAFKertime",
+      "corpseprotect",
+      "allow_destory_corpse",
+      "rpup_destory_corpse",
+      "no_destory_corpse_type",
+      "coldtimeon",
+      "showcoldtimer",
+      "movecoldtime",
+      "searchcoldtime",
+      "itemusecoldtime",
+      "allow_semo",
+      "smeo_max",
+      "winratemingames",
+      "gamblingon",
+      "validlimit",
+      "combolimit",
+      "deathlimit",
+      "deathdeno",
+      "deathnume",
+      "baseexp",
+      "splimit",
+      "hplimit",
+      "mrage",
+      "moneylimit",
+      "movesp",
+      "movehp",
+      "sleep_time",
+      "heal_time",
+      "rage_time",
+      "inf_sp",
+      "inf_sp_2",
+      "team_sp",
+      "teamj_sp",
+      "teamlimit",
+      "event_obbs",
+      "trap_min_obbs",
+      "trap_max_obbs",
+      "item_obbs",
+      "enemy_obbs",
+      "corpse_obbs",
+      "active_obbs",
+      "counter_obbs",
+      "chase_obbs",
+      "dfight_obbs",
+      "chase_active_obbs",
+      "chase_escape_obbs",
+      "inf_move_sp",
+      "inf_search_sp",
+      "inf_move_hp",
+      "inf_search_hp",
+      "hack_obbs",
+      "elec_cap",
+      "achievement_count",
+      "reset_daily_cd",
+      "gshoplist",
+      "credits2_values",
+      "sponsor_title",
+      "gnpctype",
+      "gnpcsub",
+      "no_self_sponsored",
+      "rsgame_bots",
+      "max_rooms",
+      "ip_max_rooms",
+      "login_exit_room",
+      "need_update_db_structrue",
+      "u_templateid_url"
+    ]
+  },
+  {
+    "id": "YELLOWKNIFE/itmlist_1",
+    "keys": [
+      "item_namelist"
+    ]
+  },
+  {
+    "id": "YELLOWKNIFE/mixitem_1",
+    "keys": [
+      "mixinfo"
+    ]
+  },
+  {
+    "id": "YELLOWKNIFE/mixitem_10",
+    "keys": [
+      "mixinfo"
+    ]
+  },
+  {
+    "id": "YELLOWKNIFE/npc_1",
+    "keys": [
+      "npcinit",
+      "npcinfo",
+      "npcdescription"
+    ]
+  },
+  {
+    "id": "YELLOWKNIFE/queue_vnmixitem_1",
+    "keys": [
+      "carr"
+    ]
+  },
+  {
+    "id": "YELLOWKNIFE/random00_1",
+    "keys": [
+      "itmlow",
+      "itmmedium",
+      "itmhigh",
+      "antimeta"
+    ]
+  },
+  {
+    "id": "YELLOWKNIFE/randomFSW_1",
+    "keys": [
+      "selfjoke",
+      "jokeonothers",
+      "superjoke"
+    ]
+  },
+  {
+    "id": "YELLOWKNIFE/randomFS_1",
+    "keys": [
+      "lesserdata",
+      "item",
+      "constructs",
+      "material",
+      "sundata"
+    ]
+  },
+  {
+    "id": "YELLOWKNIFE/randomO1_1",
+    "keys": [
+      "itmlow",
+      "itmmedium",
+      "itmhigh",
+      "antimeta"
+    ]
+  },
+  {
+    "id": "YELLOWKNIFE/randomWC_1",
+    "keys": [
+      "itmlow",
+      "itmmedium",
+      "itmhigh",
+      "antimeta"
+    ]
+  },
+  {
+    "id": "YELLOWKNIFE/randomWD_1",
+    "keys": [
+      "itmlow",
+      "itmmedium",
+      "itmhigh",
+      "antimeta"
+    ]
+  },
+  {
+    "id": "YELLOWKNIFE/randomWF_1",
+    "keys": [
+      "itmlow",
+      "itmmedium",
+      "itmhigh",
+      "antimeta"
+    ]
+  },
+  {
+    "id": "YELLOWKNIFE/randomWG_1",
+    "keys": [
+      "itmlow",
+      "itmmedium",
+      "itmhigh",
+      "antimeta"
+    ]
+  },
+  {
+    "id": "YELLOWKNIFE/randomWK_1",
+    "keys": [
+      "itmlow",
+      "itmmedium",
+      "itmhigh",
+      "antimeta"
+    ]
+  },
+  {
+    "id": "YELLOWKNIFE/randomWP_1",
+    "keys": [
+      "itmlow",
+      "itmmedium",
+      "itmhigh",
+      "antimeta"
+    ]
+  },
+  {
+    "id": "YELLOWKNIFE/randomitem_1",
+    "keys": [
+      "itmlow",
+      "itmmedium",
+      "itmhigh",
+      "antimeta"
+    ]
+  },
+  {
+    "id": "YELLOWKNIFE/resources_1",
+    "keys": [
+      "action_list",
+      "horizoninfo",
+      "gstate",
+      "gwin",
+      "week",
+      "clubinfo",
+      "rswtharr",
+      "wthinfo",
+      "sexinfo",
+      "raceinfo",
+      "hpinfo",
+      "spinfo",
+      "rageinfo",
+      "wepeinfo",
+      "poseinfo",
+      "tacinfo",
+      "apose",
+      "atac",
+      "hidding_typelist",
+      "sentinel_typelist",
+      "typeinfo",
+      "killmsginfo",
+      "stateinfo",
+      "lwinfo",
+      "infinfo",
+      "attinfo",
+      "skillinfo",
+      "restinfo",
+      "noiseinfo",
+      "exdmgname",
+      "exdmginf",
+      "infwords",
+      "chatinfo",
+      "npcchat",
+      "iteminfo",
+      "itemspkinfo",
+      "r_elements_info",
+      "deepzones",
+      "depots",
+      "shops",
+      "hospitals",
+      "plsinfo",
+      "hplsinfo",
+      "xyinfo",
+      "areainfo",
+      "dinfo",
+      "syschatinfo",
+      "_INFO",
+      "_ERROR"
+    ]
+  },
+  {
+    "id": "YELLOWKNIFE/setitems_1",
+    "keys": [
+      "set_items",
+      "set_items_info"
+    ]
+  },
+  {
+    "id": "YELLOWKNIFE/titles_1",
+    "keys": [
+      "titles_list",
+      "title_desc",
+      "title_valid"
+    ]
+  },
+  {
+    "id": "YELLOWKNIFE/tooltip_1",
+    "keys": [
+      "posetips",
+      "tactips",
+      "tps_names",
+      "tps_name",
+      "tps_name_lore",
+      "tps_ik",
+      "tps_isk"
+    ]
+  },
+  {
+    "id": "YELLOWKNIFE/vnworld_1",
+    "keys": [
+      "vn_iteminfo",
+      "vn_gm_iteminfo",
+      "vn_itemspkinfo",
+      "vn_gm_itemspkinfo",
+      "vrclassinfo",
+      "check_tips",
+      "check_infos"
+    ]
+  },
+  {
+    "id": "YELLOWKNIFE/base/questcfg_1",
+    "keys": [
+      "questcfg_global",
+      "questcfg"
+    ]
+  },
+  {
+    "id": "YELLOWKNIFE/base/questitem_1",
+    "keys": [
+      "questiteminfo"
+    ]
+  },
+  {
+    "id": "BUFFALO/build/selfy",
+    "keys": [
+      "hair_palettes",
+      "eye_colors",
+      "cloth_palettes"
+    ]
+  },
+  {
+    "id": "BUFFALO/build/selfy_seeds",
+    "keys": [
+      "selfy_seeds"
+    ]
+  },
+  {
+    "id": "BUFFALO/fcg/adaptive",
+    "keys": [
+      "weights"
+    ]
+  },
+  {
+    "id": "BUFFALO/fcg/engine",
+    "keys": [
+      "names"
+    ]
+  },
+  {
+    "id": "BUFFALO/fcg/presentation",
+    "keys": [
+      "rules",
+      "labels",
+      "numbered"
+    ]
+  },
+  {
+    "id": "BUFFALO/fcg/social",
+    "keys": [
+      "legacy_pack_descs"
+    ]
+  },
+  {
+    "id": "BUFFALO/game/build_skills.func",
+    "keys": [
+      "urban"
+    ]
+  },
+  {
+    "id": "BUFFALO/game/clubskills.func",
+    "keys": [
+      "arr",
+      "arr__2",
+      "c1",
+      "k1"
+    ]
+  },
+  {
+    "id": "BUFFALO/game/clubslct.func",
+    "keys": [
+      "clubid"
+    ]
+  },
+  {
+    "id": "BUFFALO/game/fishing.func",
+    "keys": [
+      "knobs"
+    ]
+  },
+  {
+    "id": "BUFFALO/game/item.dice",
+    "keys": [
+      "randomtype",
+      "randomprop",
+      "randomtype__2",
+      "randomprop__2"
+    ]
+  },
+  {
+    "id": "BUFFALO/game/item.platform",
+    "keys": [
+      "fields"
+    ]
+  },
+  {
+    "id": "BUFFALO/game/item2.func",
+    "keys": [
+      "item_slip_hint"
+    ]
+  },
+  {
+    "id": "BUFFALO/game/itemmix.func",
+    "keys": [
+      "slip_list"
+    ]
+  },
+  {
+    "id": "BUFFALO/game/mianhuping.func",
+    "keys": [
+      "style_lines"
+    ]
+  },
+  {
+    "id": "BUFFALO/game/vanity_skills.func",
+    "keys": [
+      "generic_pool",
+      "char_lines"
+    ]
+  },
+  {
+    "id": "BUFFALO/game/wheelchair.func",
+    "keys": [
+      "base"
+    ]
+  },
+  {
+    "id": "BUFFALO/game/wheelchair_action.func",
+    "keys": [
+      "priorities"
+    ]
+  }
+]

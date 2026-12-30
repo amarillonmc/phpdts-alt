@@ -1,0 +1,34 @@
+{
+  "groups": [
+    "items",
+    "actors",
+    "songs",
+    "fragments",
+    "effects",
+    "affixes",
+    "roles",
+    "elements",
+    "titles"
+  ],
+  "refs": {
+    "sharpened": "⟦m00002⟧",
+    "electric": "⟦m00003⟧",
+    "toxic": "⟦m00004⟧",
+    "modified": "⟦m00005⟧",
+    "voracious": "⟦m00001⟧",
+    "phantom": "⟦m00006⟧",
+    "renameBoundary": "⟦m00008⟧",
+    "emptyFragment": "⟦v00013⟧",
+    "grief": "⟦i02678⟧",
+    "upgrade1": "⟦f00025⟧",
+    "upgrade2": "⟦f00026⟧",
+    "upgrade3": "⟦f00027⟧",
+    "upgrade4": "⟦f00085⟧",
+    "upgrade5": "⟦f00086⟧",
+    "upgrade6": "⟦f00151⟧",
+    "upgrade7": "⟦f00253⟧",
+    "upgrade8": "⟦f00252⟧",
+    "upgrade9": "⟦f00251⟧",
+    "upgrade10": "⟦f00254⟧"
+  }
+}

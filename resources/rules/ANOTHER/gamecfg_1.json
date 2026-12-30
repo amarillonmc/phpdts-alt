@@ -1,0 +1,20 @@
+{
+    "baseexp": 9,
+    "areahour": 10,
+    "areaadd": 3,
+    "areawarntime": 120,
+    "arealimit": 999,
+    "areaesc": 0,
+    "isduel": 0,
+    "antiAFKertime": 999,
+    "validlimit": 300,
+    "combolimit": 0,
+    "deathlimit": 0,
+    "coldtimeon": 0,
+    "event_obbs": 0,
+    "rsgame_bots": 0,
+    "gamblingon": 0,
+    "gshoplist": [],
+    "allow_destory_corpse": 0,
+    "npcchaton": 0
+}

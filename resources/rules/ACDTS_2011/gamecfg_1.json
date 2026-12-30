@@ -1,0 +1,51 @@
+{
+    "areahour": 40,
+    "areaadd": 3,
+    "arealimit": 4,
+    "areaesc": 0,
+    "isduel": 0,
+    "validlimit": 300,
+    "combolimit": 50,
+    "deathlimit": 233,
+    "baseexp": 9,
+    "splimit": 400,
+    "hplimit": 400,
+    "mrage": 500,
+    "moneylimit": 65500,
+    "sleep_time": 3,
+    "heal_time": 6,
+    "inf_sp": 50,
+    "inf_sp_2": 200,
+    "team_sp": 200,
+    "teamj_sp": 100,
+    "teamlimit": 5,
+    "event_obbs": 5,
+    "trap_min_obbs": 1,
+    "trap_max_obbs": 40,
+    "item_obbs": 60,
+    "enemy_obbs": 70,
+    "corpse_obbs": 50,
+    "active_obbs": 50,
+    "counter_obbs": 50,
+    "inf_move_sp": {
+        "f": 10,
+        "i": 20,
+        "e": 5
+    },
+    "inf_search_sp": {
+        "a": 10,
+        "i": 20,
+        "e": 5
+    },
+    "inf_move_hp": {
+        "p": 0.0625,
+        "u": 0.0625
+    },
+    "inf_search_hp": {
+        "p": 0.03125,
+        "u": 0.03125
+    },
+    "hack_obbs": 40,
+    "allow_semo": 0,
+    "smeo_max": 3
+}

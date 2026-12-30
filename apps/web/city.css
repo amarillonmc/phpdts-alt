@@ -1,0 +1,44 @@
+/* Additional room for translated labels, long nicknames and small screens. */
+.bd-app,.bd-app *{box-sizing:border-box}
+.bd-app :is(.bd-masthead__title,.bd-wallets,.bd-wallet__actions,.bd-stage-card,.bd-workbench,.bd-pool,.bd-section-title>*,.bd-fs-row>div,.bd-btn-row>*,.bd-btn,.bd-btn-row,.bd-pool__head>div){min-width:0}
+.bd-app :is(button,a,.bd-input,.bd-select){max-width:100%}
+.bd-app :is(button,a,.bd-card,.bd-dialog,.bd-notice,.bd-inspector,.bd-subbox){white-space:normal;overflow-wrap:anywhere}
+.bd-app .bd-badge{white-space:nowrap}
+.bd-app .bd-section-title{flex-wrap:wrap}
+.bd-app .bd-section-title small{font-weight:400;line-height:1.55}
+.bd-app .bd-hosts{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.bd-app .bd-grid-cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,215px),1fr))}
+.bd-app .bd-pool__head img,.bd-app .bd-fs-row img{flex:none}
+.bd-app .bd-select{white-space:nowrap;text-overflow:ellipsis}
+.bd-app :is(.bd-select,.bd-input){font-family:inherit}
+.bd-app .bd-dialog{padding:clamp(10px,3vw,18px);font:inherit}
+.bd-app .bd-dialog code{display:block;font:12px/1.5 Consolas,monospace;margin-top:3px}
+.bd-app .bd-dialog h3{line-height:1.55}
+.bd-app .bd-dialog label{display:block}
+.bd-app .bd-dialog :is(.bd-fs-row img,.bd-fs-thumb){align-self:flex-start}
+.bd-app .bd-dialog .bd-fs-row:has(.bd-fs-thumb--lg){flex-wrap:wrap}
+.bd-app .bd-dialog .bd-fs-row:has(.bd-fs-thumb--lg)>div{flex-basis:min(250px,100%)!important}
+.bd-app .bd-dialog .bd-fs-thumb--lg{margin:auto}
+@media (max-width:980px){
+  .bd-app .bd-layout{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:570px){
+  .bd-app{padding:0 9px;margin-top:8px}
+  .bd-app .bd-masthead{padding:12px;gap:10px}
+  .bd-masthead h1{flex-wrap:wrap;font-size:20px;gap:6px;margin-bottom:8px}
+  .bd-app .bd-wallets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:7px}
+  .bd-app .bd-wallet{min-width:0;padding:7px 10px}
+  .bd-app .bd-wallet span{display:block;overflow-wrap:anywhere}
+  .bd-app .bd-wallet__actions{grid-column:span 2;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+  .bd-app .bd-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:8px}
+  .bd-app .bd-nav>*{padding:7px 5px;text-align:center;display:flex;align-items:center;justify-content:center;line-height:1.4}
+  .bd-app .bd-nav>a:last-child{grid-column:span 2}
+  .bd-app :is(.bd-stage-card,.bd-workbench,.bd-pool){padding:10px}
+  .bd-app .bd-btn{padding:7px 9px;min-height:34px}
+  .bd-app .bd-stage-toolbar{flex-wrap:wrap}
+  .bd-app :is(.bd-select,.bd-input){min-height:36px;font-size:16px}
+  .bd-app .bd-pool .bd-btn-row button{flex:1 0 100%}
+  .bd-app .bd-select{width:100%}
+  .bd-app .bd-pool__head{align-items:flex-start}
+  .bd-app .bd-section-title{gap:4px}
+}

@@ -1,0 +1,352 @@
+{
+  "a001_0": [
+    "在开局{hi}5分钟内{end}合成{i01551}",
+    "在開局{hi}5分鐘內{end}合成{i01551}",
+    "Craft the {i01551} {hi}within 5 minutes{end} of the start."
+  ],
+  "a028_0": [
+    "在开局{hi}30分钟内{end}开启死斗模式",
+    "在開局{hi}30分鐘內{end}開啟死鬥模式",
+    "Start Deathmatch {hi}within 30 minutes{end} of the start."
+  ],
+  "a060_0": [
+    "击杀1名{hi}击杀过其他玩家{end}的玩家",
+    "擊殺1名{hi}擊殺過其他玩家{end}的玩家",
+    "Kill one player who {hi}already killed another player{end}."
+  ],
+  "a060_1": [
+    "击杀10名{hi}击杀过其他玩家{end}的玩家",
+    "擊殺10名{hi}擊殺過其他玩家{end}的玩家",
+    "Kill 10 players who {hi}already killed another player{end}."
+  ],
+  "a060_2": [
+    "击杀100名{hi}击杀过其他玩家{end}的玩家",
+    "擊殺100名{hi}擊殺過其他玩家{end}的玩家",
+    "Kill 100 players who {hi}already killed another player{end}."
+  ],
+  "a061_0": [
+    "在{hi}死斗模式{end}下击杀1名玩家",
+    "在{hi}死鬥模式{end}下擊殺1名玩家",
+    "Kill one player during {hi}Deathmatch{end}."
+  ],
+  "a061_1": [
+    "在{hi}死斗模式{end}下击杀10名玩家",
+    "在{hi}死鬥模式{end}下擊殺10名玩家",
+    "Kill 10 players during {hi}Deathmatch{end}."
+  ],
+  "a061_2": [
+    "在{hi}死斗模式{end}下击杀100名玩家",
+    "在{hi}死鬥模式{end}下擊殺100名玩家",
+    "Kill 100 players during {hi}Deathmatch{end}."
+  ],
+  "a062_0": [
+    "使用{hi}毒性补给{end}毒杀1名玩家（不包括自己）",
+    "使用{hi}毒性補給{end}毒殺1名玩家（不包括自己）",
+    "Kill one other player with {hi}poisoned supplies{end}."
+  ],
+  "a062_1": [
+    "使用{hi}毒性补给{end}毒杀10名玩家（不包括自己）",
+    "使用{hi}毒性補給{end}毒殺10名玩家（不包括自己）",
+    "Kill 10 other players with {hi}poisoned supplies{end}."
+  ],
+  "a062_2": [
+    "使用{hi}毒性补给{end}毒杀100名玩家（不包括自己）",
+    "使用{hi}毒性補給{end}毒殺100名玩家（不包括自己）",
+    "Kill 100 other players with {hi}poisoned supplies{end}."
+  ],
+  "a063_0": [
+    "通过{hi}埋设陷阱{end}杀死1名玩家（不包括自己）",
+    "通過{hi}埋設陷阱{end}殺死1名玩家（不包括自己）",
+    "Kill one other player by {hi}setting traps{end}."
+  ],
+  "a063_1": [
+    "通过{hi}埋设陷阱{end}杀死10名玩家（不包括自己）",
+    "通過{hi}埋設陷阱{end}殺死10名玩家（不包括自己）",
+    "Kill 10 other players by {hi}setting traps{end}."
+  ],
+  "a063_2": [
+    "通过{hi}埋设陷阱{end}杀死100名玩家（不包括自己）",
+    "通過{hi}埋設陷阱{end}殺死100名玩家（不包括自己）",
+    "Kill 100 other players by {hi}setting traps{end}."
+  ],
+  "a064_0": [
+    "使用{hi}{i00091}{end}杀死1名玩家",
+    "使用{hi}{i00091}{end}殺死1名玩家",
+    "Use {hi}{i00091}{end} to kill one player."
+  ],
+  "a065_0": [
+    "击杀1名使用过{hi}{i01152}{end}的玩家",
+    "擊殺1名使用過{hi}{i01152}{end}的玩家",
+    "Kill one player who has used a {hi}{i01152}{end}."
+  ],
+  "a065_1": [
+    "击杀10名使用过{hi}{i01152}{end}的玩家",
+    "擊殺10名使用過{hi}{i01152}{end}的玩家",
+    "Kill 10 players who have used a {hi}{i01152}{end}."
+  ],
+  "a065_2": [
+    "击杀100名使用过{hi}{i01152}{end}的玩家",
+    "擊殺100名使用過{hi}{i01152}{end}的玩家",
+    "Kill 100 players who have used a {hi}{i01152}{end}."
+  ],
+  "a066_0": [
+    "击杀1名{hi}改变过天气状况{end}的玩家",
+    "擊殺1名{hi}改變過天氣狀況{end}的玩家",
+    "Kill one player who {hi}changed the weather{end}."
+  ],
+  "a066_1": [
+    "击杀10名{hi}改变过天气状况{end}的玩家",
+    "擊殺10名{hi}改變過天氣狀況{end}的玩家",
+    "Kill 10 players who {hi}changed the weather{end}."
+  ],
+  "a066_2": [
+    "击杀100名{hi}改变过天气状况{end}的玩家",
+    "擊殺100名{hi}改變過天氣狀況{end}的玩家",
+    "Kill 100 players who {hi}changed the weather{end}."
+  ],
+  "a067_0": [
+    "击杀1名使用过{hi}{i00406}{end}的活跃玩家",
+    "擊殺1名使用過{hi}{i00406}{end}的活躍玩家",
+    "Kill one active player who has used {hi}{i00406}{end}."
+  ],
+  "a067_1": [
+    "在入场时间更晚的情况下，击杀1名使用过{hi}{i00406}{end}的活跃玩家",
+    "在入場時間更晚的情況下，擊殺1名使用過{hi}{i00406}{end}的活躍玩家",
+    "Kill one active player who has used {hi}{i00406}{end}. You must have entered later than that player."
+  ],
+  "a067_2": [
+    "在入场时间更晚的情况下，击杀13名使用过{hi}{i00406}{end}的活跃玩家",
+    "在入場時間更晚的情況下，擊殺13名使用過{hi}{i00406}{end}的活躍玩家",
+    "Kill 13 active players who have used {hi}{i00406}{end}. You must have entered later than each of them."
+  ],
+  "a068_0": [
+    "击杀任一数据碎片后，击杀1名{hi}发现数据碎片尸体{end}的活跃玩家",
+    "擊殺任一數據碎片後，擊殺1名{hi}發現數據碎片屍體{end}的活躍玩家",
+    "After killing a Data Fragment, kill one active player who {hi}found a Data Fragment’s body{end}."
+  ],
+  "a069_0": [
+    "击杀1位{hi}从福袋中开出SR或SSR物品{end}的活跃玩家",
+    "擊殺1位{hi}從福袋中開出SR或SSR物品{end}的活躍玩家",
+    "Kill one active player who {hi}got an SR or SSR item from a Lucky Bag{end}."
+  ],
+  "a069_1": [
+    "击杀1位{hi}从福袋中开出SSR物品{end}的活跃玩家",
+    "擊殺1位{hi}從福袋中開出SSR物品{end}的活躍玩家",
+    "Kill one active player who {hi}got an SSR item from a Lucky Bag{end}."
+  ],
+  "a069_2": [
+    "不早于对方入场，击杀1位{hi}从福袋中开出SSR物品{end}的活跃玩家",
+    "不早於對方入場，擊殺1位{hi}從福袋中開出SSR物品{end}的活躍玩家",
+    "Kill one active player who {hi}got an SSR item from a Lucky Bag{end}. Enter at the same time as that player or later."
+  ],
+  "a100_0": [
+    "使用 {hi}幻影执行官{end} 掉落的道具达成结局：锁定解除",
+    "使用 {hi}幻影執行官{end} 掉落的道具達成結局：鎖定解除",
+    "Achieve Lock Release with an item dropped by a {hi}Phantom Executor{end}."
+  ],
+  "a101_0": [
+    "使用 {hi}参战者 红暮&蓝凝{end} 掉落的道具达成结局：锁定解除",
+    "使用 {hi}參戰者 紅暮&藍凝{end} 掉落的道具達成結局：鎖定解除",
+    "Achieve Lock Release using drops from {hi}contestants Crimson and Azure{end}."
+  ],
+  "a102_0": [
+    "使用 {hi}未名存在 Dark Force{end} 掉落的道具达成结局：锁定解除",
+    "使用 {hi}未名存在 Dark Force{end} 掉落的道具達成結局：鎖定解除",
+    "Achieve Lock Release with an item dropped by the {hi}Nameless Entity Dark Force{end}."
+  ],
+  "a103_0": [
+    "以{hi}追本溯源{end}的方式达成结局：幻境解离",
+    "以{hi}追本溯源{end}的方式達成結局：幻境解離",
+    "Achieve Decoupling by {hi}tracing it back to the source{end}."
+  ],
+  "a200_0": [
+    "在开局{hi}15分钟内{end}合成{i01624}",
+    "在開局{hi}15分鐘內{end}合成{i01624}",
+    "Craft {i01624} {hi}within 15 minutes{end} of the start."
+  ],
+  "a201_0": [
+    "在开局{hi}7分钟内{end}合成{i01633}",
+    "在開局{hi}7分鐘內{end}合成{i01633}",
+    "Craft {i01633} {hi}within 7 minutes{end} of the start."
+  ],
+  "a202_0": [
+    "在开局{hi}25分钟内{end}达成结局：锁定解除",
+    "在開局{hi}25分鐘內{end}達成結局：鎖定解除",
+    "Achieve Lock Release {hi}within 25 minutes{end} of the start."
+  ],
+  "a203_0": [
+    "在开局{hi}55分钟内{end}达成结局：幻境解离",
+    "在開局{hi}55分鐘內{end}達成結局：幻境解離",
+    "Achieve Decoupling {hi}within 55 minutes{end} of the start."
+  ],
+  "a204_0": [
+    "使用带有{hi}混沌属性{end}的武器攻击时，造成1次满额伤害",
+    "使用帶有{hi}混沌屬性{end}的武器攻擊時，造成1次滿額傷害",
+    "Deal maximum damage once with a weapon that has {hi}Chaos{end}."
+  ],
+  "a205_0": [
+    "在战斗中一次性受到至少{hi}1000000{end}点伤害",
+    "在戰鬥中一次性受到至少{hi}1000000{end}點傷害",
+    "Take at least {hi}1,000,000{end} damage in a single hit in combat."
+  ],
+  "a206_0": [
+    "不使用{hi}合成/元素合成/队伍{end}功能{br}达成结局：锁定解除 或 幻境解离",
+    "不使用{hi}合成/元素合成/隊伍{end}功能{br}達成結局：鎖定解除 或 幻境解離",
+    "Without using {hi}Crafting, Elemental Crafting or Teams{end},{br}achieve Lock Release or Decoupling."
+  ],
+  "a207_0": [
+    "不击杀{hi}各路党派与种火{end}达成结局：锁定解除",
+    "不擊殺{hi}各路黨派與種火{end}達成結局：鎖定解除",
+    "Achieve Lock Release without killing any {hi}faction members or Fireseeds{end}."
+  ],
+  "a208_0": [
+    "集齐过任1种{hi}套装{end}（单件装备不计）",
+    "集齊過任1種{hi}套裝{end}（單件裝備不計）",
+    "Complete one {hi}equipment set{end}. Single pieces don’t count."
+  ],
+  "a208_1": [
+    "集齐过3种不同{hi}套装{end}（单件装备不计）",
+    "集齊過3種不同{hi}套裝{end}（單件裝備不計）",
+    "Complete 3 different {hi}equipment sets{end}. Single pieces don’t count."
+  ],
+  "a208_2": [
+    "集齐过5种不同{hi}套装{end}（单件装备不计）",
+    "集齊過5種不同{hi}套裝{end}（單件裝備不計）",
+    "Complete 5 different {hi}equipment sets{end}. Single pieces don’t count."
+  ],
+  "a501_0": [
+    "亲身体验了来自{hi}水濑秋子及月宫亚由{end}的无敌料理。",
+    "親身體驗了來自{hi}水瀨秋子及月宮亞由{end}的無敵料理。",
+    "Taste the unbeatable cooking of {hi}Akiko Minase and Ayu Tsukimiya{end} for yourself."
+  ],
+  "a502_0": [
+    "亲身获得了匹敌与{hi}翼人{end}的力量。",
+    "親身獲得了匹敵與{hi}翼人{end}的力量。",
+    "Gain power equal to that of a {hi}Winged Being{end}."
+  ],
+  "a503_0": [
+    "亲身重现了{hi}坂上智代{end}的伟业。",
+    "親身重現了{hi}坂上智代{end}的偉業。",
+    "Repeat the great feat of {hi}Tomoyo Sakagami{end} yourself."
+  ],
+  "a504_0": [
+    "亲身再现了{hi}Little Busters{end}的日常。",
+    "親身再現了{hi}Little Busters{end}的日常。",
+    "Live a day in the life of the {hi}Little Busters{end}."
+  ],
+  "a505_0": [
+    "亲身让{hi}守卫者的尖兵 中津静流{end}了解到何为无奈。",
+    "親身讓{hi}守衛者的尖兵 中津靜流{end}瞭解到何為無奈。",
+    "Show {hi}Guardian’s vanguard, Shizuru Nakatsu,{end} what it means to be powerless."
+  ],
+  "a506_0": [
+    "消耗{hi}{i01546}{end}完成巡演，让《{s00003}》同时响彻春之镇、夏之镇、秋之镇与雪之镇。",
+    "消耗{hi}{i01546}{end}完成巡演，讓《{s00003}》同時響徹春之鎮、夏之鎮、秋之鎮與雪之鎮。",
+    "Spend {hi}{i01546}{end} to complete the tour. Let “{s00003}” ring out in Spring Town, Summer Town, Autumn Town and Snowtown at the same time."
+  ],
+  "a600_0": [
+    "累计完成1次{hi}每日挑战{end}",
+    "累計完成1次{hi}每日挑戰{end}",
+    "Complete 1 {hi}Daily Challenge{end} in total."
+  ],
+  "a600_1": [
+    "累计完成10次{hi}每日挑战{end}",
+    "累計完成10次{hi}每日挑戰{end}",
+    "Complete 10 {hi}Daily Challenges{end} in total."
+  ],
+  "a600_2": [
+    "累计完成100次{hi}每日挑战{end}",
+    "累計完成100次{hi}每日挑戰{end}",
+    "Complete 100 {hi}Daily Challenges{end} in total."
+  ],
+  "a600_3": [
+    "累计完成1001次{hi}每日挑战{end}",
+    "累計完成1001次{hi}每日挑戰{end}",
+    "Complete 1001 {hi}Daily Challenges{end} in total."
+  ],
+  "a602_0": [
+    "击杀1名{hi}活跃玩家{end}",
+    "擊殺1名{hi}活躍玩家{end}",
+    "Kill one {hi}active player{end}."
+  ],
+  "a603_0": [
+    "达成结局：{hi}锁定解除{end}或{hi}幻境解离{end}",
+    "達成結局：{hi}鎖定解除{end}或{hi}幻境解離{end}",
+    "Achieve {hi}Lock Release{end} or {hi}Decoupling{end}."
+  ],
+  "a604_0": [
+    "开启1次{hi}死斗模式{end}",
+    "開啟1次{hi}死鬥模式{end}",
+    "Start {hi}Deathmatch{end} once."
+  ],
+  "a605_0": [
+    "击杀10名{hi}种火{end}",
+    "擊殺10名{hi}種火{end}",
+    "Kill 10 {hi}Fireseeds{end}."
+  ],
+  "a606_0": [
+    "使用{hi}毒性补给{end}或{hi}陷阱{end}杀死1名活跃玩家",
+    "使用{hi}毒性補給{end}或{hi}陷阱{end}殺死1名活躍玩家",
+    "Use {hi}poisoned supplies{end} or a {hi}trap{end} to kill one active player."
+  ],
+  "a607_0": [
+    "使用道具{hi}{i02019}{end}一次性吸收20具尸体",
+    "使用道具{hi}{i02019}{end}一次性吸收20具屍體",
+    "Absorb 20 bodies in a single use of {hi}{i02019}{end}."
+  ],
+  "a608_0": [
+    "使用道具{hi}{i01152}{end}解除1次禁区",
+    "使用道具{hi}{i01152}{end}解除1次禁區",
+    "Use a {hi}{i01152}{end} to lift zone restrictions once."
+  ],
+  "a609_0": [
+    "合成道具{hi}{i01551}{end}1次",
+    "合成道具{hi}{i01551}{end}1次",
+    "Craft the {hi}{i01551}{end} once."
+  ],
+  "a610_0": [
+    "使用一次{hi}歌唱{end}功能",
+    "使用一次{hi}歌唱{end}功能",
+    "Use {hi}Sing{end} once."
+  ],
+  "a611_1": [
+    "在 RAID：暴走笼中鸟 中单局结算积分达到 {hi}50,000{end} 点。沉甸甸的封存物塞满了行囊，连遥测信道都在为你的胃口报警。",
+    "在 RAID：暴走籠中鳥 中單局結算積分達到 {hi}50,000{end} 點。沉甸甸的封存物塞滿了行囊，連遙測信道都在為你的胃口報警。",
+    "Finish a single RAID · Caged Bird Unbound round with {hi}50,000{end} points. Your pack is so heavy with sealed cargo that even the telemetry channel sounds a warning about your appetite."
+  ],
+  "a611_2": [
+    "在 RAID：暴走笼中鸟 中单局结算积分达到 {hi}150,000{end} 点。风暴过境的废墟里，每一件值得带走的奇珍都姓了你的名字。",
+    "在 RAID：暴走籠中鳥 中單局結算積分達到 {hi}150,000{end} 點。風暴過境的廢墟里，每一件值得帶走的奇珍都姓了你的名字。",
+    "Finish a single RAID · Caged Bird Unbound round with {hi}150,000{end} points. In the ruins left by the storm, every treasure worth carrying bears your name."
+  ],
+  "h069_0": [
+    "击杀1位{hi}从福袋中开出SR物品{end}的活跃玩家",
+    "擊殺1位{hi}從福袋中開出SR物品{end}的活躍玩家",
+    "Kill one active player who {hi}got an SR item from a Lucky Bag{end}."
+  ],
+  "h069_2": [
+    "在入场时间更晚的情况下，击杀13位{hi}从福袋中开出SSR物品{end}的活跃玩家",
+    "在入場時間更晚的情況下，擊殺13位{hi}從福袋中開出SSR物品{end}的活躍玩家",
+    "Kill 13 active players who {hi}got an SSR item from a Lucky Bag{end}. You must have entered later than each of them."
+  ],
+  "h205_0": [
+    "在战斗中一次性受到超过{hi}1000000{end}点伤害",
+    "在戰鬥中一次性受到超過{hi}1000000{end}點傷害",
+    "Take more than {hi}1,000,000{end} damage in a single hit in combat."
+  ],
+  "h208_0": [
+    "触发过任1种{hi}套装{end}的完整效果",
+    "觸發過任1種{hi}套裝{end}的完整效果",
+    "Trigger the full bonus of one {hi}equipment set{end}."
+  ],
+  "h208_1": [
+    "触发过3种不同{hi}套装{end}的完整效果",
+    "觸發過3種不同{hi}套裝{end}的完整效果",
+    "Trigger the full bonus of 3 different {hi}equipment sets{end}."
+  ],
+  "h208_2": [
+    "触发过5种不同{hi}套装{end}的完整效果",
+    "觸發過5種不同{hi}套裝{end}的完整效果",
+    "Trigger the full bonus of 5 different {hi}equipment sets{end}."
+  ]
+}

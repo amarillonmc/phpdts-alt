@@ -1,0 +1,12 @@
+.an-map-panel svg { min-width: 1030px; }
+.an-map-node text:not(.an-node-id) {
+  font-size: 15px;
+  font-weight: 500;
+  paint-order: stroke fill;
+  stroke: #101c25;
+  stroke-linejoin: round;
+  stroke-width: 4px;
+}
+.an-map-node.available:focus-visible { outline: none; }
+.an-map-node.available:focus-visible circle { stroke: #fff; stroke-width: 5px; }
+.an-map-scroll { overscroll-behavior-x: contain; }

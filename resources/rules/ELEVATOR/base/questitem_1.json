@@ -1,0 +1,37 @@
+{
+    "questiteminfo": {
+        "purify": {
+            "itm": "⟦i02599⟧",
+            "itmk": "YQ",
+            "itme": 1,
+            "itms": 1,
+            "itmsk": "",
+            "itmpara": {
+                "IsQuestItem": 1,
+                "QuestAction": "purify"
+            }
+        },
+        "comfort": {
+            "itm": "⟦i02600⟧",
+            "itmk": "YQ",
+            "itme": 1,
+            "itms": 1,
+            "itmsk": "",
+            "itmpara": {
+                "IsQuestItem": 1,
+                "QuestAction": "comfort"
+            }
+        },
+        "paper": {
+            "itm": "⟦i02601⟧",
+            "itmk": "YQ",
+            "itme": 1,
+            "itms": 1,
+            "itmsk": "",
+            "itmpara": {
+                "IsQuestItem": 1,
+                "QuestAction": "collect"
+            }
+        }
+    }
+}

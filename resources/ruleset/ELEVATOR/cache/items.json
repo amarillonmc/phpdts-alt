@@ -1,0 +1,1312 @@
+{
+  "1001": {
+    "name": "⟦i02980⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 1,
+    "map": 101,
+    "copies": 1,
+    "unique": false
+  },
+  "1002": {
+    "name": "⟦i02981⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 1,
+    "map": 101,
+    "copies": 1,
+    "unique": false
+  },
+  "1003": {
+    "name": "⟦i02982⟧",
+    "kind": "HB",
+    "effect": 50,
+    "quantity": "1",
+    "pool": 1,
+    "map": 102,
+    "copies": 1,
+    "unique": false
+  },
+  "1004": {
+    "name": "⟦i02983⟧",
+    "kind": "HH",
+    "effect": 80,
+    "quantity": "2",
+    "pool": 1,
+    "map": 102,
+    "copies": 1,
+    "unique": false
+  },
+  "1005": {
+    "name": "⟦i02586⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 1,
+    "map": 103,
+    "copies": 1,
+    "unique": true
+  },
+  "1006": {
+    "name": "⟦i02984⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 1,
+    "map": 103,
+    "copies": 1,
+    "unique": true
+  },
+  "1007": {
+    "name": "⟦i02985⟧",
+    "kind": "WP",
+    "effect": 20,
+    "quantity": "8",
+    "pool": 1,
+    "map": 104,
+    "copies": 1,
+    "unique": false
+  },
+  "1008": {
+    "name": "⟦i02986⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 1,
+    "map": 104,
+    "copies": 1,
+    "unique": true
+  },
+  "1009": {
+    "name": "⟦i02585⟧",
+    "kind": "HH",
+    "effect": 30,
+    "quantity": "3",
+    "pool": 1,
+    "map": 105,
+    "copies": 1,
+    "unique": false
+  },
+  "1010": {
+    "name": "⟦i02987⟧",
+    "kind": "DA",
+    "effect": 10,
+    "quantity": "10",
+    "pool": 1,
+    "map": 105,
+    "copies": 1,
+    "unique": false
+  },
+  "1011": {
+    "name": "⟦i02988⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 1,
+    "map": 106,
+    "copies": 1,
+    "unique": false
+  },
+  "1012": {
+    "name": "⟦i02989⟧",
+    "kind": "HH",
+    "effect": 60,
+    "quantity": "5",
+    "pool": 1,
+    "map": 106,
+    "copies": 1,
+    "unique": false
+  },
+  "1013": {
+    "name": "⟦i02990⟧",
+    "kind": "WP",
+    "effect": 35,
+    "quantity": "15",
+    "pool": 1,
+    "map": 107,
+    "copies": 1,
+    "unique": false
+  },
+  "1014": {
+    "name": "⟦i02991⟧",
+    "kind": "WC",
+    "effect": 8,
+    "quantity": "20",
+    "pool": 1,
+    "map": 107,
+    "copies": 1,
+    "unique": false
+  },
+  "1015": {
+    "name": "⟦i02587⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 1,
+    "map": 108,
+    "copies": 1,
+    "unique": false
+  },
+  "1016": {
+    "name": "⟦i02992⟧",
+    "kind": "HS",
+    "effect": 40,
+    "quantity": "3",
+    "pool": 1,
+    "map": 108,
+    "copies": 1,
+    "unique": false
+  },
+  "2001": {
+    "name": "⟦i02993⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 2,
+    "map": 201,
+    "copies": 1,
+    "unique": false
+  },
+  "2002": {
+    "name": "⟦i02994⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 2,
+    "map": 201,
+    "copies": 1,
+    "unique": false
+  },
+  "2003": {
+    "name": "⟦i02995⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 2,
+    "map": 202,
+    "copies": 1,
+    "unique": false
+  },
+  "2004": {
+    "name": "⟦i02996⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 2,
+    "map": 202,
+    "copies": 1,
+    "unique": false
+  },
+  "2005": {
+    "name": "⟦i02997⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 2,
+    "map": 203,
+    "copies": 1,
+    "unique": false
+  },
+  "2006": {
+    "name": "⟦i02998⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 2,
+    "map": 203,
+    "copies": 1,
+    "unique": true
+  },
+  "2007": {
+    "name": "⟦i02999⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 2,
+    "map": 204,
+    "copies": 1,
+    "unique": false
+  },
+  "2008": {
+    "name": "⟦i03000⟧",
+    "kind": "WP",
+    "effect": 40,
+    "quantity": "12",
+    "pool": 2,
+    "map": 204,
+    "copies": 1,
+    "unique": false
+  },
+  "2009": {
+    "name": "⟦i03001⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 2,
+    "map": 205,
+    "copies": 1,
+    "unique": true
+  },
+  "2010": {
+    "name": "⟦i03002⟧",
+    "kind": "WC",
+    "effect": 25,
+    "quantity": "3",
+    "pool": 2,
+    "map": 205,
+    "copies": 1,
+    "unique": false
+  },
+  "2011": {
+    "name": "⟦i03003⟧",
+    "kind": "WK",
+    "effect": 30,
+    "quantity": "10",
+    "pool": 2,
+    "map": 206,
+    "copies": 1,
+    "unique": false
+  },
+  "2012": {
+    "name": "⟦i03004⟧",
+    "kind": "GB",
+    "effect": 1,
+    "quantity": "5",
+    "pool": 2,
+    "map": 206,
+    "copies": 1,
+    "unique": false
+  },
+  "2013": {
+    "name": "⟦i03005⟧",
+    "kind": "HS",
+    "effect": 100,
+    "quantity": "1",
+    "pool": 2,
+    "map": 207,
+    "copies": 1,
+    "unique": false
+  },
+  "2014": {
+    "name": "⟦i03006⟧",
+    "kind": "DB",
+    "effect": 10,
+    "quantity": "8",
+    "pool": 2,
+    "map": 207,
+    "copies": 1,
+    "unique": false
+  },
+  "2015": {
+    "name": "⟦i03007⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 2,
+    "map": 208,
+    "copies": 1,
+    "unique": false
+  },
+  "2016": {
+    "name": "⟦i03008⟧",
+    "kind": "DA",
+    "effect": 5,
+    "quantity": "5",
+    "pool": 2,
+    "map": 208,
+    "copies": 1,
+    "unique": false
+  },
+  "3001": {
+    "name": "⟦i03009⟧",
+    "kind": "HS",
+    "effect": 20,
+    "quantity": "1",
+    "pool": 3,
+    "map": 301,
+    "copies": 1,
+    "unique": false
+  },
+  "3002": {
+    "name": "⟦i03010⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 3,
+    "map": 301,
+    "copies": 1,
+    "unique": true
+  },
+  "3003": {
+    "name": "⟦i03011⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 3,
+    "map": 302,
+    "copies": 1,
+    "unique": false
+  },
+  "3004": {
+    "name": "⟦i03012⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 3,
+    "map": 302,
+    "copies": 1,
+    "unique": false
+  },
+  "3005": {
+    "name": "⟦i02589⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 3,
+    "map": 303,
+    "copies": 1,
+    "unique": true
+  },
+  "3006": {
+    "name": "⟦i03013⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 3,
+    "map": 303,
+    "copies": 1,
+    "unique": false
+  },
+  "3007": {
+    "name": "⟦i03014⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 3,
+    "map": 304,
+    "copies": 1,
+    "unique": true
+  },
+  "3008": {
+    "name": "⟦i03015⟧",
+    "kind": "HB",
+    "effect": 20,
+    "quantity": "1",
+    "pool": 3,
+    "map": 304,
+    "copies": 1,
+    "unique": false
+  },
+  "3009": {
+    "name": "⟦i03016⟧",
+    "kind": "WC",
+    "effect": 5,
+    "quantity": "10",
+    "pool": 3,
+    "map": 305,
+    "copies": 1,
+    "unique": false
+  },
+  "3010": {
+    "name": "⟦i03017⟧",
+    "kind": "X",
+    "effect": 120,
+    "quantity": "1",
+    "pool": 3,
+    "map": 305,
+    "copies": 1,
+    "unique": false
+  },
+  "3011": {
+    "name": "⟦i03018⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 3,
+    "map": 306,
+    "copies": 1,
+    "unique": false
+  },
+  "3012": {
+    "name": "⟦i03019⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 3,
+    "map": 306,
+    "copies": 1,
+    "unique": false
+  },
+  "3013": {
+    "name": "⟦i03020⟧",
+    "kind": "WP",
+    "effect": 15,
+    "quantity": "3",
+    "pool": 3,
+    "map": 307,
+    "copies": 1,
+    "unique": false
+  },
+  "3014": {
+    "name": "⟦i03021⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 3,
+    "map": 307,
+    "copies": 1,
+    "unique": false
+  },
+  "3015": {
+    "name": "⟦i03022⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 3,
+    "map": 308,
+    "copies": 1,
+    "unique": true
+  },
+  "3016": {
+    "name": "⟦i03023⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 3,
+    "map": 308,
+    "copies": 1,
+    "unique": false
+  },
+  "4001": {
+    "name": "⟦i02591⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 4,
+    "map": 401,
+    "copies": 1,
+    "unique": false
+  },
+  "4002": {
+    "name": "⟦i03024⟧",
+    "kind": "WK",
+    "effect": 35,
+    "quantity": "8",
+    "pool": 4,
+    "map": 401,
+    "copies": 1,
+    "unique": false
+  },
+  "4003": {
+    "name": "⟦i03025⟧",
+    "kind": "HH",
+    "effect": 100,
+    "quantity": "2",
+    "pool": 4,
+    "map": 402,
+    "copies": 1,
+    "unique": false
+  },
+  "4004": {
+    "name": "⟦i03026⟧",
+    "kind": "HS",
+    "effect": 10,
+    "quantity": "1",
+    "pool": 4,
+    "map": 402,
+    "copies": 1,
+    "unique": false
+  },
+  "4005": {
+    "name": "⟦i03027⟧",
+    "kind": "WC",
+    "effect": 8,
+    "quantity": "30",
+    "pool": 4,
+    "map": 403,
+    "copies": 1,
+    "unique": false
+  },
+  "4006": {
+    "name": "⟦i03028⟧",
+    "kind": "GBr",
+    "effect": 1,
+    "quantity": "10",
+    "pool": 4,
+    "map": 403,
+    "copies": 1,
+    "unique": false
+  },
+  "4007": {
+    "name": "⟦i03029⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 4,
+    "map": 404,
+    "copies": 1,
+    "unique": false
+  },
+  "4008": {
+    "name": "⟦i03030⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 4,
+    "map": 404,
+    "copies": 1,
+    "unique": true
+  },
+  "4009": {
+    "name": "⟦i03031⟧",
+    "kind": "HH",
+    "effect": 50,
+    "quantity": "3",
+    "pool": 4,
+    "map": 405,
+    "copies": 1,
+    "unique": false
+  },
+  "4010": {
+    "name": "⟦i03032⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 4,
+    "map": 405,
+    "copies": 1,
+    "unique": true
+  },
+  "4011": {
+    "name": "⟦i03033⟧",
+    "kind": "WP",
+    "effect": 30,
+    "quantity": "8",
+    "pool": 4,
+    "map": 406,
+    "copies": 1,
+    "unique": false
+  },
+  "4012": {
+    "name": "⟦i00713⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 4,
+    "map": 406,
+    "copies": 1,
+    "unique": false
+  },
+  "4013": {
+    "name": "⟦i03034⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 4,
+    "map": 407,
+    "copies": 1,
+    "unique": false
+  },
+  "4014": {
+    "name": "⟦i03035⟧",
+    "kind": "DB",
+    "effect": 40,
+    "quantity": "30",
+    "pool": 4,
+    "map": 407,
+    "copies": 1,
+    "unique": false
+  },
+  "4015": {
+    "name": "⟦i03036⟧",
+    "kind": "DB",
+    "effect": 15,
+    "quantity": "10",
+    "pool": 4,
+    "map": 408,
+    "copies": 1,
+    "unique": false
+  },
+  "4016": {
+    "name": "⟦i03037⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 4,
+    "map": 408,
+    "copies": 1,
+    "unique": false
+  },
+  "5001": {
+    "name": "⟦i03038⟧",
+    "kind": "WC",
+    "effect": 1,
+    "quantity": "50",
+    "pool": 5,
+    "map": 501,
+    "copies": 1,
+    "unique": false
+  },
+  "5002": {
+    "name": "⟦i03039⟧",
+    "kind": "DA",
+    "effect": 50,
+    "quantity": "5",
+    "pool": 5,
+    "map": 501,
+    "copies": 1,
+    "unique": false
+  },
+  "5003": {
+    "name": "⟦i03040⟧",
+    "kind": "WC",
+    "effect": 30,
+    "quantity": "1",
+    "pool": 5,
+    "map": 502,
+    "copies": 1,
+    "unique": false
+  },
+  "5004": {
+    "name": "⟦i03041⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 5,
+    "map": 502,
+    "copies": 1,
+    "unique": false
+  },
+  "5005": {
+    "name": "⟦i03042⟧",
+    "kind": "WC",
+    "effect": 15,
+    "quantity": "3",
+    "pool": 5,
+    "map": 503,
+    "copies": 1,
+    "unique": false
+  },
+  "5006": {
+    "name": "⟦i03043⟧",
+    "kind": "HS",
+    "effect": 50,
+    "quantity": "∞",
+    "pool": 5,
+    "map": 503,
+    "copies": 1,
+    "unique": false
+  },
+  "5007": {
+    "name": "⟦i02597⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 5,
+    "map": 504,
+    "copies": 1,
+    "unique": true
+  },
+  "5008": {
+    "name": "⟦i03044⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 5,
+    "map": 504,
+    "copies": 1,
+    "unique": false
+  },
+  "5009": {
+    "name": "⟦i03045⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 5,
+    "map": 505,
+    "copies": 1,
+    "unique": false
+  },
+  "5010": {
+    "name": "⟦i03046⟧",
+    "kind": "DB",
+    "effect": 5,
+    "quantity": "5",
+    "pool": 5,
+    "map": 505,
+    "copies": 1,
+    "unique": false
+  },
+  "5011": {
+    "name": "⟦i03047⟧",
+    "kind": "HS",
+    "effect": 200,
+    "quantity": "1",
+    "pool": 5,
+    "map": 506,
+    "copies": 1,
+    "unique": false
+  },
+  "5012": {
+    "name": "⟦i03048⟧",
+    "kind": "PS",
+    "effect": 200,
+    "quantity": "1",
+    "pool": 5,
+    "map": 506,
+    "copies": 1,
+    "unique": false
+  },
+  "5013": {
+    "name": "⟦i03049⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 5,
+    "map": 507,
+    "copies": 1,
+    "unique": false
+  },
+  "5014": {
+    "name": "⟦i03050⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 5,
+    "map": 507,
+    "copies": 1,
+    "unique": false
+  },
+  "5015": {
+    "name": "⟦i03051⟧",
+    "kind": "DA",
+    "effect": 20,
+    "quantity": "3",
+    "pool": 5,
+    "map": 508,
+    "copies": 1,
+    "unique": false
+  },
+  "5016": {
+    "name": "⟦i03052⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 5,
+    "map": 508,
+    "copies": 1,
+    "unique": false
+  },
+  "5017": {
+    "name": "⟦i03053⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 5,
+    "map": 508,
+    "copies": 1,
+    "unique": true
+  },
+  "6001": {
+    "name": "⟦i03054⟧",
+    "kind": "WC",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 6,
+    "map": 601,
+    "copies": 1,
+    "unique": false
+  },
+  "6002": {
+    "name": "⟦i03055⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 6,
+    "map": 601,
+    "copies": 1,
+    "unique": false
+  },
+  "6003": {
+    "name": "⟦i03056⟧",
+    "kind": "WC",
+    "effect": 5,
+    "quantity": "5",
+    "pool": 6,
+    "map": 602,
+    "copies": 1,
+    "unique": false
+  },
+  "6004": {
+    "name": "⟦i03057⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 6,
+    "map": 602,
+    "copies": 1,
+    "unique": false
+  },
+  "6005": {
+    "name": "⟦i03058⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 6,
+    "map": 603,
+    "copies": 1,
+    "unique": false
+  },
+  "6006": {
+    "name": "⟦i03059⟧",
+    "kind": "WK",
+    "effect": 10,
+    "quantity": "5",
+    "pool": 6,
+    "map": 603,
+    "copies": 1,
+    "unique": false
+  },
+  "6007": {
+    "name": "⟦i02592⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 6,
+    "map": 604,
+    "copies": 1,
+    "unique": false
+  },
+  "6008": {
+    "name": "⟦i03060⟧",
+    "kind": "WP",
+    "effect": 15,
+    "quantity": "3",
+    "pool": 6,
+    "map": 604,
+    "copies": 1,
+    "unique": false
+  },
+  "6009": {
+    "name": "⟦i03061⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 6,
+    "map": 605,
+    "copies": 1,
+    "unique": false
+  },
+  "6010": {
+    "name": "⟦i03062⟧",
+    "kind": "HS",
+    "effect": 150,
+    "quantity": "1",
+    "pool": 6,
+    "map": 605,
+    "copies": 1,
+    "unique": false
+  },
+  "6011": {
+    "name": "⟦i03063⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 6,
+    "map": 606,
+    "copies": 1,
+    "unique": false
+  },
+  "6012": {
+    "name": "⟦i03064⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 6,
+    "map": 606,
+    "copies": 1,
+    "unique": false
+  },
+  "6013": {
+    "name": "⟦i03065⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 6,
+    "map": 607,
+    "copies": 1,
+    "unique": false
+  },
+  "6014": {
+    "name": "⟦i03066⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 6,
+    "map": 607,
+    "copies": 1,
+    "unique": false
+  },
+  "6015": {
+    "name": "⟦i03067⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 6,
+    "map": 608,
+    "copies": 1,
+    "unique": false
+  },
+  "6016": {
+    "name": "⟦i03068⟧",
+    "kind": "DA",
+    "effect": 15,
+    "quantity": "3",
+    "pool": 6,
+    "map": 608,
+    "copies": 1,
+    "unique": false
+  },
+  "7001": {
+    "name": "⟦i03069⟧",
+    "kind": "WP",
+    "effect": 25,
+    "quantity": "10",
+    "pool": 7,
+    "map": 701,
+    "copies": 1,
+    "unique": false
+  },
+  "7002": {
+    "name": "⟦i03070⟧",
+    "kind": "WP",
+    "effect": 60,
+    "quantity": "5",
+    "pool": 7,
+    "map": 701,
+    "copies": 1,
+    "unique": false
+  },
+  "7003": {
+    "name": "⟦i03071⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 7,
+    "map": 702,
+    "copies": 1,
+    "unique": false
+  },
+  "7004": {
+    "name": "⟦i03072⟧",
+    "kind": "DA",
+    "effect": 30,
+    "quantity": "1",
+    "pool": 7,
+    "map": 702,
+    "copies": 1,
+    "unique": false
+  },
+  "7005": {
+    "name": "⟦i03073⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 7,
+    "map": 703,
+    "copies": 1,
+    "unique": false
+  },
+  "7006": {
+    "name": "⟦i03074⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 7,
+    "map": 703,
+    "copies": 1,
+    "unique": false
+  },
+  "7007": {
+    "name": "⟦i03075⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 7,
+    "map": 704,
+    "copies": 1,
+    "unique": false
+  },
+  "7008": {
+    "name": "⟦i03076⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 7,
+    "map": 704,
+    "copies": 1,
+    "unique": false
+  },
+  "7009": {
+    "name": "⟦i03077⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 7,
+    "map": 705,
+    "copies": 1,
+    "unique": false
+  },
+  "7010": {
+    "name": "⟦i03078⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 7,
+    "map": 705,
+    "copies": 1,
+    "unique": false
+  },
+  "7011": {
+    "name": "⟦i03079⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 7,
+    "map": 706,
+    "copies": 1,
+    "unique": false
+  },
+  "7012": {
+    "name": "⟦i03080⟧",
+    "kind": "HH",
+    "effect": 120,
+    "quantity": "1",
+    "pool": 7,
+    "map": 706,
+    "copies": 1,
+    "unique": false
+  },
+  "7013": {
+    "name": "⟦i03081⟧",
+    "kind": "WC",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 7,
+    "map": 707,
+    "copies": 1,
+    "unique": false
+  },
+  "7014": {
+    "name": "⟦i03082⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 7,
+    "map": 707,
+    "copies": 1,
+    "unique": true
+  },
+  "7015": {
+    "name": "⟦i03083⟧",
+    "kind": "HS",
+    "effect": 30,
+    "quantity": "1",
+    "pool": 7,
+    "map": 708,
+    "copies": 1,
+    "unique": false
+  },
+  "7016": {
+    "name": "⟦i03084⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 7,
+    "map": 708,
+    "copies": 1,
+    "unique": false
+  },
+  "8001": {
+    "name": "⟦i03085⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 8,
+    "map": 801,
+    "copies": 1,
+    "unique": false
+  },
+  "8002": {
+    "name": "⟦i03086⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 8,
+    "map": 801,
+    "copies": 1,
+    "unique": false
+  },
+  "8003": {
+    "name": "⟦i03087⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 8,
+    "map": 802,
+    "copies": 1,
+    "unique": false
+  },
+  "8004": {
+    "name": "⟦i03088⟧",
+    "kind": "WC",
+    "effect": 30,
+    "quantity": "1",
+    "pool": 8,
+    "map": 802,
+    "copies": 1,
+    "unique": false
+  },
+  "8005": {
+    "name": "⟦i03089⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 8,
+    "map": 803,
+    "copies": 1,
+    "unique": true
+  },
+  "8006": {
+    "name": "⟦i03090⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 8,
+    "map": 803,
+    "copies": 1,
+    "unique": false
+  },
+  "8007": {
+    "name": "⟦i03091⟧",
+    "kind": "HS",
+    "effect": 200,
+    "quantity": "1",
+    "pool": 8,
+    "map": 804,
+    "copies": 1,
+    "unique": false
+  },
+  "8008": {
+    "name": "⟦i03092⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 8,
+    "map": 804,
+    "copies": 1,
+    "unique": false
+  },
+  "8009": {
+    "name": "⟦i03093⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 8,
+    "map": 805,
+    "copies": 1,
+    "unique": false
+  },
+  "8010": {
+    "name": "⟦i03094⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 8,
+    "map": 805,
+    "copies": 1,
+    "unique": false
+  },
+  "8011": {
+    "name": "⟦i03095⟧",
+    "kind": "WC",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 8,
+    "map": 806,
+    "copies": 1,
+    "unique": false
+  },
+  "8012": {
+    "name": "⟦i03096⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 8,
+    "map": 806,
+    "copies": 1,
+    "unique": false
+  },
+  "8013": {
+    "name": "⟦i03097⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 8,
+    "map": 807,
+    "copies": 1,
+    "unique": false
+  },
+  "8014": {
+    "name": "⟦i03098⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 8,
+    "map": 807,
+    "copies": 1,
+    "unique": false
+  },
+  "8015": {
+    "name": "⟦i03099⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 8,
+    "map": 808,
+    "copies": 1,
+    "unique": true
+  },
+  "8016": {
+    "name": "⟦i03100⟧",
+    "kind": "X",
+    "effect": 1,
+    "quantity": "1",
+    "pool": 8,
+    "map": 808,
+    "copies": 1,
+    "unique": true
+  },
+  "9001": {
+    "name": "⟦i00543⟧",
+    "kind": "GB",
+    "effect": 1,
+    "quantity": "20",
+    "pool": 4,
+    "map": 406,
+    "copies": 2,
+    "unique": false
+  },
+  "9002": {
+    "name": "⟦i00543⟧",
+    "kind": "GB",
+    "effect": 1,
+    "quantity": "20",
+    "pool": 8,
+    "map": 805,
+    "copies": 2,
+    "unique": false
+  }
+}

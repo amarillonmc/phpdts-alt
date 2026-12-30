@@ -1,0 +1,46 @@
+{
+    "defaults": {
+        "event_initialized": 0,
+        "boss_spawned": 0,
+        "boss_pid": 0,
+        "boss_pls": -1,
+        "boss_charging": 0,
+        "boss_charge_remaining": 0,
+        "boss_action_counter": 0,
+        "boss_target_pid": 0,
+        "target_name": "",
+        "boss_turns": 0,
+        "boss_wipes": 0,
+        "npc_wipe_deaths": 0,
+        "boss": {
+            "pid": 0,
+            "pls": -1,
+            "charging": 0,
+            "charge_remaining": 0,
+            "target_pid": 0,
+            "target_name": ""
+        }
+    },
+    "reset": {
+        "event_initialized": 1,
+        "boss_spawned": 0,
+        "boss_pid": 0,
+        "boss_pls": -1,
+        "boss_charging": 0,
+        "boss_charge_remaining": 0,
+        "boss_action_counter": 0,
+        "boss_target_pid": 0,
+        "target_name": "",
+        "boss_turns": 0,
+        "boss_wipes": 0,
+        "npc_wipe_deaths": 0,
+        "boss": {
+            "pid": 0,
+            "pls": -1,
+            "charging": 0,
+            "charge_remaining": 0,
+            "target_pid": 0,
+            "target_name": ""
+        }
+    }
+}

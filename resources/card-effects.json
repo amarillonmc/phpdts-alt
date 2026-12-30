@@ -1,0 +1,3135 @@
+{
+  "add_gen(W,1)": [
+    "add_gen_bd51f62c64",
+    "k000"
+  ],
+  "add_energy(W,4)": [
+    "add_energy_9f2c945d6f",
+    "k001"
+  ],
+  "add_energy(W,5)": [
+    "add_energy_ad365b59e4",
+    "k001"
+  ],
+  "add_gen(R,1)": [
+    "add_gen_43589db6ef",
+    "k000"
+  ],
+  "add_energy(R,4)": [
+    "add_energy_62a7e10b7d",
+    "k001"
+  ],
+  "add_energy(R,5)": [
+    "add_energy_67e1364bd4",
+    "k001"
+  ],
+  "add_gen(Y,1)": [
+    "add_gen_84cf90d31e",
+    "k000"
+  ],
+  "add_energy(Y,4)": [
+    "add_energy_17f85ad417",
+    "k001"
+  ],
+  "add_energy(Y,5)": [
+    "add_energy_5ec7702712",
+    "k001"
+  ],
+  "add_gen(G,1)": [
+    "add_gen_9e70dfcbf2",
+    "k000"
+  ],
+  "add_energy(G,4)": [
+    "add_energy_51902980a9",
+    "k001"
+  ],
+  "add_energy(G,5)": [
+    "add_energy_83580a2d43",
+    "k001"
+  ],
+  "add_gen(B,1)": [
+    "add_gen_8185029ede",
+    "k000"
+  ],
+  "add_energy(B,4)": [
+    "add_energy_2a2eae425c",
+    "k001"
+  ],
+  "add_energy(B,5)": [
+    "add_energy_9171a02540",
+    "k001"
+  ],
+  "add_gen(ALL,1)": [
+    "add_gen_b55014247a",
+    "k000"
+  ],
+  "add_energy(ALL,1)": [
+    "add_energy_5c85f5b423",
+    "k001"
+  ],
+  "add_energy(B,1)": [
+    "add_energy_1cc2315914",
+    "k001"
+  ],
+  "add_energy(B,2)": [
+    "add_energy_a5bb29c979",
+    "k001"
+  ],
+  "lure": [
+    "lure_65cc63a4e1",
+    "k002"
+  ],
+  "gain_atk(self,3)": [
+    "gain_atk_ae0caad8e8",
+    "k003"
+  ],
+  "gain_atk(self,5)": [
+    "gain_atk_33d72a916b",
+    "k003"
+  ],
+  "turn_bonus_dmg(6)": [
+    "turn_bonus_dmg_4271b310a2",
+    "k004"
+  ],
+  "gain_def(self,5)": [
+    "gain_def_80a46d3583",
+    "k005"
+  ],
+  "gain_monster_def(self,6)": [
+    "gain_monster_def_c9fa269e73",
+    "k006"
+  ],
+  "gain_def(self,7)": [
+    "gain_def_540e000926",
+    "k005"
+  ],
+  "gain_monster_def(self,8)": [
+    "gain_monster_def_847b4665a5",
+    "k006"
+  ],
+  "gain_hp(self,10)": [
+    "gain_hp_ee2f58fded",
+    "k007"
+  ],
+  "kill_monsters": [
+    "kill_monsters_4132cc068f",
+    "k008"
+  ],
+  "lose_hp(enemy,12)": [
+    "lose_hp_db2887e0c2",
+    "k009"
+  ],
+  "lose_hp(enemy,18)": [
+    "lose_hp_e562476d29",
+    "k009"
+  ],
+  "lose_monster_hp(enemy,4)": [
+    "lose_monster_hp_301895f9c5",
+    "k010"
+  ],
+  "gain_atk(self,6)": [
+    "gain_atk_3a8fd50c5e",
+    "k003"
+  ],
+  "turn_bonus_dmg(12)": [
+    "turn_bonus_dmg_b82a996e1d",
+    "k004"
+  ],
+  "gain_atk(self,8)": [
+    "gain_atk_fd5674e4c2",
+    "k003"
+  ],
+  "turn_bonus_dmg(16)": [
+    "turn_bonus_dmg_37aefb736d",
+    "k004"
+  ],
+  "sunder_enemy(4)": [
+    "sunder_enemy_e148e3f935",
+    "k011"
+  ],
+  "rebirth_dmg_enemy(12)": [
+    "rebirth_dmg_enemy_2fa3518a2c",
+    "k012"
+  ],
+  "rebirth_dmg_enemy(16)": [
+    "rebirth_dmg_enemy_2a5db9342d",
+    "k012"
+  ],
+  "sunder(3)": [
+    "sunder_47ca6f0eaf",
+    "k011"
+  ],
+  "draw(2)": [
+    "draw_d6844471f3",
+    "k013"
+  ],
+  "steal_energy(2)": [
+    "steal_energy_fe762df7db",
+    "k014"
+  ],
+  "gain_def(self,3)": [
+    "gain_def_3c574b1bc6",
+    "k005"
+  ],
+  "draw(3)": [
+    "draw_6d20e801ba",
+    "k013"
+  ],
+  "gain_atk(self,4)": [
+    "gain_atk_b83c4bec59",
+    "k003"
+  ],
+  "on_summon_gain_hp(8)": [
+    "on_summon_gain_hp_9d97601cc0",
+    "k015"
+  ],
+  "on_summon_gain_hp(14)": [
+    "on_summon_gain_hp_6ab18edf17",
+    "k015"
+  ],
+  "growth(1,1,0)": [
+    "growth_24deffe8ae",
+    "k016"
+  ],
+  "gain_hp(self,16)": [
+    "gain_hp_50e000973a",
+    "k007"
+  ],
+  "add_regen(self,1)": [
+    "add_regen_aa4045e1e4",
+    "k017"
+  ],
+  "gain_hp(self,24)": [
+    "gain_hp_b168e480b4",
+    "k007"
+  ],
+  "add_regen(self,2)": [
+    "add_regen_ac5b158d7c",
+    "k017"
+  ],
+  "add_regen(self,3)": [
+    "add_regen_83e3f948f3",
+    "k017"
+  ],
+  "add_poison(enemy,2)": [
+    "add_poison_f324538657",
+    "k018"
+  ],
+  "add_regen(self,4)": [
+    "add_regen_8dbc8b7848",
+    "k017"
+  ],
+  "add_poison(enemy,4)": [
+    "add_poison_9942014b67",
+    "k018"
+  ],
+  "gain_hp(self,8)": [
+    "gain_hp_114c243fbd",
+    "k007"
+  ],
+  "gen(B,1)": [
+    "gen_c8e1e408fb",
+    "k000"
+  ],
+  "gen(B,2)": [
+    "gen_08f2e77f1f",
+    "k000"
+  ],
+  "freeze_enemy_monster(3)": [
+    "freeze_enemy_monster_d42e72337f",
+    "k019"
+  ],
+  "sunder_enemy(3)": [
+    "sunder_enemy_5224a59324",
+    "k011"
+  ],
+  "freeze_enemy_monster(4)": [
+    "freeze_enemy_monster_9969b585a6",
+    "k019"
+  ],
+  "sunder_enemy(5)": [
+    "sunder_enemy_e49cb3492d",
+    "k011"
+  ],
+  "lose_hp(enemy,6)": [
+    "lose_hp_5586d1a61a",
+    "k009"
+  ],
+  "scale_by(active_colors_count):gain_atk/def(2*N),gain_hp(5*N)": [
+    "scale_by_072017667d",
+    "k020"
+  ],
+  "scale_by(active_colors_count):gain_atk/def(3*N),gain_hp(6*N),draw(2)": [
+    "scale_by_33fd1ce584",
+    "k020"
+  ],
+  "poison_enemy(1)": [
+    "poison_enemy_22bd6777f9",
+    "k018"
+  ],
+  "gain_hp(self,14)": [
+    "gain_hp_5a0d4098a9",
+    "k007"
+  ],
+  "draw(1)": [
+    "draw_75f8bd7ea8",
+    "k013"
+  ],
+  "freeze_enemy_monster(2)": [
+    "freeze_enemy_monster_73eb7c549a",
+    "k019"
+  ],
+  "weaken_enemy(2,4)": [
+    "weaken_enemy_6d64c30fae",
+    "k021"
+  ],
+  "steal_stat(atk,3)": [
+    "steal_stat_fb81009ad0",
+    "k022"
+  ],
+  "mystery_upgraded_zero_cost(1)": [
+    "mystery_upgraded_zero_cost_d5988beb12",
+    "k023"
+  ],
+  "pierce_enemy(6)": [
+    "pierce_enemy_2d0d9467a3",
+    "k024"
+  ],
+  "pierce_enemy(10)": [
+    "pierce_enemy_b8a4805851",
+    "k024"
+  ],
+  "growth(2,2,1)": [
+    "growth_d6f6f035c8",
+    "k016"
+  ],
+  "add_energy(R,2)": [
+    "add_energy_3876593033",
+    "k001"
+  ],
+  "add_energy(G,2)": [
+    "add_energy_b659e61709",
+    "k001"
+  ],
+  "gain_def(self,2)": [
+    "gain_def_2df4c8fd21",
+    "k005"
+  ],
+  "add_energy(R,3)": [
+    "add_energy_5ed9adb5a3",
+    "k001"
+  ],
+  "add_energy(G,3)": [
+    "add_energy_168e77d421",
+    "k001"
+  ],
+  "set_evade(self,1)": [
+    "set_evade_6a985db4e4",
+    "k025"
+  ],
+  "set_thorns(self,ratio=1.5,cap=15)": [
+    "set_thorns_27e5b8b88a",
+    "k026"
+  ],
+  "set_thorns(self,ratio=3.0,cap=28)": [
+    "set_thorns_336ee51b5c",
+    "k026"
+  ],
+  "buff_or_summon_guardian(atk=6,def=6,hp=12,growth=2)": [
+    "buff_or_summon_guardian_2febbce443",
+    "k027"
+  ],
+  "buff_or_summon_guardian(atk=9,def=8,hp=16,growth=3)": [
+    "buff_or_summon_guardian_8cd851f20c",
+    "k027"
+  ],
+  "pierce(3)": [
+    "pierce_d28b6f415a",
+    "k028"
+  ],
+  "pierce(5)": [
+    "pierce_d98f4ca4b6",
+    "k028"
+  ],
+  "poison_enemy(2)": [
+    "poison_enemy_81d29910ef",
+    "k018"
+  ],
+  "turn_bonus_dmg(5)": [
+    "turn_bonus_dmg_1238f34ece",
+    "k004"
+  ],
+  "pierce_enemy(8)": [
+    "pierce_enemy_1d4a3664b3",
+    "k024"
+  ],
+  "add_poison(enemy,3)": [
+    "add_poison_2788f41d78",
+    "k018"
+  ],
+  "invert_or_burst_poison(enemy,8)": [
+    "invert_or_burst_poison_ab776a1c70",
+    "k029"
+  ],
+  "weaken_enemy(6,8)": [
+    "weaken_enemy_418e1f0fe2",
+    "k021"
+  ],
+  "sunder_enemy(6)": [
+    "sunder_enemy_c8989df548",
+    "k011"
+  ],
+  "weaken_enemy(9,12)": [
+    "weaken_enemy_f79c48ddda",
+    "k021"
+  ],
+  "sunder_enemy(9)": [
+    "sunder_enemy_ef4492536e",
+    "k011"
+  ],
+  "on_summon_steal_stat(def,4)": [
+    "on_summon_steal_stat_86c0c4ca18",
+    "k015"
+  ],
+  "on_summon_steal_stat(def,6)": [
+    "on_summon_steal_stat_fe00342f92",
+    "k015"
+  ],
+  "on_summon_steal_stat(atk,3)": [
+    "on_summon_steal_stat_6afaee0406",
+    "k015"
+  ],
+  "add_energy(W,3)": [
+    "add_energy_dfa524dc08",
+    "k001"
+  ],
+  "add_energy(Y,3)": [
+    "add_energy_617c269d5f",
+    "k001"
+  ],
+  "gain_hp(self,20)": [
+    "gain_hp_6094a04b70",
+    "k007"
+  ],
+  "add_energy(ALL,2)": [
+    "add_energy_7027e655c6",
+    "k001"
+  ],
+  "gain_hp(self,28)": [
+    "gain_hp_6d3882cb18",
+    "k007"
+  ],
+  "add_energy(ALL,3)": [
+    "add_energy_eba5721dd8",
+    "k001"
+  ],
+  "gain_monster_def(self,5)": [
+    "gain_monster_def_d5cda23e09",
+    "k006"
+  ],
+  "lose_hp(enemy,14)": [
+    "lose_hp_e7b4922902",
+    "k009"
+  ],
+  "lose_hp(enemy,16)": [
+    "lose_hp_503a345802",
+    "k009"
+  ],
+  "scale_by(enemy_atk):lose_hp(enemy,N)": [
+    "scale_by_cae986cc25",
+    "k020"
+  ],
+  "cleanse_flip_self": [
+    "cleanse_flip_self_91b3aefa0e",
+    "k030"
+  ],
+  "steal_stat(atk,4)": [
+    "steal_stat_239686035f",
+    "k022"
+  ],
+  "on_summon_dmg_enemy(8)": [
+    "on_summon_dmg_enemy_9a0766e63f",
+    "k015"
+  ],
+  "on_summon_dmg_enemy(14)": [
+    "on_summon_dmg_enemy_e97e21364f",
+    "k015"
+  ],
+  "gain_def(self,6)": [
+    "gain_def_a7e009bf83",
+    "k005"
+  ],
+  "gain_hp(self,12)": [
+    "gain_hp_ea605070aa",
+    "k007"
+  ],
+  "gain_def(self,4)": [
+    "gain_def_cdbad40bac",
+    "k005"
+  ],
+  "scale_by(enemy_max_stat):gain_atk_def(self)": [
+    "scale_by_7e41976f30",
+    "k020"
+  ],
+  "mirror_balance_stats": [
+    "mirror_balance_stats_22ce19b573",
+    "k031"
+  ],
+  "gain_hp(self,15)": [
+    "gain_hp_39dd4a87f3",
+    "k007"
+  ],
+  "sunder(4)": [
+    "sunder_c3771f567a",
+    "k011"
+  ],
+  "add_energy(B,3)": [
+    "add_energy_8574ab61cc",
+    "k001"
+  ],
+  "code_fu_search(zero_cost=true)": [
+    "code_fu_search_e0a9ac4a21",
+    "k032"
+  ],
+  "growth(2,1,1)": [
+    "growth_69bbb541d4",
+    "k016"
+  ],
+  "growth(3,2,1)": [
+    "growth_b7c80a59c2",
+    "k016"
+  ],
+  "rebirth_once": [
+    "rebirth_once_e55e238f53",
+    "k033"
+  ],
+  "gain_monster_hp(self,4)": [
+    "gain_monster_hp_cb513f6b75",
+    "k034"
+  ],
+  "set_thorns(self,ratio=2.0,cap=20)": [
+    "set_thorns_72a27f39b6",
+    "k026"
+  ],
+  "mirror_last_spell": [
+    "mirror_last_spell_5ed9210c2c",
+    "k035"
+  ],
+  "add_energy(Y,2)": [
+    "add_energy_32f1fca038",
+    "k001"
+  ],
+  "gain_atk(self,7)": [
+    "gain_atk_89c87367ba",
+    "k003"
+  ],
+  "steal_energy(1)": [
+    "steal_energy_4c59148d26",
+    "k014"
+  ],
+  "add_energy(W,2)": [
+    "add_energy_0df5d97b28",
+    "k001"
+  ],
+  "lose_hp(self,8)": [
+    "lose_hp_aef9724908",
+    "k009"
+  ],
+  "steal_energy(4)": [
+    "steal_energy_344d37f70c",
+    "k014"
+  ],
+  "gain_atk_def(self,5,5)": [
+    "gain_atk_def_158dadc25a",
+    "k036"
+  ],
+  "lose_hp(self,6)": [
+    "lose_hp_0bf669fc71",
+    "k009"
+  ],
+  "freeze_enemy_monster(5)": [
+    "freeze_enemy_monster_b2c8ab3bdf",
+    "k019"
+  ],
+  "steal_energy(6)": [
+    "steal_energy_b02aeaabb1",
+    "k014"
+  ],
+  "gain_atk_def(self,7,7)": [
+    "gain_atk_def_63f70c0a0a",
+    "k036"
+  ],
+  "steal_energy(3)": [
+    "steal_energy_72bba3733a",
+    "k014"
+  ],
+  "steal_stat(def,4)": [
+    "steal_stat_5fe56e556f",
+    "k022"
+  ],
+  "steal_stat(def,5)": [
+    "steal_stat_a16dee8f2d",
+    "k022"
+  ],
+  "steal_stat(gen_max,1)": [
+    "steal_stat_395d04e901",
+    "k022"
+  ],
+  "weaken_enemy(3,3)": [
+    "weaken_enemy_69cbf4fe03",
+    "k021"
+  ],
+  "kill_monster_absorb_hp": [
+    "kill_monster_absorb_hp_95093bbfac",
+    "k037"
+  ],
+  "steal_energy(5)": [
+    "steal_energy_4d0c69da23",
+    "k014"
+  ],
+  "sunder(2)": [
+    "sunder_7ea1bf3a87",
+    "k011"
+  ],
+  "poison_enemy(3)": [
+    "poison_enemy_885e031430",
+    "k018"
+  ],
+  "pierce(2)": [
+    "pierce_7e022b084a",
+    "k028"
+  ],
+  "weaken_enemy(3,5)": [
+    "weaken_enemy_b21605851a",
+    "k021"
+  ],
+  "set_evade(self,2)": [
+    "set_evade_457ec72818",
+    "k038"
+  ],
+  "weaken_enemy(4,6)": [
+    "weaken_enemy_239b5b947c",
+    "k021"
+  ],
+  "scale_by(enemy_energy_sum):pierce_enemy(min(18,N/2))": [
+    "scale_by_476e0d43eb",
+    "k020"
+  ],
+  "freeze_enemy_monster(1)": [
+    "freeze_enemy_monster_6fbcabf66a",
+    "k019"
+  ],
+  "scale_by(enemy_energy_sum):pierce_enemy(min(24,N*2/3))": [
+    "scale_by_94e8ae4753",
+    "k020"
+  ],
+  "invert_enemy_regen": [
+    "invert_enemy_regen_e06b44b3ef",
+    "k039"
+  ],
+  "clean_self_poison_to_enemy": [
+    "clean_self_poison_to_enemy_a5f1ccee1c",
+    "k040"
+  ],
+  "gen(R,-1)": [
+    "gen_073b33c141",
+    "k000"
+  ],
+  "clean_self_poison": [
+    "clean_self_poison_2638cd2a42",
+    "k041"
+  ],
+  "kill_enemy_monster": [
+    "kill_enemy_monster_1be68c2ad8",
+    "k042"
+  ],
+  "lose_hp(enemy,10)": [
+    "lose_hp_d5fb64164d",
+    "k009"
+  ],
+  "add_energy(enemy_random,2)": [
+    "add_energy_c5375deb42",
+    "k001"
+  ],
+  "steal_monster_atk_to_self": [
+    "steal_monster_atk_to_self_64beee115c",
+    "k043"
+  ],
+  "scale_by(total_gen_both):lose_hp(enemy,N)": [
+    "scale_by_f69d3ed28c",
+    "k020"
+  ],
+  "scale_by(total_gen_both):lose_hp(enemy,N+8)": [
+    "scale_by_0bed55aa40",
+    "k020"
+  ],
+  "disarm_attack(3)": [
+    "disarm_attack_f768d8c270",
+    "k044"
+  ],
+  "disarm_attack(5)": [
+    "disarm_attack_6cee40067e",
+    "k044"
+  ],
+  "gain_atk_def(self,3,2)": [
+    "gain_atk_def_5630c987b9",
+    "k036"
+  ],
+  "disarm_enemy(4)": [
+    "disarm_enemy_ce3c7c66fd",
+    "k044"
+  ],
+  "gain_atk_def(self,4,3)": [
+    "gain_atk_def_99b1f16920",
+    "k036"
+  ],
+  "disarm_enemy(7)": [
+    "disarm_enemy_3fa194f1f3",
+    "k044"
+  ],
+  "pierce(4)": [
+    "pierce_7b9171f998",
+    "k028"
+  ],
+  "headshot(40,6)": [
+    "headshot_b7571deffd",
+    "k045"
+  ],
+  "pierce(6)": [
+    "pierce_062995d857",
+    "k028"
+  ],
+  "headshot(45,9)": [
+    "headshot_88d057e64e",
+    "k045"
+  ],
+  "pierce_enemy(9)": [
+    "pierce_enemy_21b775dabe",
+    "k024"
+  ],
+  "resonance(W,draw(1))": [
+    "resonance_05ee2d789f",
+    "k046",
+    "k013"
+  ],
+  "pierce_enemy(13)": [
+    "pierce_enemy_90bafcb70a",
+    "k024"
+  ],
+  "gain_atk(self,2)": [
+    "gain_atk_181a8c9981",
+    "k003"
+  ],
+  "mark_vuln_on_hit(4)": [
+    "mark_vuln_on_hit_3207741c20",
+    "k047"
+  ],
+  "mark_vuln_on_hit(6)": [
+    "mark_vuln_on_hit_d769fe32a0",
+    "k047"
+  ],
+  "vuln_enemy(6)": [
+    "vuln_enemy_5887a1cd40",
+    "k048"
+  ],
+  "vuln_enemy(9)": [
+    "vuln_enemy_ad56588c17",
+    "k048"
+  ],
+  "rebirth_dmg_enemy(8)": [
+    "rebirth_dmg_enemy_4ee37d3567",
+    "k012"
+  ],
+  "promote(4,3,4,5)": [
+    "promote_b66df57cc3",
+    "k049"
+  ],
+  "promote(6,4,6,8)": [
+    "promote_d453132475",
+    "k049"
+  ],
+  "ephemeral": [
+    "ephemeral_8341425caf",
+    "k050"
+  ],
+  "rebirth_dmg_enemy(9)": [
+    "rebirth_dmg_enemy_0ec9395a1b",
+    "k012"
+  ],
+  "rebirth_dmg_enemy(13)": [
+    "rebirth_dmg_enemy_24e21a3ee0",
+    "k012"
+  ],
+  "aura_spell_zap(3)": [
+    "aura_spell_zap_eb33671919",
+    "k051",
+    "k052"
+  ],
+  "gen(Y,1)": [
+    "gen_5e6552fe46",
+    "k000"
+  ],
+  "aura_spell_zap(5)": [
+    "aura_spell_zap_f8b5ba3bc8",
+    "k051",
+    "k052"
+  ],
+  "gen(Y,2)": [
+    "gen_8091ba4c47",
+    "k000"
+  ],
+  "escort": [
+    "escort_a448294a62",
+    "k053"
+  ],
+  "on_summon_gain_hp(5)": [
+    "on_summon_gain_hp_a719247cc6",
+    "k015"
+  ],
+  "stealth": [
+    "stealth_2d998cb471",
+    "k054"
+  ],
+  "combo_attack_bonus(3,8)": [
+    "combo_attack_bonus_efc8a2dff9",
+    "k055"
+  ],
+  "combo_attack_bonus(3,12)": [
+    "combo_attack_bonus_e8dbf74f54",
+    "k055"
+  ],
+  "lose_hp(enemy,7)": [
+    "lose_hp_193a5d8a9d",
+    "k009"
+  ],
+  "combo_2_pierce(7)": [
+    "combo_2_pierce_3bb6bfc20c",
+    "k055",
+    "k024"
+  ],
+  "lose_hp(enemy,9)": [
+    "lose_hp_55b6a381fe",
+    "k009"
+  ],
+  "combo_2_pierce(10)": [
+    "combo_2_pierce_8f9237f34e",
+    "k055",
+    "k024"
+  ],
+  "combo_3_draw(1)": [
+    "combo_3_draw_4b4105a1fe",
+    "k055",
+    "k013"
+  ],
+  "on_summon_barrier(8)": [
+    "on_summon_barrier_4d65ac03df",
+    "k015"
+  ],
+  "aura_artillery": [
+    "aura_artillery_c0c7bf2467",
+    "k052",
+    "k056"
+  ],
+  "on_summon_barrier(14)": [
+    "on_summon_barrier_88ff3d93f3",
+    "k015"
+  ],
+  "gain_barrier(self,8)": [
+    "gain_barrier_5abc7fab97",
+    "k057"
+  ],
+  "gain_barrier(self,12)": [
+    "gain_barrier_4ce97c0c77",
+    "k057"
+  ],
+  "aura_venom(1)": [
+    "aura_venom_9530f15b65",
+    "k058",
+    "k052"
+  ],
+  "poison_enemy(4)": [
+    "poison_enemy_1a9bacbec4",
+    "k018"
+  ],
+  "aura_venom(2)": [
+    "aura_venom_4b377f4398",
+    "k058",
+    "k052"
+  ],
+  "resonance(G,burst_poison(1))": [
+    "resonance_3394e99084",
+    "k046",
+    "k059"
+  ],
+  "resonance(G,burst_poison(2))": [
+    "resonance_000dec4850",
+    "k046",
+    "k059"
+  ],
+  "enrage_atk(3)": [
+    "enrage_atk_548a8636a4",
+    "k060"
+  ],
+  "enrage_atk(5)": [
+    "enrage_atk_9fd412ff82",
+    "k060"
+  ],
+  "on_summon_gain_def(3)": [
+    "on_summon_gain_def_287c7ed349",
+    "k015"
+  ],
+  "combo_2_add_energy(Y,3)": [
+    "combo_2_add_energy_d411ce91fa",
+    "k055",
+    "k001"
+  ],
+  "combo_2_add_energy(ALL,2)": [
+    "combo_2_add_energy_65d86b1be8",
+    "k055",
+    "k001"
+  ],
+  "on_summon_steal_stat(energy,3)": [
+    "on_summon_steal_stat_d8fbf96fa7",
+    "k015"
+  ],
+  "on_summon_steal_stat(energy,4)": [
+    "on_summon_steal_stat_9b427662c3",
+    "k015"
+  ],
+  "resonance(W,gain_def(self,4))": [
+    "resonance_c640a6e246",
+    "k046",
+    "k005"
+  ],
+  "resonance(W,gain_atk_def(self,4,4))": [
+    "resonance_3cc67503aa",
+    "k046",
+    "k036"
+  ],
+  "set_thorns(self,ratio=1.5,cap=14)": [
+    "set_thorns_9fab7b18a7",
+    "k026"
+  ],
+  "turn_bonus_dmg(10)": [
+    "turn_bonus_dmg_32f9807da8",
+    "k004"
+  ],
+  "gen(ALL,1)": [
+    "gen_6da04ed814",
+    "k000"
+  ],
+  "growth(2,1,0)": [
+    "growth_7736c2a0c5",
+    "k016"
+  ],
+  "on_summon_gain_hp(10)": [
+    "on_summon_gain_hp_5c4fe182d1",
+    "k015"
+  ],
+  "on_summon_gain_def(4)": [
+    "on_summon_gain_def_6c4df31e75",
+    "k015"
+  ],
+  "aura_burn_monster_heal": [
+    "aura_burn_monster_heal_d78058d386",
+    "k052",
+    "k061"
+  ],
+  "rebirth_dmg_enemy(6)": [
+    "rebirth_dmg_enemy_47d95ffe0b",
+    "k012"
+  ],
+  "clean_self_poison_on_death": [
+    "clean_self_poison_on_death_6521eba082",
+    "k012"
+  ],
+  "rebirth_dmg_enemy(10)": [
+    "rebirth_dmg_enemy_45366ff958",
+    "k012"
+  ],
+  "endure_lethal": [
+    "endure_lethal_38424d2a89",
+    "k062"
+  ],
+  "desperate_draw(30,2)": [
+    "desperate_draw_44f0745e25",
+    "k063"
+  ],
+  "desperate_draw(40,3)": [
+    "desperate_draw_872f399c0c",
+    "k063"
+  ],
+  "turn_bonus_dmg(8)": [
+    "turn_bonus_dmg_0a83172d05",
+    "k004"
+  ],
+  "weak_to_red": [
+    "weak_to_red_59df5d7541",
+    "k064"
+  ],
+  "shuffle_stats": [
+    "shuffle_stats_5212e370cc",
+    "k065"
+  ],
+  "aura_bug_draw(2)": [
+    "aura_bug_draw_dacffbdccf",
+    "k066",
+    "k052"
+  ],
+  "aura_bug_draw(0)": [
+    "aura_bug_draw_4825ab3a1b",
+    "k066",
+    "k052"
+  ],
+  "pierce_enemy(1)": [
+    "pierce_enemy_6cb070fad5",
+    "k024"
+  ],
+  "freeze_enemy_monster(9)": [
+    "freeze_enemy_monster_08e6e62ede",
+    "k019"
+  ],
+  "on_summon_eat_poison(3)": [
+    "on_summon_eat_poison_2616c48a50",
+    "k067",
+    "k015"
+  ],
+  "on_summon_eat_poison(5)": [
+    "on_summon_eat_poison_20dbf9bcb9",
+    "k067",
+    "k015"
+  ],
+  "gain_hp(enemy,4)": [
+    "gain_hp_6575ff4046",
+    "k007"
+  ],
+  "gain_hp(enemy,2)": [
+    "gain_hp_1b3867af87",
+    "k007"
+  ],
+  "add_poison(enemy,5)": [
+    "add_poison_ad3dd6cf21",
+    "k018"
+  ],
+  "clone_monster_stats(0.5)": [
+    "clone_monster_stats_32ca5d9b99",
+    "k068"
+  ],
+  "clone_monster_stats(1.0)": [
+    "clone_monster_stats_7c7fa83d76",
+    "k068"
+  ],
+  "growth(2,0,0)": [
+    "growth_2d39a38fb8",
+    "k016"
+  ],
+  "growth(3,1,0)": [
+    "growth_c73d400804",
+    "k016"
+  ],
+  "steal_stat(def,3)": [
+    "steal_stat_c6ff15a6c6",
+    "k022"
+  ],
+  "sunder_enemy(7)": [
+    "sunder_enemy_ec8eb8bae5",
+    "k011"
+  ],
+  "on_summon_chaos_blessing(2)": [
+    "on_summon_chaos_blessing_786c2a4e48",
+    "k069",
+    "k015"
+  ],
+  "on_summon_chaos_blessing(3)": [
+    "on_summon_chaos_blessing_461c1828f3",
+    "k069",
+    "k015"
+  ],
+  "on_summon_flatten_def(2)": [
+    "on_summon_flatten_def_effb0579d3",
+    "k070",
+    "k015"
+  ],
+  "aura_spell_zap(2)": [
+    "aura_spell_zap_42ae4977ab",
+    "k051",
+    "k052"
+  ],
+  "aura_spell_zap(4)": [
+    "aura_spell_zap_bcc35220b7",
+    "k051",
+    "k052"
+  ],
+  "field_domain(heal_both_4_clean_freeze)": [
+    "field_domain_4d318cb0c1",
+    "k071"
+  ],
+  "field_domain(heal_both_6_def_1_clean_freeze)": [
+    "field_domain_6258bbe3b5",
+    "k071"
+  ],
+  "field_domain(valhalla_2)": [
+    "field_domain_22e70efba5",
+    "k071"
+  ],
+  "field_domain(valhalla_3)": [
+    "field_domain_312501407e",
+    "k071"
+  ],
+  "trap_set(on_enemy_summon,mine_snare_10_3)": [
+    "trap_set_6de29fa334",
+    "k072"
+  ],
+  "trap_set(on_enemy_summon,mine_snare_15_5)": [
+    "trap_set_059365e3b1",
+    "k072"
+  ],
+  "field_countdown(3,nuke_24_8)": [
+    "field_countdown_af0e8f72a0",
+    "k073"
+  ],
+  "field_countdown(3,nuke_32_12)": [
+    "field_countdown_17e6af0bcd",
+    "k073"
+  ],
+  "trap_set(on_enemy_combo2,booby_12_3)": [
+    "trap_set_a0c0c1209b",
+    "k072"
+  ],
+  "trap_set(on_enemy_combo2,booby_16_5)": [
+    "trap_set_3a1cb1b26a",
+    "k072"
+  ],
+  "trap_set(on_enemy_big_card,emp_trap_3_2_4)": [
+    "trap_set_20c2ce8636",
+    "k072"
+  ],
+  "trap_set(on_enemy_big_card,emp_trap_5_3_6)": [
+    "trap_set_a89528016d",
+    "k072"
+  ],
+  "field_domain(peep_room_1)": [
+    "field_domain_b75ef94d42",
+    "k071"
+  ],
+  "field_domain(peep_room_2)": [
+    "field_domain_128abc71e2",
+    "k071"
+  ],
+  "field_domain(viridian_1)": [
+    "field_domain_4dc4b6d01a",
+    "k071"
+  ],
+  "field_domain(viridian_2)": [
+    "field_domain_4bfb19dbf9",
+    "k071"
+  ],
+  "trap_set(on_enemy_heal_or_energy,poison_feast_3_10)": [
+    "trap_set_434362a3d9",
+    "k072"
+  ],
+  "trap_set(on_enemy_heal_or_energy,poison_feast_5_14)": [
+    "trap_set_b709b7cf30",
+    "k072"
+  ],
+  "field_countdown(2,stall_eight_zones_1)": [
+    "field_countdown_638ebe66b4",
+    "k073"
+  ],
+  "field_countdown(2,stall_eight_zones_2)": [
+    "field_countdown_a2be08d959",
+    "k073"
+  ],
+  "trap_set(on_enemy_heavy_hit,mirror_backfire_1)": [
+    "trap_set_bc9b5eeb45",
+    "k072"
+  ],
+  "trap_set(on_enemy_heavy_hit,mirror_backfire_2)": [
+    "trap_set_a37765aea3",
+    "k072"
+  ],
+  "clear_enemy_field(4,6)": [
+    "clear_enemy_field_9bafcd2b22",
+    "k074"
+  ],
+  "clear_enemy_field(6,9)": [
+    "clear_enemy_field_7a41d4125c",
+    "k074"
+  ],
+  "surge_match": [
+    "surge_match_11e940c150",
+    "k075"
+  ],
+  "gamble(gain_atk_def(self,5,5);gain_barrier(self,10);endure_lethal)": [
+    "gamble_de62e84a02",
+    "k076",
+    "k036",
+    "k057",
+    "k062"
+  ],
+  "gamble(gain_atk_def(self,7,7);gain_barrier(self,16);endure_lethal)": [
+    "gamble_5e19eca789",
+    "k076",
+    "k036",
+    "k057",
+    "k062"
+  ],
+  "gamble(pierce_enemy(14))": [
+    "gamble_9cee81899e",
+    "k076",
+    "k024"
+  ],
+  "refactor(pierce_enemy(8))": [
+    "refactor_b51b8e7063",
+    "k077",
+    "k024"
+  ],
+  "gamble(pierce_enemy(19))": [
+    "gamble_fa1f7d6805",
+    "k076",
+    "k024"
+  ],
+  "refactor(pierce_enemy(12))": [
+    "refactor_f17ed5749c",
+    "k077",
+    "k024"
+  ],
+  "surge_hand": [
+    "surge_hand_530f3dde68",
+    "k078"
+  ],
+  "on_summon_dmg_enemy(6)": [
+    "on_summon_dmg_enemy_c1f098318b",
+    "k015"
+  ],
+  "on_summon_dmg_enemy(10)": [
+    "on_summon_dmg_enemy_2565499f75",
+    "k015"
+  ],
+  "refactor(add_energy(Y,3);draw(1))": [
+    "refactor_c644b96591",
+    "k077",
+    "k001",
+    "k013"
+  ],
+  "refactor(add_energy(Y,4);draw(1))": [
+    "refactor_47c7d4d0d5",
+    "k077",
+    "k001",
+    "k013"
+  ],
+  "refactor(summon_self_or_heal(5))": [
+    "refactor_ba81c842be",
+    "k077",
+    "k079"
+  ],
+  "refactor(summon_self_or_heal(14))": [
+    "refactor_2f7013ef72",
+    "k077",
+    "k079"
+  ],
+  "surge_hand@spell": [
+    "surge_hand_2fd3ed9638",
+    "k078"
+  ],
+  "gain_hp(self,18)": [
+    "gain_hp_8cc24cfc5d",
+    "k007"
+  ],
+  "upload_on_death(1)": [
+    "upload_on_death_78c3924d03",
+    "k080"
+  ],
+  "refactor(field_domain(digital_life_1))": [
+    "refactor_d51337905d",
+    "k077",
+    "k071"
+  ],
+  "upload_on_death(2)": [
+    "upload_on_death_fe4c9a2e16",
+    "k080"
+  ],
+  "refactor(field_domain(digital_life_2))": [
+    "refactor_be758b1f20",
+    "k077",
+    "k071"
+  ],
+  "surge_boost_hand(1)": [
+    "surge_boost_hand_be25af1fd3",
+    "k081"
+  ],
+  "gain_atk_def(self,3,3)": [
+    "gain_atk_def_caf50dd9a2",
+    "k036"
+  ],
+  "surge_boost_hand(2)": [
+    "surge_boost_hand_e606bb30fb",
+    "k081"
+  ],
+  "gain_atk_def(self,4,4)": [
+    "gain_atk_def_462c8f6114",
+    "k036"
+  ],
+  "gamble(add_energy(G,3);add_energy(B,2))": [
+    "gamble_00ab86ae2e",
+    "k076",
+    "k001"
+  ],
+  "gamble(add_energy(G,4);add_energy(B,3);gain_hp(self,6))": [
+    "gamble_3f2b152fb6",
+    "k076",
+    "k001",
+    "k007"
+  ],
+  "armor_press": [
+    "armor_press_f45beb9564",
+    "k082"
+  ],
+  "mastery_mon(W,4,0,4,6)": [
+    "mastery_mon_af4c0aa640",
+    "k083"
+  ],
+  "mastery_mon(W,4,0,6,8)": [
+    "mastery_mon_a58f466552",
+    "k083"
+  ],
+  "mastery(R,4,pierce_enemy(12))": [
+    "mastery_5ec88a3cd0",
+    "k083",
+    "k024"
+  ],
+  "mastery(R,4,pierce_enemy(16);desperate_burst(45,12))": [
+    "mastery_8f15662caa",
+    "k083",
+    "k024",
+    "k063"
+  ],
+  "mastery(R,4,add_gen(R,1);turn_bonus_dmg(6))": [
+    "mastery_0360c504a4",
+    "k083",
+    "k000",
+    "k004"
+  ],
+  "lose_hp(enemy,8)": [
+    "lose_hp_f6a36f167d",
+    "k009"
+  ],
+  "mastery(R,4,add_gen(R,1);turn_bonus_dmg(10))": [
+    "mastery_91f7452e3d",
+    "k083",
+    "k000",
+    "k004"
+  ],
+  "mastery(Y,4,steal_valkyrie_soul(1))": [
+    "mastery_e885380b34",
+    "k083",
+    "k084"
+  ],
+  "mastery(Y,4,steal_valkyrie_soul(2))": [
+    "mastery_7a71b34fdb",
+    "k083",
+    "k084"
+  ],
+  "add_poison(self,2)": [
+    "add_poison_50cdeee954",
+    "k018"
+  ],
+  "mastery(G,4,cleanse_flip_self;gain_monster_stats(4,4,4))": [
+    "mastery_a83492da72",
+    "k083",
+    "k030",
+    "k085"
+  ],
+  "mastery(G,4,cleanse_flip_self;gain_monster_stats(6,6,6))": [
+    "mastery_32d862fc38",
+    "k083",
+    "k030",
+    "k085"
+  ],
+  "growth(1,1,1)": [
+    "growth_ef18b53bf2",
+    "k016"
+  ],
+  "mastery_mon(G,4,3,3,5)": [
+    "mastery_mon_665d4b4adf",
+    "k083"
+  ],
+  "growth(2,1,2)": [
+    "growth_998de165b0",
+    "k016"
+  ],
+  "mastery_mon(G,4,4,4,8)": [
+    "mastery_mon_1eb75161fe",
+    "k083"
+  ],
+  "mastery_deathnote(4,14)": [
+    "mastery_deathnote_0a69b77361",
+    "k083"
+  ],
+  "on_summon_dmg_enemy(9)": [
+    "on_summon_dmg_enemy_cf9a3f5fca",
+    "k015"
+  ],
+  "mastery_deathnote(4,20)": [
+    "mastery_deathnote_4c5b2641aa",
+    "k083"
+  ],
+  "mastery(B,4,add_energy(B,5);surge_boost_hand(1))": [
+    "mastery_c58e44b074",
+    "k083",
+    "k001",
+    "k081"
+  ],
+  "mastery(B,4,add_energy(B,7);surge_boost_hand(1))": [
+    "mastery_c6a24b7fa4",
+    "k083",
+    "k001",
+    "k081"
+  ],
+  "miracle_box(1)": [
+    "miracle_box_8326124cc1",
+    "k086"
+  ],
+  "miracle_box(2)": [
+    "miracle_box_96a3175da9",
+    "k086"
+  ],
+  "aura_cheat_miracle(1)": [
+    "aura_cheat_miracle_032637d015",
+    "k052",
+    "k087"
+  ],
+  "on_summon_draw(1)": [
+    "on_summon_draw_fb0c5971f8",
+    "k015"
+  ],
+  "aura_cheat_miracle(2)": [
+    "aura_cheat_miracle_5a293b5ec7",
+    "k052",
+    "k087"
+  ],
+  "on_summon_draw(2)": [
+    "on_summon_draw_e6fec4c621",
+    "k015"
+  ],
+  "miracle_gem(3,6)": [
+    "miracle_gem_931d437bff",
+    "k086"
+  ],
+  "miracle_gem(4,8)": [
+    "miracle_gem_8ad54a5441",
+    "k086"
+  ],
+  "on_summon_jinx(3,18,3)": [
+    "on_summon_jinx_8d162592e1",
+    "k073",
+    "k015"
+  ],
+  "on_summon_jinx(3,25,5)": [
+    "on_summon_jinx_33c0f35fd4",
+    "k073",
+    "k015"
+  ],
+  "sql_inject": [
+    "sql_inject_c88efb6648",
+    "k088"
+  ],
+  "hoard_slides(2,3)": [
+    "hoard_slides_dfc7335e89",
+    "k089"
+  ],
+  "hoard_slides(3,4)": [
+    "hoard_slides_9a6f9324e5",
+    "k089"
+  ],
+  "draw_safe(2)": [
+    "draw_safe_0adbf51d60",
+    "k090"
+  ],
+  "hoard_feast(3,1)": [
+    "hoard_feast_e740cace62",
+    "k089"
+  ],
+  "hoard_feast(4,2)": [
+    "hoard_feast_763713bd4c",
+    "k089"
+  ],
+  "programmer_husband(1)": [
+    "programmer_husband_f1214b02ea",
+    "k091"
+  ],
+  "programmer_husband(2)": [
+    "programmer_husband_7ed669afd1",
+    "k091"
+  ],
+  "weaken_enemy(3,0)": [
+    "weaken_enemy_22a0fc1eaa",
+    "k021"
+  ],
+  "copy_enemy_last_card(1)": [
+    "copy_enemy_last_card_4ce68f9356",
+    "k092"
+  ],
+  "weaken_enemy(5,3)": [
+    "weaken_enemy_b33d252cad",
+    "k021"
+  ],
+  "copy_enemy_last_card(2)": [
+    "copy_enemy_last_card_a609a7bea7",
+    "k092"
+  ],
+  "rewind_last_played(1)": [
+    "rewind_last_played_8859f490e0",
+    "k093"
+  ],
+  "pierce_enemy(11)": [
+    "pierce_enemy_526154c161",
+    "k024"
+  ],
+  "rewind_last_played(2)": [
+    "rewind_last_played_2075f3b7fd",
+    "k093"
+  ],
+  "on_summon_search(strike,1)": [
+    "on_summon_search_1559548da2",
+    "k094",
+    "k015"
+  ],
+  "headshot(40,4)": [
+    "headshot_9bb01d642d",
+    "k045"
+  ],
+  "on_summon_energy(W,2)": [
+    "on_summon_energy_881f767928",
+    "k015"
+  ],
+  "hone_skip_attack(2)": [
+    "hone_skip_attack_bd4c73cd87",
+    "k095"
+  ],
+  "hone_skip_attack(3)": [
+    "hone_skip_attack_b6a928cad8",
+    "k095"
+  ],
+  "on_summon_gain_atk(1)": [
+    "on_summon_gain_atk_765c4e63a3",
+    "k015"
+  ],
+  "strike_artillery(5)": [
+    "strike_artillery_0de00bf447",
+    "k096",
+    "k097"
+  ],
+  "relay(R,2,sunder_enemy(3);strike_artillery(5))": [
+    "relay_1799fc7d54",
+    "k098",
+    "k011",
+    "k096",
+    "k097"
+  ],
+  "refactor(gain_atk(self,1))": [
+    "refactor_709783768d",
+    "k077",
+    "k003"
+  ],
+  "strike_artillery(6)": [
+    "strike_artillery_dfeb3b9120",
+    "k096",
+    "k097"
+  ],
+  "relay(R,2,sunder_enemy(4);strike_artillery(6))": [
+    "relay_bbbde4f2c5",
+    "k098",
+    "k011",
+    "k096",
+    "k097"
+  ],
+  "refactor(gain_atk(self,2))": [
+    "refactor_64080deebd",
+    "k077",
+    "k003"
+  ],
+  "shield_slam(10)": [
+    "shield_slam_e1bf7587ff",
+    "k099"
+  ],
+  "relay(R,2,gain_def(self,1);bonus_amp(5))": [
+    "relay_01cd5a00a5",
+    "k098",
+    "k005",
+    "k100"
+  ],
+  "shield_slam(9)": [
+    "shield_slam_da4969ebc1",
+    "k099"
+  ],
+  "relay(R,2,gain_def(self,1);bonus_amp(10))": [
+    "relay_c7c725be58",
+    "k098",
+    "k005",
+    "k100"
+  ],
+  "search_kw(strike,1)": [
+    "search_kw_2b945226b3",
+    "k032"
+  ],
+  "relay(Y,2,search_kw(strike,1);add_energy(R,3))": [
+    "relay_c83516fbf6",
+    "k098",
+    "k032",
+    "k001"
+  ],
+  "add_energy(W,1)": [
+    "add_energy_3eb272bebc",
+    "k001"
+  ],
+  "relay(Y,2,search_kw(strike,1);add_energy(R,4);gain_def(self,1))": [
+    "relay_853d47927d",
+    "k098",
+    "k032",
+    "k001",
+    "k005"
+  ],
+  "gamble(gain_atk_def(self,3,3))": [
+    "gamble_201e35ccf8",
+    "k076",
+    "k036"
+  ],
+  "relay(Y,2,draw(1);add_energy(W,2))": [
+    "relay_f418f0dc5e",
+    "k098",
+    "k013",
+    "k001"
+  ],
+  "lose_hp(self,5)": [
+    "lose_hp_f48e9aa20e",
+    "k009"
+  ],
+  "gamble(gain_atk_def(self,4,4))": [
+    "gamble_3f4c2866ca",
+    "k076",
+    "k036"
+  ],
+  "relay(Y,2,draw(1);surge_boost_hand(1))": [
+    "relay_5479123cb1",
+    "k098",
+    "k013",
+    "k081"
+  ],
+  "gain_atk(self,1)": [
+    "gain_atk_68d532c391",
+    "k003"
+  ],
+  "strike(6)": [
+    "strike_7334cf6dc8",
+    "k097"
+  ],
+  "relay(G,2,gain_hp(self,7))": [
+    "relay_fedbd8cfa9",
+    "k098",
+    "k007"
+  ],
+  "refactor(add_energy(G,2);add_energy(W,1))": [
+    "refactor_583c8b2969",
+    "k077",
+    "k001"
+  ],
+  "relay(G,2,gain_hp(self,7);clean_self_poison)": [
+    "relay_22e9d06dea",
+    "k098",
+    "k007",
+    "k041"
+  ],
+  "refactor(add_energy(G,2);add_energy(W,2))": [
+    "refactor_656a9305e1",
+    "k077",
+    "k001"
+  ],
+  "gamble(gain_def(self,3);gain_barrier(self,5))": [
+    "gamble_24109f521c",
+    "k076",
+    "k005",
+    "k057"
+  ],
+  "relay(B,2,set_evade(self,1);add_energy(B,2))": [
+    "relay_e92e3c26ab",
+    "k098",
+    "k025",
+    "k001"
+  ],
+  "refactor(gain_def(self,2))": [
+    "refactor_6b9cff2292",
+    "k077",
+    "k005"
+  ],
+  "gamble(gain_def(self,3);gain_barrier(self,7))": [
+    "gamble_4fc51364a4",
+    "k076",
+    "k005",
+    "k057"
+  ],
+  "relay(B,2,set_evade(self,1);draw(1))": [
+    "relay_1ca084d4eb",
+    "k098",
+    "k025",
+    "k013"
+  ],
+  "refactor(gain_def(self,3))": [
+    "refactor_c36974a19d",
+    "k077",
+    "k005"
+  ],
+  "on_summon_gain_atk(2)": [
+    "on_summon_gain_atk_5c68ff3f20",
+    "k015"
+  ],
+  "on_summon_gain_atk(3)": [
+    "on_summon_gain_atk_08fa0a4fec",
+    "k015"
+  ],
+  "aura_strike_card_grow(1)": [
+    "aura_strike_card_grow_8cd1e385f5",
+    "k052",
+    "k101"
+  ],
+  "aura_strike_hit_grow(1)": [
+    "aura_strike_hit_grow_8d02ee5027",
+    "k052",
+    "k101"
+  ],
+  "strike(10)": [
+    "strike_526a6cbe16",
+    "k097"
+  ],
+  "relay(W,2,gain_atk(self,2);sunder_enemy(2))": [
+    "relay_f4c3c590a4",
+    "k098",
+    "k003",
+    "k011"
+  ],
+  "strike(12)": [
+    "strike_a8c3fa8357",
+    "k097"
+  ],
+  "relay(W,2,gain_atk(self,2);sunder_enemy(3))": [
+    "relay_090c9a28b6",
+    "k098",
+    "k003",
+    "k011"
+  ],
+  "strike_boost(2)": [
+    "strike_boost_bbd1c46c00",
+    "k102"
+  ],
+  "lose_hp(enemy,4)": [
+    "lose_hp_9d7ca217f4",
+    "k009"
+  ],
+  "lose_monster_hp(enemy,3)": [
+    "lose_monster_hp_087cb006d2",
+    "k010"
+  ],
+  "relay(W,2,strike_boost(3);sunder_enemy(2))": [
+    "relay_a985b579b2",
+    "k098",
+    "k102",
+    "k011"
+  ],
+  "refactor(add_energy(W,2);add_energy(R,1))": [
+    "refactor_bd4d76e685",
+    "k077",
+    "k001"
+  ],
+  "strike_boost(3)": [
+    "strike_boost_38f7a0ea95",
+    "k102"
+  ],
+  "lose_hp(enemy,5)": [
+    "lose_hp_c205fa85d3",
+    "k009"
+  ],
+  "relay(W,2,strike_boost(3);sunder_enemy(4))": [
+    "relay_30daf2fd30",
+    "k098",
+    "k102",
+    "k011"
+  ],
+  "refactor(add_energy(W,2);add_energy(R,2))": [
+    "refactor_6a68b98f54",
+    "k077",
+    "k001"
+  ],
+  "strike(8)": [
+    "strike_2ffdaa6fd8",
+    "k097"
+  ],
+  "combo(2,strike(6))": [
+    "combo_3b0585a07d",
+    "k055",
+    "k097"
+  ],
+  "relay(Y,2,sunder_enemy(4);lose_hp(enemy,3))": [
+    "relay_7cfd1d2a29",
+    "k098",
+    "k011",
+    "k009"
+  ],
+  "refactor(add_energy(Y,2);add_energy(R,1))": [
+    "refactor_5a90d8096c",
+    "k077",
+    "k001"
+  ],
+  "strike(9)": [
+    "strike_f990ffd9bf",
+    "k097"
+  ],
+  "combo(2,strike(8))": [
+    "combo_1b28d8048e",
+    "k055",
+    "k097"
+  ],
+  "relay(Y,2,sunder_enemy(5);lose_hp(enemy,4))": [
+    "relay_dd2b844f0d",
+    "k098",
+    "k011",
+    "k009"
+  ],
+  "refactor(add_energy(Y,2);add_energy(R,2))": [
+    "refactor_b762ef8050",
+    "k077",
+    "k001"
+  ],
+  "strike(3)": [
+    "strike_517386b051",
+    "k097"
+  ],
+  "relay(G,2,gain_def(self,3))": [
+    "relay_d0f4ffcba2",
+    "k098",
+    "k005"
+  ],
+  "refactor(gain_atk(self,1);turn_bonus_dmg(2))": [
+    "refactor_9e34dc0f17",
+    "k077",
+    "k003",
+    "k004"
+  ],
+  "refactor(gain_atk(self,2);turn_bonus_dmg(2))": [
+    "refactor_cb8f540440",
+    "k077",
+    "k003",
+    "k004"
+  ],
+  "relay(G,2,gain_barrier(self,8))": [
+    "relay_9fd7ccd1a7",
+    "k098",
+    "k057"
+  ],
+  "strike_boost(4)": [
+    "strike_boost_74539a49da",
+    "k102"
+  ],
+  "relay(G,2,gain_barrier(self,10))": [
+    "relay_076d5dafbd",
+    "k098",
+    "k057"
+  ],
+  "strike_artillery(9)": [
+    "strike_artillery_e41bf8444e",
+    "k096",
+    "k097"
+  ],
+  "gamble(strike_artillery(8))": [
+    "gamble_82437599f6",
+    "k076",
+    "k096",
+    "k097"
+  ],
+  "relay(B,2,pierce_enemy(8))": [
+    "relay_db09786a67",
+    "k098",
+    "k024"
+  ],
+  "strike_artillery(11)": [
+    "strike_artillery_f4610a7428",
+    "k096",
+    "k097"
+  ],
+  "gamble(strike_artillery(10))": [
+    "gamble_8748b044fc",
+    "k076",
+    "k096",
+    "k097"
+  ],
+  "relay(B,2,pierce_enemy(10))": [
+    "relay_d3d50f46e6",
+    "k098",
+    "k024"
+  ],
+  "on_summon_search(trap,1)": [
+    "on_summon_search_5848316aeb",
+    "k103",
+    "k015"
+  ],
+  "strike(7)": [
+    "strike_65d38bcf97",
+    "k097"
+  ],
+  "pierce_enemy(4)": [
+    "pierce_enemy_6e0c6bd624",
+    "k024"
+  ],
+  "relay(W,2,surge_boost_hand(1);add_energy(W,2))": [
+    "relay_a4f6949a90",
+    "k098",
+    "k081",
+    "k001"
+  ],
+  "pierce_enemy(5)": [
+    "pierce_enemy_77f6676b07",
+    "k024"
+  ],
+  "relay(W,2,surge_boost_hand(1);add_energy(W,3);gain_def(self,1))": [
+    "relay_ad6a675905",
+    "k098",
+    "k081",
+    "k001",
+    "k005"
+  ],
+  "steal_enemy_field_trap(2)": [
+    "steal_enemy_field_trap_1b5086c545",
+    "k104"
+  ],
+  "relay(W,2,gain_barrier(self,7))": [
+    "relay_e1631ed494",
+    "k098",
+    "k057"
+  ],
+  "steal_enemy_field_trap(3)": [
+    "steal_enemy_field_trap_eee4cdb1de",
+    "k104"
+  ],
+  "relay(W,2,gain_barrier(self,9))": [
+    "relay_940be8c8b4",
+    "k098",
+    "k057"
+  ],
+  "search_kw(trap,1)": [
+    "search_kw_b4b5acd0fb",
+    "k032"
+  ],
+  "add_energy(R,1)": [
+    "add_energy_76a6a25e6e",
+    "k001"
+  ],
+  "relay(R,2,gain_atk(self,2))": [
+    "relay_d0801e0b0c",
+    "k098",
+    "k003"
+  ],
+  "relay(R,2,gain_atk(self,3))": [
+    "relay_b4b6de84dd",
+    "k098",
+    "k003"
+  ],
+  "countdown(2,strike(19);pierce_enemy(5))": [
+    "countdown_b3d94c6351",
+    "k073",
+    "k097",
+    "k024"
+  ],
+  "relay(R,3,gain_atk(self,2);sunder_enemy(3))": [
+    "relay_43307b1d04",
+    "k098",
+    "k003",
+    "k011"
+  ],
+  "countdown(2,strike(23);pierce_enemy(6))": [
+    "countdown_1b91a326db",
+    "k073",
+    "k097",
+    "k024"
+  ],
+  "relay(R,3,gain_atk(self,3);sunder_enemy(4))": [
+    "relay_8045c8629d",
+    "k098",
+    "k003",
+    "k011"
+  ],
+  "strike(5)": [
+    "strike_43c4d6a12f",
+    "k097"
+  ],
+  "relay(G,2,gain_hp(self,6);add_energy(W,2))": [
+    "relay_794692e23d",
+    "k098",
+    "k007",
+    "k001"
+  ],
+  "relay(G,2,gain_hp(self,7);add_energy(W,3))": [
+    "relay_e4672be213",
+    "k098",
+    "k007",
+    "k001"
+  ],
+  "relay(B,2,search_kw(strike,1))": [
+    "relay_dce8b65572",
+    "k098",
+    "k032"
+  ],
+  "refactor(add_energy(B,2);add_energy(Y,1))": [
+    "refactor_87d182b97e",
+    "k077",
+    "k001"
+  ],
+  "relay(B,2,search_kw(strike,1);surge_boost_hand(1))": [
+    "relay_463c36031b",
+    "k098",
+    "k032",
+    "k081"
+  ],
+  "refactor(add_energy(B,3);add_energy(Y,1))": [
+    "refactor_ef9f5ff957",
+    "k077",
+    "k001"
+  ],
+  "shield_slam(2)": [
+    "shield_slam_46df7db07f",
+    "k099"
+  ],
+  "countdown(24,strike(30))": [
+    "countdown_348180b560",
+    "k073",
+    "k097"
+  ],
+  "lose_hp(self,4)": [
+    "lose_hp_eab25864f4",
+    "k009"
+  ],
+  "shield_slam(4)": [
+    "shield_slam_829b5cd86e",
+    "k099"
+  ],
+  "countdown(24,strike(44))": [
+    "countdown_8eb896b074",
+    "k073",
+    "k097"
+  ],
+  "aura_deadheal": [
+    "aura_deadheal_282849d796",
+    "k052",
+    "k105"
+  ],
+  "aura_poison_on_strike(1)": [
+    "aura_poison_on_strike_4ae90a41c7",
+    "k052",
+    "k106"
+  ],
+  "on_summon_poison_both(1)": [
+    "on_summon_poison_both_e4b0e7096a",
+    "k015"
+  ],
+  "aura_poison_on_strike(2)": [
+    "aura_poison_on_strike_05e1253d4e",
+    "k052",
+    "k106"
+  ],
+  "turn_bonus_dmg(4)": [
+    "turn_bonus_dmg_83adf1b7ee",
+    "k004"
+  ],
+  "relay(W,2,shield_slam(9))": [
+    "relay_143765e714",
+    "k098",
+    "k099"
+  ],
+  "refactor(add_energy(W,2);add_energy(G,1))": [
+    "refactor_3a92a8d18e",
+    "k077",
+    "k001"
+  ],
+  "relay(W,2,gain_def(self,1);shield_slam(11))": [
+    "relay_aaa63b0978",
+    "k098",
+    "k005",
+    "k099"
+  ],
+  "refactor(add_energy(W,2);add_energy(G,2))": [
+    "refactor_f76cd1c2f1",
+    "k077",
+    "k001"
+  ],
+  "add_poison(enemy,1)": [
+    "add_poison_5c83510eba",
+    "k018"
+  ],
+  "relay(R,2,followup(11);sunder_enemy(3))": [
+    "relay_bcf6cd09ca",
+    "k098",
+    "k107",
+    "k011"
+  ],
+  "refactor(add_energy(R,2);add_energy(G,1))": [
+    "refactor_25c1ef2d81",
+    "k077",
+    "k001"
+  ],
+  "relay(R,2,followup(13);add_poison(enemy,1))": [
+    "relay_d283a5012f",
+    "k098",
+    "k107",
+    "k018"
+  ],
+  "refactor(add_energy(R,2);add_energy(G,2))": [
+    "refactor_7d4d4d8c3f",
+    "k077",
+    "k001"
+  ],
+  "vuln_enemy(4)": [
+    "vuln_enemy_573d93822e",
+    "k048"
+  ],
+  "followup(11)": [
+    "followup_f1987f8f9a",
+    "k107"
+  ],
+  "relay(R,2,strike_artillery(10))": [
+    "relay_bfb2d696f0",
+    "k098",
+    "k096",
+    "k097"
+  ],
+  "refactor(add_energy(R,2);gain_hp(self,3))": [
+    "refactor_086732312c",
+    "k077",
+    "k001",
+    "k007"
+  ],
+  "vuln_enemy(5)": [
+    "vuln_enemy_7b9c02257e",
+    "k048"
+  ],
+  "followup(13)": [
+    "followup_278bce798e",
+    "k107"
+  ],
+  "relay(R,2,strike_artillery(12))": [
+    "relay_78589a6c6a",
+    "k098",
+    "k096",
+    "k097"
+  ],
+  "refactor(add_energy(R,3);gain_hp(self,4))": [
+    "refactor_edd7dea29c",
+    "k077",
+    "k001",
+    "k007"
+  ],
+  "add_poison(self,1)": [
+    "add_poison_62f30d6e8c",
+    "k018"
+  ],
+  "relay(Y,2,add_poison(enemy,1);add_energy(G,2))": [
+    "relay_cf4f97a7f6",
+    "k098",
+    "k018",
+    "k001"
+  ],
+  "gain_hp(self,2)": [
+    "gain_hp_59509b58ff",
+    "k007"
+  ],
+  "relay(Y,2,add_poison(enemy,1);add_energy(G,3);gain_hp(self,2))": [
+    "relay_3e8860ba5f",
+    "k098",
+    "k018",
+    "k001",
+    "k007"
+  ],
+  "relay(Y,2,miracle_kiko(1))": [
+    "relay_abf5eb29d6",
+    "k098",
+    "k086"
+  ],
+  "strike(11)": [
+    "strike_6c4dc43ede",
+    "k097"
+  ],
+  "relay(Y,2,miracle_kiko(2))": [
+    "relay_087fde9890",
+    "k098",
+    "k086"
+  ],
+  "relay(B,2,gain_hp(self,6);clean_self_poison)": [
+    "relay_f8b3eef6a5",
+    "k098",
+    "k007",
+    "k041"
+  ],
+  "gain_hp(self,1)": [
+    "gain_hp_41f71db176",
+    "k007"
+  ],
+  "relay(B,2,gain_hp(self,7);clean_self_poison)": [
+    "relay_e0b1eefe07",
+    "k098",
+    "k007",
+    "k041"
+  ],
+  "gain_hp(self,7)": [
+    "gain_hp_2bef085669",
+    "k007"
+  ],
+  "relay(B,2,burst_poison(3))": [
+    "relay_8b44b83001",
+    "k098",
+    "k059"
+  ],
+  "gain_hp(self,9)": [
+    "gain_hp_a07ccd73a7",
+    "k007"
+  ],
+  "relay(B,2,burst_poison(4))": [
+    "relay_2c108d6a2a",
+    "k098",
+    "k059"
+  ],
+  "aura_refund_direct_spell(2)": [
+    "aura_refund_direct_spell_8f280a7794",
+    "k052",
+    "k108"
+  ],
+  "aura_refund_direct_spell(3)": [
+    "aura_refund_direct_spell_42c9fcf6c5",
+    "k052",
+    "k108"
+  ],
+  "relay(W,2,gain_atk(self,1);gain_barrier(self,5))": [
+    "relay_96b4044ae8",
+    "k098",
+    "k003",
+    "k057"
+  ],
+  "relay(W,2,gain_atk(self,1);gain_barrier(self,6))": [
+    "relay_bccd242fff",
+    "k098",
+    "k003",
+    "k057"
+  ],
+  "bonus_amp(5)": [
+    "bonus_amp_4ecbd583ab",
+    "k100"
+  ],
+  "relay(W,2,search_kw(shield_slam,1))": [
+    "relay_66ce7e1f1b",
+    "k098",
+    "k032"
+  ],
+  "refactor(add_energy(W,2);add_energy(B,1))": [
+    "refactor_0705759e2d",
+    "k077",
+    "k001"
+  ],
+  "relay(W,2,search_kw(shield_slam,1);bonus_amp(5))": [
+    "relay_5445c2f950",
+    "k098",
+    "k032",
+    "k100"
+  ],
+  "refactor(add_energy(W,2);add_energy(B,2))": [
+    "refactor_48eff6f3fb",
+    "k077",
+    "k001"
+  ],
+  "strike_artillery(8)": [
+    "strike_artillery_0f76183ec5",
+    "k096",
+    "k097"
+  ],
+  "relay(R,2,strike_artillery(8);set_funnel_trap_if_empty(1))": [
+    "relay_beeb26ffd0",
+    "k098",
+    "k096",
+    "k097",
+    "k109"
+  ],
+  "relay(R,2,strike_artillery(8);set_funnel_trap_if_empty(2))": [
+    "relay_6da7b36338",
+    "k098",
+    "k096",
+    "k097",
+    "k109"
+  ],
+  "strike(15)": [
+    "strike_3b16ed3b35",
+    "k097"
+  ],
+  "relay(R,2,sunder_enemy(3);gain_hp(self,6))": [
+    "relay_29f16f6d40",
+    "k098",
+    "k011",
+    "k007"
+  ],
+  "refactor(add_energy(R,2);add_energy(B,1))": [
+    "refactor_e491e46128",
+    "k077",
+    "k001"
+  ],
+  "strike(19)": [
+    "strike_3b4535f0cf",
+    "k097"
+  ],
+  "pierce_enemy(7)": [
+    "pierce_enemy_41abd27bc7",
+    "k024"
+  ],
+  "relay(R,2,sunder_enemy(4);gain_hp(self,6))": [
+    "relay_78d32c2eb9",
+    "k098",
+    "k011",
+    "k007"
+  ],
+  "refactor(add_energy(R,2);add_energy(B,2))": [
+    "refactor_f587fd2817",
+    "k077",
+    "k001"
+  ],
+  "strike_artillery(4)": [
+    "strike_artillery_4c0731eafe",
+    "k096",
+    "k097"
+  ],
+  "relay(Y,2,draw(1);gain_atk(self,1))": [
+    "relay_ddaffb2fd3",
+    "k098",
+    "k013",
+    "k003"
+  ],
+  "relay(G,2,gain_hp(self,6);clean_self_poison)": [
+    "relay_97f5e27b3b",
+    "k098",
+    "k007",
+    "k041"
+  ],
+  "refactor(add_energy(G,2);add_energy(B,1))": [
+    "refactor_81307f0466",
+    "k077",
+    "k001"
+  ],
+  "refactor(add_energy(G,2);add_energy(B,2))": [
+    "refactor_04c67974f4",
+    "k077",
+    "k001"
+  ],
+  "wish_summon": [
+    "wish_summon_78597baeb9",
+    "k110"
+  ],
+  "refactor(draw(1))": [
+    "refactor_93ca6a8546",
+    "k077",
+    "k013"
+  ],
+  "relay(Y,2,gain_barrier(self,8);add_energy(B,2))": [
+    "relay_c8238bacf7",
+    "k098",
+    "k057",
+    "k001"
+  ],
+  "refactor(draw(1);add_energy(B,1))": [
+    "refactor_9aaa9c5959",
+    "k077",
+    "k013",
+    "k001"
+  ],
+  "refactor(add_energy(Y,2);gain_def(self,1))": [
+    "refactor_8ad3e44a73",
+    "k077",
+    "k001",
+    "k005"
+  ],
+  "on_summon_gain_def(1)": [
+    "on_summon_gain_def_6855c03571",
+    "k015"
+  ],
+  "refactor(add_energy(Y,3);gain_def(self,2))": [
+    "refactor_962cd941f8",
+    "k077",
+    "k001",
+    "k005"
+  ],
+  "aura_build_mend(2)": [
+    "aura_build_mend_1d60965572",
+    "k052",
+    "k111"
+  ],
+  "aura_build_mend(3)": [
+    "aura_build_mend_761b4dfe5f",
+    "k052",
+    "k111"
+  ],
+  "shield_slam(7)": [
+    "shield_slam_52c70b079b",
+    "k099"
+  ],
+  "relay(G,2,gain_hp(self,5);bonus_amp(5))": [
+    "relay_5058701633",
+    "k098",
+    "k007",
+    "k100"
+  ],
+  "relay(G,2,gain_hp(self,5);bonus_amp(6))": [
+    "relay_f6e16abbec",
+    "k098",
+    "k007",
+    "k100"
+  ],
+  "relay(G,2,gain_barrier(self,6);clean_self_poison)": [
+    "relay_ac14b65297",
+    "k098",
+    "k057",
+    "k041"
+  ],
+  "relay(G,2,gain_barrier(self,7);clean_self_poison)": [
+    "relay_6cfe363668",
+    "k098",
+    "k057",
+    "k041"
+  ],
+  "resonance(B,draw(1))": [
+    "resonance_f44a09e2b3",
+    "k046",
+    "k013"
+  ],
+  "relay(B,2,gain_barrier(self,4);freeze_enemy_monster(1))": [
+    "relay_2b09ef1885",
+    "k098",
+    "k057",
+    "k019"
+  ],
+  "gain_barrier(self,2)": [
+    "gain_barrier_3767678e2f",
+    "k057"
+  ],
+  "relay(B,2,gain_barrier(self,4);freeze_enemy_monster(2))": [
+    "relay_323ff4a981",
+    "k098",
+    "k057",
+    "k019"
+  ],
+  "mastery(W,4,add_energy(B,3);gain_def(self,1))": [
+    "mastery_b06147c655",
+    "k083",
+    "k001",
+    "k005"
+  ],
+  "relay(B,2,strike_artillery(10))": [
+    "relay_078e3ed21b",
+    "k098",
+    "k096",
+    "k097"
+  ],
+  "mastery(W,4,add_energy(B,4);gain_def(self,1))": [
+    "mastery_6b9e735822",
+    "k083",
+    "k001",
+    "k005"
+  ],
+  "relay(B,2,strike_artillery(12))": [
+    "relay_ba61a59922",
+    "k098",
+    "k096",
+    "k097"
+  ],
+  "gamble(search_kw(strike,1);gain_atk_def(self,1,1))": [
+    "gamble_a7bd7ca4ce",
+    "k076",
+    "k032",
+    "k036"
+  ],
+  "relay(R,2,surge_boost_hand(1);followup(8))": [
+    "relay_bbc89e0edd",
+    "k098",
+    "k081",
+    "k107"
+  ],
+  "gamble(search_kw(strike,1);gain_atk_def(self,2,1))": [
+    "gamble_93d0cdbf20",
+    "k076",
+    "k032",
+    "k036"
+  ],
+  "relay(R,2,gain_atk(self,1);surge_boost_hand(1);followup(9))": [
+    "relay_478fb0ee9c",
+    "k098",
+    "k003",
+    "k081",
+    "k107"
+  ],
+  "gain_atk_def(self,1,2)": [
+    "gain_atk_def_97e1f59fda",
+    "k036"
+  ],
+  "relay(ALL,1,gain_hp(self,6);draw(1))": [
+    "relay_51ecfdd165",
+    "k098",
+    "k007",
+    "k013"
+  ],
+  "relay(ALL,7,countdown(2,lose_hp(enemy,99)))": [
+    "relay_b12b6f0a08",
+    "k098",
+    "k073",
+    "k009"
+  ],
+  "rebirth_dmg_enemy(5)": [
+    "rebirth_dmg_enemy_13819da74f",
+    "k012"
+  ],
+  "on_summon_disarm(3)": [
+    "on_summon_disarm_ec44734773",
+    "k015"
+  ],
+  "refactor(add_energy(W,2);gain_atk(self,1))": [
+    "refactor_9b85aa3f7c",
+    "k077",
+    "k001",
+    "k003"
+  ],
+  "on_summon_disarm(5)": [
+    "on_summon_disarm_d147188bfc",
+    "k015"
+  ],
+  "sunder(1)": [
+    "sunder_d5d7fc544f",
+    "k011"
+  ],
+  "refactor(add_energy(W,3);gain_atk(self,2))": [
+    "refactor_b8c06bec7a",
+    "k077",
+    "k001",
+    "k003"
+  ],
+  "resonance(Y,strike_boost(2))": [
+    "resonance_3e3d80e25f",
+    "k046",
+    "k102"
+  ],
+  "relay(Y,2,strike(6);combo(2,draw(1)))": [
+    "relay_51844ce14a",
+    "k098",
+    "k097",
+    "k055",
+    "k013"
+  ],
+  "resonance(Y,strike_boost(3))": [
+    "resonance_751c9a9be3",
+    "k046",
+    "k102"
+  ],
+  "relay(Y,2,strike(7);combo(2,draw(1)))": [
+    "relay_90b1b24416",
+    "k098",
+    "k097",
+    "k055",
+    "k013"
+  ],
+  "strike_artillery(7)": [
+    "strike_artillery_f05955834f",
+    "k096",
+    "k097"
+  ],
+  "pierce_enemy(2)": [
+    "pierce_enemy_759ba0f6ba",
+    "k024"
+  ],
+  "relay(Y,2,tick_countdown(1))": [
+    "relay_931f375dfb",
+    "k098",
+    "k112"
+  ],
+  "pierce_enemy(3)": [
+    "pierce_enemy_f9aba31679",
+    "k024"
+  ],
+  "relay(Y,2,strike_boost(1);tick_countdown(2))": [
+    "relay_6fb9145a53",
+    "k098",
+    "k102",
+    "k112"
+  ],
+  "resonance(B,gain_atk(self,1))": [
+    "resonance_a3334ee630",
+    "k046",
+    "k003"
+  ],
+  "relay(B,2,pierce_enemy(5);gain_barrier(self,4))": [
+    "relay_dc10304b9d",
+    "k098",
+    "k024",
+    "k057"
+  ],
+  "resonance(B,gain_atk(self,2))": [
+    "resonance_ac76220020",
+    "k046",
+    "k003"
+  ],
+  "relay(B,2,pierce_enemy(6);gain_barrier(self,4))": [
+    "relay_b2c6c6f7d7",
+    "k098",
+    "k024",
+    "k057"
+  ],
+  "strike(14)": [
+    "strike_ce33fa9f04",
+    "k097"
+  ],
+  "mastery(R,4,add_energy(G,3);gain_atk(self,2))": [
+    "mastery_84bc8bb747",
+    "k083",
+    "k001",
+    "k003"
+  ],
+  "relay(G,2,endure_lethal;gain_hp(self,7))": [
+    "relay_13f9e8153a",
+    "k098",
+    "k062",
+    "k007"
+  ],
+  "strike(17)": [
+    "strike_c698399bb0",
+    "k097"
+  ],
+  "mastery(R,4,add_energy(G,4);gain_atk(self,2))": [
+    "mastery_aae22b206e",
+    "k083",
+    "k001",
+    "k003"
+  ],
+  "relay(G,2,endure_lethal;gain_hp(self,8))": [
+    "relay_d812049b1b",
+    "k098",
+    "k062",
+    "k007"
+  ],
+  "clear_enemy_field(2,1)": [
+    "clear_enemy_field_764c414714",
+    "k074"
+  ],
+  "sunder_enemy(2)": [
+    "sunder_enemy_f1322bd945",
+    "k011"
+  ],
+  "gamble(pierce_enemy(8);add_energy(B,2))": [
+    "gamble_afe7c57e48",
+    "k076",
+    "k024",
+    "k001"
+  ],
+  "resonance(B,strike_artillery(6))": [
+    "resonance_cfb01a96e6",
+    "k046",
+    "k096",
+    "k097"
+  ],
+  "relay(B,2,gain_atk(self,1);draw(1))": [
+    "relay_cff9175f65",
+    "k098",
+    "k003",
+    "k013"
+  ],
+  "clear_enemy_field(2,2)": [
+    "clear_enemy_field_679431390e",
+    "k074"
+  ],
+  "gamble(pierce_enemy(9);add_energy(B,2))": [
+    "gamble_3ca841fbdc",
+    "k076",
+    "k024",
+    "k001"
+  ],
+  "resonance(B,strike_artillery(8))": [
+    "resonance_20b5909abd",
+    "k046",
+    "k096",
+    "k097"
+  ],
+  "relay(B,2,gain_atk(self,2);draw(1))": [
+    "relay_637c764b49",
+    "k098",
+    "k003",
+    "k013"
+  ],
+  "miracle_ga01(1)": [
+    "miracle_ga01_fcf4bab7b2",
+    "k086"
+  ],
+  "relay(W,2,lock_miracle;strike_boost(1);followup(8))": [
+    "relay_aafa6da255",
+    "k098",
+    "k113",
+    "k102",
+    "k107"
+  ],
+  "miracle_ga01(2)": [
+    "miracle_ga01_959690b2d0",
+    "k086"
+  ],
+  "relay(W,2,lock_miracle;strike_boost(2);followup(10))": [
+    "relay_4f91aaf7f6",
+    "k098",
+    "k113",
+    "k102",
+    "k107"
+  ],
+  "aura_jojo_grow(1)": [
+    "aura_jojo_grow_6b4f5bf616",
+    "k052",
+    "k114"
+  ],
+  "aura_jojo_grow(2)": [
+    "aura_jojo_grow_8abfd113e5",
+    "k052",
+    "k114"
+  ],
+  "on_summon_evade(1)": [
+    "on_summon_evade_ea6d3caf2a",
+    "k015"
+  ],
+  "death_booby_trap(1)": [
+    "death_booby_trap_a05dee0463",
+    "k012"
+  ],
+  "refactor(add_energy(B,2);vuln_enemy(3))": [
+    "refactor_d4c77ba7bd",
+    "k077",
+    "k001",
+    "k048"
+  ],
+  "death_booby_trap(2)": [
+    "death_booby_trap_c1fae2d804",
+    "k012"
+  ],
+  "refactor(add_energy(B,3);vuln_enemy(4))": [
+    "refactor_2a6f88b6a4",
+    "k077",
+    "k001",
+    "k048"
+  ],
+  "lose_hp(self,3)": [
+    "lose_hp_594b4a246a",
+    "k009"
+  ],
+  "gamble(pierce_enemy(10);vuln_enemy(4))": [
+    "gamble_bc7d0b7c65",
+    "k076",
+    "k024",
+    "k048"
+  ],
+  "relay(R,2,set_wotosi_trap_if_empty(1);pierce_enemy(2))": [
+    "relay_78ee373c36",
+    "k098",
+    "k072",
+    "k024"
+  ],
+  "gamble(pierce_enemy(12);vuln_enemy(5))": [
+    "gamble_cd29a1e056",
+    "k076",
+    "k024",
+    "k048"
+  ],
+  "relay(R,2,set_wotosi_trap_if_empty(2);pierce_enemy(3))": [
+    "relay_0945a7205b",
+    "k098",
+    "k072",
+    "k024"
+  ],
+  "resonance(G,gain_atk(self,1))": [
+    "resonance_1630bcaf1a",
+    "k046",
+    "k003"
+  ],
+  "relay(G,2,gain_monster_stats(2,1,2);followup(7))": [
+    "relay_660ba0a381",
+    "k098",
+    "k085",
+    "k107"
+  ],
+  "relay(G,2,gain_monster_stats(2,1,2);followup(8))": [
+    "relay_de99c98112",
+    "k098",
+    "k085",
+    "k107"
+  ],
+  "mastery(Y,4,add_energy(G,3);steal_energy(2))": [
+    "mastery_d31414324b",
+    "k083",
+    "k001",
+    "k014"
+  ],
+  "mastery(Y,4,add_energy(G,4);steal_energy(2))": [
+    "mastery_1802c35482",
+    "k083",
+    "k001",
+    "k014"
+  ],
+  "relay(G,2,gain_hp(self,8);clean_self_poison)": [
+    "relay_a79d2f8578",
+    "k098",
+    "k007",
+    "k041"
+  ],
+  "relay(B,2,field_domain(baycity_park_1))": [
+    "relay_39952b730b",
+    "k098",
+    "k071"
+  ],
+  "gain_def(self,1)": [
+    "gain_def_8daf2fe414",
+    "k005"
+  ],
+  "relay(B,2,field_domain(baycity_park_2))": [
+    "relay_ae2742297a",
+    "k098",
+    "k071"
+  ],
+  "refactor(add_energy(W,3);add_energy(B,1))": [
+    "refactor_013cdef267",
+    "k077",
+    "k001"
+  ],
+  "disarm_enemy(3)": [
+    "disarm_enemy_683194c832",
+    "k044"
+  ],
+  "relay(W,2,gain_def(self,1);shield_slam(9);vuln_enemy(2))": [
+    "relay_1067ee08d8",
+    "k098",
+    "k005",
+    "k099",
+    "k048"
+  ],
+  "relay(W,2,gain_def(self,1);shield_slam(9);vuln_enemy(3))": [
+    "relay_dfe4d16168",
+    "k098",
+    "k005",
+    "k099",
+    "k048"
+  ],
+  "gain_atk_def(self,2,1)": [
+    "gain_atk_def_6fffc01a14",
+    "k036"
+  ],
+  "relay(B,2,surge_boost_hand(1);strike_artillery(9))": [
+    "relay_0124344793",
+    "k098",
+    "k081",
+    "k096",
+    "k097"
+  ],
+  "gain_atk_def(self,2,2)": [
+    "gain_atk_def_ed32067bda",
+    "k036"
+  ],
+  "relay(B,2,surge_boost_hand(1);strike_artillery(11))": [
+    "relay_4d48d75dc7",
+    "k098",
+    "k081",
+    "k096",
+    "k097"
+  ],
+  "aura_nine_lives(1)": [
+    "aura_nine_lives_c4058f866e",
+    "k052",
+    "k115"
+  ],
+  "aura_nine_lives(2)": [
+    "aura_nine_lives_8b5381095c",
+    "k052",
+    "k115"
+  ],
+  "on_summon_gain_hp(3)": [
+    "on_summon_gain_hp_cf301fe88e",
+    "k015"
+  ],
+  "gain_hp(self,6)": [
+    "gain_hp_550b1d280d",
+    "k007"
+  ],
+  "relay(W,2,gain_barrier(self,5);gain_def(self,1))": [
+    "relay_3fffd07c0b",
+    "k098",
+    "k057",
+    "k005"
+  ],
+  "relay(W,2,gain_barrier(self,6);gain_def(self,1))": [
+    "relay_a72fe21c43",
+    "k098",
+    "k057",
+    "k005"
+  ],
+  "hoard_extract(1,2)": [
+    "hoard_extract_79411240f3",
+    "k089"
+  ],
+  "relay(W,2,draw_safe(1);set_evade(self,1))": [
+    "relay_2394983fa7",
+    "k098",
+    "k090",
+    "k025"
+  ],
+  "hoard_extract(1,3)": [
+    "hoard_extract_3172dea445",
+    "k089"
+  ],
+  "resonance(Y,add_poison(enemy,1))": [
+    "resonance_971c3ef2c0",
+    "k046",
+    "k018"
+  ],
+  "relay(Y,2,conscience_burst(1);vuln_enemy(2))": [
+    "relay_feffe5681b",
+    "k098",
+    "k116",
+    "k048"
+  ],
+  "relay(Y,2,conscience_burst(2);vuln_enemy(2))": [
+    "relay_2e3ce89043",
+    "k098",
+    "k116",
+    "k048"
+  ],
+  "relay(ALL,1,add_energy(ALL,1);draw(1))": [
+    "relay_9f836085f2",
+    "k098",
+    "k001",
+    "k013"
+  ],
+  "relay(ALL,1,add_energy(ALL,1);draw(1);surge_boost_hand(1))": [
+    "relay_8a2726fd5f",
+    "k098",
+    "k001",
+    "k013",
+    "k081"
+  ],
+  "relay(B,2,gain_hp(self,5);gain_atk(self,1))": [
+    "relay_4c46f967a5",
+    "k098",
+    "k007",
+    "k003"
+  ],
+  "strike_artillery(10)": [
+    "strike_artillery_973d6449a4",
+    "k096",
+    "k097"
+  ],
+  "gain_hp(self,5)": [
+    "gain_hp_5c669a7218",
+    "k007"
+  ],
+  "mastery(G,4,gain_atk_def(self,2,1))": [
+    "mastery_bd67f18dd4",
+    "k083",
+    "k036"
+  ],
+  "relay(R,4,gain_atk(self,1);followup(9);strike_artillery(10))": [
+    "relay_fa9bf4a2f6",
+    "k098",
+    "k003",
+    "k107",
+    "k096",
+    "k097"
+  ],
+  "strike_artillery(12)": [
+    "strike_artillery_f006a357b1",
+    "k096",
+    "k097"
+  ],
+  "mastery(G,4,gain_atk_def(self,2,2))": [
+    "mastery_0249fe78c9",
+    "k083",
+    "k036"
+  ],
+  "relay(R,4,gain_atk(self,2);followup(10);strike_artillery(12))": [
+    "relay_0911470770",
+    "k098",
+    "k003",
+    "k107",
+    "k096",
+    "k097"
+  ],
+  "on_summon_barrier(3)": [
+    "on_summon_barrier_e0e9e42ddf",
+    "k015"
+  ],
+  "freeze_on_summon(1)": [
+    "freeze_on_summon_a977acf2d5",
+    "k015"
+  ],
+  "aura_barrier_battery(1)": [
+    "aura_barrier_battery_3b5a6b0d6b",
+    "k052",
+    "k117"
+  ],
+  "on_summon_barrier(4)": [
+    "on_summon_barrier_32d1a68150",
+    "k015"
+  ],
+  "aura_barrier_battery(2)": [
+    "aura_barrier_battery_c241770d74",
+    "k052",
+    "k117"
+  ],
+  "on_summon_vuln(3)": [
+    "on_summon_vuln_fd690d2dc5",
+    "k015"
+  ],
+  "on_summon_vuln(5)": [
+    "on_summon_vuln_8933b44e2b",
+    "k015"
+  ],
+  "refactor(add_energy(G,3);draw(1))": [
+    "refactor_4807e859e3",
+    "k077",
+    "k001",
+    "k013"
+  ],
+  "mastery(B,4,add_energy(G,3);add_energy(R,2))": [
+    "mastery_fd20a839d2",
+    "k083",
+    "k001"
+  ],
+  "relay(G,2,clean_self_poison;gain_hp(self,4);surge_boost_hand(1))": [
+    "relay_3849d8bd3e",
+    "k098",
+    "k041",
+    "k007",
+    "k081"
+  ],
+  "mastery(B,4,add_energy(G,4);add_energy(R,3))": [
+    "mastery_2eb21c0e2c",
+    "k083",
+    "k001"
+  ],
+  "gamble(miracle_elevator(1))": [
+    "gamble_d54dc61a09",
+    "k076",
+    "k086"
+  ],
+  "relay(G,2,lock_miracle;gain_hp(self,6))": [
+    "relay_d215adfc7b",
+    "k098",
+    "k113",
+    "k007"
+  ],
+  "gamble(miracle_elevator(2))": [
+    "gamble_1e6e611fca",
+    "k076",
+    "k086"
+  ],
+  "relay(G,2,lock_miracle;gain_hp(self,7))": [
+    "relay_2f185b9312",
+    "k098",
+    "k113",
+    "k007"
+  ],
+  "resonance(Y,pierce_enemy(3))": [
+    "resonance_93f995fd3c",
+    "k046",
+    "k024"
+  ],
+  "relay(Y,2,gain_barrier(self,5);followup(8))": [
+    "relay_1c630a1872",
+    "k098",
+    "k057",
+    "k107"
+  ],
+  "refactor(add_energy(Y,2);add_energy(B,1))": [
+    "refactor_7a49693dea",
+    "k077",
+    "k001"
+  ],
+  "resonance(Y,pierce_enemy(4))": [
+    "resonance_5f29f26b14",
+    "k046",
+    "k024"
+  ],
+  "relay(Y,2,gain_barrier(self,6);followup(9))": [
+    "relay_367d2ce913",
+    "k098",
+    "k057",
+    "k107"
+  ],
+  "refactor(add_energy(Y,2);add_energy(B,2))": [
+    "refactor_cbe901cb4e",
+    "k077",
+    "k001"
+  ],
+  "combo(3,freeze_enemy_monster(2))": [
+    "combo_6a4835a01a",
+    "k055",
+    "k019"
+  ],
+  "relay(W,2,pierce_enemy(6);set_evade(self,1))": [
+    "relay_ba3341c4f8",
+    "k098",
+    "k024",
+    "k025"
+  ],
+  "relay(W,2,pierce_enemy(7);set_evade(self,1))": [
+    "relay_3098f9b00d",
+    "k098",
+    "k024",
+    "k025"
+  ],
+  "gain_barrier(self,3)": [
+    "gain_barrier_9ca9c83af4",
+    "k057"
+  ],
+  "mystery_upgraded_zero_cost": [
+    "mystery_upgraded_zero_cost_eedff5efb2",
+    "k023"
+  ],
+  "resonance(R,draw(1))": [
+    "resonance_2237a373f3",
+    "k046",
+    "k013"
+  ],
+  "relay(R,2,surge_boost_hand(1);pierce_enemy(3))": [
+    "relay_45678b7a2d",
+    "k098",
+    "k081",
+    "k024"
+  ],
+  "gain_barrier(self,4)": [
+    "gain_barrier_7de021cc8e",
+    "k057"
+  ],
+  "relay(R,2,surge_boost_hand(1);pierce_enemy(4))": [
+    "relay_84574a1249",
+    "k098",
+    "k081",
+    "k024"
+  ],
+  "weaken_enemy(1,1)": [
+    "weaken_enemy_f8894888bb",
+    "k021"
+  ],
+  "relay(Y,2,sql_inject;add_energy(Y,2))": [
+    "relay_187c33d4a4",
+    "k098",
+    "k088",
+    "k001"
+  ],
+  "relay(Y,2,sql_inject;add_energy(Y,3))": [
+    "relay_4f1d60838f",
+    "k098",
+    "k088",
+    "k001"
+  ],
+  "refactor(add_energy(Y,3);add_energy(B,1))": [
+    "refactor_05d3837b0f",
+    "k077",
+    "k001"
+  ]
+}

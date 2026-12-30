@@ -1,0 +1,27 @@
+/* Keep the themed scene in view without obscuring controls or the rail. */
+#elevator-panel{scroll-margin-block-start:5rem}
+#elevator-panel .el-panel{max-width:min(1100px,100%);overflow-wrap:anywhere}
+#elevator-panel .el-panel button,.el-quest-board button{
+  max-width:100%;height:auto;white-space:normal;overflow-wrap:anywhere;box-sizing:border-box
+}
+#elevator-panel .el-quicknav{align-items:center;gap:8px 18px;font-size:13px}
+#elevator-panel .el-quicknav button{margin-block:0}
+#elevator-panel .el-quicknav a{min-height:32px;display:inline-flex;align-items:center}
+#elevator-panel .el-heading>*{min-width:0}
+#elevator-panel .el-stats>span{display:inline-flex;align-items:baseline;gap:.45em;flex-wrap:wrap}
+#elevator-panel .el-badge{white-space:normal}
+#elevator-panel .el-quest-board input,#elevator-panel input{max-width:100%;box-sizing:border-box}
+#elevator-panel .el-budget meter{min-width:54px}
+#elevator-panel .el-kicker{word-break:normal;line-height:1.75}
+html[data-theme=nouveau] #nv-inventory{scroll-margin-top:8rem}
+@media (max-width:660px){
+  #elevator-panel .el-panel{padding:14px;margin:12px auto}
+  #elevator-panel .el-heading{flex-wrap:wrap;gap:4px 8px;padding-bottom:8px}
+  #elevator-panel .el-heading h2{margin:4px 0}
+  #elevator-panel .el-stats{gap:4px 16px}
+  #elevator-panel .el-quicknav{gap:4px 14px;margin-bottom:12px}
+  #elevator-panel .el-panel button,.el-quest-board button{min-height:36px;font-size:14px}
+  #elevator-panel .el-panel .el-card{padding:14px}
+  #elevator-panel .el-panel .el-buttons button{margin-right:2px}
+  #elevator-panel .el-badge{padding:2px 6px}
+}

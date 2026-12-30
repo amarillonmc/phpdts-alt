@@ -1,0 +1,19 @@
+{
+  "m00001": {"width":3,"starts":["voracious"]},
+  "m00002": {"width":3,"starts":["sharpened"]},
+  "m00003": {"width":2,"starts":["electric"]},
+  "m00004": {"width":2,"starts":["toxic"]},
+  "m00005": {"width":2,"starts":["modified"]},
+  "m00006": {"width":4,"starts":["phantom","seed3"]},
+  "m00007": {"width":1,"starts":["radioactive"]},
+  "m00008": {"width":1,"starts":["marked"]},
+  "m00009": {"width":2,"starts":["replica"]},
+  "m00010": {"width":5,"starts":["fairyWings"],"fragments":{"0":["f00188"]}},
+  "m00011": {"width":1},
+  "m00012": {"width":1},
+  "m00013": {"width":1},
+  "m00014": {"width":1},
+  "m00015": {"width":1},
+  "m00016": {"width":7,"starts":["axiomGear"]},
+  "m00017": {"width":2,"starts":["button"]}
+}

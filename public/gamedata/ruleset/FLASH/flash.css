@@ -1,0 +1,16 @@
+/* 沿用当前 DTS 皮肤；Nouveau 右侧合并剧情与选项后，保留各自可滚动的阅读范围。 */
+.nouveau-ui #nv-log-window #log { height:auto; min-height:0; max-height:180px; overflow:auto; }
+.nouveau-ui #nv-log-window { z-index:1; }
+.nouveau-ui #nv-log-window:not(.is-resized) .nv-window__body { max-height:min(340px,calc(100vh - 170px)); }
+.flash-jojo { position:fixed; left:20px; top:calc(100vh - 190px); width:120px; height:170px; z-index:10020; }
+.flash-jojo__avatar { display:block; width:120px; height:170px; margin:0; padding:0; border:0; background:transparent; cursor:grab; touch-action:none; user-select:none; }
+.flash-jojo__avatar:active { cursor:grabbing; }
+.flash-jojo__avatar:focus-visible { outline:2px solid #dfba78; border-radius:12px; }
+.flash-jojo__avatar img { display:block; width:100%; height:100%; object-fit:contain; pointer-events:none; filter:drop-shadow(0 3px 5px #0009); }
+.flash-jojo__bubble { position:fixed; box-sizing:border-box; width:290px; max-width:calc(100vw - 16px); max-height:min(65vh,460px); overflow:auto; padding:14px; border:2px solid #aa8259; border-radius:20px; background:#fff8ea; color:#423129; box-shadow:0 4px 20px #0006; text-align:left; font:14px/1.5 "Microsoft YaHei",sans-serif; }
+.flash-jojo__bubble[hidden] { display:none; }
+.flash-jojo__bubble p { margin:8px 0; }
+.flash-jojo__bubble .cmdbutton { background:#f1dfbf; color:#423129; border:1px solid #bba17d; border-radius:5px; margin:3px 2px; padding:5px 8px; cursor:pointer; }
+.flash-jojo__bubble .cmdbutton:disabled { opacity:.5; cursor:default; }
+.flash-jojo__close { float:right; border:0; background:none; color:inherit; font-size:22px; cursor:pointer; }
+.flash-jojo__food { display:flex; flex-wrap:wrap; gap:3px; }

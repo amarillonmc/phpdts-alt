@@ -1,0 +1,142 @@
+body.alert-view{margin:0;min-height:100dvh;background:#101419;color:#e0e5e9;display:grid;place-items:center;font:16px/1.7 system-ui,sans-serif}
+.alert-view main{max-width:36em;padding:3em}
+.alert-view h1{font-size:1.1em;letter-spacing:.1em;color:#f59e55}
+.alert-view a{color:#92d8ee;text-underline-offset:4px}
+:focus-visible{outline:2px solid #ffc96b;outline-offset:3px}
+
+/* Keep the legacy entry screens usable when a translated field exceeds its column. */
+html:is([data-page=valid],[data-page=game],[data-page=help]) :is(.title,.subtitle){box-sizing:border-box;max-width:100%;margin-inline:auto}
+html[data-page=valid] form[name=valid]:not(#bf-entry){max-width:100%;margin-inline:auto;overflow-wrap:anywhere}
+@media(max-width:750px){
+  html[data-page=valid] form[name=valid]:not(#bf-entry) :is(center,table,tbody,tr,td){
+    display:block;box-sizing:border-box;min-width:0;width:100%;max-width:100%;padding-inline:0;margin-inline:auto;white-space:normal
+  }
+  html[data-page=valid] form[name=valid] center{padding:10px 6px}
+  html[data-page=valid] form[name=valid] center>table>tbody>tr>td>table>tbody>tr>td:nth-child(2){display:none}
+  html[data-page=valid] form[name=valid] table[align=center] tr{
+    display:flex;flex-flow:column;align-items:stretch;width:min(380px,100%);margin:7px auto;text-align:start
+  }
+  html[data-page=valid] form[name=valid] table[align=center] td:first-child{font-weight:bold;line-height:1.55}
+  html[data-page=valid] form[name=valid] :is(input[type=text],select){display:block;font-size:16px;box-sizing:border-box;width:100%;max-width:100%;margin:3px 0;min-height:36px}
+  html[data-page=valid] form[name=valid] #icon{display:inline-block}
+  html[data-page=valid] form[name=valid]>label{display:block;width:min(380px,95vw);max-width:100%;margin:10px auto}
+  html[data-page=valid] form[name=valid] input:is([type=submit],[type=reset]){padding-inline:18px;min-height:38px}
+  html[data-page=valid] form[name=valid] #nickcmt br+br{display:none}
+  html[data-page=valid] #footer{max-width:100%;overflow-wrap:anywhere;box-sizing:border-box}
+}
+
+/* Nouveau's global pressed-button transform otherwise moves this tab
+   half its height between pointer-down and pointer-up. */
+body.nouveau-ui #side-panel-button:is(:active,:hover,:focus){
+  transform:translateY(-50%)
+}
+/* A stacked desktop traps the fixed task panel below the sticky menu.
+   Relax just that stacking context while the panel is open. */
+body.nouveau-ui .nouveau-desktop:has(#sliding-panel.open){z-index:auto}
+body.nouveau-ui #sliding-panel.open{
+  top:12px;height:calc(100dvh - 60px);box-sizing:border-box;z-index:1400
+}
+body.nouveau-ui #sliding-panel .tab-container{flex-wrap:wrap}
+body.nouveau-ui #side-panel-button span{
+  display:block;margin:auto;line-height:1.2;writing-mode:vertical-rl;white-space:nowrap;font-size:14px
+}
+html[lang=en] body.nouveau-ui #side-panel-button span{letter-spacing:.025em}
+html[data-theme=classic] #sliding-panel{box-sizing:border-box;max-width:100vw}
+html[data-theme=classic] #sliding-panel .tab-container{flex-wrap:wrap}
+
+/* The handbook keeps its Classic tables. Scroll a wide table within its own
+   bounds so the surrounding text and the table of contents can still reflow. */
+html[data-page=help] .bf-guide-index{
+  --index-ink:#a9d8ee;
+  box-sizing:border-box;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(158px,100%),1fr));
+  gap:1px;max-width:1120px;width:calc(100% - 24px);margin:16px auto 26px;background:#233744;
+  border:1px solid #293d4b;text-align:start
+}
+html[data-page=help] .bf-guide-index strong{
+  grid-column:1/-1;color:#93e5c4;background:#13212c;padding:12px 14px;letter-spacing:.015em;font-size:16px
+}
+html[data-page=help] .bf-guide-index a{
+  display:flex;align-items:center;justify-content:flex-start;background:#111d27;
+  color:var(--index-ink);padding:10px 12px;line-height:1.35;min-height:26px;
+  font:500 14px/1.35 system-ui,sans-serif;overflow-wrap:anywhere;white-space:normal;
+  text-decoration:none;transition:background .1s
+}
+html[data-page=help] .bf-guide-index a:is(:hover,:focus-visible){background:#254658;color:white;text-decoration:underline;text-underline-offset:3px}
+html[data-page=help] .bf-guide-anchor{scroll-margin-block-start:94px;display:inline-block;max-width:100%;text-decoration:none}
+html[data-page=help] .bf-guide-anchor:target .subtitle2{color:#ffda8f}
+html[data-page=help] .help-body{
+  margin:0 auto;width:100%;max-width:1152px;box-sizing:border-box;overflow-wrap:anywhere;
+  min-width:0;line-height:1.72;padding-inline:clamp(10px,2.1vw,30px)!important;
+  text-align:left
+}
+html[data-page=help] .help-body :is(td,span,.subtitle2,dt,dd){white-space:normal}
+html[data-page=help] .help-body :is(table:not(table table)){
+  display:block;overflow:auto;max-width:100%;box-sizing:border-box;min-width:0
+}
+html[data-page=help] .help-body table:not(table table)>tbody{display:table;width:100%}
+html[data-page=help] .help-body td{line-height:1.5;overflow-wrap:normal;word-break:normal}
+html[data-page=help] .help-body tr td:not(:empty){min-width:3.3em}
+html[data-page=help] .help-body p{margin-block:1em}
+html[data-page=help] .help-body dl{padding-inline:0;margin-inline:0}
+html[data-page=help] .help-body dt{margin:1em 0 .25em;font-weight:650}
+html[data-page=help] .help-body dd{margin-inline:clamp(6px,1.3vw,20px) 0}
+html[data-page=help] .help-body :is(input[type=button],select){max-width:100%;vertical-align:middle;white-space:normal}
+html[data-page=help] .help-body .bf-guide-picture{
+  display:block;color:#b8d5df;background:#12222f;border-inline-start:3px solid #79e0ad;
+  padding:0 12px;margin:12px 0;max-width:940px;box-sizing:border-box
+}
+.bf-guide-picture summary{cursor:pointer;padding:9px 0;color:#a0e9ce;text-decoration:underline;text-underline-offset:3px}
+.bf-guide-picture figure{margin:0;padding:0 0 14px}
+.bf-guide-picture figcaption{line-height:1.6;margin:0 0 10px}
+.bf-guide-picture img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #36576e;box-sizing:border-box}
+.bf-guide-setup ol{padding-inline-start:1.5em}
+html[data-page=help] dialog[id^=skillhelp]{
+  box-sizing:border-box;overflow:auto;max-width:min(96vw,760px)!important;
+  overscroll-behavior:contain
+}
+html[data-page=help] dialog[id^=skillhelp] .skilltable{
+  min-width:0;width:100%!important;max-width:100%;overflow-wrap:anywhere
+}
+html[data-page=help] dialog[id^=skillhelp] .skilltable td{line-height:1.5;white-space:normal;min-width:0}
+html[data-page=help] dialog[id^=skillhelp] .skilldesc{display:block;max-width:100%;white-space:normal}
+html[data-page=help] dialog[id^=skillhelp] .skilltable .skilldesc_left{width:auto}
+/* The guide uses the read-only, no-input version of this skill table. */
+html[data-page=help] dialog[id^=skillhelp] td.skilldesc_right:not(:has(*)){display:none}
+html[data-page=help] dialog[id^=skillhelp] .skilltable>tbody>tr>td:first-child:not(.skilldesc_left){min-width:5.7em;font-weight:600;overflow-wrap:break-word}
+html[data-page=help] dialog[id^=skillhelp] .skilltable .skilldesc_left{padding:9px}
+html[data-page=help] dialog[id^=skillhelp] .skilltable td{padding-inline:6px}
+html[data-page=help][data-theme=universal] dialog[id^=skillhelp]{font:14px/1.5 system-ui,sans-serif}
+html[data-page=help][data-theme=universal] .bf-page>.subtitle{display:none}
+html[data-page=help][data-theme=universal] .bf-page>hr{display:none}
+html[data-page=help][data-theme=universal] .bf-guide-index{margin-top:24px}
+html[data-page=help] .help-body input[type=button]{margin-inline:4px}
+@media (max-width:620px){
+  html[data-page=help][data-theme=classic] #footer :is(table,tbody,tr,td){
+    display:block;box-sizing:border-box;min-width:0;width:auto;max-width:100%;
+    padding:3px;white-space:normal;overflow-wrap:anywhere
+  }
+  html[data-page=help][data-theme=classic] #footer{max-width:100%;margin-inline:auto}
+  html[data-page=help] dialog[id^=skillhelp] .skilltable .skilldesc_left{padding:6px}
+}
+html[data-page=help][data-theme=universal] .help-body{font:400 15px/1.75 system-ui,sans-serif;color:#c5d5e0}
+html[data-page=help][data-theme=universal] .help-body .subtitle2{
+  color:#90dfc0;font:650 clamp(18px,2vw,24px)/1.4 system-ui,sans-serif;
+  text-decoration:none;display:inline-block;margin-top:12px
+}
+html[data-page=help][data-theme=universal] .help-body dt{color:#c3e4fa}
+@media (max-width:650px){
+  html[data-page=help] .bf-guide-index{grid-template-columns:repeat(2,minmax(0,1fr));margin:12px auto}
+  html[data-page=help] .bf-guide-index a{padding:10px 8px;font-size:13px}
+  html[data-page=help] .help-body .subtitle2{width:auto}
+  html[data-page=help] .help-body table td{width:auto!important}
+  html[data-page=help] .help-body table:not(table table)>tbody{min-width:min(620px,152vw)}
+  html[data-page=help] dialog[id^=skillhelp]{padding:6px}
+}
+
+/* Allow translated place and weather names to wrap instead of squeezing
+   them between the pin and the quick commands. */
+html[data-theme=mobile] .mb-hud__top{flex-wrap:wrap}
+html[data-theme=mobile] .mb-hud__loc{flex:1 1 16rem;flex-wrap:wrap;height:auto;min-height:32px}
+html[data-theme=mobile] .mb-hud__loc strong,
+html[data-theme=mobile] .mb-hud__weather{white-space:normal;overflow-wrap:anywhere;line-height:1.28}
+html[data-theme=mobile] .mb-hud__quick{max-width:100%;flex-wrap:wrap;justify-content:flex-end;margin-left:auto}

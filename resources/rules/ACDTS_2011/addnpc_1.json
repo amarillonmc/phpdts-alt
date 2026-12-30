@@ -1,0 +1,58 @@
+{
+    "npcinfo": {
+        "10": {
+            "mode": 1,
+            "num": 1,
+            "pass": "bra",
+            "club": 12,
+            "bid": 0,
+            "inf": "",
+            "rage": 10,
+            "pose": 4,
+            "tactic": 4,
+            "killnum": 0,
+            "teamID": "",
+            "teampsss": "",
+            "gd": "f",
+            "pls": 99,
+            "mhp": 1800,
+            "msp": 400,
+            "att": 150,
+            "def": 260,
+            "lvl": 18,
+            "skill": 30,
+            "money": 1,
+            "arb": "⟦i02417⟧",
+            "arbk": "DB",
+            "arbe": 25,
+            "arbs": 20,
+            "arh": "⟦i02418⟧",
+            "arhk": "DH",
+            "arhe": 12,
+            "arhs": 15,
+            "arf": "⟦i02419⟧",
+            "arfk": "DF",
+            "arfe": 18,
+            "arfs": 21,
+            "ara": "⟦i02420⟧",
+            "arak": "DA",
+            "arae": 5,
+            "aras": 15,
+            "art": "⟦i02421⟧",
+            "artk": "A",
+            "arte": 1,
+            "arts": 1,
+            "sub": [
+                {
+                    "name": "⟦n00186⟧",
+                    "icon": 7,
+                    "wep": "⟦i02422⟧",
+                    "wepk": "WK",
+                    "wepe": 80,
+                    "weps": 25,
+                    "wepsk": "c"
+                }
+            ]
+        }
+    }
+}

@@ -1,0 +1,54 @@
+#sis-board .sis-status-box {
+  padding:12px 13px;
+  color:#e4e6ed;
+  background:#191b20;
+  text-align:left;
+  line-height:1.45;
+  border-color:#474046;
+  border-radius:7px;
+  font:13px/1.48 system-ui,sans-serif;
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+#sis-board .bf-song-stats {
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  padding-bottom:9px;
+  gap:4px;
+  border-bottom:1px solid #343841;
+}
+.bf-song-stat {display:grid;gap:2px;color:#c9cdd5;font-size:12px}
+.bf-song-stat strong {font-variant-numeric:tabular-nums;font-size:17px;color:#fed570;line-height:1.15}
+.bf-song-stat:nth-child(3) strong {color:#81e7bf}
+.bf-song-shop {display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:10px 0 5px}
+.bf-song-shop>span:first-child {margin-right:4px}
+.bf-song-shop .bf-note {
+  padding:1px 5px;
+  min-width:14px;
+  border-radius:4px;
+  text-align:center;
+  line-height:1.35;
+  border:1px solid #686d7e;
+  color:#aeb6c7;
+  font-size:12px;
+}
+.bf-song-shop .bf-note.is-used {background:#49402b;border-color:#80652d;color:#ffe399}
+.bf-song-rule {color:#b4bdce;font-size:12px}
+#sis-board .bf-song-next {color:#f3f5fb;margin:8px 0 0}
+#sis-board .bf-song-tip {margin-top:5px}
+#sis-board .bf-song-tip p {margin:3px 0 0;color:#ced6e3}
+.bf-song-tip summary {cursor:pointer;color:#81e7bf}
+.bf-song-sync:not(:empty) {display:block;margin-top:8px;color:#ffc2ac}
+#sis-board .sis-lyric-item {border-color:#494348;text-align:left;gap:7px}
+#sis-board .sis-lyric-text {min-width:0;font:13px/1.45 system-ui,sans-serif;word-break:normal;overflow-wrap:anywhere}
+#sis-board .sis-lyric-item.sis-drag-over {border-color:#3fe0a8}
+#sis-board .sis-lyric-index {min-width:26px;font-variant-numeric:tabular-nums;color:#ffda8a}
+#sis-board .sis-move-btn {min-width:32px;min-height:32px;font-size:15px}
+#sis-board .sis-sing-bar {flex-wrap:wrap;padding-bottom:12px}
+@media (max-width:480px) {
+  #sis-board .sis-lyric-actions {flex-direction:column}
+  #sis-board .sis-move-btn {min-width:36px;min-height:34px}
+  #sis-board .sis-lyric-index {width:27px;font-size:11px;white-space:normal;overflow-wrap:anywhere}
+}

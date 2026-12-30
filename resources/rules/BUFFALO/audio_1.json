@@ -1,0 +1,227 @@
+{
+    "event_bgm": {
+        "test": [
+            "event"
+        ],
+        "wth18": [
+            "wth18"
+        ],
+        "crimsontracks": [
+            "crimsontracks"
+        ],
+        "azuretracks": [
+            "azuretracks"
+        ],
+        "altazuretracks": [
+            "altazuretracks"
+        ],
+        "lilatracks": [
+            "lilatracks"
+        ],
+        "rimefiretracks": [
+            "rimefiretracks"
+        ],
+        "fleurtracks": [
+            "fleurtracks"
+        ],
+        "christracks": [
+            "christtracks"
+        ],
+        "altchristracks": [
+            "altchristracks"
+        ],
+        "rixolamaltracks": [
+            "rixolamaltracks"
+        ],
+        "sunisshiningtracks": [
+            "sunisshiningtracks"
+        ]
+    },
+    "pls_bgm": {
+        "34": [
+            "valhalla"
+        ],
+        "33": [
+            "pls33"
+        ],
+        "0": [
+            "introduction"
+        ]
+    },
+    "regular_bgm": [
+        "besynthed"
+    ],
+    "bgmbook": {
+        "besynthed": [
+            0,
+            1,
+            2,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            18,
+            19,
+            20,
+            23,
+            24
+        ],
+        "valhalla": [
+            3,
+            4
+        ],
+        "event": [
+            11,
+            12,
+            13
+        ],
+        "wth18": [
+            14,
+            15
+        ],
+        "tutorial": [
+            16
+        ],
+        "realcrimzure": [
+            17
+        ],
+        "pls33": [
+            21
+        ],
+        "introduction": [
+            22
+        ],
+        "notYMCA": [
+            25
+        ],
+        "crimsontracks": [
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37
+        ],
+        "azuretracks": [
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44
+        ],
+        "altazuretracks": [
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51
+        ],
+        "lilatracks": [
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64
+        ],
+        "rimefiretracks": [
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74
+        ],
+        "fleurtracks": [
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83
+        ],
+        "christracks": [
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96
+        ],
+        "altchristracks": [
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109
+        ],
+        "rixolamaltracks": [
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            123,
+            132
+        ],
+        "sunisshiningtracks": [
+            124,
+            125,
+            126,
+            127,
+            128,
+            129,
+            130,
+            131
+        ]
+    }
+}

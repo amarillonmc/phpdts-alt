@@ -1,0 +1,2632 @@
+{
+  "spawn": [
+    "异常警报！{bird}已在【{place}】进入幻境，开始追踪报应点数。",
+    "異常警報！{bird}已在【{place}】進入幻境，開始追蹤報應點數。",
+    "Alert! {bird} has entered the simulation at 【{place}】 and is tracking Retribution Points."
+  ],
+  "arrive": [
+    "异常警报！{bird}已进入幻境，开始追踪报应点数。",
+    "異常警報！{bird}已進入幻境，開始追蹤報應點數。",
+    "Alert! {bird} has entered the simulation and is tracking Retribution Points."
+  ],
+  "move": [
+    "{bird}从【{from}】沿地图路线移动至【{to}】。",
+    "{bird}從【{from}】沿地圖路線移動至【{to}】。",
+    "{bird} moved from 【{from}】 to 【{to}】 along the map route."
+  ],
+  "moveTo": [
+    "{bird}沿地图路线移动至【{to}】。",
+    "{bird}沿地圖路線移動至【{to}】。",
+    "{bird} moved along the map route to 【{to}】."
+  ],
+  "charge": [
+    "{bird}在【{place}】原地充能，再行动{turns}次将抹消该区域。",
+    "{bird}在【{place}】原地充能，再行動{turns}次將抹消該區域。",
+    "{bird} is charging in 【{place}】. The area will be erased in {turns} boss actions."
+  ],
+  "oneTurn": [
+    "{bird}在【{place}】原地充能，再行动1次将抹消该区域。",
+    "{bird}在【{place}】原地充能，再行動1次將抹消該區域。",
+    "{bird} is charging in 【{place}】. The next boss action will erase the area."
+  ],
+  "wipe": [
+    "{bird}抹除了【{place}】内除未开启容器外的一切。",
+    "{bird}抹除了【{place}】內除未開啟容器外的一切。",
+    "{bird} erased everything in 【{place}】 except unopened containers."
+  ],
+  "retreat": [
+    "阳光圣域冲散了高能场，{bird}从【{from}】退往了【{to}】。",
+    "陽光聖域衝散了高能場，{bird}從【{from}】退往了【{to}】。",
+    "Sunlit Sanctuary scattered the energy field. {bird} retreated from 【{from}】 to 【{to}】."
+  ],
+  "interrupt": [
+    "阳光圣域冲散了高能场，{bird}中断充能，从【{from}】退往了【{to}】。",
+    "陽光聖域衝散了高能場，{bird}中斷充能，從【{from}】退往了【{to}】。",
+    "Sunlit Sanctuary scattered the energy field. {bird} stopped charging and retreated from 【{from}】 to 【{to}】."
+  ],
+  "extract": [
+    "{player}携带{score}点RAID积分成功撤离。",
+    "{player}攜帶{score}點RAID積分成功撤離。",
+    "{player} extracted safely. RAID Points recovered · {score}."
+  ],
+  "open": [
+    "{player}在{place}击破容器，散出了{count}件回收物。",
+    "{player}在{place}擊破容器，散出了{count}件回收物。",
+    "{player} broke open a container at {place}. Items dropped · {count}."
+  ],
+  "ready": [
+    "封印数据完成，芙蓉已向全图投送三件装置部件。",
+    "封印資料完成，芙蓉已向全圖投送三件裝置部件。",
+    "Seal data complete. Fleur has dropped three device components across the map."
+  ],
+  "seal": [
+    "{player}完成最后部署，{bird}已被重新封印。",
+    "{player}完成最後部署，{bird}已被重新封印。",
+    "{player} completed the final deployment. {bird} is sealed once more."
+  ],
+  "contact": [
+    "{player}与{bird}正面遭遇，在命中瞬间连同随身物品一起被抹除。",
+    "{player}與{bird}正面遭遇，在命中瞬間連同隨身物品一起被抹除。",
+    "{player} faced {bird} head-on and was erased on contact, along with everything they carried."
+  ],
+  "flood": [
+    "{player}被{bird}释放的地图消灭数据洪流吞没。",
+    "{player}被{bird}釋放的地圖消滅資料洪流吞沒。",
+    "{player} was swept away by the area-erasing data flood from {bird}."
+  ],
+  "deployed": [
+    "{part}已在{destination}部署",
+    "{part}已在{destination}部署",
+    "{part} deployed at {destination}"
+  ],
+  "carried": [
+    "{part}由{holder}持有（{place}），部署点为{destination}",
+    "{part}由{holder}持有（{place}），部署點為{destination}",
+    "{holder} has {part} at {place}. Deploy it at {destination}"
+  ],
+  "corpse": [
+    "{part}位于{holder}的尸体（{place}），部署点为{destination}",
+    "{part}位於{holder}的屍體（{place}），部署點為{destination}",
+    "{part} is on {holder}’s body at {place}. Deploy it at {destination}"
+  ],
+  "waiting": [
+    "{part}位于{place}，部署点为{destination}",
+    "{part}位於{place}，部署點為{destination}",
+    "Pick up {part} at {place}. Deploy it at {destination}"
+  ],
+  "deploy": [
+    "部署{part}",
+    "部署{part}",
+    "Deploy {part}"
+  ],
+  "separator": [
+    "。 ",
+    "。 ",
+    ". "
+  ],
+  "raidTime": [
+    "{time}，",
+    "{time}，",
+    "{time} · "
+  ],
+  "countdown": [
+    "异常尚未现身。你的有效移动和探索合计 {actions}/{threshold} 次。",
+    "異常尚未現身。你的有效移動和探索合計 {actions}/{threshold} 次。",
+    "The anomaly hasn’t appeared yet. Your qualifying moves and searches · {actions}/{threshold}."
+  ],
+  "target": [
+    "当前位置为{place}，正在追击{target}，行动计数为{progress}。",
+    "目前位置為{place}，正在追擊{target}，行動計數為{progress}。",
+    "Current location · {place}. Pursuing {target}. Action count · {progress}."
+  ],
+  "charging": [
+    "正在充能，再行动 {count} 次将抹消该区域！",
+    "正在充能，再行動 {count} 次將抹消該區域！",
+    " Charging! Area erasure in {count} boss actions!"
+  ],
+  "lastAction": [
+    "正在充能，下次行动将抹消该区域！",
+    "正在充能，下次行動將抹消該區域！",
+    " Charging! The next boss action will erase this area!"
+  ],
+  "stash": [
+    "{item}（{points} 分）",
+    "{item}（{points} 分）",
+    "{item} ({points} pts)"
+  ],
+  "banked": [
+    "结算前自动清点了随身携带的 {count} 件宝藏，计入 {score} RAID积分。",
+    "結算前自動清點了隨身攜帶的 {count} 件寶藏，計入 {score} RAID積分。",
+    "Treasure in your inventory was counted automatically. Items · {count}. RAID Points added · {score}."
+  ],
+  "claimed": [
+    "你接收了尸体的收纳账本，获得 {score} RAID积分与 {count} 件记录。",
+    "你接收了屍體的收納帳本，獲得 {score} RAID積分與 {count} 件紀錄。",
+    "You inherited the salvage ledger on the body. RAID Points gained · {score}. Entries · {count}."
+  ],
+  "list": [
+    "、",
+    "、",
+    ", "
+  ],
+  "anHit": [
+    "{attacker}以{weapon}命中{target}，造成{damage}点伤害。",
+    "{attacker}以{weapon}命中{target}，造成{damage}點傷害。",
+    "{attacker} hit {target} with {weapon} for {damage} damage."
+  ],
+  "anMiss": [
+    "{attacker}以{weapon}攻击{target}，未能命中。",
+    "{attacker}以{weapon}攻擊{target}，未能命中。",
+    "{attacker} attacked {target} with {weapon} but missed."
+  ],
+  "anEliminate": [
+    "{attacker}击败{target}，获得{cash}金钱与{rep} REP。",
+    "{attacker}擊敗{target}，獲得{cash}金錢與{rep} REP。",
+    "{attacker} defeated {target} and earned {cash} Cash and {rep} REP."
+  ],
+  "anReward": [
+    "{marker}的火的热情使{recipient}获得{rep} REP。",
+    "{marker}的火的熱情使{recipient}獲得{rep} REP。",
+    "{recipient} gained {rep} REP from Fire’s Passion, cast by {marker}."
+  ],
+  "anEffect": [
+    "{actor}因{effect}失去{hp}生命。",
+    "{actor}因{effect}失去{hp}生命。",
+    "{actor} lost {hp} HP to {effect}."
+  ],
+  "anLevel": [
+    "{actor}提升{levels}级：生命上限+{hp}，体力上限+{sp}，攻击+{attack}，防御+{defense}。",
+    "{actor}提升{levels}級：生命上限+{hp}，體力上限+{sp}，攻擊+{attack}，防禦+{defense}。",
+    "{actor} leveled up! Levels gained · {levels}. Max HP +{hp}, max SP +{sp}, ATK +{attack}, DEF +{defense}."
+  ],
+  "anLaunch": [
+    "{place}上空升起了{count}枚无署名的橙色 REP 补给气球，预计{seconds}秒后降落！",
+    "{place}上空升起了{count}枚無署名的橙色 REP 補給氣球，預計{seconds}秒後降落！",
+    "{count} unmarked orange REP supply balloons are rising over {place}. Landing in {seconds} seconds!"
+  ],
+  "anSingle": [
+    "{place}上空升起了一枚无署名的橙色 REP 补给气球，预计{seconds}秒后降落！",
+    "{place}上空升起了一枚無署名的橙色 REP 補給氣球，預計{seconds}秒後降落！",
+    "An unmarked orange REP supply balloon is rising over {place}. Landing in {seconds} seconds!"
+  ],
+  "anLoaded": [
+    "已装弹{rounds}发",
+    "已裝彈{rounds}發",
+    "Rounds loaded · {rounds}"
+  ],
+  "anSplit": [
+    "；",
+    "；",
+    " · "
+  ],
+  "anTalent": [
+    "学习{talent}前，须先投入该树全部9点普通天赋。",
+    "學習{talent}前，須先投入該樹全部9點普通天賦。",
+    "Spend all 9 regular points in this tree before learning {talent}."
+  ],
+  "anGuard": [
+    "{actor}的土的坚韧被触发，生命保留为1。",
+    "{actor}的土的堅韌被觸發，生命保留為1。",
+    "Earth’s Resolve kept {actor} alive at 1 HP."
+  ],
+  "anBroken": [
+    "{actor}的{weapon}已经损毁。",
+    "{actor}的{weapon}已經損毀。",
+    "{weapon} broke in {actor}’s hands."
+  ],
+  "elGrade": [
+    "（强化 +{grade}）",
+    "（強化 +{grade}）",
+    " (upgrade +{grade})"
+  ],
+  "pickup": [
+    "获得了物品{item}。",
+    "獲得了物品{item}。",
+    "You received {item}."
+  ],
+  "packed": [
+    "将{item}放入包裹。",
+    "將{item}放入包裹。",
+    "You put {item} in your backpack."
+  ],
+  "slotMove": [
+    "将{item}移动到了包裹{slot}。",
+    "將{item}移動到了包裹{slot}。",
+    "You moved {item} to backpack slot {slot}."
+  ],
+  "slotSwap": [
+    "将{item}与{other}互换了位置。",
+    "將{item}與{other}互換了位置。",
+    "You swapped {item} and {other}."
+  ],
+  "elFloor": [
+    "{level} 层",
+    "{level} 層",
+    "Floor {level}"
+  ],
+  "elRevive": [
+    "复活 {count} 次",
+    "復活 {count} 次",
+    "Revives left {count}"
+  ],
+  "elStock": [
+    "每{period}秒换货。库存还会保留 {seconds} 秒。",
+    "每{period}秒換貨。庫存還會保留 {seconds} 秒。",
+    "Stock changes every {period} seconds. Next restock in {seconds} s."
+  ],
+  "elKit": [
+    "生命和体力各{base}，制式武器与外套各一件，急救包与饮料各{kits}份，另有猫粮和{money}现金。所有路线都可以探索、合成与解谜。",
+    "生命和體力各{base}，制式武器與外套各一件，急救包與飲料各{kits}份，另有貓糧和{money}現金。所有路線都可以探索、合成與解謎。",
+    "Start with {base} HP and SP each, a weapon, a coat, {kits} each of first aid packs and energy drinks, cat food and {money} cash. Every path can explore, craft and solve puzzles."
+  ],
+  "dreamQuestion0": [
+    "Where did these children come from?（这些孩子从哪里来？）",
+    "Where did these children come from?（這些孩子從哪裡來？）",
+    "Where did these children come from?"
+  ],
+  "dreamChoice00": [
+    "Creatures born in this dream.（在这场梦里诞生的生灵。）",
+    "Creatures born in this dream.（在這場夢裡誕生的生靈。）",
+    "Creatures born in this dream."
+  ],
+  "dreamChoice01": [
+    "Words left behind, lamps lit with care.（有人留下的话语，用心点亮的灯。）",
+    "Words left behind, lamps lit with care.（有人留下的話語，用心點亮的燈。）",
+    "Words left behind, lamps lit with care."
+  ],
+  "dreamChoice02": [
+    "Relics of an old laboratory.（旧实验室的遗物。）",
+    "Relics of an old laboratory.（舊實驗室的遺物。）",
+    "Relics of an old laboratory."
+  ],
+  "dreamChoice03": [
+    "Discarded pieces of data.（丢弃的数据碎片。）",
+    "Discarded pieces of data.（丟棄的資料碎片。）",
+    "Discarded pieces of data."
+  ],
+  "dreamReply0": [
+    "每个孩子从前都是一句话。有人把它留在这里，它就学会了发光。不过，那些像火焰一样飘来飘去的影子，未必都是真的火。有些是带着自己的躯壳远道而来的客人。",
+    "每個孩子從前都是一句話。有人把它留在這裡，它就學會了發光。不過，那些像火焰一樣飄來飄去的影子，未必都是真的火。有些是帶著自己的軀殼遠道而來的客人。",
+    "Every child was once a sentence. Someone left it here, and it learned to shine. Though not every drifting shadow shaped like a flame is truly a fire — some are wandering guests who came with shells of their own."
+  ],
+  "dreamQuestion1": [
+    "What kind of person left the children here?（是谁把孩子们留在这里的？）",
+    "What kind of person left the children here?（是誰把孩子們留在這裡的？）",
+    "What kind of person left the children here?"
+  ],
+  "dreamChoice10": [
+    "Someone afraid of the dark.（一个怕黑的人。）",
+    "Someone afraid of the dark.（一個怕黑的人。）",
+    "Someone afraid of the dark."
+  ],
+  "dreamChoice11": [
+    "Someone who wanted to open the box.（一个想打开盒子的人。）",
+    "Someone who wanted to open the box.（一個想打開盒子的人。）",
+    "Someone who wanted to open the box."
+  ],
+  "dreamChoice12": [
+    "A stranger who passed by.（一位路过的陌生人。）",
+    "A stranger who passed by.（一位路過的陌生人。）",
+    "A stranger who passed by."
+  ],
+  "dreamChoice13": [
+    "A dream dreamed by the box.（盒子做的一个梦。）",
+    "A dream dreamed by the box.（盒子做的一個夢。）",
+    "A dream dreamed by the box."
+  ],
+  "dreamReply1": [
+    "他终究没能把想说的都说完。不过，最重要的话，他都写下来了。",
+    "他終究沒能把想說的都說完。不過，最重要的話，他都寫下來了。",
+    "He never finished saying everything. But he wrote down the words that mattered."
+  ],
+  "dreamQuestion2": [
+    "What was the silver box to that person?（对那个人来说，银色的盒子是什么？）",
+    "What was the silver box to that person?（對那個人來說，銀色的盒子是什麼？）",
+    "What was the silver box to that person?"
+  ],
+  "dreamChoice20": [
+    "A prison.（一座监牢。）",
+    "A prison.（一座監牢。）",
+    "A prison."
+  ],
+  "dreamChoice21": [
+    "A box that gives back what you put inside.（一个会把你放进去的东西还给你的盒子。）",
+    "A box that gives back what you put inside.（一個會把你放進去的東西還給你的盒子。）",
+    "A box that gives back what you put inside."
+  ],
+  "dreamChoice22": [
+    "A bottomless well.（一口无底的井。）",
+    "A bottomless well.（一口無底的井。）",
+    "A bottomless well."
+  ],
+  "dreamChoice23": [
+    "A mirror with no reflection.（一面照不出人影的镜子。）",
+    "A mirror with no reflection.（一面照不出人影的鏡子。）",
+    "A mirror with no reflection."
+  ],
+  "dreamReply2": [
+    "他放进去的，是自己心底最温柔的那一部分。",
+    "他放進去的，是自己心底最溫柔的那一部分。",
+    "What he put inside was the gentlest part of himself."
+  ],
+  "dreamMiss": [
+    "没关系。谢谢你愿意听。",
+    "沒關係。謝謝你願意聽。",
+    "That is all right. Thank you for listening."
+  ],
+  "dreamFinish": [
+    "谢谢你听一个旧梦说了这么多。现在你可以离开，也可以继续走下去。",
+    "謝謝你聽一個舊夢說了這麼多。現在你可以離開，也可以繼續走下去。",
+    "Thank you for listening to an old dream. You may leave now, or keep walking."
+  ],
+  "dreamStep": [
+    "第 {step} / 3 问。密码手册可提供英文转译和中文释义。猜错仍然可以离开。",
+    "第 {step} / 3 問。密碼手冊可提供英文轉譯和中文釋義。猜錯仍然可以離開。",
+    "Question {step} of 3. The Fireseed Codebook shows the English text. You can leave even if you guess wrong."
+  ],
+  "elFails": [
+    "译成种火语。已输错 {count} 次。",
+    "譯成種火語。已輸錯 {count} 次。",
+    "Translate into the Fireseed language. Wrong attempts {count}."
+  ],
+  "elTaps": [
+    "已敲击 {count} / {goal} 次",
+    "已敲擊 {count} / {goal} 次",
+    "Taps {count} / {goal}"
+  ],
+  "giftOpen": [
+    "你打开了{box}。",
+    "你打開了{box}。",
+    "You opened {box}."
+  ],
+  "giftReturn": [
+    "{box}从你的手中飞出，向商店的方向飞去。",
+    "{box}從你的手中飛出，朝商店的方向飛去。",
+    "{box} flew out of your hands and back to the shop."
+  ],
+  "giftRebate": [
+    "福袋底还压着{money}的回礼！",
+    "福袋底還壓著{money}的回禮！",
+    "You found a rebate of {money} at the bottom of the bag!"
+  ],
+  "manualUse": [
+    "使用后学会「{skill}」。",
+    "使用後學會「{skill}」。",
+    "Use this manual to learn “{skill}”."
+  ],
+  "recipeGuide": [
+    "每个配方至少需要两种合成素材。可用当前语言的物品名或 @编号填写素材。成品名最长 {limit} 个字符。",
+    "每個配方至少需要兩種合成素材。可用目前語言的物品名或 @編號填寫素材。成品名最長 {limit} 個字元。",
+    "Add at least two ingredients. Enter a name in your language or an ID such as @i00600. Result names can be up to {limit} characters long."
+  ],
+  "unlimitedGuide": [
+    "耐久填 0 表示无限（∞）。",
+    "耐久填 0 表示無限（∞）。",
+    "Set durability to 0 for unlimited uses (∞)."
+  ],
+  "recipeCost": [
+    "每次提交消耗 {cost} 份切糕。",
+    "每次提交消耗 {cost} 份切糕。",
+    "Each submission costs {cost} Qiegao."
+  ],
+  "npcGuide": [
+    "造物名最长 {name} 个字符，装备与背包道具名最长 {item} 个字符。",
+    "造物名最長 {name} 個字元，裝備與背包道具名最長 {item} 個字元。",
+    "Names can be up to {name} characters long. Equipment and inventory item names can be up to {item} characters long."
+  ],
+  "npcGearGuide": [
+    "背包物品耐久填 0 表示无限（∞）。装备属性在付费保存时随机生成，修改时只补差价。",
+    "背包物品耐久填 0 表示無限（∞）。裝備屬性在付費儲存時隨機產生，修改時只補差價。",
+    "Set an inventory item’s durability to 0 for unlimited uses (∞). Gear attributes are rolled when you pay to save. On edits you pay only for any increase in cost."
+  ],
+  "projectionGuide": [
+    "道具名最长 {name} 个字符，每件道具最多可添加 {count} 种属性。",
+    "道具名最長 {name} 個字元，每件道具最多可加上 {count} 種屬性。",
+    "Item names can be up to {name} characters long. Each item can have up to {count} attributes."
+  ],
+  "projectionSpawn": [
+    "已采纳的投影将在每局大房间开局时投放，修改时只补差价。",
+    "已採納的投影將在每局大房間開局時投放，修改時只補差價。",
+    "Approved items spawn at the start of every main room match. On edits you pay only for any increase in cost."
+  ],
+  "cakeStart": [
+    "装备或携带「{pan}」时，消耗 {rage} 点怒气，从当前能做出的十二式配方中等概率选一道，消耗背包中的「{bread}」「{water}」或「{jam}」。锅不消耗。",
+    "裝備或攜帶「{pan}」時，消耗 {rage} 點怒氣，從目前能做出的十二式配方中等機率選一道，消耗背包中的「{bread}」「{water}」或「{jam}」。鍋不消耗。",
+    "With a {pan} equipped or in your bag, spend {rage} Rage to pick one of twelve recipes. Each recipe you can make is equally likely. You use up {bread}, {water} or {jam} from your bag. You keep the pot."
+  ],
+  "cakeShield": [
+    "临时生命在发动时获得，与命中无关。先抵消伤害再扣生命，本场交战结束时清除，可叠加至发放时最大生命的 {limit}%。",
+    "臨時生命在發動時獲得，與命中無關。先抵銷傷害再扣生命，本場交戰結束時清除，可疊加至發放時最大生命的 {limit}%。",
+    "You gain temporary HP on activation, even if you miss. It absorbs damage before your regular HP and expires at the end of the encounter. It stacks up to {limit}% of your max HP at activation."
+  ],
+  "cakePan": [
+    "需要装备或携带{pan}",
+    "需要裝備或攜帶{pan}",
+    "Equip or carry a {pan}."
+  ],
+  "cakeFood": [
+    "背包里需要有「{bread}」「{water}」或「{jam}」",
+    "背包裡需要有「{bread}」「{water}」或「{jam}」",
+    "Keep {bread}, {water} or {jam} in your bag."
+  ],
+  "cakeTitle": [
+    "入场获得「{pan}」（殴系武器，效果 {power}，耐久无限）并学会战斗技「{skill}」。消耗 {rage} 点怒气和背包食材，随机制作一道配方发动攻击。",
+    "入場獲得「{pan}」（毆系武器，效果 {power}，耐久無限）並學會戰鬥技「{skill}」。消耗 {rage} 點怒氣和背包食材，隨機製作一道配方發動攻擊。",
+    "Start with a {pan} (Blunt, power {power}, unlimited durability) and learn {skill}. Spend {rage} Rage and ingredients from your bag to attack with a random recipe."
+  ],
+  "fishRest": [
+    "你一边垂钓，一边进行着{rest}。收竿时渔获会自动装入{basket}。",
+    "你一邊垂釣，一邊進行著{rest}。收竿時漁獲會自動裝入{basket}。",
+    "Your selected rest action ({rest}) continues while you fish. When you reel in, your catch goes into a {basket}."
+  ],
+  "fishCount": [
+    "你收起鱼线结束了垂钓，共收获了 {count} 竿渔获。",
+    "你收起魚線結束了垂釣，共收穫了 {count} 竿漁獲。",
+    "You reel in. Total caught — {count}."
+  ],
+  "fishRod": [
+    "你架起了装备中的{rod}，咬钩率与稀有渔获感应大幅提高了！",
+    "你架起了裝備中的{rod}，咬鉤率與稀有漁獲感應大幅提高了！",
+    "You set up your {rod}. You’re much more likely to get a bite or land a rare catch!"
+  ],
+  "fishCaught": [
+    "你熟练地操竿收线，用{rod}钓上了 {item}！",
+    "你熟練地操竿收線，用{rod}釣上了 {item}！",
+    "You work the line with your {rod} and reel in {item}!"
+  ],
+  "fishHand": [
+    "浮漂猛地一沉，你顺势提线，钓上了 {item}！",
+    "浮漂猛地一沉，你順勢提線，釣上了 {item}！",
+    "The float dips sharply. You pull up {item}!"
+  ],
+  "fishTraining": [
+    "操持{rod}控线搏鱼的过程中，你的{stat}提升了 {amount} 点！",
+    "操持{rod}控線搏魚的過程中，你的{stat}提升了 {amount} 點！",
+    "Working the line with your {rod} pays off. Your {stat} increases by {amount}!"
+  ],
+  "fishQuiet": [
+    "水畔屏息凝神的调养让你神清气爽，你的{stat}提升了 {amount} 点！",
+    "水畔屏息凝神的調養讓你神清氣爽，你的{stat}提升了 {amount} 點！",
+    "A little quiet time at the water’s edge clears your head. Your {stat} increases by {amount}!"
+  ],
+  "fishStore": [
+    "你将渔获统统归拢进了随身的{basket}中（当前共 {count} 格）。",
+    "你將漁獲統統歸攏進了隨身的{basket}中（目前共 {count} 格）。",
+    "You add everything to your {basket}. Slots now occupied — {count}."
+  ],
+  "fishPack": [
+    "你将钓到的物品装进了一个新的{basket}，收进了背包。",
+    "你將釣到的物品裝進了一個新的{basket}，收進了背包。",
+    "You pack your catch into a new {basket} and put it in your bag."
+  ],
+  "fishHold": [
+    "背包已满！你将渔获装进了{basket}拿在手里，请腾出背包位置。",
+    "背包已滿！你將漁獲裝進了{basket}拿在手裡，請騰出背包位置。",
+    "Your bag is full! You’re holding the {basket}. Make room in your bag."
+  ],
+  "fishDrop": [
+    "背包与双手均已占满，装满渔获的{basket}放在了你的脚边。",
+    "背包與雙手均已佔滿，裝滿漁獲的{basket}放在了你的腳邊。",
+    "Your hands and bag are full. The {basket} with your catch is at your feet."
+  ],
+  "fishLeft": [
+    "{basket}中还留有 {count} 格物品。",
+    "{basket}中還留有 {count} 格物品。",
+    "Slots still occupied in your {basket} — {count}."
+  ],
+  "fishExtract": [
+    "你从{basket}中取出了{item}。",
+    "你從{basket}中取出了{item}。",
+    "You take {item} out of the {basket}."
+  ],
+  "fishGrill": [
+    "你生起小火将篓里的 {count} 份水产串成一排烤得外焦里嫩，油脂香气扑鼻！制成了 {result}！",
+    "你生起小火將簍裡的 {count} 份水產串成一排烤得外焦裡嫩，油脂香氣撲鼻！製成了 {result}！",
+    "You skewer {count} portions of fish over a small fire. The skin crisps and the juices sizzle. You made {result}!"
+  ],
+  "fishTreat": [
+    "制成了无毒的 {result}，并顺手提炼出了一份 {toxin}！",
+    "製成了無毒的 {result}，並順手提煉出了一份 {toxin}！",
+    "You made {result}. You also extracted one dose of {toxin}!"
+  ],
+  "fishUnsafe": [
+    "算了，烤熟了应该……大概……也许没毒吧？制成了 {result}！",
+    "算了，烤熟了應該……大概……也許沒毒吧？製成了 {result}！",
+    "It’s cooked through. That should… probably… make it safe, right? You made {result}!"
+  ],
+  "fishCoins": [
+    "你抖开{pouch}，哗啦啦倒出了 {amount} 元硬币！",
+    "你抖開{pouch}，嘩啦啦倒出了 {amount} 元硬幣！",
+    "You shake out the {pouch}. Coins worth {amount} in cash tumble out!"
+  ],
+  "fishWater": [
+    "你将{bottle}一饮而尽，恢复了 {amount} 点体力，心头郁结的晦气也随之涤荡一空！",
+    "你將{bottle}一飲而盡，恢復了 {amount} 點體力，心頭鬱結的晦氣也隨之滌盪一空！",
+    "You down the {bottle} in one gulp. You recover {amount} SP and feel some of your bad luck wash away!"
+  ],
+  "fishAid": [
+    "你拆开{kit}紧急处理伤势，恢复了 {amount} 点生命。",
+    "你拆開{kit}緊急處理傷勢，恢復了 {amount} 點生命。",
+    "You open the {kit}, treat your injuries and recover {amount} HP."
+  ],
+  "nuclearInstall": [
+    "你将{item}安装到了你的武器上。",
+    "你將{item}安裝到了你的武器上。",
+    "You install {item} on your weapon."
+  ],
+  "tauntOut": [
+    "你对{enemy}大喊：“{text}”",
+    "你對{enemy}大喊：「{text}」",
+    "You shout at {enemy}, “{text}”"
+  ],
+  "tauntIn": [
+    "{enemy}对你大喊：“{text}”",
+    "{enemy}對你大喊：「{text}」",
+    "{enemy} shouts at you, “{text}”"
+  ],
+  "openAttack": [
+    "你向{enemy}发起了攻击！",
+    "你向{enemy}發起了攻擊！",
+    "You attack {enemy}!"
+  ],
+  "combatInjury": [
+    "敌人的攻击造成你{status}了！",
+    "敵人的攻擊造成你{status}了！",
+    "The attack left you with {status}!"
+  ],
+  "ambushLog": [
+    "手持{weapon}的{enemy}向你袭击！",
+    "手持{weapon}的{enemy}向你襲擊！",
+    "{enemy} attacks you with {weapon}!"
+  ],
+  "counterLog": [
+    "你受到其{taken}点攻击，对其做出了{dealt}点反击。",
+    "你受到其{taken}點攻擊，對其做出了{dealt}點反擊。",
+    "You take {taken} damage and counter for {dealt}."
+  ],
+  "initiativeLog": [
+    "你发现了手持{weapon}的{enemy}并且先发制人！",
+    "你發現了手持{weapon}的{enemy}並且先發制人！",
+    "You spot {enemy} carrying {weapon} and strike first!"
+  ],
+  "strikeLog": [
+    "你对其做出{dealt}点攻击，受到其{taken}点反击。",
+    "你對其做出{dealt}點攻擊，受到其{taken}點反擊。",
+    "You deal {dealt} damage and take {taken} in return."
+  ],
+  "combatKill": [
+    "{enemy}被你杀死了！",
+    "{enemy}被你殺死了！",
+    "You killed {enemy}!"
+  ],
+  "combatBomb": [
+    "{enemy}及时按下了 BOMB 键，原地满血复活了！",
+    "{enemy}及時按下了 BOMB 鍵，原地滿血復活了！",
+    "{enemy} hits BOMB just in time and revives on the spot with full HP!"
+  ],
+  "combatAurora": [
+    "但是，空气中弥漫着的奥罗拉让{enemy}重新站了起来！",
+    "但是，空氣中瀰漫著的奧羅拉讓{enemy}重新站了起來！",
+    "But the Aurora in the air brings {enemy} back to life!"
+  ],
+  "combatClumsy": [
+    "由于{enemy}手中的武器过于笨重，受到的伤害大增！真是大快人心啊！",
+    "由於{enemy}手中的武器過於笨重，受到的傷害大增！真是大快人心啊！",
+    "That unwieldy weapon makes {enemy} take a lot more damage. Serves them right!"
+  ],
+  "combatFriend": [
+    "{enemy}身上的{card}使其受到的伤害增加了{damage}点！",
+    "{enemy}身上的{card}使其受到的傷害增加了{damage}點！",
+    "Thanks to the {card}, {enemy} takes {damage} extra damage!"
+  ],
+  "combatFriendSelf": [
+    "你身上的{card}使你受到的伤害增加了{damage}点！",
+    "你身上的{card}使你受到的傷害增加了{damage}點！",
+    "Your {card} makes you take {damage} extra damage!"
+  ],
+  "gearHit": [
+    "攻击使得{item}的耐久度下降了{amount}点！",
+    "攻擊使得{item}的耐久度下降了{amount}點！",
+    "{item} loses {amount} durability from the hit!"
+  ],
+  "gearAsh": [
+    "伴随着对方的死亡，对方的{item}也化作灰烬消散了。",
+    "伴隨著對方的死亡，對方的{item}也化作灰燼消散了。",
+    "As your opponent dies, their {item} crumbles to ash and blows away."
+  ],
+  "minaTake": [
+    "“你的{item}，我就收下了！”",
+    "「你的{item}，我就收下了！」",
+    "“I’ll be taking your {item}!”"
+  ],
+  "minaScan": [
+    "“你的{item}，已扫描入{slot}号位。”",
+    "「你的{item}，已掃描入{slot}號位。」",
+    "“I’ve scanned your {item} into slot {slot}.”"
+  ],
+  "damageHeal": [
+    "{attacker}为{defender}回复了{amount}点生命……这是咋回事呢？",
+    "{attacker}為{defender}回復了{amount}點生命……這是咋回事呢？",
+    "{attacker} just restored {amount} HP to {defender}. How did that happen?"
+  ],
+  "damage100": [
+    "{attacker}对{defender}施加了一定程度的伤害。（{low}-{high}）",
+    "{attacker}對{defender}施加了一定程度的傷害。（{low}-{high}）",
+    "{attacker} lands a solid hit on {defender}. ({low}–{high})"
+  ],
+  "damage150": [
+    "{attacker}拿了什么神兵？{defender}所受的损伤已经不可忽略了。（{low}-{high}）",
+    "{attacker}拿了什麼神兵？{defender}所受的損傷已經不可忽略了。（{low}-{high}）",
+    "What kind of weapon is {attacker} swinging? {defender} is really starting to feel it. ({low}–{high})"
+  ],
+  "damage200": [
+    "{attacker}简直不是人！{defender}只能狼狈招架。（{low}-{high}）",
+    "{attacker}簡直不是人！{defender}只能狼狽招架。（{low}-{high}）",
+    "{attacker} is a monster! {defender} can barely fend off the blows. ({low}–{high})"
+  ],
+  "damage250": [
+    "{attacker}发出会心一击！{defender}瞬间损失了大量生命！（{low}-{high}）",
+    "{attacker}發出會心一擊！{defender}瞬間損失了大量生命！（{low}-{high}）",
+    "A critical hit from {attacker}! In an instant, {defender} loses a huge chunk of HP. ({low}–{high})"
+  ],
+  "damage300": [
+    "{attacker}使出浑身解数奋力一击！{defender}想必凶多吉少！（{low}-{high}）",
+    "{attacker}使出渾身解數奮力一擊！{defender}想必凶多吉少！（{low}-{high}）",
+    "{attacker} puts everything into one mighty blow! Things look grim for {defender}. ({low}–{high})"
+  ],
+  "damage400": [
+    "{attacker}使出武器中内藏的力量！可怜的{defender}已经承受不住凶残的攻击了！（{low}-{high}）",
+    "{attacker}使出武器中內藏的力量！可憐的{defender}已經承受不住兇殘的攻擊了！（{low}-{high}）",
+    "{attacker} unleashes the power hidden in their weapon! Poor {defender} can’t take much more of this. ({low}–{high})"
+  ],
+  "damage500": [
+    "{attacker}眼色一变使出绝招！{defender}无法抵挡，只能任人宰割！（{low}-{high}）",
+    "{attacker}眼色一變使出絕招！{defender}無法抵擋，只能任人宰割！（{low}-{high}）",
+    "A glint in the eyes, and {attacker} unleashes a secret move! {defender} is utterly defenseless. ({low}–{high})"
+  ],
+  "damage600": [
+    "{attacker}手中的武器闪耀出七彩光芒！{defender}的身躯几乎融化在光芒中！（{low}-{high}）",
+    "{attacker}手中的武器閃耀出七彩光芒！{defender}的身軀幾乎融化在光芒中！（{low}-{high}）",
+    "The weapon in {attacker}’s hands shines in seven colors! {defender} nearly melts in the light. ({low}–{high})"
+  ],
+  "damage750": [
+    "{attacker}受到天神的加护，打出惊天动地的一击！{defender}此刻已不成人形！（{low}-{high}）",
+    "{attacker}受到天神的加護，打出驚天動地的一擊！{defender}此刻已不成人形！（{low}-{high}）",
+    "With the gods’ blessing, {attacker} strikes a blow that shakes the heavens! {defender} is barely recognizable. ({low}–{high})"
+  ],
+  "damage1000": [
+    "{attacker}燃烧自己的生命得到了不可思议的力量！{defender}，你还活着吗？（{low}-{high}）",
+    "{attacker}燃燒自己的生命得到了不可思議的力量！{defender}，你還活著嗎？（{low}-{high}）",
+    "{attacker} burns away their own life for incredible power! {defender}, are you still with us? ({low}–{high})"
+  ],
+  "damage5000": [
+    "{attacker}超越自己的极限爆发出了震天动地的力量！受此神力摧残的{defender}化作了一颗流星！（{low}-{high}）",
+    "{attacker}超越自己的極限爆發出了震天動地的力量！受此神力摧殘的{defender}化作了一顆流星！（{low}-{high}）",
+    "{attacker} breaks through every limit and shakes the earth to its core! The impact sends {defender} streaking across the sky like a meteor. ({low}–{high})"
+  ],
+  "damage10000": [
+    "{attacker}运转百万匹周天，吐气扬声，一道霸气的光束直逼{defender}，后者的身躯瞬间被力量的洪流所吞没！（{low}-{high}）",
+    "{attacker}運轉百萬匹周天，吐氣揚聲，一道霸氣的光束直逼{defender}，後者的身軀瞬間被力量的洪流所吞沒！（{low}-{high}）",
+    "{attacker} summons a million horsepower. One mighty shout, and a beam of pure force swallows {defender} whole! ({low}–{high})"
+  ],
+  "damage50000": [
+    "{attacker}已然超越了人类的极限！【{amount}】点的伤害——疾风怒涛般的攻击令大地崩塌，而{defender}几乎化为齑粉！",
+    "{attacker}已然超越了人類的極限！【{amount}】點的傷害——疾風怒濤般的攻擊令大地崩塌，而{defender}幾乎化為齏粉！",
+    "{attacker} has gone beyond human limits! A tempest of blows deals 【{amount}】 damage, splits the earth and nearly pulverizes {defender}!"
+  ],
+  "damage200000": [
+    "鬼哭神嚎！风暴既逝，{attacker}仍然屹立在战场上，而受到了【{amount}】点伤害的{defender}想必已化为宇宙的尘埃了！",
+    "鬼哭神嚎！風暴既逝，{attacker}仍然屹立在戰場上，而受到了【{amount}】點傷害的{defender}想必已化為宇宙的塵埃了！",
+    "Even the gods howl in terror! When the storm clears, {attacker} still stands. After 【{amount}】 damage, {defender} must be cosmic dust by now!"
+  ],
+  "damage500000": [
+    "残虐的攻击已经无法用言语形容！将{defender}击飞出【{amount}】点伤害的英雄——{attacker}！让我们记住他的名字吧！",
+    "殘虐的攻擊已經無法用言語形容！將{defender}擊飛出【{amount}】點傷害的英雄——{attacker}！讓我們記住他的名字吧！",
+    "Words fail us. One hero just sent {defender} flying for 【{amount}】 damage. Remember the name {attacker}!"
+  ],
+  "vulnerability": [
+    "{target}已经处于{status}状态，{kind}的伤害增加了！",
+    "{target}已經處於{status}狀態，{kind}的傷害增加了！",
+    "The {status} effect on {target} increases damage from {kind}!"
+  ],
+  "protection": [
+    "{target}已经处于{status}状态，{kind}的伤害减少了！",
+    "{target}已經處於{status}狀態，{kind}的傷害減少了！",
+    "The {status} effect on {target} reduces damage from {kind}!"
+  ],
+  "elementInflict": [
+    "{target}陷入了{status}状态！",
+    "{target}陷入了{status}狀態！",
+    " {status} takes effect on {target}!"
+  ],
+  "elementName": [
+    "【{kind}】",
+    "【{kind}】",
+    "[{kind}] "
+  ],
+  "elementDamage": [
+    "造成了{amount}点伤害！",
+    "造成了{amount}點傷害！",
+    "{amount} damage dealt!"
+  ],
+  "elementReduced": [
+    "防御效果抵消了部分伤害。",
+    "防禦效果抵消了部分傷害。",
+    "Part of the damage was blocked. "
+  ],
+  "elementTraining": [
+    "「{title}」削弱了伤害，{target}获得了{rage}点怒气！",
+    "「{title}」削弱了傷害，{target}獲得了{rage}點怒氣！",
+    "{title} reduces the damage and grants {target} {rage} Rage! "
+  ],
+  "elementFullyBlocked": [
+    "{notice}仅造成了{amount}点伤害！",
+    "{notice}僅造成了{amount}點傷害！",
+    "{notice} Only {amount} damage gets through!"
+  ],
+  "elementShieldBreak": [
+    "{target}的「护盾」被打破了！",
+    "{target}的「護盾」被打破了！",
+    "{target}’s shield shatters!"
+  ],
+  "elementShieldWeak": [
+    "{target}的「护盾」效力减弱了……",
+    "{target}的「護盾」效力減弱了……",
+    "{target}’s shield weakens…"
+  ],
+  "combatSeries": [
+    "{count}次连续攻击命中{hits}次！",
+    "{count}次連續攻擊命中{hits}次！",
+    "{hits} of {count} attacks landed! "
+  ],
+  "unaffected": [
+    "{target}已经处于{status}状态，{kind}的伤害不变。",
+    "{target}已經處於{status}狀態，{kind}的傷害不變。",
+    "The {status} effect on {target} leaves damage from {kind} unchanged."
+  ],
+  "elementPoisonHeal": [
+    "{target}从毒雾中汲取养分，恢复了{amount}点生命！",
+    "{target}從毒霧中汲取養分，恢復了{amount}點生命！",
+    "{target} draws nourishment from the poison mist and recovers {amount} HP!"
+  ],
+  "youObject": [
+    "你",
+    "你",
+    "you"
+  ],
+  "duelShout": [
+    "{actor}向{target}喊道：「{words}」！",
+    "{actor}向{target}喊道：「{words}」！",
+    "{actor} shouts at {target}, “{words}”"
+  ],
+  "duelShoutSelf": [
+    "你向{target}喊道：「{words}」！",
+    "你向{target}喊道：「{words}」！",
+    "You shout at {target}, “{words}”"
+  ],
+  "duelAttack": [
+    "{actor}向{target}发起攻击！",
+    "{actor}向{target}發起攻擊！",
+    "{actor} attacks {target}!"
+  ],
+  "duelAttackSelf": [
+    "你向{target}发起攻击！",
+    "你向{target}發起攻擊！",
+    "You attack {target}!"
+  ],
+  "duelChase": [
+    "{actor}再度向{target}发起攻击！",
+    "{actor}再度向{target}發起攻擊！",
+    "{actor} goes after {target} again!"
+  ],
+  "duelChaseSelf": [
+    "你再度向{target}发起攻击！",
+    "你再度向{target}發起攻擊！",
+    "You go after {target} again!"
+  ],
+  "duelFirst": [
+    "{actor}抓住机会抢先向{target}发起攻击！",
+    "{actor}抓住機會搶先向{target}發起攻擊！",
+    "{actor} seizes the chance to strike first against {target}!"
+  ],
+  "duelFirstSelf": [
+    "你抓住机会抢先向{target}发起攻击！",
+    "你抓住機會搶先向{target}發起攻擊！",
+    "You seize the chance to strike first against {target}!"
+  ],
+  "duelCover": [
+    "正当你们打得难解难分之际，{actor}抓住机会，向{target}发起突袭！",
+    "正當你們打得難解難分之際，{actor}抓住機會，向{target}發起突襲！",
+    "As the battle hangs in the balance, {actor} spots an opening and ambushes {target}!"
+  ],
+  "duelCoverSelf": [
+    "正当你们打得难解难分之际，你抓住机会，向{target}发起突袭！",
+    "正當你們打得難解難分之際，你抓住機會，向{target}發起突襲！",
+    "As the battle hangs in the balance, you spot an opening and ambush {target}!"
+  ],
+  "duelJump": [
+    "但是{actor}抢先对{target}发起攻击！",
+    "但是{actor}搶先對{target}發起攻擊！",
+    "But {actor} gets the jump on {target}!"
+  ],
+  "duelJumpSelf": [
+    "但是你抢先对{target}发起攻击！",
+    "但是你搶先對{target}發起攻擊！",
+    "But you get the jump on {target}!"
+  ],
+  "duelRush": [
+    "{actor}突然向{target}袭来！",
+    "{actor}突然向{target}襲來！",
+    "{actor} suddenly lunges at {target}!"
+  ],
+  "duelRushSelf": [
+    "你突然向{target}袭来！",
+    "你突然向{target}襲來！",
+    "You suddenly lunge at {target}!"
+  ],
+  "duelSwing": [
+    "{actor}使用{weapon}{move}{target}！",
+    "{actor}使用{weapon}{move}{target}！",
+    "{actor} uses {weapon} against {target}. ({move})"
+  ],
+  "duelSwingSelf": [
+    "你使用{weapon}{move}{target}！",
+    "你使用{weapon}{move}{target}！",
+    "You use {weapon} against {target}. ({move})"
+  ],
+  "duelCounter": [
+    "{actor}的反击！",
+    "{actor}的反擊！",
+    "{actor} counterattacks!"
+  ],
+  "duelCounterSelf": [
+    "你的反击！",
+    "你的反擊！",
+    "You counterattack!"
+  ],
+  "duelWound": [
+    "{actor}的{injury}了！",
+    "{actor}的{injury}了！",
+    "{actor} is hurt! ({injury})"
+  ],
+  "duelWoundSelf": [
+    "你的{injury}了！",
+    "你的{injury}了！",
+    "You’re hurt! ({injury})"
+  ],
+  "duelLost": [
+    "{actor}在与{target}的战斗中意外身亡！",
+    "{actor}在與{target}的戰鬥中意外身亡！",
+    "{actor} dies unexpectedly in battle against {target}!"
+  ],
+  "duelLostSelf": [
+    "你在与{target}的战斗中意外身亡！",
+    "你在與{target}的戰鬥中意外身亡！",
+    "You die unexpectedly in battle against {target}!"
+  ],
+  "duelSlain": [
+    "{actor}被{target}杀死了！",
+    "{actor}被{target}殺死了！",
+    "{target} killed {actor}!"
+  ],
+  "duelSlainSelf": [
+    "你被{target}杀死了！",
+    "你被{target}殺死了！",
+    "{target} killed you!"
+  ],
+  "duelSkill": [
+    "{actor}对{target}发动了技能「{skill}」！",
+    "{actor}對{target}發動了技能「{skill}」！",
+    "{actor} uses {skill} on {target}!"
+  ],
+  "duelSkillSelf": [
+    "你对{target}发动了技能「{skill}」！",
+    "你對{target}發動了技能「{skill}」！",
+    "You use {skill} on {target}!"
+  ],
+  "duelPhysical": [
+    "造成了{number}点伤害！",
+    "造成了{number}點傷害！",
+    "Dealt {number} damage!"
+  ],
+  "duelTrue": [
+    "造成了{number}点纯粹伤害！",
+    "造成了{number}點純粹傷害！",
+    "Dealt {number} True Damage!"
+  ],
+  "duelElements": [
+    "造成了{number}点属性伤害！",
+    "造成了{number}點屬性傷害！",
+    "Dealt {number} elemental damage!"
+  ],
+  "duelTotal": [
+    "造成的总伤害为{number}。",
+    "造成的總傷害為{number}。",
+    "Total damage dealt — {number}."
+  ],
+  "duelRevive": [
+    "「{skill}」让{target}保住了最后{hp}点生命，交战结束！",
+    "「{skill}」讓{target}保住了最後{hp}點生命，交戰結束！",
+    "{skill} leaves {target} with {hp} HP. Combat ends!"
+  ],
+  "lastChance": [
+    "「{skill}」让你保住了最后{hp}点生命。",
+    "「{skill}」讓你保住了最後{hp}點生命。",
+    "{skill} leaves you with {hp} HP."
+  ],
+  "duelCarry": [
+    "结束战斗后，佣兵将你带到{target}的尸体面前。",
+    "結束戰鬥後，傭兵將你帶到{target}的屍體面前。",
+    "After the fight, your mercenary leads you to {target}’s body."
+  ],
+  "durabilityLoss": [
+    "{actor}的{item}的耐久度下降了{amount}。",
+    "{actor}的{item}的耐久度下降了{amount}。",
+    "{actor}’s {item} loses {amount} durability."
+  ],
+  "durabilityLossSelf": [
+    "你的{item}的耐久度下降了{amount}。",
+    "你的{item}的耐久度下降了{amount}。",
+    "Your {item} loses {amount} durability."
+  ],
+  "attackLoss": [
+    "{actor}的{item}的攻击力下降了{amount}。",
+    "{actor}的{item}的攻擊力下降了{amount}。",
+    "{actor}’s {item} loses {amount} Attack."
+  ],
+  "attackLossSelf": [
+    "你的{item}的攻击力下降了{amount}。",
+    "你的{item}的攻擊力下降了{amount}。",
+    "Your {item} loses {amount} Attack."
+  ],
+  "ammoLoss": [
+    "{actor}的{item}的弹药数减少了{amount}。",
+    "{actor}的{item}的彈藥數減少了{amount}。",
+    "{actor}’s {item} consumes {amount} ammo."
+  ],
+  "ammoLossSelf": [
+    "你的{item}的弹药数减少了{amount}。",
+    "你的{item}的彈藥數減少了{amount}。",
+    "Your {item} consumes {amount} ammo."
+  ],
+  "weaponSpent": [
+    "{actor}的{item}使用过度，已经损坏，无法再装备了！",
+    "{actor}的{item}使用過度，已經損壞，無法再裝備了！",
+    "{actor}’s {item} breaks from overuse and can no longer be equipped!"
+  ],
+  "weaponSpentSelf": [
+    "你的{item}使用过度，已经损坏，无法再装备了！",
+    "你的{item}使用過度，已經損壞，無法再裝備了！",
+    "Your {item} breaks from overuse and can no longer be equipped!"
+  ],
+  "weaponEmpty": [
+    "{actor}的{item}用光了！",
+    "{actor}的{item}用光了！",
+    "{actor} is out of {item}!"
+  ],
+  "weaponEmptySelf": [
+    "你的{item}用光了！",
+    "你的{item}用光了！",
+    "You’re out of {item}!"
+  ],
+  "armorSpent": [
+    "{actor}的{item}受损过重，无法再装备了！",
+    "{actor}的{item}受損過重，無法再裝備了！",
+    "{actor}’s {item} is too badly damaged to equip!"
+  ],
+  "armorSpentSelf": [
+    "你的{item}受损过重，无法再装备了！",
+    "你的{item}受損過重，無法再裝備了！",
+    "Your {item} is too badly damaged to equip!"
+  ],
+  "weaponUse": [
+    "{actor}用掉了{amount}个{item}。",
+    "{actor}用掉了{amount}個{item}。",
+    "{actor} uses {item} ×{amount}."
+  ],
+  "weaponUseSelf": [
+    "你用掉了{amount}个{item}。",
+    "你用掉了{amount}個{item}。",
+    "You use {item} ×{amount}."
+  ],
+  "ammoUse": [
+    "{actor}的{item}用掉了{amount}支箭。",
+    "{actor}的{item}用掉了{amount}支箭。",
+    "{actor}’s {item} uses {amount} arrows."
+  ],
+  "ammoUseSelf": [
+    "你的{item}用掉了{amount}支箭。",
+    "你的{item}用掉了{amount}支箭。",
+    "Your {item} uses {amount} arrows."
+  ],
+  "duelAfflict": [
+    "「{skill}」使{target}陷入了{status}状态！",
+    "「{skill}」使{target}陷入了{status}狀態！",
+    "{skill} inflicts {status} on {target}!"
+  ],
+  "duelCalm": [
+    "{actor}敛神聚气，从{status}中恢复了！",
+    "{actor}斂神聚氣，從{status}中恢復了！",
+    "{actor} steadies their breathing and recovers from {status}!"
+  ],
+  "duelCalmSelf": [
+    "你敛神聚气，从{status}中恢复了！",
+    "你斂神聚氣，從{status}中恢復了！",
+    "You steady your breathing and recover from {status}!"
+  ],
+  "duelTake": [
+    "你从{target}身上获得了{cash}元金钱！",
+    "你從{target}身上獲得了{cash}元金錢！",
+    "You take {cash} in cash from {target}!"
+  ],
+  "duelTakeNone": [
+    "{actor}没有从{target}身上获得金钱！",
+    "{actor}沒有從{target}身上獲得金錢！",
+    "{actor} gets no money from {target}!"
+  ],
+  "duelTakeNoneSelf": [
+    "你没有从{target}身上获得金钱！",
+    "你沒有從{target}身上獲得金錢！",
+    "You get no money from {target}!"
+  ],
+  "duelSteal": [
+    "「{skill}」使{actor}从{target}身上直接汲取了{cash}元金钱！",
+    "「{skill}」使{actor}從{target}身上直接汲取了{cash}元金錢！",
+    "With {skill}, {actor} takes {cash} in cash from {target}!"
+  ],
+  "duelStealSelf": [
+    "「{skill}」使你从{target}身上直接汲取了{cash}元金钱！",
+    "「{skill}」使你從{target}身上直接汲取了{cash}元金錢！",
+    "With {skill}, you take {cash} in cash from {target}!"
+  ],
+  "outOfAmmo": [
+    "{actor}的{item}弹药用光了！",
+    "{actor}的{item}彈藥用光了！",
+    "{actor}’s {item} is out of ammo!"
+  ],
+  "outOfAmmoSelf": [
+    "你的{item}弹药用光了！",
+    "你的{item}彈藥用光了！",
+    "Your {item} is out of ammo!"
+  ],
+  "outOfArrows": [
+    "{actor}的{item}箭矢用光了！",
+    "{actor}的{item}箭矢用光了！",
+    "{actor}’s {item} is out of arrows!"
+  ],
+  "outOfArrowsSelf": [
+    "你的{item}箭矢用光了！",
+    "你的{item}箭矢用光了！",
+    "Your {item} is out of arrows!"
+  ],
+  "newArrows": [
+    "{item}的箭矢数凭空多出了{amount}支。",
+    "{item}的箭矢數憑空多出了{amount}支。",
+    "{item} somehow gains {amount} arrows."
+  ],
+  "duelSkillIn": [
+    "{name}对你发动了技能「{skill}」！",
+    "{name}對你發動了技能「{skill}」！",
+    "{name} uses {skill} on you!"
+  ],
+  "duelSkillOut": [
+    "你对{name}发动了技能「{skill}」！",
+    "你對{name}發動了技能「{skill}」！",
+    "You use {skill} on {name}!"
+  ],
+  "duelPaper": [
+    "{actor}在纸铠甲上工工整整地写下了「{effect}」，获得了{trait}属性。",
+    "{actor}在紙鎧甲上工工整整地寫下了「{effect}」，獲得了{trait}屬性。",
+    "{actor} neatly writes “{effect}” on the Paper Armor, granting it the {trait} trait."
+  ],
+  "duelPaperSelf": [
+    "你在纸铠甲上工工整整地写下了「{effect}」，获得了{trait}属性。",
+    "你在紙鎧甲上工工整整地寫下了「{effect}」，獲得了{trait}屬性。",
+    "You neatly write “{effect}” on the Paper Armor, granting it the {trait} trait."
+  ],
+  "duelPaperLog": [
+    "你在纸铠甲上写下了「{effect}」。",
+    "你在紙鎧甲上寫下了「{effect}」。",
+    "You write “{effect}” on the Paper Armor."
+  ],
+  "duelSlow": [
+    "由于{actor}手中的武器过于笨重，受到的伤害大增！真是大快人心啊！",
+    "由於{actor}手中的武器過於笨重，受到的傷害大增！真是大快人心啊！",
+    "That unwieldy weapon makes {actor} take a lot more damage. Serves them right!"
+  ],
+  "duelSlowSelf": [
+    "由于你手中的武器过于笨重，受到的伤害大增！真是大快人心啊！",
+    "由於你手中的武器過於笨重，受到的傷害大增！真是大快人心啊！",
+    "Your unwieldy weapon makes you take a lot more damage. Serves you right!"
+  ],
+  "duelTitle": [
+    "{actor}的基础伤害增加了{number}点！",
+    "{actor}的基礎傷害增加了{number}點！",
+    "{actor}’s base damage increases by {number}!"
+  ],
+  "duelTitleSelf": [
+    "你的基础伤害增加了{number}点！",
+    "你的基礎傷害增加了{number}點！",
+    "Your base damage increases by {number}!"
+  ],
+  "duelTitleAdjust": [
+    "修正后的总伤害为{number}。",
+    "修正後的總傷害為{number}。",
+    "Adjusted total damage — {number}."
+  ],
+  "cardSeries": [
+    "{count}次连续攻击，命中了{hits}次！",
+    "{count}次連續攻擊，命中了{hits}次！",
+    "{hits} of {count} card attacks landed! "
+  ],
+  "minion01": [
+    "「咦？导航是不是坏了，怎么空降到【{place}】来了……」",
+    "「咦？導航是不是壞了，怎麼空降到【{place}】來了……」",
+    "“Huh? Is my GPS broken? Why did I parachute into {place}…?”"
+  ],
+  "minion02": [
+    "「报告！自律AI单兵模块已启动，正在【{place}】周边开展自由活动！」",
+    "「報告！自律AI單兵模組已啟動，正在【{place}】周邊開展自由活動！」",
+    "“Reporting in! Autonomous AI infantry unit online. Beginning free patrol around {place}!”"
+  ],
+  "minion03": [
+    "「哇啊，降落伞挂在【{place}】的树上了，有人在附近吗？」",
+    "「哇啊，降落傘掛在【{place}】的樹上了，有人在附近嗎？」",
+    "“Aaah! My chute’s caught in a tree at {place}! Is anyone there?”"
+  ],
+  "minion04": [
+    "「在【{place}】的地上捡到了无人认领的【{item}】！暂由风纪委员会没收保管！」",
+    "「在【{place}】的地上撿到了無人認領的【{item}】！暫由風紀委員會沒收保管！」",
+    "“Found an unclaimed {item} on the ground at {place}! The Disciplinary Committee will hold it for safekeeping!”"
+  ],
+  "minion05": [
+    "「哼哼，【{place}】居然掉着【{item}】，归我啦，想要的话来抢呀～」",
+    "「哼哼，【{place}】居然掉著【{item}】，歸我啦，想要的話來搶呀～」",
+    "“Heh heh. Someone left {item} lying around at {place}. Mine now! Come and get it if you dare~”"
+  ],
+  "minion06": [
+    "「报告委员长！在【{place}】目击到鬼鬼祟祟的 {player}！{status}，大家快来看啊！」",
+    "「報告委員長！在【{place}】目擊到鬼鬼祟祟的 {player}！{status}，大家快來看啊！」",
+    "“Reporting to the Chair! I spotted {player} sneaking around {place}! {status}. Come see for yourselves!”"
+  ],
+  "minion07": [
+    "「哇，{player} 居然躲在【{place}】偷偷摸鱼！{status}，我已经用大喇叭广播出去咯！」",
+    "「哇，{player} 居然躲在【{place}】偷偷摸魚！{status}，我已經用大喇叭廣播出去咯！」",
+    "“Look who’s slacking off at {place}! It’s {player}! {status}. And yes, I told everyone over the loudspeaker!”"
+  ],
+  "minion08": [
+    "「难得人家布好的舞台气氛，不许随便驱散啦☆ 魔法少女的舞台当然要【{weather}】才够闪耀！」",
+    "「難得人家布好的舞臺氣氛，不許隨便驅散啦☆ 魔法少女的舞臺當然要【{weather}】才夠閃耀！」",
+    "“It took ages to set the mood. Don’t go clearing it away! A magical girl’s stage needs {weather} to really sparkle ☆”"
+  ],
+  "minion09": [
+    "「安可曲时间到！把天空重新染成【{weather}】吧，不服气的话来舞台找我呀～」",
+    "「安可曲時間到！把天空重新染成【{weather}】吧，不服氣的話來舞臺找我呀～」",
+    "“Time for an encore! I’m bringing back {weather}. Got a problem with that? Come up on stage and tell me~”"
+  ],
+  "minion10": [
+    "「在【{place}】发现了倒下的观众……把他们净化成星光闪耀值（物理）啦☆」",
+    "「在【{place}】發現了倒下的觀眾……把他們淨化成星光閃耀值（物理）啦☆」",
+    "“One of my fans collapsed at {place}… so I purified them into pure, solid stardust. Literally ☆”"
+  ],
+  "minion11": [
+    "「灵感迸发！我已在【{place}】完成了最新杰作【{item}】，欢迎人类前来瞻仰！」",
+    "「靈感迸發！我已在【{place}】完成了最新傑作【{item}】，歡迎人類前來瞻仰！」",
+    "“Inspiration struck! Behold my latest masterpiece, {item}, now on display at {place}. All humans welcome!”"
+  ],
+  "minion12": [
+    "「凡人是不会懂这件【{item}】的艺术价值的……我就把它留在【{place}】展出了。」",
+    "「凡人是不會懂這件【{item}】的藝術價值的……我就把它留在【{place}】展出了。」",
+    "“Mortals could never appreciate the artistry of {item}… I’ll leave it on display at {place}.”"
+  ],
+  "minion13": [
+    "「呼……把别处碍事的垃圾扫到【{place}】堆在 {player} 脚边了，真是一次完美的清扫呢！」",
+    "「呼……把別處礙事的垃圾掃到【{place}】堆在 {player} 腳邊了，真是一次完美的清掃呢！」",
+    "“Phew! I swept all the junk over to {place} and piled it at the feet of {player}. A spotless job!”"
+  ],
+  "minion14": [
+    "「为什么垃圾越扫越多呀……不管了，先倒在【{place}】吧！」",
+    "「為什麼垃圾越掃越多呀……不管了，先倒在【{place}】吧！」",
+    "“How does sweeping up make MORE trash? Oh well. I’ll dump it at {place} for now!”"
+  ],
+  "minion15": [
+    "「在【{place}】放了一份特制料理，绝对没有不小心把毒药当成辣椒放进去哦！」",
+    "「在【{place}】放了一份特製料理，絕對沒有不小心把毒藥當成辣椒放進去哦！」",
+    "“I left a special dish at {place}. I definitely didn’t mix up the chili powder and the poison!”"
+  ],
+  "minion16": [
+    "「哎呀，手滑在【{place}】洒了一地奇怪的东西，走路不看路的人要倒霉咯～」",
+    "「哎呀，手滑在【{place}】灑了一地奇怪的東西，走路不看路的人要倒霉咯～」",
+    "“Oops! Spilled something funny all over the ground at {place}. Better watch your step~”"
+  ],
+  "minion17": [
+    "「嘿嘿嘿……在【{place}】又给自己扎了一针，力气大得能打死牛！！」",
+    "「嘿嘿嘿……在【{place}】又給自己紮了一針，力氣大得能打死牛！！」",
+    "“Heh heh… One more shot at {place}, and I’m strong enough to knock out a bull!”"
+  ],
+  "minion18": [
+    "「ドーモ，{player}=サン！在【{place}】交过手了，我溜去【{destination}】咯！」",
+    "「ドーモ，{player}=サン！在【{place}】交過手了，我溜去【{destination}】咯！」",
+    "“Domo, {player}-san! Nice little scrap at {place}. I’m off to {destination}!”"
+  ],
+  "minion19": [
+    "「哇啊啊 {player} 好凶！刚在【{place}】打了个照面，我就战略性转进！！」",
+    "「哇啊啊 {player} 好凶！剛在【{place}】打了個照面，我就戰略性轉進！！」",
+    "“Aaagh! {player} is terrifying! One look at them at {place} and I was making a strategic withdrawal!”"
+  ],
+  "minion20": [
+    "「这一切都是 {caller} 拿呼唤器命令我们干的哦！要报仇请去打 {again} 啦！」",
+    "「這一切都是 {caller} 拿呼喚器命令我們幹的哦！要報仇請去打 {again} 啦！」",
+    "“It was {caller} who gave us all those orders over the summoner! If you want revenge, take it up with {again}!”"
+  ],
+  "minion21": [
+    "「{caller} 主人！你吩咐在【{place}】开展的自律行动已经完成啦！」",
+    "「{caller} 主人！你吩咐在【{place}】開展的自律行動已經完成啦！」",
+    "“Master {caller}! We’ve completed the autonomous operation you ordered at {place}!”"
+  ],
+  "minion22": [
+    "「{place}好像来了不得了的人！我先去{destination}避避风头！」",
+    "「{place}好像來了不得了的人！我先去{destination}避避風頭！」",
+    "“Someone scary just showed up at {place}! I’m lying low at {destination} for a bit!”"
+  ],
+  "minion23": [
+    "「{player}，在{place}抓到你啦！先下手为强！」",
+    "「{player}，在{place}抓到你啦！先下手為強！」",
+    "“Caught you at {place}, {player}! First strike’s mine!”"
+  ],
+  "minion24": [
+    "「注意！{player}正在{place}，同伴们都听见了吗！」",
+    "「注意！{player}正在{place}，同伴們都聽見了嗎！」",
+    "“Attention! {player} is at {place}. Everybody copy that?”"
+  ],
+  "minion25": [
+    "「打不过打不过！我从{place}跑去{destination}啦！」",
+    "「打不過打不過！我從{place}跑去{destination}啦！」",
+    "“Nope, can’t win this one! I’m running from {place} to {destination}!”"
+  ],
+  "minion26": [
+    "「{player}，竟敢在{place}欺负我！这事全场都知道了！」",
+    "「{player}，竟敢在{place}欺負我！這事全場都知道了！」",
+    "“How dare you pick on me at {place}, {player}! Now the whole arena knows!”"
+  ],
+  "minion27": [
+    "「我去{place}偷偷养会儿伤，可别来找我……」",
+    "「我去{place}偷偷養會兒傷，可別來找我……」",
+    "“I’m sneaking off to {place} to lick my wounds. Don’t come looking for me…”"
+  ],
+  "minion28": [
+    "「在{place}翻出一份{item}，先吃饱再说！」",
+    "「在{place}翻出一份{item}，先吃飽再說！」",
+    "“Found {item} at {place}. Food first, questions later!”"
+  ],
+  "minion29": [
+    "「越疼越来劲！我在{place}，谁还敢来！！」",
+    "「越疼越來勁！我在{place}，誰還敢來！！」",
+    "“The more it hurts, the better it feels! I’m at {place}. Who’s next?!”"
+  ],
+  "minion30": [
+    "「{place}的观众和同伴们，听我唱一首《{song}》！一起打起精神吧☆」",
+    "「{place}的觀眾和同伴們，聽我唱一首《{song}》！一起打起精神吧☆」",
+    "“Friends and fans at {place}, this one’s for you! Here’s “{song}”. Let me hear you cheer ☆”"
+  ],
+  "minion31": [
+    "「{place}的观众注意！接下来的《鸡肉之歌》会把你们现在的武器永久变成鸡肉哦～」",
+    "「{place}的觀眾注意！接下來的《雞肉之歌》會把你們現在的武器永久變成雞肉哦～」",
+    "“Heads up, {place}! My next number, “The Chicken Song”, will turn the weapons you’re holding into chicken. Permanently~”"
+  ],
+  "minion32": [
+    "「疯狂星期四！{place}的武器已经变成热腾腾的鸡肉啦☆」",
+    "「瘋狂星期四！{place}的武器已經變成熱騰騰的雞肉啦☆」",
+    "“It’s Fried Chicken Thursday! All those weapons at {place} are now piping hot chicken ☆”"
+  ],
+  "minion33": [
+    "「族人挨打了！弟兄们抄家伙，赶去{place}增援！」",
+    "「族人捱打了！弟兄們抄傢伙，趕去{place}增援！」",
+    "“One of ours is under attack! Grab your weapons and get to {place}!”"
+  ],
+  "minion34": [
+    "「等等我！一起跑去{place}！」",
+    "「等等我！一起跑去{place}！」",
+    "“Wait for me! Let’s make a run for {place} together!”"
+  ],
+  "minion35": [
+    "「跟上老大，到{place}集合！」",
+    "「跟上老大，到{place}集合！」",
+    "“Follow the boss! Meet up at {place}!”"
+  ],
+  "minion36": [
+    "「听见呼叫了，同伴已经赶到{place}！」",
+    "「聽見呼叫了，同伴已經趕到{place}！」",
+    "“We got the call! Reinforcements have arrived at {place}!”"
+  ],
+  "minion37": [
+    "「认真自习，勤于磨刀！在【{place}】也不能荒废功课！」",
+    "「認真自習，勤於磨刀！在【{place}】也不能荒廢功課！」",
+    "“Study hard, sharpen your blade! Even at {place}, there’s no excuse for skipping homework!”"
+  ],
+  "minion38": [
+    "「抑制剂已经压不住啦！！我在【{place}】，谁来陪我打一架！！」",
+    "「抑制劑已經壓不住啦！！我在【{place}】，誰來陪我打一架！！」",
+    "“The suppressants aren’t working anymore!! I’m at {place}! Who wants a fight?!”"
+  ],
+  "protocolRedirect": [
+    "【中枢协议警报】「扶手还没松，就急着摸世界的底牌？先走这边吧。」你将转入【{route}】路线。",
+    "【中樞協議警報】「扶手還沒鬆，就急著摸世界的底牌？先走這邊吧。」你將轉入【{route}】路線。",
+    "[Core Protocol Alert] “You haven’t even let go of the armrests, and you want to see the world’s last card? Try this path first.” Your route changes to {route}."
+  ],
+  "anchorWin": [
+    "速战红利生效，所有入城挑战者的{anchor}延长了 {amount} 秒！",
+    "速戰紅利生效，所有入城挑戰者的{anchor}延長了 {amount} 秒！",
+    "Swift victory! Every challenger in the city gains {amount} seconds on their {anchor}."
+  ],
+  "anchorLoss": [
+    "苦战超时，{anchor}缩短了 {amount} 秒！",
+    "苦戰超時，{anchor}縮短了 {amount} 秒！",
+    "The battle ran long. Your {anchor} loses {amount} seconds."
+  ],
+  "anchorSame": [
+    "{anchor}未发生增减。",
+    "{anchor}未發生增減。",
+    "Your {anchor} time is unchanged."
+  ],
+  "echoFade": [
+    "【历史残响退散】{who}的旧影化作光尘消散！{bonus}",
+    "【歷史殘響退散】{who}的舊影化作光塵消散！{bonus}",
+    "[Echo of History Dispelled] The shadow of {who} dissolves into motes of light! {bonus}"
+  ],
+  "echoMove": [
+    "下一道历史残响「{who}」已在【{place}】显现！",
+    "下一道歷史殘響「{who}」已在【{place}】顯現！",
+    "The next Echo of History, {who}, has appeared in {place}!"
+  ],
+  "echoBlade": [
+    "【历史残响退散】{who}收剑消散！{bonus}",
+    "【歷史殘響退散】{who}收劍消散！{bonus}",
+    "[Echo of History Dispelled] {who} sheathes the sword and fades away! {bonus}"
+  ],
+  "echoRift": [
+    "深渊的裂缝已在【{place}】张开——「{who}」现身！",
+    "深淵的裂縫已在【{place}】張開——「{who}」現身！",
+    "A rift to the abyss opens in {place}. Here comes {who}!"
+  ],
+  "echoStage": [
+    "【第一阶段突破】{who} 的咆哮彻底归于沉寂！{bonus}",
+    "【第一階段突破】{who} 的咆哮徹底歸於沉寂！{bonus}",
+    "[Phase One Cleared] The roar of {who} falls silent at last! {bonus}"
+  ],
+  "dudSpark": [
+    "按钮滋啦冒出一串塑料电火花，电得你手指发麻！生命减少 {damage} 点，怒气上升 {rage} 点！",
+    "按鈕滋啦冒出一串塑膠電火花，電得你手指發麻！生命減少 {damage} 點，怒氣上升 {rage} 點！",
+    "The plastic button sputters and sparks. Your fingers go numb! You lose {damage} HP and gain {rage} Rage!"
+  ],
+  "dudLaunch": [
+    "脚下的地板忽然像舞台活板门一样弹开，把你一路抛到了【{destination}】！",
+    "腳下的地板忽然像舞臺活板門一樣彈開，把你一路拋到了【{destination}】！",
+    "The floor springs open like a stage trapdoor, flinging you all the way to {destination}!"
+  ],
+  "reloadGun": [
+    "为{weapon}装填了{ammo}，{again}残弹数增加{count}。",
+    "為{weapon}裝填了{ammo}，{again}殘彈數增加{count}。",
+    "You load {weapon} with {ammo}. Rounds added to {again} +{count}."
+  ],
+  "teamTell": [
+    "你对{name}说：“{text}”",
+    "你對{name}說：「{text}」",
+    "You tell {name}, “{text}”"
+  ],
+  "teamHear": [
+    "{name}对你说：“{text}”",
+    "{name}對你說：「{text}」",
+    "{name} says to you, “{text}”"
+  ],
+  "teamGive": [
+    "你将{item}送给了{name}。",
+    "你將{item}送給了{name}。",
+    "You give {item} to {name}."
+  ],
+  "teamReceive": [
+    "{name}将{item}送给了你。",
+    "{name}將{item}送給了你。",
+    "{name} gives you {item}."
+  ],
+  "teamDeparted": [
+    "{name}已经离开了{place}。",
+    "{name}已經離開了{place}。",
+    "{name} has already left {place}."
+  ],
+  "teamFull": [
+    "{name} 的包裹已经满了，不能赠送物品。",
+    "{name} 的包裹已經滿了，不能贈送物品。",
+    "{name} has no room in their bag for a gift."
+  ],
+  "teamFind": [
+    "你发现了队友{name}！",
+    "你發現了隊友{name}！",
+    "You spot your teammate {name}!"
+  ],
+  "bodyFind": [
+    "你发现了{name}的尸体！",
+    "你發現了{name}的屍體！",
+    "You find the body of {name}!"
+  ],
+  "lockerTransfer": [
+    "你将{name}生前存放在安全箱里的东西转移到了自己的名下！哇，这可真是……",
+    "你將{name}生前存放在安全箱裡的東西轉移到了自己的名下！哇，這可真是……",
+    "You take ownership of everything {name} left in the locker before dying! Well, that’s… something."
+  ],
+  "lockerStore": [
+    "你成功将道具{item}存进了安全箱内！",
+    "你成功將道具{item}存進了安全箱內！",
+    "You put {item} in the locker!"
+  ],
+  "lockerGet": [
+    "你成功将道具{item}从安全箱中取了出来！",
+    "你成功將道具{item}從安全箱中取了出來！",
+    "You take {item} out of the locker!"
+  ],
+  "lockerFee": [
+    "同时被迫支付了手续费{amount}元。",
+    "同時被迫支付了手續費{amount}元。",
+    "You pay a deposit fee of {amount} Cash."
+  ],
+  "memoryPack": [
+    "你将{item}放入背包。",
+    "你將{item}放入背包。",
+    "You put {item} in your bag."
+  ],
+  "memoryAnswer": [
+    "有人叫了一个{who}不认识的名字。{again}答应了。",
+    "有人叫了一個{who}不認識的名字。{again}答應了。",
+    "Somebody calls out a name {who} doesn’t recognize. {again} answers."
+  ],
+  "memoryAnswerSelf": [
+    "有人叫了一个你不认识的名字。你答应了。",
+    "有人叫了一個你不認識的名字。你答應了。",
+    "Somebody calls out a name you don’t recognize. You answer."
+  ],
+  "memoryCollapse": [
+    "往事覆盖了眼前的景象，{actor}的形体崩散了！",
+    "往事覆蓋了眼前的景象，{actor}的形體崩散了！",
+    "The past blots out the present. {actor} falls apart!"
+  ],
+  "memoryCollapseSelf": [
+    "往事覆盖了眼前的景象，你的形体崩散了！",
+    "往事覆蓋了眼前的景象，你的形體崩散了！",
+    "The past blots out the present. Your body falls apart!"
+  ],
+  "memoryStretch": [
+    "{actor}将{item}伸向{target}。",
+    "{actor}將{item}伸向{target}。",
+    "{actor} holds out {item} to {target}."
+  ],
+  "memoryStretchSelf": [
+    "你将{item}伸向{target}。",
+    "你將{item}伸向{target}。",
+    "You hold out {item} to {target}."
+  ],
+  "memoryStop": [
+    "往事拖住了{actor}的手，常规武器伤害衰减。",
+    "往事拖住了{actor}的手，常規武器傷害衰減。",
+    "The past stays the hand of {actor}. Conventional weapon damage drops."
+  ],
+  "memoryStopSelf": [
+    "往事拖住了你的手，常规武器伤害衰减。",
+    "往事拖住了你的手，常規武器傷害衰減。",
+    "The past stays your hand. Your conventional weapon damage drops."
+  ],
+  "memoryScars": [
+    "「旧痕」让攻击穿过了{target}身上不属于此刻的部分。",
+    "「舊痕」讓攻擊穿過了{target}身上不屬於此刻的部分。",
+    "Old Scars lets the attack pass through the parts of {target} that don’t belong to the present."
+  ],
+  "rise": [
+    "{actor}升了{levels}级！生命上限+{hp}，体力上限+{sp}，攻击+{attack}，防御+{defense}",
+    "{actor}升了{levels}級！生命上限+{hp}，體力上限+{sp}，攻擊+{attack}，防禦+{defense}",
+    "{actor} levels up! Level +{levels}, Max HP +{hp}, Max SP +{sp}, Attack +{attack}, Defense +{defense}"
+  ],
+  "riseSelf": [
+    "你升了{levels}级！生命上限+{hp}，体力上限+{sp}，攻击+{attack}，防御+{defense}",
+    "你升了{levels}級！生命上限+{hp}，體力上限+{sp}，攻擊+{attack}，防禦+{defense}",
+    "You level up! Level +{levels}, Max HP +{hp}, Max SP +{sp}, Attack +{attack}, Defense +{defense}"
+  ],
+  "riseWeapon": [
+    "，{skill}+{amount}",
+    "，{skill}+{amount}",
+    ", {skill} +{amount}"
+  ],
+  "riseRestore": [
+    "，体力恢复了{sp}，获得了{points}点技能点！",
+    "，體力恢復了{sp}，獲得了{points}點技能點！",
+    ". SP restored +{sp}, Skill Points +{points}!"
+  ],
+  "pierceArmor": [
+    "{actor}的攻击贯穿了{victim}的防具！",
+    "{actor}的攻擊貫穿了{victim}的防具！",
+    "{actor} hits {victim} with an armor-piercing attack!"
+  ],
+  "pierceArmorSelf": [
+    "你的攻击贯穿了{victim}的防具！",
+    "你的攻擊貫穿了{victim}的防具！",
+    "You hit {victim} with an armor-piercing attack!"
+  ],
+  "halveDamage": [
+    "{actor}的装备使{attacker}的攻击伤害减半了！",
+    "{actor}的裝備使{attacker}的攻擊傷害減半了！",
+    "{actor} uses gear to halve the damage from {attacker}!"
+  ],
+  "halveDamageSelf": [
+    "你的装备使{attacker}的攻击伤害减半了！",
+    "你的裝備使{attacker}的攻擊傷害減半了！",
+    "Your gear halves the damage from {attacker}!"
+  ],
+  "brutalCost": [
+    "惨无人道的攻击对{actor}自身造成了{number}点{type}",
+    "慘無人道的攻擊對{actor}自身造成了{number}點{type}",
+    "{actor} takes {number} {type}"
+  ],
+  "brutalCostSelf": [
+    "惨无人道的攻击对你自身造成了{number}点{type}",
+    "慘無人道的攻擊對你自身造成了{number}點{type}",
+    "You take {number} {type}"
+  ],
+  "newsDay": [
+    "{month}月{day}日(星期{weekday})",
+    "{month}月{day}日(星期{weekday})",
+    "{month}/{day} ({weekday})"
+  ],
+  "newsStart": [
+    "第{round}回ACFUN大逃杀开始了",
+    "第{round}回ACFUN大逃殺開始了",
+    "ACFUN Battle Royale #{round} has begun!"
+  ],
+  "newsRoomStart": [
+    "{room}号房间内，第{round}回ACFUN大逃杀开始了",
+    "{room}號房間內，第{round}回ACFUN大逃殺開始了",
+    "Room {room} · ACFUN Battle Royale #{round} has begun!"
+  ],
+  "newsEnd": [
+    "第{round}回ACFUN大逃杀结束了",
+    "第{round}回ACFUN大逃殺結束了",
+    "ACFUN Battle Royale #{round} has ended."
+  ],
+  "newsRoomEnd": [
+    "{room}号房间内，第{round}回ACFUN大逃杀结束了",
+    "{room}號房間內，第{round}回ACFUN大逃殺結束了",
+    "Room {room} · ACFUN Battle Royale #{round} has ended."
+  ],
+  "newsArrival": [
+    "{player}({badge})进入了大逃杀战场",
+    "{player}({badge})進入了大逃殺戰場",
+    "{player} ({badge}) entered the battlefield."
+  ],
+  "newsStaffArrival": [
+    "管理员-{player}({badge})华丽地乱入了战场",
+    "管理員-{player}({badge})華麗地亂入了戰場",
+    "GM {player} ({badge}) crashed the party in style!"
+  ],
+  "newsCreate": [
+    "{player}创建了队伍{team}",
+    "{player}創建了隊伍{team}",
+    "{player} formed team {team}."
+  ],
+  "newsJoin": [
+    "{player}加入了队伍{team}",
+    "{player}加入了隊伍{team}",
+    "{player} joined team {team}."
+  ],
+  "newsLeave": [
+    "{player}退出了队伍{team}",
+    "{player}退出了隊伍{team}",
+    "{player} left team {team}."
+  ],
+  "newsGive": [
+    "{player}将{item}赠送给了{other}",
+    "{player}將{item}贈送給了{other}",
+    "{player} gave {item} to {other}."
+  ],
+  "newsZones": [
+    "增加禁区：",
+    "增加禁區：",
+    "New forbidden zones · "
+  ],
+  "newsWeather": [
+    "【天气：{weather}】",
+    "【天氣：{weather}】",
+    "[Weather · {weather}]"
+  ],
+  "newsHack": [
+    "{player}启动了hack程序，全部禁区解除！",
+    "{player}啟動了hack程序，全部禁區解除！",
+    "{player} ran the hack program and lifted all zone restrictions!"
+  ],
+  "newsAid": [
+    "{player}启动了救济程序，全部禁区解除！",
+    "{player}啟動了救濟程序，全部禁區解除！",
+    "{player} ran the relief program and lifted all zone restrictions!"
+  ],
+  "newsBrawl": [
+    "游戏进入连斗阶段！",
+    "遊戲進入連鬥階段！",
+    "Free-for-All has begun!"
+  ],
+  "newsThreshold": [
+    "连斗判断死亡数修正为{target}人，当前死亡数为{deaths}人！",
+    "連鬥判斷死亡數修正為{target}人，當前死亡數為{deaths}人！",
+    "The Free-for-All threshold is now {target} deaths. Deaths so far: {deaths}."
+  ],
+  "newsDuel": [
+    "游戏进入死斗阶段！",
+    "遊戲進入死鬥階段！",
+    "Deathmatch has begun!"
+  ],
+  "newsError": [
+    "游戏出现故障，意外结束",
+    "遊戲出現故障，意外結束",
+    "A system fault ended the game early."
+  ],
+  "newsWipe": [
+    "参与者全部死亡！",
+    "參與者全部死亡！",
+    "No survivors!"
+  ],
+  "newsWinner": [
+    "优胜者——{player}！",
+    "優勝者——{player}！",
+    "{player} wins!"
+  ],
+  "newsRelease": [
+    "{player}解除了精神锁定，游戏紧急中止",
+    "{player}解除了精神鎖定，遊戲緊急中止",
+    "{player} released the mental lock. Emergency shutdown initiated."
+  ],
+  "newsEmpty": [
+    "无人参加，游戏自动结束",
+    "無人參加，遊戲自動結束",
+    "The game ended automatically. Nobody entered."
+  ],
+  "newsNuke": [
+    "{player}引爆了核弹，毁坏了虚拟战场",
+    "{player}引爆了核彈，毀壞了虛擬戰場",
+    "{player} detonated a nuclear bomb and destroyed the virtual battlefield."
+  ],
+  "newsStopped": [
+    "本局游戏被GM中止",
+    "本局遊戲被GM中止",
+    "A GM stopped the game."
+  ],
+  "newsDecouple": [
+    "{player}达成了自己的存在意义，开启了虚拟幻境的下一个篇章。",
+    "{player}達成了自己的存在意義，開啟了虛擬幻境的下一個篇章。",
+    "{player} fulfilled their purpose and opened the next chapter of the simulation."
+  ],
+  "newsRebirth": [
+    "{player}涅槃重生了！",
+    "{player}涅槃重生了！",
+    "{player} rose from the ashes!"
+  ],
+  "newsAurora": [
+    "{player}在奥罗拉的作用下原地复活了！",
+    "{player}在奧羅拉的作用下原地復活了！",
+    "The aurora revived {player} on the spot!"
+  ],
+  "newsOrbs": [
+    "{player}在光玉们的帮助下原地复活了！",
+    "{player}在光玉們的幫助下原地復活了！",
+    "The light orbs revived {player} on the spot!"
+  ],
+  "newsForbidden": [
+    "{victim}因滞留在{highlight}禁区【{place}】{close}死亡",
+    "{victim}因滯留在{highlight}禁區【{place}】{close}死亡",
+    "{victim} stayed in {highlight}the forbidden zone at {place}{close} too long and died."
+  ],
+  "newsPoisoned": [
+    "{victim}因{highlight}毒发{close}死亡",
+    "{victim}因{highlight}毒發{close}死亡",
+    "{victim} succumbed to {highlight}poison{close}."
+  ],
+  "newsAccident": [
+    "{victim}因{highlight}意外事故{close}死亡",
+    "{victim}因{highlight}意外事故{close}死亡",
+    "{victim} died in {highlight}an accident{close}."
+  ],
+  "newsHackDeath": [
+    "{victim}因{highlight}入侵禁区系统失败{close}死亡",
+    "{victim}因{highlight}入侵禁區系統失敗{close}死亡",
+    "{victim} died in {highlight}a failed attempt to hack the zone system{close}."
+  ],
+  "newsErased": [
+    "{victim}被{highlight}时空特使强行消除{close}",
+    "{victim}被{highlight}時空特使強行消除{close}",
+    "{highlight}The Chrono Agents erased{close} {victim}."
+  ],
+  "newsSSS": [
+    "{victim}被{highlight}由理直接拉入SSS团{close}",
+    "{victim}被{highlight}由理直接拉入SSS團{close}",
+    "{highlight}Yuri dragged{close} {victim} straight into the SSS."
+  ],
+  "newsHail": [
+    "{victim}被{highlight}冰雹砸死{close}",
+    "{victim}被{highlight}冰雹砸死{close}",
+    "{victim} was {highlight}pelted to death by hail{close}."
+  ],
+  "newsBurn": [
+    "{victim}因{highlight}烧伤发作{close}死亡",
+    "{victim}因{highlight}燒傷發作{close}死亡",
+    "{victim} succumbed to {highlight}burns{close}."
+  ],
+  "newsFist": [
+    "{victim}被{attacker}用{attack}击飞",
+    "{victim}被{attacker}用{attack}擊飛",
+    "{attacker} sent {victim} flying with {attack}."
+  ],
+  "newsBlunt": [
+    "{victim}被{attacker}使用{weapon}殴打致死",
+    "{victim}被{attacker}使用{weapon}毆打致死",
+    "{attacker} beat {victim} to death with {weapon}."
+  ],
+  "newsBlade": [
+    "{victim}被{attacker}使用{weapon}斩杀",
+    "{victim}被{attacker}使用{weapon}斬殺",
+    "{attacker} cut down {victim} with {weapon}."
+  ],
+  "newsShot": [
+    "{victim}被{attacker}使用{weapon}射杀",
+    "{victim}被{attacker}使用{weapon}射殺",
+    "{attacker} shot {victim} dead with {weapon}."
+  ],
+  "newsThrow": [
+    "{victim}被{attacker}投掷{weapon}致死",
+    "{victim}被{attacker}投擲{weapon}致死",
+    "{attacker} killed {victim} by throwing {weapon}."
+  ],
+  "newsMine": [
+    "{victim}被{attacker}埋设{weapon}伏击炸死",
+    "{victim}被{attacker}埋設{weapon}伏擊炸死",
+    "{victim} was blown up by {weapon}, planted by {attacker}."
+  ],
+  "newsSpirit": [
+    "{victim}被{attacker}发动{weapon}以灵力杀死",
+    "{victim}被{attacker}發動{weapon}以靈力殺死",
+    "{attacker} channeled spirit power through {weapon} to kill {victim}."
+  ],
+  "newsBacklash": [
+    "{victim}在与{attacker}的战斗中因{highlight}武器反噬{close}意外身亡",
+    "{victim}在與{attacker}的戰鬥中因{highlight}武器反噬{close}意外身亡",
+    "{victim} died from {highlight}weapon backlash{close} while fighting {attacker}."
+  ],
+  "newsPoisonMeal": [
+    "{victim}因食用了{attacker}下毒的{food}被毒死",
+    "{victim}因食用了{attacker}下毒的{food}被毒死",
+    "{victim} died after eating {food}, poisoned by {attacker}."
+  ],
+  "newsBadMeal": [
+    "{victim}因食用了有毒的{food}被毒死",
+    "{victim}因食用了有毒的{food}被毒死",
+    "{victim} died after eating poisoned {food}."
+  ],
+  "newsTrapDeath": [
+    "{victim}因触发了{attacker}设置的陷阱{trap}被杀死",
+    "{victim}因觸發了{attacker}設置的陷阱{trap}被殺死",
+    "{victim} died after triggering {trap}, a trap set by {attacker}."
+  ],
+  "newsStrayTrap": [
+    "{victim}因触发了陷阱{trap}被杀死",
+    "{victim}因觸發了陷阱{trap}被殺死",
+    "{victim} died after triggering a trap, {trap}."
+  ],
+  "newsMishap": [
+    "{victim}因{cause}意外身亡",
+    "{victim}因{cause}意外身亡",
+    "{victim} died in a freak accident involving {cause}."
+  ],
+  "newsSwitch": [
+    "{victim}因误触伪装成核弹按钮的蛋疼机关被炸死",
+    "{victim}因誤觸偽裝成核彈按鈕的蛋疼機關被炸死",
+    "{victim} got blown up by a booby trap disguised as a nuclear launch button."
+  ],
+  "newsL5": [
+    "{victim}因L5发作自己挠破喉咙身亡！",
+    "{victim}因L5發作自己撓破喉嚨身亡！",
+    "{victim} reached L5 and clawed their own throat open!"
+  ],
+  "newsAfk": [
+    "躲藏于{place}的{victim}{highlight}挂机时间过长{close}，被在外等待的愤怒的玩家们私刑处死！",
+    "躲藏於{place}的{victim}{highlight}掛機時間過長{close}，被在外等待的憤怒的玩家們私刑處死！",
+    "{victim} {highlight}stayed idle too long{close} in {place}. The furious crowd outside took matters into their own hands."
+  ],
+  "newsDrill": [
+    "{victim}因卷入特殊部队『天使』的实弹演习，被坠落的少女和机体“亲吻”而死",
+    "{victim}因捲入特殊部隊『天使』的實彈演習，被墜落的少女和機體「親吻」而死",
+    "{victim} strayed into an Angel unit live-fire drill. A falling pilot and her mech landed a fatal “kiss.”"
+  ],
+  "newsMutation": [
+    "{victim}因摄入过量突变药剂，身体组织崩解而死！",
+    "{victim}因攝入過量突變藥劑，身體組織崩解而死！",
+    "{victim} overdosed on mutagen. Their body disintegrated!"
+  ],
+  "newsRelief": [
+    "{victim}因为敌意过剩，被虚拟意识救♀济！",
+    "{victim}因為敵意過剩，被虛擬意識救♀濟！",
+    "{victim} attracted too much hostility. The Virtual Consciousness came to their “res♀cue”!"
+  ],
+  "newsCut": [
+    "{victim}因为敌意过剩，被虚拟意识腰★斩！",
+    "{victim}因為敵意過剩，被虛擬意識腰★斬！",
+    "{victim} attracted too much hostility. The Virtual Consciousness cut them in ★ half!"
+  ],
+  "newsHead": [
+    "{victim}因为敌意过剩，被虚拟意识断★头！",
+    "{victim}因為敵意過剩，被虛擬意識斷★頭！",
+    "{victim} attracted too much hostility. The Virtual Consciousness took their ★ head!"
+  ],
+  "newsRescue": [
+    "{victim}因为敌意过剩，被虚拟意识救♀济！",
+    "{victim}因為敵意過剩，被虛擬意識救♀濟！",
+    "{victim} attracted too much hostility. The Virtual Consciousness came to their “res♀cue”!"
+  ],
+  "newsPillar": [
+    "{victim}被御柱创死了！",
+    "{victim}被御柱創死了！",
+    "A Sacred Pillar ran right over {victim}!"
+  ],
+  "newsEscape": [
+    "{victim}活用了单人脱出程序机构，提前离开了虚拟幻境！",
+    "{victim}活用了單人脫出程序機構，提前離開了虛擬幻境！",
+    "{victim} used the solo escape mechanism to leave the simulation early!"
+  ],
+  "newsPower": [
+    "{victim}因为提取过于强大的力量而透支了生命",
+    "{victim}因為提取過於強大的力量而透支了生命",
+    "{victim} drew more power than their life could sustain."
+  ],
+  "newsFragment": [
+    "{victim}在战斗中引爆代码片段而炸死了自己",
+    "{victim}在戰鬥中引爆代碼片段而炸死了自己",
+    "{victim} blew themselves up by detonating a Code Fragment in battle."
+  ],
+  "newsSacrifice": [
+    "{victim}牺牲了自己，在虚拟幻境的天空中炸出了一片红霞！",
+    "{victim}犧牲了自己，在虛擬幻境的天空中炸出了一片紅霞！",
+    "{victim} gave their life in a burst of crimson that lit up the sky over the simulation!"
+  ],
+  "newsSkull": [
+    "{victim}因{highlight}头部受到致命破坏{close}而倒下",
+    "{victim}因{highlight}頭部受到致命破壞{close}而倒下",
+    "{victim} fell to {highlight}a fatal head injury{close}."
+  ],
+  "newsAnchor": [
+    "{victim}的时空锚定归零，身影随{highlight}湾城投影{close}一同消散",
+    "{victim}的時空錨定歸零，身影隨{highlight}灣城投影{close}一同消散",
+    "{victim}’s Spacetime Anchor reached zero. They faded away with the {highlight}Bay City Projection{close}."
+  ],
+  "newsSnack": [
+    "{victim}刚准备吃下{food}，就被{attacker}的幻影反咬一口，成为了补给的补给！",
+    "{victim}剛準備吃下{food}，就被{attacker}的幻影反咬一口，成為了補給的補給！",
+    "{victim} was about to eat {food} when {attacker}’s phantom bit back. The snack got a snack!"
+  ],
+  "newsUnknown": [
+    "{victim}因{highlight}不明原因{close}死亡",
+    "{victim}因{highlight}不明原因{close}死亡",
+    "{victim} died of {highlight}unknown causes{close}."
+  ],
+  "newsSilent": [
+    "【{name} 什么都没说就死去了】",
+    "【{name} 什麼都沒說就死去了】",
+    " [No last words from {name}.]"
+  ],
+  "newsWords": [
+    "【{name}：“{words}”】",
+    "【{name}：「{words}」】",
+    " [{name} said “{words}”]"
+  ],
+  "newsBite": [
+    "{player}准备吃下{item}时，被{other}藏在里面的幻影咬了一口，受到{damage}点伤害。果然，力是相互的！",
+    "{player}準備吃下{item}時，被{other}藏在裡面的幻影咬了一口，受到{damage}點傷害。果然，力是相互的！",
+    "{player} was about to eat {item} when {other}’s hidden phantom bit back for {damage} damage. Every action has an equal and opposite reaction!"
+  ],
+  "newsWire": [
+    "{player}伸手拿起{item}，触发了{other}留下的诡雷机关。“拿了我的东西，就要陪我玩哦？”",
+    "{player}伸手拿起{item}，觸發了{other}留下的詭雷機關。「拿了我的東西，就要陪我玩哦？」",
+    "{player} reached for {item} and triggered a booby trap left by {other}. “You took my stuff. Now you have to play with me!”"
+  ],
+  "newsPoisonFood": [
+    "{player}食用了{other}下毒的{item}",
+    "{player}食用了{other}下毒的{item}",
+    "{player} ate {item}, poisoned by {other}."
+  ],
+  "newsTrap": [
+    "{player}中了{other}设置的陷阱{item}",
+    "{player}中了{other}設置的陷阱{item}",
+    "{player} triggered {item}, a trap set by {other}."
+  ],
+  "newsAvoid": [
+    "{player}回避了{other}设置的陷阱{item}",
+    "{player}迴避了{other}設置的陷阱{item}",
+    "{player} avoided {item}, a trap set by {other}."
+  ],
+  "newsBlock": [
+    "{player}依靠迎击装备抵御了{other}设置的陷阱{item}的伤害",
+    "{player}依靠迎擊裝備抵禦了{other}設置的陷阱{item}的傷害",
+    "{player}’s interception gear blocked damage from {item}, a trap set by {other}."
+  ],
+  "newsDuelKey": [
+    "{player}使用了{item}，启动了死斗程序！",
+    "{player}使用了{item}，啟動了死鬥程序！",
+    "{player} used {item} to start Deathmatch!"
+  ],
+  "newsClear": [
+    "{player}使用了凸眼鱼，{count}具尸体被吸走了！",
+    "{player}使用了凸眼魚，{count}具屍體被吸走了！",
+    "{player} used Pop-Eyed Fish. Bodies vacuumed up: {count}."
+  ],
+  "newsGather": [
+    "{player}使用了鱼眼凸，将{count}具尸体吸到了自己的位置！",
+    "{player}使用了魚眼凸，將{count}具屍體吸到了自己的位置！",
+    "{player} used Fish-Eyed Pop. Bodies pulled to their location: {count}."
+  ],
+  "newsChange": [
+    "{player}使用了{item}，天气变成了{weather}！",
+    "{player}使用了{item}，天氣變成了{weather}！",
+    "{player} used {item}. The weather changed to {weather}!"
+  ],
+  "newsNoChange": [
+    "{player}使用了{item}，但是天气并未发生改变！",
+    "{player}使用了{item}，但是天氣並未發生改變！",
+    "{player} used {item}, but the weather held."
+  ],
+  "newsOrbsEnd": [
+    "光玉雨停下了……",
+    "光玉雨停下了……",
+    "The Orb Shower has stopped…"
+  ],
+  "newsMiracleWeather": [
+    "奇迹和魔法都是存在的！当前天气变成了{weather}！",
+    "奇蹟和魔法都是存在的！當前天氣變成了{weather}！",
+    "Miracles and magic are real! The weather changed to {weather}!"
+  ],
+  "newsMiracleZone": [
+    "奇迹和魔法都是存在的！禁区提前增加了！",
+    "奇蹟和魔法都是存在的！禁區提前增加了！",
+    "Miracles and magic are real! New forbidden zones appeared ahead of schedule!"
+  ],
+  "newsMiracleLift": [
+    "奇迹和魔法都是存在的！{result}！",
+    "奇蹟和魔法都是存在的！{result}！",
+    "Miracles and magic are real! {result}!"
+  ],
+  "newsMiraclePhase": [
+    "奇迹和魔法都是存在的！{phase}",
+    "奇蹟和魔法都是存在的！{phase}",
+    "Miracles and magic are real! {phase}"
+  ],
+  "newsModify": [
+    "{player}使用了{tool}，改造了{item}！",
+    "{player}使用了{tool}，改造了{item}！",
+    "{player} used {tool} to modify {item}!"
+  ],
+  "newsEnhance": [
+    "{player}使用了{tool}，强化了{item}！",
+    "{player}使用了{tool}，強化了{item}！",
+    "{player} used {tool} to enhance {item}!"
+  ],
+  "newsCraft": [
+    "{player}合成了{item}",
+    "{player}合成了{item}",
+    "{player} crafted {item}."
+  ],
+  "newsSynchro": [
+    "{player}同调合成了{item}",
+    "{player}同調合成了{item}",
+    "{player} Synchro Summoned {item}."
+  ],
+  "newsXyz": [
+    "{player}超量合成了{item}",
+    "{player}超量合成了{item}",
+    "{player} Xyz Summoned {item}."
+  ],
+  "newsCardFail": [
+    "{player}合成游戏王卡牌失败，素材全部消失！真是大快人心啊！",
+    "{player}合成遊戲王卡牌失敗，素材全部消失！真是大快人心啊！",
+    "{player} failed to craft a Yu-Gi-Oh! card. All the materials vanished. Oh, the sweet taste of justice!"
+  ],
+  "newsMove": [
+    "{player}使{other}的位置移动了！",
+    "{player}使{other}的位置移動了！",
+    "{player} moved {other} to a different location!"
+  ],
+  "newsSong": [
+    "{player}在{place}歌唱了{song}。",
+    "{player}在{place}歌唱了{song}。",
+    "{player} sang {song} at {place}."
+  ],
+  "newsSongShot": [
+    "{player}的《Moonlight Shadow》向远方送出枪声，{other}受到{damage}点伤害，{result}。",
+    "{player}的《Moonlight Shadow》向遠方送出槍聲，{other}受到{damage}點傷害，{result}。",
+    "A shot rang out from {player}’s “Moonlight Shadow.” {other} took {damage} damage. {result}."
+  ],
+  "newsSun": [
+    "{player}在【{place}】唱响完整的《Sun Is Shining》，温暖的阳光化作永久的「阳光圣域」笼罩了整片区域！",
+    "{player}在【{place}】唱響完整的《Sun Is Shining》，溫暖的陽光化作永久的「陽光聖域」籠罩了整片區域！",
+    "{player} sang “Sun Is Shining” in full at {place}! Warm sunshine turns the entire area into a permanent Sunlit Sanctuary."
+  ],
+  "newsWish": [
+    "{player}被{highlight}神北 小毬许愿复活{close}",
+    "{player}被{highlight}神北 小毬許願復活{close}",
+    "{highlight}Komari Kamikita’s wish{close} brought {player} back to life."
+  ],
+  "newsClearBody": [
+    "{player}的尸体被时空特使别动队销毁了",
+    "{player}的屍體被時空特使別動隊銷燬了",
+    "The Chrono Agents’ special unit disposed of {player}’s body."
+  ],
+  "newsClub": [
+    "{player}把{other}作为武器抡了起来！哇……这可真是……",
+    "{player}把{other}作為武器掄了起來！哇……這可真是……",
+    "{player} started swinging {other} like a club. Well… that’s one way to do it."
+  ],
+  "newsRecruit": [
+    "{player}将{other}收纳到了自己名下！",
+    "{player}將{other}收納到了自己名下！",
+    "{player} recruited {other}!"
+  ],
+  "newsRemodel": [
+    "{player}遭到了黑幕的生化改造！",
+    "{player}遭到了黑幕的生化改造！",
+    "The powers behind the scenes gave {player} a biochemical makeover!"
+  ],
+  "newsH173": [
+    "{player}注射了H173，却由于RP太高进入了发狂状态！！",
+    "{player}注射了H173，卻由於RP太高進入了發狂狀態！！",
+    "{player} injected H173. Their luck was so good they went berserk instead!"
+  ],
+  "newsInflict": [
+    "{player}的攻击致使{other}{effect}了",
+    "{player}的攻擊致使{other}{effect}了",
+    "{player} hit {other} and inflicted {effect}."
+  ],
+  "newsInvasion": [
+    "{player}乱入战场！",
+    "{player}亂入戰場！",
+    "{player} stormed the battlefield!"
+  ],
+  "newsReinforcements": [
+    "{count}名{player}乱入战场！",
+    "{count}名{player}亂入戰場！",
+    "Reinforcements arrived! {player} × {count}."
+  ],
+  "newsPhosphor": [
+    "烬锤在{place}布下了致命的白磷高热雷，灼人的火线封锁了街道！",
+    "燼錘在{place}佈下了致命的白磷高熱雷，灼人的火線封鎖了街道！",
+    "Ashhammer planted lethal white phosphorus mines at {place}. A wall of searing flame blocks the streets!"
+  ],
+  "newsFirework": [
+    "{player}在战场上布下了压轴烟花埋雷，危险的火花正在暗处引燃！",
+    "{player}在戰場上佈下了壓軸煙花埋雷，危險的火花正在暗處引燃！",
+    "{player} planted Fireworks Finale mines across the battlefield. Sparks are smoldering in the shadows!"
+  ],
+  "newsRetreat": [
+    "红暮在受创后向{place}撤离，追逐战仍在继续。",
+    "紅暮在受創後向{place}撤離，追逐戰仍在繼續。",
+    "Wounded, Crimson fell back to {place}. The chase continues."
+  ],
+  "newsEnter": [
+    "{player}放下了外部武装，踏入{city}！七十五分钟的时空锚定已经启动。",
+    "{player}放下了外部武裝，踏入{city}！七十五分鐘的時空錨定已經啟動。",
+    "{player} left their outside gear behind and entered {city}! The 75-minute Spacetime Anchor is active."
+  ],
+  "newsStrip": [
+    "{player}在湾城投影中击败了{other}！坐镇寂山书院的善德与恶德失去了【{skill}】的策应！",
+    "{player}在灣城投影中擊敗了{other}！坐鎮寂山書院的善德與惡德失去了【{skill}】的策應！",
+    "{player} defeated {other} in the Bay City Projection! Grace and Disgrace at Silent Mountain Academy lost support from [{skill}]!"
+  ],
+  "newsWander": [
+    "面对一再收手退让的{player}，迷糊的{other}高高兴兴地收工走出了湾城投影！善德与恶德失去了【天运】的庇佑！",
+    "面對一再收手退讓的{player}，迷糊的{other}高高興興地收工走出了灣城投影！善德與惡德失去了【天運】的庇佑！",
+    "{player} kept backing off, so a dazed {other} happily called it a day and left the Bay City Projection. Grace and Disgrace lost the protection of [Fortune]!"
+  ],
+  "newsFortune": [
+    "积蓄的【天运】在千钧一发之际偏转了死劫——{player}毫发无损地重新站了起来！",
+    "積蓄的【天運】在千鈞一髮之際偏轉了死劫——{player}毫髮無損地重新站了起來！",
+    "Banked [Fortune] turned a fatal blow aside at the last instant. {player} is back on their feet without a scratch!"
+  ],
+  "newsEcho": [
+    "{player}击破了历史残响【{echo}】{time}——下一道残响已在【{place}】显现！",
+    "{player}擊破了歷史殘響【{echo}】{time}——下一道殘響已在【{place}】顯現！",
+    "{player} shattered the Echo of History [{echo}].{time} The next echo has appeared at {place}!"
+  ],
+  "newsIbis": [
+    "{player}使用了挑战者之印，朱鹮序列执行官「HOROU」「ORIHIME」「SAYA」已加入战场！击败她们夺取社员ID卡吧！",
+    "{player}使用了挑戰者之印，朱䴉序列執行官「HOROU」「ORIHIME」「SAYA」已加入戰場！擊敗她們奪取社員ID卡吧！",
+    "{player} used the Challenger’s Seal. Ibis Series Executors HOROU, ORIHIME and SAYA have joined the battle! Defeat them for their Club Member IDs."
+  ],
+  "newsPhantoms": [
+    "{player}使用了挑战者之印，让3名幻影执行官加入了战场！打倒他们去获得ID卡来解除游戏吧！",
+    "{player}使用了挑戰者之印，讓3名幻影執行官加入了戰場！打倒他們去獲得ID卡來解除遊戲吧！",
+    "{player} used the Challenger’s Seal. Three phantom Executors have joined the battle! Claim their IDs to release the lock."
+  ],
+  "newsReliefPhase": [
+    "{player}触发了对虚拟现实的救济！虚拟意识已经在■■■■活性化！",
+    "{player}觸發了對虛擬現實的救濟！虛擬意識已經在■■■■活性化！",
+    "{player} triggered relief for virtual reality! The Virtual Consciousness has awakened at ■■■■!"
+  ],
+  "newsDarkPhase": [
+    "{player}使用了黑色碎片，让1名未知存在加入了战场！打倒她去获得ID卡来解除游戏吧！",
+    "{player}使用了黑色碎片，讓1名未知存在加入了戰場！打倒她去獲得ID卡來解除遊戲吧！",
+    "{player} used a Black Shard. An unknown being has joined the battle! Defeat her and use her ID to release the lock."
+  ],
+  "newsSeal": [
+    "{player}闯了大祸，打破了Dark Force的封印！",
+    "{player}闖了大禍，打破了Dark Force的封印！",
+    "{player} has really done it this time. The seal on Dark Force is broken!"
+  ],
+  "newsSmall": [
+    "{player}释放了少量被封印的NPC存在！",
+    "{player}釋放了少量被封印的NPC存在！",
+    "{player} freed a handful of sealed NPCs!"
+  ],
+  "newsFirst": [
+    "{player}释放了第一批被封印的NPC存在！",
+    "{player}釋放了第一批被封印的NPC存在！",
+    "{player} freed the first wave of sealed NPCs!"
+  ],
+  "newsSecond": [
+    "{player}释放了第二批被封印的NPC存在！",
+    "{player}釋放了第二批被封印的NPC存在！",
+    "{player} freed the second wave of sealed NPCs!"
+  ],
+  "newsSeeds": [
+    "{player}出于未知原因，在战场上部署了更多的种火！Ψпψтμψхλδ！",
+    "{player}出於未知原因，在戰場上部署了更多的種火！Ψпψтμψхλδ！",
+    "For reasons unknown, {player} deployed more Fireseeds on the battlefield. Ψпψтμψхλδ!"
+  ],
+  "newsSeedsMove": [
+    "{player}在【{place}】移动了全部种火NPC的位置！真是不解风情啊！",
+    "{player}在【{place}】移動了全部種火NPC的位置！真是不解風情啊！",
+    "{player} moved every Fireseed NPC at {place}. What a spoilsport!"
+  ],
+  "newsChallenge": [
+    "{player}在【{place}】向红暮和蓝凝发起了挑战！",
+    "{player}在【{place}】向紅暮和藍凝發起了挑戰！",
+    "{player} challenged Crimson and Azure at {place}!"
+  ],
+  "newsRegret": [
+    "{player}做出了一个他自己可能会后悔很长一段时间的决定。",
+    "{player}做出了一個他自己可能會後悔很長一段時間的決定。",
+    "{player} made a decision they might regret for a very long time."
+  ],
+  "newsIdentity": [
+    "{player}决定化身成为全新的自我。",
+    "{player}決定化身成為全新的自我。",
+    "{player} decided to become someone entirely new."
+  ],
+  "newsPresent": [
+    "{player}打开了{gift}，获得了{item}！",
+    "{player}打開了{gift}，獲得了{item}！",
+    "{player} opened {gift} and received {item}!"
+  ],
+  "newsCombine": [
+    "{player}用零散的元素组合出了{item}！",
+    "{player}用零散的元素組合出了{item}！",
+    "{player} combined loose elements into {item}!"
+  ],
+  "newsFail": [
+    "{player}试图把零散的元素重新组合起来，但是失败了！哎呀呀、这可真是……",
+    "{player}試圖把零散的元素重新組合起來，但是失敗了！哎呀呀、這可真是……",
+    "{player} tried to recombine loose elements and failed. Oh dear. Well, this is awkward…"
+  ],
+  "newsSponsor": [
+    "{player}为{recipient}赞助了{count}份{item}！快递员正带着包裹前往【{place}】",
+    "{player}為{recipient}贊助了{count}份{item}！快遞員正帶著包裹前往【{place}】",
+    "{player} sponsored {recipient} with {item} × {count}! A courier is on the way to {place}."
+  ],
+  "newsDelivered": [
+    "{player}向{recipient}赞助的{item}已成功送达！",
+    "{player}向{recipient}贊助的{item}已成功送達！",
+    "{player}’s gift of {item} reached {recipient}!"
+  ],
+  "newsStolen": [
+    "{player}向场内玩家赞助的{item}竟然被人半路截走了！真是天有不测风云……",
+    "{player}向場內玩家贊助的{item}竟然被人半路截走了！真是天有不測風雲……",
+    "Someone intercepted {player}’s delivery of {item} to a player in the arena. So much for the postal service…"
+  ],
+  "newsStore": [
+    "{player}向安全箱中存入了道具{item}。",
+    "{player}向安全箱中存入了道具{item}。",
+    "{player} deposited {item} in the safe."
+  ],
+  "newsTake": [
+    "{player}从安全箱中取出了道具{item}。",
+    "{player}從安全箱中取出了道具{item}。",
+    "{player} withdrew {item} from the safe."
+  ],
+  "newsLoot": [
+    "{player}将{other}生前存放在安全箱里的东西转移到了自己的名下。哇……真是世风日下，道德沦丧啊！",
+    "{player}將{other}生前存放在安全箱裡的東西轉移到了自己的名下。哇……真是世風日下，道德淪喪啊！",
+    "{player} claimed everything {other} left in the safe. Whatever happened to common decency?"
+  ],
+  "newsDispose": [
+    "{player}把{other}的尸体销毁了",
+    "{player}把{other}的屍體銷燬了",
+    "{player} destroyed {other}’s body."
+  ],
+  "newsRefine": [
+    "{player}把{other}的尸体提炼成了元素",
+    "{player}把{other}的屍體提煉成了元素",
+    "{player} refined {other}’s body into elements."
+  ],
+  "newsGolem": [
+    "{player}把{other}的尸体转化成了灵俑...",
+    "{player}把{other}的屍體轉化成了靈俑...",
+    "{player} turned {other}’s body into a Spirit Golem…"
+  ],
+  "newsConsoleWeather": [
+    "{player}发送了控制指令，战场的天气变成了{weather}！",
+    "{player}發送了控制指令，戰場的天氣變成了{weather}！",
+    "{player} issued a command. The weather changed to {weather}!"
+  ],
+  "newsConsoleHack": [
+    "{player}发送了控制指令，全部禁区解除！",
+    "{player}發送了控制指令，全部禁區解除！",
+    "{player} issued a command lifting all zone restrictions!"
+  ],
+  "newsConsoleZone": [
+    "{player}发送了控制指令，下一回禁区提前到来了！",
+    "{player}發送了控制指令，下一回禁區提前到來了！",
+    "{player} issued a command bringing the next wave of forbidden zones forward!"
+  ],
+  "newsHangar": [
+    "【天使队移动格纳库】{player}所参与的新型装备实战测试取得了圆满成功。",
+    "【天使隊移動格納庫】{player}所參與的新型裝備實戰測試取得了圓滿成功。",
+    "[Angels’ Mobile Hangar] {player} completed a successful field test of the new gear."
+  ],
+  "newsSkill": [
+    "{player}发动了技能「{skill}」！",
+    "{player}發動了技能「{skill}」！",
+    "{player} used [{skill}]!"
+  ],
+  "newsBattle": [
+    "{player}对{other}发动了技能「{skill}」！",
+    "{player}對{other}發動了技能「{skill}」！",
+    "{player} used [{skill}] on {other}!"
+  ],
+  "newsBook": [
+    "{player}通过翻阅{item}学会了技能「{skill}」！",
+    "{player}通過翻閱{item}學會了技能「{skill}」！",
+    "{player} learned [{skill}] by reading {item}!"
+  ],
+  "newsStudyFail": [
+    "{player}发动了「{skill}」！但是什么也没学会……",
+    "{player}發動了「{skill}」！但是什麼也沒學會……",
+    "{player} used [{skill}] but learned nothing…"
+  ],
+  "newsStudy": [
+    "{player}通过「{skill}」学会了技能「{learned}」！",
+    "{player}通過「{skill}」學會了技能「{learned}」！",
+    "{player} used [{skill}] to learn [{learned}]!"
+  ],
+  "newsMerc": [
+    "{player}指挥佣兵 {other}移动到了{place}！",
+    "{player}指揮傭兵 {other}移動到了{place}！",
+    "{player} ordered the mercenary {other} to move to {place}!"
+  ],
+  "newsDismiss": [
+    "{player}的佣兵 {other}离开了战场！",
+    "{player}的傭兵 {other}離開了戰場！",
+    "{player}’s mercenary {other} left the battlefield."
+  ],
+  "newsSpark": [
+    "{player}点燃火花将{other}传送到了{place}！",
+    "{player}點燃火花將{other}傳送到了{place}！",
+    "{player} ignited a spark and teleported {other} to {place}!"
+  ],
+  "newsSave": [
+    "{player}在危急时刻点燃火花传送到了{place}！",
+    "{player}在危急時刻點燃火花傳送到了{place}！",
+    "In the nick of time, {player} ignited a spark and teleported to {place}!"
+  ],
+  "newsGlitch": [
+    "【系统杂讯】{player}按下了某个早已断电的道具按钮，幻境背景板发出了可疑的咔哒声……",
+    "【系統雜訊】{player}按下了某個早已斷電的道具按鈕，幻境背景板發出了可疑的咔噠聲……",
+    "[System Noise] {player} pressed a button on a prop that lost power ages ago. Something behind the scenery went click…"
+  ],
+  "newsClock": [
+    "{hour}时{minute}分{second}秒，",
+    "{hour}時{minute}分{second}秒，",
+    "{hour}:{minute}:{second} · "
+  ],
+  "newsTimeGained": [
+    "（时空锚定延长 {seconds} 秒！）",
+    "（時空錨定延長 {seconds} 秒！）",
+    " (Spacetime Anchor +{seconds} s.)"
+  ],
+  "newsTimeLost": [
+    "（时空锚定缩短 {seconds} 秒！）",
+    "（時空錨定縮短 {seconds} 秒！）",
+    " (Spacetime Anchor −{seconds} s.)"
+  ],
+  "newsDarkForm": [
+    "{player}击杀了{first}，却没料到这只是幻影……{next}的封印已经被破坏了！",
+    "{player}擊殺了{first}，卻沒料到這只是幻影……{next}的封印已經被破壞了！",
+    "{player} killed {first}, but it was only a phantom… The seal on {next} has broken!"
+  ],
+  "newsLaikaForm": [
+    "{player}击杀了{first}，却发现这只是幻象……真正的{next}受到惊动，方才加入战场！",
+    "{player}擊殺了{first}，卻發現這只是幻象……真正的{next}受到驚動，方才加入戰場！",
+    "{player} killed {first}, only to discover it was an illusion… The real {next} has woken up and joined the battle!"
+  ],
+  "newsSecondForm": [
+    "{player}击杀了{first}，却发现对方展现出了第二形态：{next}！",
+    "{player}擊殺了{first}，卻發現對方展現出了第二形態：{next}！",
+    "{player} defeated {first}. Then {next} emerged as its second form!"
+  ],
+  "newsBadge": [
+    "{gender}{number}号",
+    "{gender}{number}號",
+    "{gender} #{number}"
+  ],
+  "hallRound": [
+    "第{round}回",
+    "第{round}回",
+    "Round {round}"
+  ],
+  "hallMatch": [
+    "第 {round} 回生存游戏",
+    "第 {round} 回生存遊戲",
+    "Battle Royale · Round {round}"
+  ],
+  "hallCount": [
+    "参加人数： {count} 人",
+    "參加人數： {count} 人",
+    "Participants · {count}"
+  ],
+  "storyRedirect": [
+    "原本在掌心咬合轰鸣的冰炎辉光骤然一滞，高阶验证通道在半空合拢，化作一枚标准规格的「{key}」落回你手中。",
+    "原本在掌心咬合轟鳴的冰炎輝光驟然一滯，高階驗證通道在半空合攏，化作一枚標準規格的「{key}」落回你手中。",
+    "The grinding roar of ice and flame in your palm cuts out. The advanced verification channel snaps shut in midair, dropping a standard {key} into your hand."
+  ],
+  "storyShards": [
+    "你将从未知存在残骸中夺来的碎片拼合成型，那枚泛着幽暗余温的「{key}」在掌心轻轻震颤。",
+    "你將從未知存在殘骸中奪來的碎片拼合成型，那枚泛著幽暗餘溫的「{key}」在掌心輕輕震顫。",
+    "You piece together the fragments you took from the remains of an unknown being. The {key} trembles in your palm, faintly warm beneath its dark glow."
+  ],
+  "storyCards": [
+    "你将三张朱鹮序列社员ID卡合在一处，卡片边缘的战术识别纹路依次亮起，凝成了一柄制式严整的「{key}」。",
+    "你將三張朱䴉序列社員ID卡合在一處，卡片邊緣的戰術識別紋路依次亮起，凝成了一柄制式嚴整的「{key}」。",
+    "You bring the three Ibis Series staff IDs together. The tactical markings along their edges light up in sequence and fuse into a regulation {key}."
+  ],
+  "storyExecutors": [
+    "取而代之的「HOROU」「ORIHIME」「SAYA」三具新锐机体配合紧密、火力凶悍，绝非寻常参战者能够轻易逾越的门槛。",
+    "取而代之的「HOROU」「ORIHIME」「SAYA」三具新銳機體配合緊密、火力兇悍，絕非尋常參戰者能夠輕易逾越的門檻。",
+    "Their replacements, the new HOROU, ORIHIME and SAYA units, fight in perfect sync and pack enough firepower to stop most players cold."
+  ],
+  "storyKey": [
+    "你左手的「{fire}」与右手的「{ice}」同时腾起炽红与苍蓝的辉光。两枚半钥离手升空，在清脆的机括咬合声中高速旋转——冰与炎的回路首尾贯通，锻合成唯一一把流转着双色光晕的「{key}」。",
+    "你左手的「{fire}」與右手的「{ice}」同時騰起熾紅與蒼藍的輝光。兩枚半鑰離手升空，在清脆的機括咬合聲中高速旋轉——冰與炎的迴路首尾貫通，鍛合成唯一一把流轉著雙色光暈的「{key}」。",
+    "The {fire} in your left hand and the {ice} in your right flare scarlet and azure. The two halves rise, click into place and spin. The circuits of ice and flame meet end to end, forging a single {key} wreathed in two colors."
+  ],
+  "storyFunnels": [
+    "半空残存的苍蓝雷场噼啪收敛，环绕飞舞的『AZURE RONDO · AQUAMARINE』浮游炮依次折拢羽翼，乖乖滑回蓝凝背后的挂架。",
+    "半空殘存的蒼藍雷場噼啪收斂，環繞飛舞的『AZURE RONDO · AQUAMARINE』浮游炮依次折攏羽翼，乖乖滑回藍凝背後的掛架。",
+    "The last arcs of the blue lightning field crackle and die. One by one the circling AZURE RONDO · AQUAMARINE funnels fold their wings and slide obediently into the rack on Azure’s back."
+  ],
+  "storyToken": [
+    "掌心里的{token}犹自滚烫，像一碗刚出锅、替夜归人暖透了五脏六腑的炖汤。",
+    "掌心裡的{token}猶自滾燙，像一碗剛出鍋、替夜歸人暖透了五臟六腑的燉湯。",
+    "The {token} is still hot in your palm, like a steaming bowl of stew warming a late traveler to the bone."
+  ],
+  "storyDream": [
+    "「沙盘一梦」{ending}，胜利！",
+    "「沙盤一夢」{ending}，勝利！",
+    "Victory! A Sandbox Dream · {ending}"
+  ],
+  "storyBlade": [
+    "这位统率旧红杀的冷兵器宗师单手握住那柄犹自滚烫的「{blade}」，铿然一声收刀入鞘，隔着猎猎风声朝你沉稳地点了点头：",
+    "這位統率舊紅殺的冷兵器宗師單手握住那柄猶自滾燙的「{blade}」，鏗然一聲收刀入鞘，隔著獵獵風聲朝你沉穩地點了點頭：",
+    "The master of cold steel who led the old Crimson Swear grips the still-hot {blade}. The blade slides home with a ring. Through the howling wind, the instructor gives you a steady nod."
+  ],
+  "storyAnchor": [
+    "话音落下，整座模式ＥＸ的深层湾城投影彻底解除了锚定。",
+    "話音落下，整座模式ＥＸ的深層灣城投影徹底解除了錨定。",
+    "With those words, the deep Bay City Projection in EX Mode loses its anchor completely."
+  ],
+  "storyReality": [
+    "你握紧掌心的{token}——不是演习，也不是被安排好的沙盘，你硬生生从外来钻探者的手里，把这片幻境最深处的「真实」完整地剥离、夺了回来。",
+    "你握緊掌心的{token}——不是演習，也不是被安排好的沙盤，你硬生生從外來鑽探者的手裡，把這片幻境最深處的「真實」完整地剝離、奪了回來。",
+    "You close your hand around the {token}. No drill, no carefully arranged sandbox. You pried the deepest layer of “reality” in the simulation away from the outside drillers and took it back whole."
+  ],
+  "craftUsing": [
+    "{item}涉及的合成公式：",
+    "{item}涉及的合成公式：",
+    "Recipes involving {item}"
+  ],
+  "craftMissing": [
+    "没有找到{item}的相关合成公式{why}",
+    "沒有找到{item}的相關合成公式{why}",
+    "No recipes found for {item}. {why}"
+  ],
+  "craftReady": [
+    "{parts}可{kind}合成：",
+    "{parts}可{kind}合成：",
+    "{kind} crafting · {parts} →"
+  ],
+  "craftNow": [
+    "可合成：",
+    "可合成：",
+    "Ready to craft"
+  ],
+  "noteWrite": [
+    "你将{name}的名字写在了■DeathNote■上。",
+    "你將{name}的名字寫在了■DeathNote■上。",
+    "You wrote {name}’s name in the ■DeathNote■."
+  ],
+  "clusterReturn": [
+    "【ＡＩ集群警报】分体 {body} 损毁断联，意识连接已自动切回主机体！",
+    "【ＡＩ集群警報】分體 {body} 損毀斷聯，意識連接已自動切回主機體！",
+    "[AI cluster alert] Secondary body {body} destroyed! Control has reverted to the main body."
+  ],
+  "clusterStop": [
+    "【ＡＩ集群停摆】主机体核心损毁，{count} 具在场分体失去主控同步停机！",
+    "【ＡＩ集群停擺】主機體核心損毀，{count} 具在場分體失去主控同步停機！",
+    "[AI cluster offline] Main core destroyed! Secondary bodies shut down on loss of sync · {count}"
+  ],
+  "cashOut": [
+    "你将{item}变现，获得 {amount} 元。",
+    "你將{item}變現，獲得 {amount} 元。",
+    "You sold {item} for {amount} cash."
+  ],
+  "pouchIn": [
+    "你将【{item}】折入随身收纳夹（{used}/{cap}）。",
+    "你將【{item}】折入隨身收納夾（{used}/{cap}）。",
+    "You tucked {item} into your Folding Pouch ({used}/{cap})."
+  ],
+  "pouchOut": [
+    "你从随身收纳夹取出了【{item}】。",
+    "你從隨身收納夾取出了【{item}】。",
+    "You took {item} out of your Folding Pouch."
+  ],
+  "pouchDrop": [
+    "{who}随身折叠收纳夹中的 {count} 件物品散落在了地面上！",
+    "{who}隨身摺疊收納夾中的 {count} 件物品散落在了地面上！",
+    "Items scattered from {who}’s Folding Pouch · {count}"
+  ],
+  "finderSight": [
+    "你消耗了{cost}点怒气发动「寻物」，将位于【{place}】的{item}拉入了你的视野中！",
+    "你消耗了{cost}點怒氣發動「尋物」，將位於【{place}】的{item}拉入了你的視野中！",
+    "You spent {cost} Rage on Finders Keepers. You pulled {item} from {place} into sight!"
+  ],
+  "mercPay": [
+    "花费了{cash}元，向{name}(佣兵{number}号)支付了工资。",
+    "花費了{cash}元，向{name}(傭兵{number}號)支付了工資。",
+    "You paid {name} (Mercenary #{number}) {cash} in wages."
+  ],
+  "mercDebt": [
+    "眼看又到了结账的时候，但你身上的钱不足以支付{name}(佣兵{number}号)的工资……",
+    "眼看又到了結賬的時候，但你身上的錢不足以支付{name}(傭兵{number}號)的工資……",
+    "It’s payday again, but you can’t afford to pay {name} (Mercenary #{number})…"
+  ],
+  "mercCall": [
+    "花费了{cash}元，你将{name}叫到了{place}！",
+    "花費了{cash}元，你將{name}叫到了{place}！",
+    "You spent {cash} cash to summon {name} to {place}!"
+  ],
+  "reverseTraps": [
+    "你消耗了全部的{rage}点怒气发动「逆转布雷」，在当前地图秘密布下了{count}枚附带异常状态的{mine}（效果{eff}）！",
+    "你消耗了全部的{rage}點怒氣發動「逆轉佈雷」，在當前地圖秘密佈下了{count}枚附帶異常狀態的{mine}（效果{eff}）！",
+    "You spent all {rage} Rage to use Reversal Mine. You secretly planted {count} status traps here ({mine}, Effect {eff})!"
+  ],
+  "pancakeCook": [
+    "{actor}消耗了{ingredients}，制作了「{name}」！{flavor}",
+    "{actor}消耗了{ingredients}，製作了「{name}」！{flavor}",
+    "{actor} used {ingredients} to make {name}! {flavor}"
+  ],
+  "pancakeShield": [
+    "{actor}获得了{amount}点临时生命，本场交战中先抵消伤害。",
+    "{actor}獲得了{amount}點臨時生命，本場交戰中先抵消傷害。",
+    "{actor} gained {amount} temporary HP. Damage comes out of this pool first for the rest of the fight."
+  ],
+  "pancakeBlock": [
+    "{actor}的临时生命抵消了{amount}点伤害。",
+    "{actor}的臨時生命抵消了{amount}點傷害。",
+    "{actor}’s temporary HP absorbed {amount} damage."
+  ],
+  "pancakeBlockSelf": [
+    "你的临时生命抵消了{amount}点伤害。",
+    "你的臨時生命抵消了{amount}點傷害。",
+    "Your temporary HP absorbed {amount} damage."
+  ],
+  "pancakeSpill": [
+    "{actor}将「{name}」泼向四周，波及了{count}人！",
+    "{actor}將「{name}」潑向四周，波及了{count}人！",
+    "{actor} splashed {name} everywhere. Targets hit · {count}"
+  ],
+  "songHome": [
+    "【{song}】在死亡降临的瞬间，{actor}心中的归处牵引住了灵魂——{again}没有死去，但HP槽已被彻底废除！",
+    "【{song}】在死亡降臨的瞬間，{actor}心中的歸處牽引住了靈魂——{again}沒有死去，但HP槽已被徹底廢除！",
+    "[{song}] As death closes in, the thought of home holds {actor}’s soul in place. {again} survives, but the HP bar is gone for good!"
+  ],
+  "songGone": [
+    "【{song}】已废除HP槽的{actor}无视了这次死亡判定！",
+    "【{song}】已廢除HP槽的{actor}無視了這次死亡判定！",
+    "[{song}] With no HP bar left, {actor} ignores this death check!"
+  ],
+  "songRoll": [
+    "「もう一回、もう一回！」翻滚的惯性让{actor}在倒下的瞬间再度翻身站起！",
+    "「もう一回、もう一回！」翻滾的慣性讓{actor}在倒下的瞬間再度翻身站起！",
+    "“One more time, one more time!” Just as {actor} falls, the momentum of the roll carries them back to their feet!"
+  ],
+  "songStar": [
+    "【{song}】致命危机之下，夜空中的星标骤然亮起，将{actor}紧急传送回了{place}！",
+    "【{song}】致命危機之下，夜空中的星標驟然亮起，將{actor}緊急傳送回了{place}！",
+    "[{song}] The Star Marker flares overhead just in time to whisk {actor} back to {place}!"
+  ],
+  "reviveOrbs": [
+    "但是，飞舞着的光玉们钻进了{actor}的身体，让{again}重新站了起来！",
+    "但是，飛舞著的光玉們鑽進了{actor}的身體，讓{again}重新站了起來！",
+    "But the orbs of light flow into {actor}’s body. {again} gets back up!"
+  ],
+  "reviveOrbsSelf": [
+    "但是，飞舞着的光玉们钻进了你的身体，让你重新站了起来！",
+    "但是，飛舞著的光玉們鑽進了你的身體，讓你重新站了起來！",
+    "But the orbs of light flow into your body and you get back up!"
+  ],
+  "killCash": [
+    "「掠夺」使{actor}获得了{amount}元！",
+    "「掠奪」使{actor}獲得了{amount}元！",
+    "[Spoils of War] {actor} gained {amount} cash!"
+  ],
+  "killRage": [
+    "「天威」使{actor}的怒气回复了{amount}点！",
+    "「天威」使{actor}的怒氣回覆了{amount}點！",
+    "[Divine Might] {actor} recovered {amount} Rage!"
+  ],
+  "killStats": [
+    "「浴血」使{actor}的攻击增加了{attack}点，防御增加了{defense}点！",
+    "「浴血」使{actor}的攻擊增加了{attack}點，防禦增加了{defense}點！",
+    "[Bloodbath] {actor} gained {attack} Attack and {defense} Defense!"
+  ],
+  "killNoXP": [
+    "「洁净」使{actor}无法获得经验值！",
+    "「潔淨」使{actor}無法獲得經驗值！",
+    "[Clean Slate] {actor} can’t earn XP!"
+  ],
+  "dreamMine": [
+    "你梦见自己在{place}被{trap}炸上了天。",
+    "你夢見自己在{place}被{trap}炸上了天。",
+    "You dream that {trap} blows you sky-high at {place}."
+  ],
+  "dreamWalk": [
+    "你梦见{who}在{place}游荡。",
+    "你夢見{who}在{place}遊蕩。",
+    "You dream of {who} wandering around {place}."
+  ],
+  "dreamFind": [
+    "你梦见自己在{place}捡到了{item}。",
+    "你夢見自己在{place}撿到了{item}。",
+    "You dream of picking up {item} at {place}."
+  ],
+  "truthHeard": [
+    "「问心」生效！{who}挨揍后一时嘴快，不小心在公共频道喊出了心里话：「{line}」",
+    "「問心」生效！{who}捱揍後一時嘴快，不小心在公共頻道喊出了心裡話：「{line}」",
+    "Truth Serum worked! That last hit made {who} blurt out a confession in public chat. “{line}”"
+  ],
+  "graffitiWrite": [
+    "你摇晃荧光喷漆罐，在墙角刷下了一行醒目的街头暗语：「{line}」",
+    "你搖晃熒光噴漆罐，在牆角刷下了一行醒目的街頭暗語：「{line}」",
+    "You shake a can of fluorescent paint and tag the corner with a bright bit of street wisdom. “{line}”"
+  ],
+  "graffitiRead": [
+    "【街头涂鸦】墙角留着 {author} 歪歪扭扭的荧光喷漆：「{line}」",
+    "【街頭塗鴉】牆角留著 {author} 歪歪扭扭的熒光噴漆：「{line}」",
+    "[Graffiti] By the corner, {author} scrawled in fluorescent paint, “{line}”"
+  ],
+  "obituary": [
+    "兹纪念参战者 {who}（享年 Lv.{level}）：生前共扑空探索 {miss} 次、胡吃海塞 {food} 口补给、击破 {kills} 名对手，临终兜里还揣着 {cash} 元遗产没来得及花完。",
+    "茲紀念參戰者 {who}（享年 Lv.{level}）：生前共撲空探索 {miss} 次、胡吃海塞 {food} 口補給、擊破 {kills} 名對手，臨終兜裡還揣著 {cash} 元遺產沒來得及花完。",
+    "In memory of {who}, who departed this match at Lv. {level} after {miss} fruitless searches, {food} mouthfuls and {kills} kills, leaving {cash} cash unspent."
+  ],
+  "headstone": [
+    "碑文：参战者 {who}（享年 Lv.{level}）长眠于此——生前扑空 {miss} 次，啃过 {food} 口补给，留下 {cash} 元未花完的遗憾。",
+    "碑文：參戰者 {who}（享年 Lv.{level}）長眠於此——生前撲空 {miss} 次，啃過 {food} 口補給，留下 {cash} 元未花完的遺憾。",
+    "Here lies {who}, Lv. {level}. A life of {miss} fruitless searches and {food} mouthfuls. One last regret — {cash} cash left unspent."
+  ]
+}

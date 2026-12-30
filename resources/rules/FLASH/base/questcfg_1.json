@@ -1,0 +1,12 @@
+{
+    "questcfg_global": {
+        "max_active": 20,
+        "assign_obbs": 0
+    },
+    "questcfg": {
+        "FL_disarm": {
+            "title": "⟪010123⟫",
+            "floor_board": true
+        }
+    }
+}

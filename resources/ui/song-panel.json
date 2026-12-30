@@ -1,0 +1,62 @@
+{
+  "verse": [
+    "主歌",
+    "主歌",
+    "Verse"
+  ],
+  "outro": [
+    "尾奏",
+    "尾奏",
+    "Outro"
+  ],
+  "recovery": [
+    "探索回复",
+    "探索回復",
+    "Search heal"
+  ],
+  "shop": [
+    "已用商店纸条",
+    "已用商店紙條",
+    "Shop notes used"
+  ],
+  "used": [
+    "已用",
+    "已用",
+    "Used"
+  ],
+  "unused": [
+    "未用",
+    "未用",
+    "Unused"
+  ],
+  "reuse": [
+    "A–D 各限一次。野生纸条 E–U 可重复使用。",
+    "A–D 各限一次。野生紙條 E–U 可重複使用。",
+    "Use A–D once each. Field notes E–U can be reused."
+  ],
+  "find": [
+    "佩戴【Sun Is Shining】时使用提示纸条，收集 8 段主歌后就能进行最终歌唱。",
+    "佩戴【Sun Is Shining】時使用提示紙條，收集 8 段主歌後就能進行最終歌唱。",
+    "Keep Sun Is Shining equipped and use Hint Notes to collect all 8 verse segments."
+  ],
+  "arrange": [
+    "拖拽或用箭头按原曲顺序排列 8 段主歌。追加的尾奏放在最后。可在任意地点进行最终歌唱。",
+    "拖曳或用箭頭按原曲順序排列 8 段主歌。追加的尾奏放在最後。可在任意地點進行最終歌唱。",
+    "Drag or use the arrows to put all 8 verse segments in song order. Place any extra outro lines last. You can perform anywhere."
+  ],
+  "tip": [
+    "没有声音？查看文字提示",
+    "沒有聲音？查看文字提示",
+    "Playing without sound?"
+  ],
+  "noSound": [
+    "主歌分为两组，每组四段。两组最后两段相同。按歌词叙事理顺其余段落。",
+    "主歌分為兩組，每組四段。兩組最後兩段相同。按歌詞敘事理順其餘段落。",
+    "Read the story in two groups of four. Both groups end with the same two segments."
+  ],
+  "retry": [
+    "顺序未同步，请手动保存。",
+    "順序未同步，請手動儲存。",
+    "Order not synced. Select Save Order to retry."
+  ]
+}

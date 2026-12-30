@@ -1,0 +1,265 @@
+{
+    "questcfg_global": {
+        "max_active": 1,
+        "assign_obbs": 15,
+        "offer_threshold": 3,
+        "assign_cooldown": 120,
+        "reject_cooldown_steps": 5
+    },
+    "questcfg": {
+        "Q1": {
+            "title": "⟪006561⟫",
+            "tier": "orange",
+            "repeatable": 1,
+            "assign": {
+                "obbs": 15,
+                "min_lvl": 1
+            },
+            "items": {
+                "start": [
+                    "q1_summon"
+                ],
+                "reward": [
+                    "q1_reward"
+                ]
+            },
+            "reward": {
+                "money": 200,
+                "exp": 80
+            },
+            "npc": {
+                "summon": {
+                    "type": 93,
+                    "sub": "quest1_intruder"
+                }
+            },
+            "steps": {
+                "1": {
+                    "desc": "⟪006562⟫"
+                },
+                "2": {
+                    "desc": "⟪006563⟫"
+                }
+            }
+        },
+        "Q2": {
+            "title": "⟪006564⟫",
+            "tier": "orange",
+            "repeatable": 1,
+            "assign": {
+                "obbs": 12,
+                "min_lvl": 3
+            },
+            "items": {
+                "start": [
+                    "q2_summon"
+                ],
+                "guard": [
+                    "q2_guard"
+                ],
+                "reward": [
+                    "q2_reward"
+                ]
+            },
+            "reward": {
+                "money": 180,
+                "exp": 70
+            },
+            "npc": {
+                "summon": {
+                    "type": 93,
+                    "sub": "quest2_protect"
+                }
+            },
+            "ban_success": 1,
+            "steps": {
+                "1": {
+                    "desc": "⟪006565⟫"
+                },
+                "2": {
+                    "desc": "⟪006566⟫"
+                }
+            }
+        },
+        "Q3": {
+            "title": "⟪006567⟫",
+            "tier": "orange",
+            "repeatable": 1,
+            "assign": {
+                "obbs": 18,
+                "min_lvl": 1
+            },
+            "items": {
+                "start": [
+                    "q3_check"
+                ],
+                "reward": [
+                    "q3_reward"
+                ]
+            },
+            "reward": {
+                "money": 150,
+                "exp": 60
+            },
+            "requirements": {
+                "min_att": 300
+            },
+            "steps": {
+                "1": {
+                    "desc": "⟪006568⟫"
+                }
+            }
+        },
+        "Q4": {
+            "title": "⟪006569⟫",
+            "tier": "blue",
+            "repeatable": 1,
+            "assign": {
+                "obbs": 10,
+                "min_lvl": 1
+            },
+            "items": {
+                "start": [
+                    "q4_photo"
+                ],
+                "flower": [
+                    "q4_flower"
+                ],
+                "reward": [
+                    "q4_reward"
+                ]
+            },
+            "reward": {
+                "money": 160,
+                "exp": 70
+            },
+            "npc": {
+                "summon": {
+                    "type": 93,
+                    "sub": "quest4_phantom"
+                }
+            },
+            "target_pls": 0,
+            "steps": {
+                "1": {
+                    "desc": "⟪006570⟫"
+                },
+                "2": {
+                    "desc": "⟪006571⟫/⟪006572⟫"
+                }
+            }
+        },
+        "Q5": {
+            "title": "⟪006573⟫",
+            "tier": "blue",
+            "repeatable": 1,
+            "assign": {
+                "obbs": 10,
+                "min_lvl": 5
+            },
+            "items": {
+                "start": [
+                    "q5_summon"
+                ],
+                "purify": [
+                    "q5_purifier"
+                ],
+                "reward": [
+                    "q5_reward"
+                ]
+            },
+            "reward": {
+                "money": 220,
+                "exp": 90
+            },
+            "npc": {
+                "summon": {
+                    "type": 93,
+                    "sub": "quest5_subject"
+                }
+            },
+            "hp_threshold": 20,
+            "steps": {
+                "1": {
+                    "desc": "⟪006574⟫"
+                },
+                "2": {
+                    "desc": "⟪006575⟫"
+                }
+            }
+        },
+        "Q6": {
+            "title": "⟪006576⟫",
+            "tier": "green",
+            "repeatable": 1,
+            "assign": {
+                "obbs": 20,
+                "min_lvl": 1
+            },
+            "items": {
+                "start": [
+                    "q6_glasses"
+                ],
+                "candy": [
+                    "q6_candy"
+                ],
+                "reward": [
+                    "q6_reward"
+                ]
+            },
+            "reward": {
+                "money": 120,
+                "exp": 50
+            },
+            "npc": {
+                "summon": {
+                    "type": 93,
+                    "sub": "quest6_hide"
+                }
+            },
+            "candy_need": 3,
+            "steps": {
+                "1": {
+                    "desc": "⟪006577⟫"
+                },
+                "2": {
+                    "desc": "⟪006578⟫"
+                }
+            }
+        },
+        "Q7": {
+            "title": "⟪006579⟫",
+            "tier": "green",
+            "repeatable": 1,
+            "assign": {
+                "obbs": 12,
+                "min_ss": 50
+            },
+            "items": {
+                "start": [
+                    "q7_cheerstick"
+                ],
+                "reward": [
+                    "q7_reward"
+                ]
+            },
+            "reward": {
+                "money": 200,
+                "exp": 80
+            },
+            "npc": {
+                "summon": {
+                    "type": 93,
+                    "sub": "quest7_idol"
+                }
+            },
+            "turn_need": 3,
+            "cheer_need": 600,
+            "steps": {
+                "1": {
+                    "desc": "⟪006580⟫"
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,583 @@
+{
+    "laika_mode_config": {
+        "version": 2,
+        "tax": {
+            "npc_point_threshold": 15,
+            "excluded_npc_types": [
+                91
+            ],
+            "exclude_quest_npcs": true,
+            "default_npc_points": 5,
+            "npc_type_points": {
+                "91": 0,
+                "90": 1,
+                "92": 1,
+                "93": 1,
+                "2": 3,
+                "5": 3,
+                "11": 3,
+                "14": 3,
+                "20": 3,
+                "25": 3
+            },
+            "rollback_clbpara_keys": [
+                "achvars",
+                "quest",
+                "skillpara"
+            ],
+            "severity_rates": {
+                "ordinary": 10,
+                "important": 15,
+                "threshold": 20
+            },
+            "stat_pool": {
+                "mhp": {
+                    "name": "⟪005539⟫",
+                    "floor": 100
+                },
+                "msp": {
+                    "name": "⟪005540⟫",
+                    "floor": 100
+                },
+                "att": {
+                    "name": "⟪010456⟫",
+                    "floor": 10
+                },
+                "def": {
+                    "name": "⟪010457⟫",
+                    "floor": 10
+                },
+                "money": {
+                    "name": "⟪007727⟫",
+                    "floor": 0
+                },
+                "rp": {
+                    "name": "⟪010458⟫",
+                    "floor": 0
+                },
+                "wp": {
+                    "name": "⟪001767⟫",
+                    "floor": 0
+                },
+                "wk": {
+                    "name": "⟪010459⟫",
+                    "floor": 0
+                },
+                "wg": {
+                    "name": "⟪010460⟫",
+                    "floor": 0
+                },
+                "wc": {
+                    "name": "⟪010461⟫",
+                    "floor": 0
+                },
+                "wd": {
+                    "name": "⟪010462⟫",
+                    "floor": 0
+                },
+                "wf": {
+                    "name": "⟪010463⟫",
+                    "floor": 0
+                }
+            },
+            "stat_thresholds": {
+                "lvl": [
+                    15,
+                    30,
+                    50
+                ],
+                "mhp": [
+                    800,
+                    2000,
+                    5000
+                ],
+                "msp": [
+                    600,
+                    1200,
+                    2500
+                ],
+                "att": [
+                    250,
+                    600,
+                    1500
+                ],
+                "def": [
+                    250,
+                    600,
+                    1500
+                ],
+                "mastery": [
+                    250,
+                    600,
+                    1500
+                ],
+                "weapon_power": [
+                    400,
+                    1200,
+                    3500
+                ],
+                "armor_power": [
+                    600,
+                    1800,
+                    4000
+                ],
+                "money": [
+                    3000,
+                    15000,
+                    45000
+                ]
+            },
+            "stat_labels": {
+                "lvl": "⟪007681⟫",
+                "mhp": "⟪005539⟫",
+                "msp": "⟪005540⟫",
+                "att": "⟪010456⟫",
+                "def": "⟪010457⟫",
+                "mastery": "⟪010464⟫",
+                "weapon_power": "⟪010465⟫",
+                "armor_power": "⟪010466⟫",
+                "money": "⟪007727⟫"
+            },
+            "protected_items": [
+                "⟦i01152⟧",
+                "⟦i01733⟧",
+                "⟦i02602⟧",
+                "⟦i01734⟧",
+                "⟦i01735⟧",
+                "⟦i00406⟧",
+                "⟦i00099⟧",
+                "⟦i00200⟧",
+                "⟦i00205⟧",
+                "⟦i00405⟧",
+                "⟦i00074⟧",
+                "⟦i00407⟧",
+                "⟦i01800⟧",
+                "⟦i00111⟧",
+                "⟦i00473⟧",
+                "⟦i00480⟧",
+                "⟦i00492⟧",
+                "⟦i00408⟧",
+                "⟦i02604⟧",
+                "⟦i02605⟧",
+                "⟦i02606⟧",
+                "⟦i01714⟧",
+                "⟦i02680⟧",
+                "⟦i02681⟧"
+            ],
+            "important_items": [
+                "⟦i01152⟧",
+                "⟦i01733⟧",
+                "⟦i02602⟧",
+                "⟦i01734⟧",
+                "⟦i01735⟧",
+                "⟦i00406⟧",
+                "⟦i00099⟧",
+                "⟦i00200⟧",
+                "⟦i00205⟧",
+                "⟦i00405⟧",
+                "⟦i00074⟧",
+                "⟦i00407⟧",
+                "⟦i01800⟧",
+                "⟦i00111⟧",
+                "⟦i00473⟧",
+                "⟦i00480⟧",
+                "⟦i00492⟧",
+                "⟦i00408⟧",
+                "⟦i01714⟧"
+            ],
+            "conditions": {
+                "blood_tithe": {
+                    "name": "⟪010467⟫",
+                    "actions": 12,
+                    "hp_loss_percent": 4,
+                    "sp_loss_percent": 0
+                },
+                "star_tithe": {
+                    "name": "⟪010468⟫",
+                    "actions": 15,
+                    "hp_loss_percent": 0,
+                    "sp_loss_percent": 8
+                },
+                "double_tithe": {
+                    "name": "⟪010469⟫",
+                    "actions": 10,
+                    "hp_loss_percent": 3,
+                    "sp_loss_percent": 5
+                }
+            }
+        },
+        "blessing": {
+            "first_offer_min_actions": 10,
+            "first_offer_max_actions": 16,
+            "offer_min_actions": 15,
+            "offer_max_actions": 24,
+            "duration_min_actions": 12,
+            "duration_max_actions": 18,
+            "offer_count": 3,
+            "initial_rerolls": 2,
+            "axiom_title_bonus_rerolls": 1,
+            "skip_sp_cost": 60,
+            "skip_money_cost": 300,
+            "pool": {
+                "supernova": {
+                    "name": "⟪010470⟫",
+                    "choice": "⟪010471⟫",
+                    "buff_desc": "⟪026068⟫",
+                    "allowed_debuffs": [
+                        "armor_collapse",
+                        "recoil_burn",
+                        "blind_fire"
+                    ]
+                },
+                "roche_limit": {
+                    "name": "⟪010473⟫",
+                    "choice": "⟪010474⟫",
+                    "buff_desc": "⟪026069⟫",
+                    "allowed_debuffs": [
+                        "no_escape",
+                        "recoil_burn",
+                        "armor_collapse"
+                    ]
+                },
+                "event_horizon": {
+                    "name": "⟪010476⟫",
+                    "choice": "⟪010477⟫",
+                    "buff_desc": "⟪026070⟫",
+                    "allowed_debuffs": [
+                        "thrust_decay",
+                        "heavy_search",
+                        "half_supply"
+                    ]
+                },
+                "pulsar": {
+                    "name": "⟪010479⟫",
+                    "choice": "⟪010480⟫",
+                    "buff_desc": "⟪010481⟫",
+                    "allowed_debuffs": [
+                        "blind_fire",
+                        "recoil_burn",
+                        "exposed_orbit"
+                    ]
+                },
+                "gravity_assist": {
+                    "name": "⟪010482⟫",
+                    "choice": "⟪010483⟫",
+                    "buff_desc": "⟪026071⟫",
+                    "allowed_debuffs": [
+                        "bully_giant",
+                        "no_escape",
+                        "exposed_orbit"
+                    ]
+                },
+                "warp_drive": {
+                    "name": "⟪010486⟫",
+                    "choice": "⟪010487⟫",
+                    "buff_desc": "⟪026072⟫",
+                    "allowed_debuffs": [
+                        "heavy_search",
+                        "half_supply",
+                        "armor_collapse"
+                    ]
+                },
+                "deep_survey": {
+                    "name": "⟪010490⟫",
+                    "choice": "⟪010491⟫",
+                    "buff_desc": "⟪026073⟫",
+                    "allowed_debuffs": [
+                        "exposed_orbit",
+                        "peace_pact",
+                        "heavy_search"
+                    ]
+                },
+                "lagrange_point": {
+                    "name": "⟪010494⟫",
+                    "choice": "⟪010495⟫",
+                    "buff_desc": "⟪010496⟫",
+                    "allowed_debuffs": [
+                        "peace_pact",
+                        "thrust_decay"
+                    ]
+                },
+                "zero_point": {
+                    "name": "⟪010497⟫",
+                    "choice": "⟪010498⟫",
+                    "buff_desc": "⟪010499⟫",
+                    "allowed_debuffs": [
+                        "half_supply",
+                        "blind_fire",
+                        "heavy_search"
+                    ]
+                },
+                "nebula_plenty": {
+                    "name": "⟪010500⟫",
+                    "choice": "⟪010501⟫",
+                    "buff_desc": "⟪026074⟫",
+                    "allowed_debuffs": [
+                        "wealth_reclaim",
+                        "exposed_orbit",
+                        "armor_collapse"
+                    ]
+                },
+                "nucleosynthesis": {
+                    "name": "⟪010504⟫",
+                    "choice": "⟪010505⟫",
+                    "buff_desc": "⟪010506⟫",
+                    "allowed_debuffs": [
+                        "wealth_reclaim",
+                        "half_supply",
+                        "no_escape"
+                    ]
+                },
+                "blue_shift": {
+                    "name": "⟪010507⟫",
+                    "choice": "⟪010508⟫",
+                    "buff_desc": "⟪026075⟫",
+                    "allowed_debuffs": [
+                        "heavy_search",
+                        "half_supply",
+                        "recoil_burn"
+                    ]
+                },
+                "musica_universalis": {
+                    "name": "⟪010511⟫",
+                    "choice": "⟪010512⟫",
+                    "buff_desc": "⟪026076⟫",
+                    "allowed_debuffs": [
+                        "coordinate_broadcast",
+                        "peace_pact",
+                        "armor_collapse"
+                    ]
+                },
+                "axiom_eclipse": {
+                    "name": "⟪010515⟫",
+                    "choice": "⟪010516⟫",
+                    "buff_desc": "⟪010517⟫",
+                    "duration": 10,
+                    "allowed_debuffs": [
+                        "thrust_decay",
+                        "armor_collapse",
+                        "half_supply"
+                    ]
+                },
+                "retrograde_cog": {
+                    "name": "⟪010518⟫",
+                    "choice": "⟪010519⟫",
+                    "buff_desc": "⟪026077⟫",
+                    "allowed_debuffs": [
+                        "recoil_burn",
+                        "half_supply",
+                        "exposed_orbit"
+                    ]
+                },
+                "quantum_superposition": {
+                    "name": "⟪010524⟫",
+                    "choice": "⟪010525⟫",
+                    "buff_desc": "⟪026078⟫",
+                    "allowed_debuffs": [
+                        "quantum_fragile",
+                        "blind_fire",
+                        "no_escape"
+                    ]
+                }
+            },
+            "debuff_pool": {
+                "armor_collapse": {
+                    "name": "⟪010528⟫",
+                    "desc": "⟪026079⟫",
+                    "comment": "⟪010530⟫"
+                },
+                "recoil_burn": {
+                    "name": "⟪010531⟫",
+                    "desc": "⟪026080⟫",
+                    "comment": "⟪010535⟫"
+                },
+                "no_escape": {
+                    "name": "⟪010536⟫",
+                    "desc": "⟪026081⟫",
+                    "comment": "⟪010538⟫"
+                },
+                "thrust_decay": {
+                    "name": "⟪010539⟫",
+                    "desc": "⟪026082⟫",
+                    "comment": "⟪010541⟫"
+                },
+                "blind_fire": {
+                    "name": "⟪010542⟫",
+                    "desc": "⟪026083⟫",
+                    "comment": "⟪010545⟫"
+                },
+                "bully_giant": {
+                    "name": "⟪010546⟫",
+                    "desc": "⟪026084⟫",
+                    "comment": "⟪010548⟫"
+                },
+                "heavy_search": {
+                    "name": "⟪010549⟫",
+                    "desc": "⟪010550⟫",
+                    "comment": "⟪010551⟫"
+                },
+                "exposed_orbit": {
+                    "name": "⟪010552⟫",
+                    "desc": "⟪026085⟫",
+                    "comment": "⟪010555⟫"
+                },
+                "peace_pact": {
+                    "name": "⟪010556⟫",
+                    "desc": "⟪026086⟫",
+                    "comment": "⟪010559⟫"
+                },
+                "half_supply": {
+                    "name": "⟪010560⟫",
+                    "desc": "⟪026087⟫",
+                    "comment": "⟪010562⟫"
+                },
+                "wealth_reclaim": {
+                    "name": "⟪010563⟫",
+                    "desc": "⟪026088⟫",
+                    "comment": "⟪010566⟫"
+                },
+                "quantum_fragile": {
+                    "name": "⟪010567⟫",
+                    "desc": "⟪026089⟫",
+                    "comment": "⟪010569⟫"
+                },
+                "coordinate_broadcast": {
+                    "name": "⟪010570⟫",
+                    "desc": "⟪010571⟫",
+                    "comment": "⟪010572⟫"
+                }
+            }
+        },
+        "cog": {
+            "warning_item": "⟦i01152⟧",
+            "team_scale_per_extra_member": 0.5,
+            "team_scale_max_members": 4,
+            "trigger_items": {
+                "⟦i01733⟧": {
+                    "route": "executor",
+                    "name": "⟪010573⟫",
+                    "budget": 100
+                },
+                "⟦i02602⟧": {
+                    "route": "executor",
+                    "name": "⟪010573⟫",
+                    "budget": 100
+                },
+                "⟦i01735⟧": {
+                    "route": "redblue",
+                    "name": "⟪010574⟫",
+                    "budget": 120
+                },
+                "⟦i01734⟧": {
+                    "route": "darkforce",
+                    "name": "⟪010575⟫",
+                    "budget": 100
+                },
+                "⟦i00406⟧": {
+                    "route": "dissociation",
+                    "name": "⟪010576⟫",
+                    "budget": 150
+                }
+            },
+            "checkpoints": {
+                "executor_kill_rebate": 15,
+                "executor_max_kills": 3,
+                "redblue_half_rebate": 25,
+                "darkforce_evo_rebate": 20,
+                "dissociation_items": {
+                    "⟦i00074⟧": {
+                        "key": "dis_hairpin",
+                        "rebate": 20
+                    },
+                    "⟦i00111⟧": {
+                        "key": "dis_blood",
+                        "rebate": 20
+                    },
+                    "⟦i01800⟧": {
+                        "key": "dis_soul",
+                        "rebate": 20
+                    },
+                    "⟦i00408⟧": {
+                        "key": "dis_chaos",
+                        "rebate": 20
+                    }
+                }
+            },
+            "stage_percentages": {
+                "1": 1,
+                "2": 40,
+                "3": 70,
+                "4": 100
+            },
+            "effects": {
+                "1": {
+                    "hp_loss_percent": 0,
+                    "sp_loss_percent": 3,
+                    "att_decay_percent": 0,
+                    "def_decay_percent": 0,
+                    "max_decay_percent": 0
+                },
+                "2": {
+                    "hp_loss_percent": 0,
+                    "sp_loss_percent": 5,
+                    "att_decay_percent": 0,
+                    "def_decay_percent": 1,
+                    "max_decay_percent": 0
+                },
+                "3": {
+                    "hp_loss_percent": 3,
+                    "sp_loss_percent": 8,
+                    "att_decay_percent": 1,
+                    "def_decay_percent": 1,
+                    "max_decay_percent": 0
+                },
+                "4": {
+                    "hp_loss_percent": 10,
+                    "sp_loss_percent": 100,
+                    "att_decay_percent": 3,
+                    "def_decay_percent": 3,
+                    "max_decay_percent": 2
+                }
+            },
+            "stage_text": {
+                "1": "⟪010577⟫",
+                "2": "⟪010578⟫",
+                "3": "⟪010579⟫",
+                "4": "⟪010580⟫"
+            },
+            "route_verdicts": {
+                "executor": "⟪010581⟫",
+                "redblue": "⟪010582⟫",
+                "darkforce": "⟪010583⟫",
+                "dissociation": "⟪010584⟫"
+            },
+            "anneal_verdicts": {
+                "executor": "⟪010585⟫",
+                "redblue": "⟪010586⟫",
+                "darkforce": "⟪010587⟫",
+                "dissociation": "⟪010588⟫"
+            }
+        },
+        "copy": {
+            "tax_intro": [
+                "⟪010315⟫<br>⟪010316⟫",
+                "⟪010589⟫<br>⟪010590⟫",
+                "⟪010324⟫<br>⟪010591⟫",
+                "⟪010592⟫",
+                "⟪010593⟫"
+            ],
+            "tax_refuse_log": [
+                "⟪010594⟫",
+                "⟪010595⟫",
+                "⟪010596⟫",
+                "⟪010597⟫"
+            ],
+            "blessing_intro": [
+                "<span class=\"lime b\">⟪010324⟫</span><br><br>⟪010598⟫",
+                "⟪010599⟫<br><br>⟪010600⟫",
+                "<span class=\"lime b\">⟪010601⟫</span><br><br>⟪010602⟫",
+                "⟪010603⟫<br><br>⟪010604⟫"
+            ]
+        }
+    }
+}

@@ -1,0 +1,1287 @@
+{
+  "unit_price": 20,
+  "canvas": {
+    "width": 110,
+    "height": 160
+  },
+  "base": "img/paperdoll/base.png",
+  "default": {
+    "hair": {
+      "id": "hair01",
+      "color": "#323849"
+    },
+    "top": {
+      "id": "top02",
+      "color": "#48516e"
+    },
+    "bottom": {
+      "id": "bottom01",
+      "color": "#54515e"
+    },
+    "accessories": []
+  },
+  "hair": [
+    {
+      "id": "hair01",
+      "label": "⟪025721⟫",
+      "src": "img/paperdoll/hair01.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "hair02",
+      "label": "⟪025722⟫",
+      "src": "img/paperdoll/hair02.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "hair03",
+      "label": "⟪025723⟫",
+      "src": "img/paperdoll/hair03.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "hair04",
+      "label": "⟪025724⟫",
+      "src": "img/paperdoll/hair04.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "hair05",
+      "label": "⟪025725⟫",
+      "src": "img/paperdoll/hair05.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "hair06",
+      "label": "⟪025726⟫",
+      "src": "img/paperdoll/hair06.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "hair07",
+      "label": "⟪025727⟫",
+      "src": "img/paperdoll/hair07.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "hair08",
+      "label": "⟪025728⟫",
+      "src": "img/paperdoll/hair08.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "hair09",
+      "label": "⟪025729⟫",
+      "src": "img/paperdoll/hair09.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "hair10",
+      "label": "⟪025730⟫",
+      "src": "img/paperdoll/hair10.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "hair11",
+      "label": "⟪025731⟫",
+      "src": "img/paperdoll/hair11.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "hair12",
+      "label": "⟪025732⟫",
+      "src": "img/paperdoll/hair12.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "hair13",
+      "label": "⟪025733⟫",
+      "src": "img/paperdoll/hair13.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "hair14",
+      "label": "⟪025734⟫",
+      "src": "img/paperdoll/hair14.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "hair15",
+      "label": "⟪025735⟫",
+      "src": "img/paperdoll/hair15.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "hair16",
+      "label": "⟪025736⟫",
+      "src": "img/paperdoll/hair16.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "hair17",
+      "label": "⟪018522⟫",
+      "src": "img/paperdoll/hair17.png",
+      "color": "#6d8197",
+      "unlock_only": true,
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "hair18",
+      "label": "⟪018523⟫",
+      "src": "img/paperdoll/hair18.png",
+      "color": "#9a85ad",
+      "unlock_only": true,
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "hair19",
+      "label": "⟪018524⟫",
+      "src": "img/paperdoll/hair19.png",
+      "color": "#323849",
+      "unlock_only": true,
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    }
+  ],
+  "top": [
+    {
+      "id": "top01",
+      "label": "⟪025737⟫",
+      "src": "img/paperdoll/top01.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "top02",
+      "label": "⟪025738⟫",
+      "src": "img/paperdoll/top02.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "top03",
+      "label": "⟪025739⟫",
+      "src": "img/paperdoll/top03.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "top04",
+      "label": "⟪025740⟫",
+      "src": "img/paperdoll/top04.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "top05",
+      "label": "⟪025741⟫",
+      "src": "img/paperdoll/top05.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "top06",
+      "label": "⟪025742⟫",
+      "src": "img/paperdoll/top06.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "top07",
+      "label": "⟪025743⟫",
+      "src": "img/paperdoll/top07.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "top08",
+      "label": "⟪025744⟫",
+      "src": "img/paperdoll/top08.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "top09",
+      "label": "⟪025745⟫",
+      "src": "img/paperdoll/top09.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "top10",
+      "label": "⟪025746⟫",
+      "src": "img/paperdoll/top10.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "top11",
+      "label": "⟪025747⟫",
+      "src": "img/paperdoll/top11.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "top12",
+      "label": "⟪025748⟫",
+      "src": "img/paperdoll/top12.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "top13",
+      "label": "⟪025749⟫",
+      "src": "img/paperdoll/top13.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "top14",
+      "label": "⟪025750⟫",
+      "src": "img/paperdoll/top14.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "top15",
+      "label": "⟪025751⟫",
+      "src": "img/paperdoll/top15.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "top16",
+      "label": "⟪025752⟫",
+      "src": "img/paperdoll/top16.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "top17",
+      "label": "⟪018525⟫",
+      "src": "img/paperdoll/top17.png",
+      "color": "#48516e",
+      "unlock_only": true,
+      "colors": [
+        "#323849",
+        "#48516e",
+        "#d8d9d5",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "top18",
+      "label": "⟪018526⟫",
+      "src": "img/paperdoll/top18.png",
+      "color": "#323849",
+      "unlock_only": true,
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "top19",
+      "label": "⟪018527⟫",
+      "src": "img/paperdoll/top19.png",
+      "color": "#323849",
+      "unlock_only": true,
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    }
+  ],
+  "bottom": [
+    {
+      "id": "bottom01",
+      "label": "⟪025753⟫",
+      "src": "img/paperdoll/bottom01.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "bottom02",
+      "label": "⟪025754⟫",
+      "src": "img/paperdoll/bottom02.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "bottom03",
+      "label": "⟪025755⟫",
+      "src": "img/paperdoll/bottom03.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "bottom04",
+      "label": "⟪025756⟫",
+      "src": "img/paperdoll/bottom04.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "bottom05",
+      "label": "⟪025757⟫",
+      "src": "img/paperdoll/bottom05.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "bottom06",
+      "label": "⟪025758⟫",
+      "src": "img/paperdoll/bottom06.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "bottom07",
+      "label": "⟪025759⟫",
+      "src": "img/paperdoll/bottom07.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "bottom08",
+      "label": "⟪025760⟫",
+      "src": "img/paperdoll/bottom08.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "bottom09",
+      "label": "⟪025761⟫",
+      "src": "img/paperdoll/bottom09.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "bottom10",
+      "label": "⟪025762⟫",
+      "src": "img/paperdoll/bottom10.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "bottom11",
+      "label": "⟪025763⟫",
+      "src": "img/paperdoll/bottom11.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "bottom12",
+      "label": "⟪025764⟫",
+      "src": "img/paperdoll/bottom12.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "bottom13",
+      "label": "⟪025765⟫",
+      "src": "img/paperdoll/bottom13.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "bottom14",
+      "label": "⟪025766⟫",
+      "src": "img/paperdoll/bottom14.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "bottom15",
+      "label": "⟪025767⟫",
+      "src": "img/paperdoll/bottom15.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "bottom16",
+      "label": "⟪025768⟫",
+      "src": "img/paperdoll/bottom16.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "bottom17",
+      "label": "⟪018528⟫",
+      "src": "img/paperdoll/bottom17.png",
+      "color": "#48516e",
+      "unlock_only": true,
+      "colors": [
+        "#323849",
+        "#48516e",
+        "#d8d9d5",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "bottom18",
+      "label": "⟪018529⟫",
+      "src": "img/paperdoll/bottom18.png",
+      "color": "#323849",
+      "unlock_only": true,
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    },
+    {
+      "id": "bottom19",
+      "label": "⟪018530⟫",
+      "src": "img/paperdoll/bottom19.png",
+      "color": "#323849",
+      "unlock_only": true,
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ]
+    }
+  ],
+  "accessories": [
+    {
+      "id": "accessory01",
+      "label": "⟪025769⟫",
+      "src": "img/paperdoll/accessory01.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ],
+      "slot": "eyes",
+      "z": 50
+    },
+    {
+      "id": "accessory02",
+      "label": "⟪025770⟫",
+      "src": "img/paperdoll/accessory02.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ],
+      "slot": "eyes",
+      "z": 50
+    },
+    {
+      "id": "accessory03",
+      "label": "⟪025771⟫",
+      "src": "img/paperdoll/accessory03.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ],
+      "slot": "eyes",
+      "z": 50
+    },
+    {
+      "id": "accessory04",
+      "label": "⟪015199⟫",
+      "src": "img/paperdoll/accessory04.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ],
+      "slot": "head",
+      "z": 50,
+      "hair_clip": 18
+    },
+    {
+      "id": "accessory05",
+      "label": "⟪025772⟫",
+      "src": "img/paperdoll/accessory05.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ],
+      "slot": "head",
+      "z": 50,
+      "hair_clip": 18
+    },
+    {
+      "id": "accessory06",
+      "label": "⟪025773⟫",
+      "src": "img/paperdoll/accessory06.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ],
+      "slot": "head",
+      "z": 50,
+      "hair_clip": 18
+    },
+    {
+      "id": "accessory07",
+      "label": "⟪025774⟫",
+      "src": "img/paperdoll/accessory07.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ],
+      "slot": "head",
+      "z": 50
+    },
+    {
+      "id": "accessory08",
+      "label": "⟪025775⟫",
+      "src": "img/paperdoll/accessory08.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ],
+      "slot": "head",
+      "z": 50
+    },
+    {
+      "id": "accessory09",
+      "label": "⟪025776⟫",
+      "src": "img/paperdoll/accessory09.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ],
+      "slot": "neck",
+      "z": 50
+    },
+    {
+      "id": "accessory10",
+      "label": "⟪025777⟫",
+      "src": "img/paperdoll/accessory10.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ],
+      "slot": "neck",
+      "z": 50
+    },
+    {
+      "id": "accessory11",
+      "label": "⟪025778⟫",
+      "src": "img/paperdoll/accessory11.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ],
+      "slot": "neck",
+      "z": 50
+    },
+    {
+      "id": "accessory12",
+      "label": "⟪025779⟫",
+      "src": "img/paperdoll/accessory12.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ],
+      "slot": "back",
+      "z": -5
+    },
+    {
+      "id": "accessory13",
+      "label": "⟪025780⟫",
+      "src": "img/paperdoll/accessory13.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ],
+      "slot": "back",
+      "z": -5
+    },
+    {
+      "id": "accessory14",
+      "label": "⟪025781⟫",
+      "src": "img/paperdoll/accessory14.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ],
+      "slot": "waist",
+      "z": 50
+    },
+    {
+      "id": "accessory15",
+      "label": "⟪025782⟫",
+      "src": "img/paperdoll/accessory15.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ],
+      "slot": "waist",
+      "z": 50
+    },
+    {
+      "id": "accessory16",
+      "label": "⟪025783⟫",
+      "src": "img/paperdoll/accessory16.png",
+      "color": "#323849",
+      "colors": [
+        "#323849",
+        "#d8d9d5",
+        "#92705b",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54",
+        "#9a85ad",
+        "#b99660"
+      ],
+      "slot": "legs",
+      "z": 50
+    },
+    {
+      "id": "accessory17",
+      "label": "⟪018531⟫",
+      "src": "img/paperdoll/accessory17.png",
+      "color": "#6d8197",
+      "colorable": false,
+      "unlock_only": true,
+      "colors": [
+        "#6d8197"
+      ],
+      "slot": "eyes",
+      "z": 52
+    },
+    {
+      "id": "accessory18",
+      "label": "⟪018532⟫",
+      "src": "img/paperdoll/accessory18.png",
+      "color": "#b99660",
+      "unlock_only": true,
+      "colors": [
+        "#b99660",
+        "#d8d9d5",
+        "#323849",
+        "#7f3d48",
+        "#6d8197",
+        "#727b54"
+      ],
+      "slot": "head",
+      "z": 52,
+      "hair_clip": 18
+    },
+    {
+      "id": "accessory19",
+      "label": "⟪018533⟫",
+      "src": "img/paperdoll/accessory19.png",
+      "color": "#b99660",
+      "colorable": false,
+      "unlock_only": true,
+      "colors": [
+        "#b99660"
+      ],
+      "slot": "back",
+      "z": 55
+    }
+  ]
+}

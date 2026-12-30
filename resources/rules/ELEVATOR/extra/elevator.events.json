@@ -1,0 +1,16 @@
+{
+    "notes": {
+        "watcher:look": "⟪008196⟫",
+        "watcher:away": "⟪008197⟫",
+        "watcher:touch": "⟪008198⟫",
+        "rule:volunteer": "⟪008199⟫",
+        "rule:offer": "⟪008200⟫",
+        "rule:refuse": "⟪008201⟫",
+        "fans:pose": "⟪008202⟫",
+        "fans:refuse": "⟪008203⟫",
+        "overflow:take": "⟪008204⟫",
+        "overflow:expel": "⟪008205⟫",
+        "overflow:ignore": "⟪008206⟫",
+        "passenger:listen": "⟪008207⟫"
+    }
+}

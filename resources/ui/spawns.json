@@ -1,0 +1,9 @@
+{
+  "start": ["开局", "開局", "Match start"],
+  "wave": ["第 {wave} 禁", "第 {wave} 禁", "Zone wave {wave}"],
+  "each": ["每禁", "每禁", "Every zone wave"],
+  "count": ["{when}刷新 {count} 个", "{when}刷新 {count} 個", "{when} × {count}"],
+  "location": ["{when}于{where}刷新 {count} 个", "{when}於{where}刷新 {count} 個", "{when} · {where} × {count}"],
+  "shop": ["{when}起在商店中出售（{price} 元）", "{when}起在商店中出售（{price} 元）", "In shops from {when} · {price} Cash"],
+  "shopStart": ["开局起在商店中出售（{price} 元）", "開局起在商店中出售（{price} 元）", "In shops at match start · {price} Cash"]
+}

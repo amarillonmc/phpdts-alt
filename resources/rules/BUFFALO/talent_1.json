@@ -1,0 +1,438 @@
+{
+    "talent_trees": {
+        "blasty": {
+            "name": "⟦n00229⟧",
+            "title": "⟪005459⟫",
+            "group": 0,
+            "race": 2,
+            "skills": [
+                "npc_honor_fist",
+                "npc_honor_guard"
+            ],
+            "skillnames": [
+                "⟪005460⟫",
+                "⟪005461⟫"
+            ],
+            "skilldesc": [
+                "⟪005462⟫",
+                "⟪005463⟫"
+            ],
+            "bonus": {
+                "mhp": 40
+            },
+            "benefitname": "⟪005464⟫",
+            "benefit": {
+                "kill_sp": 3
+            }
+        },
+        "dante": {
+            "name": "⟦n00230⟧",
+            "title": "⟪005465⟫",
+            "group": 0,
+            "skills": [
+                "npc_endurance",
+                "npc_stalwart"
+            ],
+            "skillnames": [
+                "⟪002318⟫",
+                "⟪002321⟫"
+            ],
+            "skilldesc": [
+                "⟪005466⟫",
+                "⟪005467⟫"
+            ],
+            "bonus": {
+                "msp": 40
+            },
+            "benefitname": "⟪005468⟫",
+            "benefit": {
+                "supply_food": 10
+            }
+        },
+        "akane": {
+            "name": "⟦n00231⟧",
+            "title": "⟪005469⟫",
+            "group": 0,
+            "race": 4,
+            "skills": [
+                "npc_joint_lock",
+                "npc_joint_escape"
+            ],
+            "skillnames": [
+                "⟪005470⟫",
+                "⟪002328⟫"
+            ],
+            "skilldesc": [
+                "⟪005471⟫",
+                "⟪005472⟫"
+            ],
+            "bonus": {
+                "wp": 15
+            },
+            "benefitname": "⟪005473⟫",
+            "benefit": {
+                "rest_recovery": 15
+            }
+        },
+        "holly": {
+            "name": "⟦n00232⟧",
+            "title": "⟪005474⟫",
+            "group": 0,
+            "skills": [
+                "npc_fighting_spirit",
+                "npc_snow_sight"
+            ],
+            "skillnames": [
+                "⟪002330⟫",
+                "⟪005475⟫"
+            ],
+            "skilldesc": [
+                "⟪005476⟫",
+                "⟪005477⟫"
+            ],
+            "bonus": {
+                "wg": 15
+            },
+            "benefitname": "⟪005478⟫",
+            "benefit": {
+                "action_sp": 1
+            }
+        },
+        "sandy": {
+            "name": "⟦n00233⟧",
+            "title": "⟪005479⟫",
+            "group": 0,
+            "skills": [
+                "npc_foxfire",
+                "npc_foxstep"
+            ],
+            "skillnames": [
+                "⟪002336⟫",
+                "⟪002340⟫"
+            ],
+            "skilldesc": [
+                "⟪005480⟫",
+                "⟪005481⟫"
+            ],
+            "bonus": {
+                "wf": 15
+            },
+            "benefitname": "⟪005468⟫",
+            "benefit": {
+                "supply_food": 5,
+                "supply_drink": 5
+            }
+        },
+        "albert": {
+            "name": "⟦n00234⟧",
+            "title": "⟪005482⟫",
+            "group": 0,
+            "skills": [
+                "npc_gnaw",
+                "npc_toolcare"
+            ],
+            "skillnames": [
+                "⟪002344⟫",
+                "⟪005483⟫"
+            ],
+            "skilldesc": [
+                "⟪005484⟫",
+                "⟪005485⟫"
+            ],
+            "bonus": {
+                "wd": 15
+            },
+            "benefitname": "⟪002348⟫",
+            "benefit": {
+                "weapon_care": 10
+            }
+        },
+        "kiko": {
+            "name": "⟦n00235⟧",
+            "title": "⟪005486⟫",
+            "group": 0,
+            "skills": [
+                "npc_luck_charge",
+                "npc_lucky_escape"
+            ],
+            "skillnames": [
+                "⟪005487⟫",
+                "⟪005488⟫"
+            ],
+            "skilldesc": [
+                "⟪005489⟫",
+                "⟪005490⟫"
+            ],
+            "bonus": {
+                "mhp": 40
+            },
+            "benefitname": "⟪005491⟫",
+            "benefit": {
+                "corpse_money": 10
+            }
+        },
+        "rook": {
+            "name": "⟦n00213⟧",
+            "title": "⟪005492⟫",
+            "group": 1,
+            "skills": [
+                "npc_rook_chase",
+                "npc_rook_lock"
+            ],
+            "skillnames": [
+                "⟪005493⟫",
+                "⟪005494⟫"
+            ],
+            "skilldesc": [
+                "⟪005495⟫",
+                "⟪005496⟫"
+            ],
+            "bonus": {
+                "wp": 15
+            },
+            "benefitname": "⟪005464⟫",
+            "benefit": {
+                "kill_sp": 3
+            }
+        },
+        "bishop": {
+            "name": "⟦n00214⟧",
+            "title": "⟪005497⟫",
+            "group": 1,
+            "skills": [
+                "npc_arsenal",
+                "npc_headshot"
+            ],
+            "skillnames": [
+                "⟪005498⟫",
+                "⟪005499⟫"
+            ],
+            "skilldesc": [
+                "⟪005500⟫",
+                "⟪005501⟫"
+            ],
+            "bonus": {
+                "wg": 15
+            },
+            "benefitname": "⟪002348⟫",
+            "benefit": {
+                "weapon_care": 10
+            }
+        },
+        "knight": {
+            "name": "⟦n00215⟧",
+            "title": "⟪005502⟫",
+            "group": 1,
+            "race": 3,
+            "skills": [
+                "npc_weak_analysis",
+                "npc_weak_break"
+            ],
+            "skillnames": [
+                "⟪005503⟫",
+                "⟪005504⟫"
+            ],
+            "skilldesc": [
+                "⟪005505⟫",
+                "⟪005506⟫"
+            ],
+            "bonus": {
+                "wc": 15
+            },
+            "benefitname": "⟪005491⟫",
+            "benefit": {
+                "corpse_money": 10
+            }
+        },
+        "pawn": {
+            "name": "⟦n00216⟧",
+            "title": "⟪005507⟫",
+            "group": 1,
+            "race": 5,
+            "skills": [
+                "npc_stage_mine",
+                "npc_pawn_evolve"
+            ],
+            "skillnames": [
+                "⟪005508⟫",
+                "⟪005509⟫"
+            ],
+            "skilldesc": [
+                "⟪005510⟫",
+                "⟪005511⟫"
+            ],
+            "bonus": {
+                "wd": 15
+            },
+            "benefitname": "⟪002348⟫",
+            "benefit": {
+                "weapon_care": 10
+            }
+        },
+        "king": {
+            "name": "⟦n00217⟧",
+            "title": "⟪005512⟫",
+            "group": 1,
+            "skills": [
+                "npc_interference",
+                "npc_steam_guard"
+            ],
+            "skillnames": [
+                "⟪005513⟫",
+                "⟪005514⟫"
+            ],
+            "skilldesc": [
+                "⟪005515⟫",
+                "⟪005516⟫"
+            ],
+            "bonus": {
+                "msp": 40
+            },
+            "benefitname": "⟪005468⟫",
+            "benefit": {
+                "supply_drink": 10
+            }
+        },
+        "queen": {
+            "name": "⟦n00218⟧",
+            "title": "⟪005517⟫",
+            "group": 1,
+            "skills": [
+                "npc_shadow_step",
+                "npc_shadow_mark"
+            ],
+            "skillnames": [
+                "⟪002403⟫",
+                "⟪005518⟫"
+            ],
+            "skilldesc": [
+                "⟪005519⟫",
+                "⟪005520⟫"
+            ],
+            "bonus": {
+                "wk": 15
+            },
+            "benefitname": "⟪005478⟫",
+            "benefit": {
+                "action_sp": 1
+            }
+        },
+        "cannon": {
+            "name": "⟦n00219⟧",
+            "title": "⟪005521⟫",
+            "group": 1,
+            "race": 1,
+            "skills": [
+                "npc_talisman",
+                "npc_nightmare"
+            ],
+            "skillnames": [
+                "⟪002479⟫",
+                "⟪005522⟫"
+            ],
+            "skilldesc": [
+                "⟪005523⟫",
+                "⟪005524⟫"
+            ],
+            "bonus": {
+                "wf": 15
+            },
+            "benefitname": "⟪005473⟫",
+            "benefit": {
+                "rest_recovery": 15
+            }
+        },
+        "guard": {
+            "name": "⟦n00220⟧",
+            "title": "⟪005525⟫",
+            "group": 1,
+            "skills": [
+                "npc_stealth",
+                "npc_blood_poison"
+            ],
+            "skillnames": [
+                "⟪005526⟫",
+                "⟪005527⟫"
+            ],
+            "skilldesc": [
+                "⟪005528⟫",
+                "⟪005529⟫"
+            ],
+            "bonus": {
+                "wk": 15
+            },
+            "benefitname": "⟪005478⟫",
+            "benefit": {
+                "action_sp": 1
+            }
+        },
+        "electro": {
+            "name": "⟪005530⟫",
+            "title": "⟪005531⟫",
+            "group": 2,
+            "skills": [
+                [
+                    "npc_spark",
+                    "npc_electrofox",
+                    "npc_lifecat"
+                ],
+                [
+                    "npc_groundsheep",
+                    "npc_bookworm",
+                    "npc_magicbee",
+                    "npc_cagedbird"
+                ]
+            ],
+            "skillnames": [
+                "⟪005532⟫",
+                "⟪005533⟫"
+            ],
+            "skilldesc": [
+                "⟪005534⟫",
+                "⟪005535⟫"
+            ],
+            "bonus": {
+                "msp": 40
+            },
+            "benefitname": "⟪005464⟫",
+            "benefit": {
+                "kill_sp": 3
+            }
+        }
+    },
+    "talent_race_rules": {
+        "beast_physical": 0.35,
+        "beast_extra": 1.3,
+        "beast_fire": 2,
+        "fairy_spirit": 1.25,
+        "fairy_bound": 2,
+        "fish_move_min": 0.4,
+        "fish_move_step": 0.15,
+        "fish_escape": 20,
+        "dragon_special": 1.5,
+        "dragon_ordinary": 0.75,
+        "sell_factor": 2,
+        "sell_max": 20000,
+        "ai_cost": 20,
+        "ai_switch_cd": 30
+    },
+    "names": {
+        "mhp": "⟪005539⟫",
+        "msp": "⟪005540⟫",
+        "wp": "⟪005541⟫",
+        "wk": "⟪005542⟫",
+        "wg": "⟪005543⟫",
+        "wc": "⟪005544⟫",
+        "wd": "⟪005545⟫",
+        "wf": "⟪005546⟫"
+    },
+    "descs": {
+        "action_sp": "⟪005548⟫ %d ⟪005549⟫ 1 ⟪005550⟫",
+        "supply_food": "⟪005551⟫ %d ⟪005552⟫",
+        "supply_drink": "⟪005551⟫ %d ⟪005553⟫",
+        "weapon_care": "⟪005554⟫ %d%% ⟪005555⟫ 1 ⟪005556⟫ 1 ⟪005557⟫",
+        "kill_sp": "⟪005558⟫ NPC ⟪005559⟫ %d%%",
+        "corpse_money": "⟪005560⟫ NPC ⟪005561⟫ %d%%",
+        "rest_recovery": "⟪005562⟫ %d%%"
+    }
+}

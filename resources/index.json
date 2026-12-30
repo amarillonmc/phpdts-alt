@@ -1,0 +1,338 @@
+{
+  "gamedata/cache/box_1.php": {
+    "file": "tables/cache/box_1.csv",
+    "skip": 0
+  },
+  "gamedata/cache/f99_1.php": {
+    "file": "tables/cache/f99_1.csv",
+    "skip": 0
+  },
+  "gamedata/cache/fy_1.php": {
+    "file": "tables/cache/fy_1.csv",
+    "skip": 0
+  },
+  "gamedata/cache/mapitem_1.php": {
+    "file": "tables/cache/mapitem_1.csv",
+    "skip": 4
+  },
+  "gamedata/cache/mapitem_10.php": {
+    "file": "tables/cache/mapitem_10.csv",
+    "skip": 1
+  },
+  "gamedata/cache/overlay_1.php": {
+    "file": "tables/cache/overlay_1.csv",
+    "skip": 0
+  },
+  "gamedata/cache/present_1.php": {
+    "file": "tables/cache/present_1.csv",
+    "skip": 0
+  },
+  "gamedata/cache/present_10.php": {
+    "file": "tables/cache/present_10.csv",
+    "skip": 0
+  },
+  "gamedata/cache/shopitem_1.php": {
+    "file": "tables/cache/shopitem_1.csv",
+    "skip": 1
+  },
+  "gamedata/cache/stitem_1.php": {
+    "file": "tables/cache/stitem_1.csv",
+    "skip": 1
+  },
+  "gamedata/cache/stwep_1.php": {
+    "file": "tables/cache/stwep_1.csv",
+    "skip": 1
+  },
+  "gamedata/cache/synitem_1.php": {
+    "file": "tables/cache/synitem_1.csv",
+    "skip": 0
+  },
+  "gamedata/cache/wepchange_1.php": {
+    "file": "tables/cache/wepchange_1.csv",
+    "skip": 0
+  },
+  "gamedata/mapitem_1.php": {
+    "file": "tables/mapitem_1.csv",
+    "skip": 4
+  },
+  "gamedata/overlay_1.php": {
+    "file": "tables/overlay_1.csv",
+    "skip": 0
+  },
+  "gamedata/ruleset/ACBRA_2009/cache/mapitem_1.php": {
+    "file": "tables/ruleset/ACBRA_2009/cache/mapitem_1.csv",
+    "skip": 1
+  },
+  "gamedata/ruleset/ACBRA_2009/cache/present_1.php": {
+    "file": "tables/ruleset/ACBRA_2009/cache/present_1.csv",
+    "skip": 0
+  },
+  "gamedata/ruleset/ACBRA_2009/cache/shopitem_1.php": {
+    "file": "tables/ruleset/ACBRA_2009/cache/shopitem_1.csv",
+    "skip": 1
+  },
+  "gamedata/ruleset/ACBRA_2009/cache/stitem_1.php": {
+    "file": "tables/ruleset/ACBRA_2009/cache/stitem_1.csv",
+    "skip": 1
+  },
+  "gamedata/ruleset/ACBRA_2009/cache/stwep_1.php": {
+    "file": "tables/ruleset/ACBRA_2009/cache/stwep_1.csv",
+    "skip": 1
+  },
+  "gamedata/ruleset/ACDTS_2011/cache/mapitem_1.php": {
+    "file": "tables/ruleset/ACDTS_2011/cache/mapitem_1.csv",
+    "skip": 4
+  },
+  "gamedata/ruleset/ACDTS_2011/cache/present_1.php": {
+    "file": "tables/ruleset/ACDTS_2011/cache/present_1.csv",
+    "skip": 0
+  },
+  "gamedata/ruleset/ACDTS_2011/cache/shopitem_1.php": {
+    "file": "tables/ruleset/ACDTS_2011/cache/shopitem_1.csv",
+    "skip": 1
+  },
+  "gamedata/ruleset/ACDTS_2011/cache/stitem_1.php": {
+    "file": "tables/ruleset/ACDTS_2011/cache/stitem_1.csv",
+    "skip": 1
+  },
+  "gamedata/ruleset/ACDTS_2011/cache/stwep_1.php": {
+    "file": "tables/ruleset/ACDTS_2011/cache/stwep_1.csv",
+    "skip": 1
+  },
+  "gamedata/ruleset/ACDTS_298SP4/cache/mapitem_1.php": {
+    "file": "tables/ruleset/ACDTS_298SP4/cache/mapitem_1.csv",
+    "skip": 4
+  },
+  "gamedata/ruleset/ACDTS_298SP4/cache/present_1.php": {
+    "file": "tables/ruleset/ACDTS_298SP4/cache/present_1.csv",
+    "skip": 0
+  },
+  "gamedata/ruleset/ACDTS_298SP4/cache/shopitem_1.php": {
+    "file": "tables/ruleset/ACDTS_298SP4/cache/shopitem_1.csv",
+    "skip": 1
+  },
+  "gamedata/ruleset/ACDTS_298SP4/cache/stitem_1.php": {
+    "file": "tables/ruleset/ACDTS_298SP4/cache/stitem_1.csv",
+    "skip": 1
+  },
+  "gamedata/ruleset/ACDTS_298SP4/cache/stwep_1.php": {
+    "file": "tables/ruleset/ACDTS_298SP4/cache/stwep_1.csv",
+    "skip": 1
+  },
+  "gamedata/ruleset/ACDTS_298SP4_AR/cache/mapitem_1.php": {
+    "file": "tables/ruleset/ACDTS_298SP4_AR/cache/mapitem_1.csv",
+    "skip": 4
+  },
+  "gamedata/ruleset/ACDTS_298SP4_AR/cache/present_1.php": {
+    "file": "tables/ruleset/ACDTS_298SP4_AR/cache/present_1.csv",
+    "skip": 0
+  },
+  "gamedata/ruleset/ACDTS_298SP4_AR/cache/shopitem_1.php": {
+    "file": "tables/ruleset/ACDTS_298SP4_AR/cache/shopitem_1.csv",
+    "skip": 1
+  },
+  "gamedata/ruleset/ACDTS_298SP4_AR/cache/stitem_1.php": {
+    "file": "tables/ruleset/ACDTS_298SP4_AR/cache/stitem_1.csv",
+    "skip": 1
+  },
+  "gamedata/ruleset/ACDTS_298SP4_AR/cache/stwep_1.php": {
+    "file": "tables/ruleset/ACDTS_298SP4_AR/cache/stwep_1.csv",
+    "skip": 1
+  },
+  "gamedata/ruleset/ANOTHER/cache/mapitem_1.php": {
+    "file": "tables/ruleset/ANOTHER/cache/mapitem_1.csv",
+    "skip": 1
+  },
+  "gamedata/ruleset/ANOTHER/cache/shopitem_1.php": {
+    "file": "tables/ruleset/ANOTHER/cache/shopitem_1.csv",
+    "skip": 1
+  },
+  "gamedata/ruleset/ELEVATOR/cache/mapitem_1.php": {
+    "file": "tables/ruleset/ELEVATOR/cache/mapitem_1.csv",
+    "skip": 1
+  },
+  "gamedata/ruleset/FLASH/cache/mapitem_1.php": {
+    "file": "tables/ruleset/FLASH/cache/mapitem_1.csv",
+    "skip": 1
+  },
+  "gamedata/ruleset/LAIKAADVENT/cache/box_1.php": {
+    "file": "tables/ruleset/LAIKAADVENT/cache/box_1.csv",
+    "skip": 0
+  },
+  "gamedata/ruleset/LAIKAADVENT/cache/f99_1.php": {
+    "file": "tables/ruleset/LAIKAADVENT/cache/f99_1.csv",
+    "skip": 0
+  },
+  "gamedata/ruleset/LAIKAADVENT/cache/fy_1.php": {
+    "file": "tables/ruleset/LAIKAADVENT/cache/fy_1.csv",
+    "skip": 0
+  },
+  "gamedata/ruleset/LAIKAADVENT/cache/mapitem_1.php": {
+    "file": "tables/ruleset/LAIKAADVENT/cache/mapitem_1.csv",
+    "skip": 4
+  },
+  "gamedata/ruleset/LAIKAADVENT/cache/mapitem_10.php": {
+    "file": "tables/ruleset/LAIKAADVENT/cache/mapitem_10.csv",
+    "skip": 1
+  },
+  "gamedata/ruleset/LAIKAADVENT/cache/overlay_1.php": {
+    "file": "tables/ruleset/LAIKAADVENT/cache/overlay_1.csv",
+    "skip": 0
+  },
+  "gamedata/ruleset/LAIKAADVENT/cache/present_1.php": {
+    "file": "tables/ruleset/LAIKAADVENT/cache/present_1.csv",
+    "skip": 0
+  },
+  "gamedata/ruleset/LAIKAADVENT/cache/present_10.php": {
+    "file": "tables/ruleset/LAIKAADVENT/cache/present_10.csv",
+    "skip": 0
+  },
+  "gamedata/ruleset/LAIKAADVENT/cache/shopitem_1.php": {
+    "file": "tables/ruleset/LAIKAADVENT/cache/shopitem_1.csv",
+    "skip": 1
+  },
+  "gamedata/ruleset/LAIKAADVENT/cache/stitem_1.php": {
+    "file": "tables/ruleset/LAIKAADVENT/cache/stitem_1.csv",
+    "skip": 1
+  },
+  "gamedata/ruleset/LAIKAADVENT/cache/stwep_1.php": {
+    "file": "tables/ruleset/LAIKAADVENT/cache/stwep_1.csv",
+    "skip": 1
+  },
+  "gamedata/ruleset/LAIKAADVENT/cache/synitem_1.php": {
+    "file": "tables/ruleset/LAIKAADVENT/cache/synitem_1.csv",
+    "skip": 0
+  },
+  "gamedata/ruleset/LAIKAADVENT/cache/wepchange_1.php": {
+    "file": "tables/ruleset/LAIKAADVENT/cache/wepchange_1.csv",
+    "skip": 0
+  },
+  "gamedata/ruleset/RAIDCAGEDBIRD/cache/box_1.php": {
+    "file": "tables/ruleset/RAIDCAGEDBIRD/cache/box_1.csv",
+    "skip": 0
+  },
+  "gamedata/ruleset/RAIDCAGEDBIRD/cache/f99_1.php": {
+    "file": "tables/ruleset/RAIDCAGEDBIRD/cache/f99_1.csv",
+    "skip": 0
+  },
+  "gamedata/ruleset/RAIDCAGEDBIRD/cache/fy_1.php": {
+    "file": "tables/ruleset/RAIDCAGEDBIRD/cache/fy_1.csv",
+    "skip": 0
+  },
+  "gamedata/ruleset/RAIDCAGEDBIRD/cache/mapitem_1.php": {
+    "file": "tables/ruleset/RAIDCAGEDBIRD/cache/mapitem_1.csv",
+    "skip": 4
+  },
+  "gamedata/ruleset/RAIDCAGEDBIRD/cache/mapitem_10.php": {
+    "file": "tables/ruleset/RAIDCAGEDBIRD/cache/mapitem_10.csv",
+    "skip": 1
+  },
+  "gamedata/ruleset/RAIDCAGEDBIRD/cache/overlay_1.php": {
+    "file": "tables/ruleset/RAIDCAGEDBIRD/cache/overlay_1.csv",
+    "skip": 0
+  },
+  "gamedata/ruleset/RAIDCAGEDBIRD/cache/present_1.php": {
+    "file": "tables/ruleset/RAIDCAGEDBIRD/cache/present_1.csv",
+    "skip": 0
+  },
+  "gamedata/ruleset/RAIDCAGEDBIRD/cache/present_10.php": {
+    "file": "tables/ruleset/RAIDCAGEDBIRD/cache/present_10.csv",
+    "skip": 0
+  },
+  "gamedata/ruleset/RAIDCAGEDBIRD/cache/shopitem_1.php": {
+    "file": "tables/ruleset/RAIDCAGEDBIRD/cache/shopitem_1.csv",
+    "skip": 1
+  },
+  "gamedata/ruleset/RAIDCAGEDBIRD/cache/stitem_1.php": {
+    "file": "tables/ruleset/RAIDCAGEDBIRD/cache/stitem_1.csv",
+    "skip": 1
+  },
+  "gamedata/ruleset/RAIDCAGEDBIRD/cache/stwep_1.php": {
+    "file": "tables/ruleset/RAIDCAGEDBIRD/cache/stwep_1.csv",
+    "skip": 1
+  },
+  "gamedata/ruleset/RAIDCAGEDBIRD/cache/synitem_1.php": {
+    "file": "tables/ruleset/RAIDCAGEDBIRD/cache/synitem_1.csv",
+    "skip": 0
+  },
+  "gamedata/ruleset/RAIDCAGEDBIRD/cache/wepchange_1.php": {
+    "file": "tables/ruleset/RAIDCAGEDBIRD/cache/wepchange_1.csv",
+    "skip": 0
+  },
+  "gamedata/ruleset/YELLOWKNIFE/cache/box_1.php": {
+    "file": "tables/ruleset/YELLOWKNIFE/cache/box_1.csv",
+    "skip": 0
+  },
+  "gamedata/ruleset/YELLOWKNIFE/cache/f99_1.php": {
+    "file": "tables/ruleset/YELLOWKNIFE/cache/f99_1.csv",
+    "skip": 0
+  },
+  "gamedata/ruleset/YELLOWKNIFE/cache/fy_1.php": {
+    "file": "tables/ruleset/YELLOWKNIFE/cache/fy_1.csv",
+    "skip": 0
+  },
+  "gamedata/ruleset/YELLOWKNIFE/cache/mapitem_1.php": {
+    "file": "tables/ruleset/YELLOWKNIFE/cache/mapitem_1.csv",
+    "skip": 4
+  },
+  "gamedata/ruleset/YELLOWKNIFE/cache/mapitem_10.php": {
+    "file": "tables/ruleset/YELLOWKNIFE/cache/mapitem_10.csv",
+    "skip": 1
+  },
+  "gamedata/ruleset/YELLOWKNIFE/cache/overlay_1.php": {
+    "file": "tables/ruleset/YELLOWKNIFE/cache/overlay_1.csv",
+    "skip": 0
+  },
+  "gamedata/ruleset/YELLOWKNIFE/cache/present_1.php": {
+    "file": "tables/ruleset/YELLOWKNIFE/cache/present_1.csv",
+    "skip": 0
+  },
+  "gamedata/ruleset/YELLOWKNIFE/cache/present_10.php": {
+    "file": "tables/ruleset/YELLOWKNIFE/cache/present_10.csv",
+    "skip": 0
+  },
+  "gamedata/ruleset/YELLOWKNIFE/cache/shopitem_1.php": {
+    "file": "tables/ruleset/YELLOWKNIFE/cache/shopitem_1.csv",
+    "skip": 1
+  },
+  "gamedata/ruleset/YELLOWKNIFE/cache/stitem_1.php": {
+    "file": "tables/ruleset/YELLOWKNIFE/cache/stitem_1.csv",
+    "skip": 1
+  },
+  "gamedata/ruleset/YELLOWKNIFE/cache/stwep_1.php": {
+    "file": "tables/ruleset/YELLOWKNIFE/cache/stwep_1.csv",
+    "skip": 1
+  },
+  "gamedata/ruleset/YELLOWKNIFE/cache/synitem_1.php": {
+    "file": "tables/ruleset/YELLOWKNIFE/cache/synitem_1.csv",
+    "skip": 0
+  },
+  "gamedata/ruleset/YELLOWKNIFE/cache/wepchange_1.php": {
+    "file": "tables/ruleset/YELLOWKNIFE/cache/wepchange_1.csv",
+    "skip": 0
+  },
+  "gamedata/shopitem_1.php": {
+    "file": "tables/shopitem_1.csv",
+    "skip": 1
+  },
+  "gamedata/synitem_1.php": {
+    "file": "tables/synitem_1.csv",
+    "skip": 0
+  },
+  "gamedata/wepchange_1.php": {
+    "file": "tables/wepchange_1.csv",
+    "skip": 0
+  },
+  "gamedata/paperdoll/catalog.json": {
+    "file": "paperdoll/catalog.json",
+    "skip": 0
+  },
+  "gamedata/ruleset/ELEVATOR/cache/items.json": {
+    "file": "ruleset/ELEVATOR/cache/items.json",
+    "skip": 0
+  },
+  "gamedata/build_assets/tiles.pack.php": {
+    "file": "build/tiles.pack",
+    "binary": true
+  }
+}

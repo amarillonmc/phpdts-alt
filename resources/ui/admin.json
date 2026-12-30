@@ -1,0 +1,1077 @@
+{
+  "overview": [
+    "对局管理",
+    "對局管理",
+    "Matches"
+  ],
+  "actors": [
+    "角色管理",
+    "角色管理",
+    "Characters"
+  ],
+  "submissions": [
+    "投稿审核",
+    "投稿審核",
+    "Submissions"
+  ],
+  "recipes": [
+    "社区配方",
+    "社群配方",
+    "Community recipes"
+  ],
+  "accounts": [
+    "用户管理",
+    "使用者管理",
+    "Accounts"
+  ],
+  "codes": [
+    "激活码",
+    "啟用碼",
+    "Redemption codes"
+  ],
+  "files": [
+    "资源和译名",
+    "資源與譯名",
+    "Resources & translations"
+  ],
+  "audit": [
+    "操作日志",
+    "操作紀錄",
+    "Activity log"
+  ],
+  "rankLabel": [
+    "权限等级",
+    "權限等級",
+    "Access level"
+  ],
+  "homeSummary": [
+    "{rooms} 个房间 · {accounts} 个账号 · {pending} 条待审投稿",
+    "{rooms} 個房間 · {accounts} 個帳號 · {pending} 筆待審投稿",
+    "Rooms {rooms} · Accounts {accounts} · Pending {pending}"
+  ],
+  "refreshDone": [
+    "已刷新。",
+    "已重新整理。",
+    "Up to date."
+  ],
+  "noResult": [
+    "暂无记录。",
+    "暫無紀錄。",
+    "No records."
+  ],
+  "choose": [
+    "选择",
+    "選取",
+    "Select"
+  ],
+  "chosen": [
+    "已选 {n} 项",
+    "已選 {n} 項",
+    "{n} selected"
+  ],
+  "query": [
+    "搜索",
+    "搜尋",
+    "Search"
+  ],
+  "name": [
+    "名称",
+    "名稱",
+    "Name"
+  ],
+  "save": [
+    "保存",
+    "儲存",
+    "Save"
+  ],
+  "done": [
+    "已保存。",
+    "已儲存。",
+    "Saved."
+  ],
+  "doneN": [
+    "已处理 {n} 项。",
+    "已處理 {n} 項。",
+    "Processed {n} records."
+  ],
+  "permission": [
+    "此账号无权使用该功能。",
+    "此帳號無權使用此功能。",
+    "Your account does not have access to this tool."
+  ],
+  "level": [
+    "等级",
+    "等級",
+    "Level"
+  ],
+  "state": [
+    "状态",
+    "狀態",
+    "Status"
+  ],
+  "kind": [
+    "类型",
+    "類型",
+    "Type"
+  ],
+  "approval": [
+    "审核",
+    "審核",
+    "Review"
+  ],
+  "submissionDate": [
+    "更新于",
+    "更新於",
+    "Updated"
+  ],
+  "author": [
+    "投稿者",
+    "投稿者",
+    "Creator"
+  ],
+  "pending": [
+    "待审核",
+    "待審核",
+    "Pending"
+  ],
+  "approve": [
+    "通过",
+    "通過",
+    "Approve"
+  ],
+  "approved": [
+    "已通过",
+    "已通過",
+    "Approved"
+  ],
+  "reject": [
+    "驳回",
+    "退回",
+    "Reject"
+  ],
+  "rejected": [
+    "已驳回",
+    "已退回",
+    "Rejected"
+  ],
+  "reviewNote": [
+    "审核说明",
+    "審核說明",
+    "Review note"
+  ],
+  "withdraw": [
+    "退回待审",
+    "退回待審",
+    "Return to queue"
+  ],
+  "quota": [
+    "主房间每局投放的投稿 NPC 数量",
+    "主房間每局投放的投稿 NPC 數量",
+    "Community NPCs per Main Room round"
+  ],
+  "quotaHint": [
+    "设为 0 可暂停投放，最多 100。下局生效。",
+    "設為 0 可暫停投放，上限 100。下局生效。",
+    "Set 0 to pause spawns. Maximum 100. Applies next round."
+  ],
+  "spent": [
+    "已消费切糕",
+    "已花費切糕",
+    "Qiegao spent"
+  ],
+  "npc": [
+    "NPC",
+    "NPC",
+    "NPC"
+  ],
+  "pc": [
+    "玩家角色",
+    "玩家角色",
+    "Player characters"
+  ],
+  "item": [
+    "道具",
+    "道具",
+    "Item"
+  ],
+  "recipeOut": [
+    "合成结果",
+    "合成結果",
+    "Result"
+  ],
+  "recipeIn": [
+    "合成材料",
+    "合成材料",
+    "Ingredients"
+  ],
+  "raw": [
+    "原始文本",
+    "原始文字",
+    "Source"
+  ],
+  "when": [
+    "时间",
+    "時間",
+    "Time"
+  ],
+  "event": [
+    "操作",
+    "操作",
+    "Action"
+  ],
+  "details": [
+    "详情",
+    "詳情",
+    "Details"
+  ],
+  "published": [
+    "已发布",
+    "已發佈",
+    "Published"
+  ],
+  "conflict": [
+    "文件有冲突",
+    "檔案有衝突",
+    "File conflict"
+  ],
+  "currentFile": [
+    "当前文件",
+    "目前檔案",
+    "Current file"
+  ],
+  "folder": [
+    "分类",
+    "分類",
+    "Category"
+  ],
+  "all": [
+    "全部",
+    "全部",
+    "All"
+  ],
+  "settings": [
+    "服务器设置",
+    "伺服器設定",
+    "Server settings"
+  ],
+  "news": [
+    "站长公告",
+    "站長公告",
+    "Announcements"
+  ],
+  "registration": [
+    "注册屏蔽列表",
+    "註冊封鎖清單",
+    "Registration filters"
+  ],
+  "grants": [
+    "开局特例",
+    "開局特例",
+    "Starting grants"
+  ],
+  "labels": [
+    "词条与译名",
+    "詞條與譯名",
+    "Names & text"
+  ],
+  "rules": [
+    "规则数据",
+    "規則資料",
+    "Game rules"
+  ],
+  "traits": [
+    "物品与角色特性",
+    "物品與角色特性",
+    "Object traits"
+  ],
+  "table": [
+    "投放与配置表",
+    "投放與設定表",
+    "Spawn & data tables"
+  ],
+  "ui": [
+    "界面文字",
+    "介面文字",
+    "Interface copy"
+  ],
+  "findFile": [
+    "查找资源文件",
+    "尋找資源檔案",
+    "Find a resource file"
+  ],
+  "findLabel": [
+    "搜索编号或文字",
+    "搜尋編號或文字",
+    "Search ID or text"
+  ],
+  "entries": [
+    "逐条编辑",
+    "逐條編輯",
+    "Edit entries"
+  ],
+  "updateDisk": [
+    "校验并保存",
+    "驗證並儲存",
+    "Validate and save"
+  ],
+  "loadDisk": [
+    "读取磁盘修改",
+    "讀取磁碟修改",
+    "Reload from disk"
+  ],
+  "history": [
+    "修改历史",
+    "修改紀錄",
+    "Edit history"
+  ],
+  "beforeChange": [
+    "载入修改前的版本",
+    "載入修改前的版本",
+    "Load previous version"
+  ],
+  "changePreview": [
+    "已载入旧版内容。保存后才会生效。",
+    "已載入舊版內容。儲存後才會生效。",
+    "Previous version loaded. Save to publish it."
+  ],
+  "draft": [
+    "有未保存的修改",
+    "有未儲存的修改",
+    "Unsaved changes"
+  ],
+  "discard": [
+    "放弃尚未保存的修改？",
+    "捨棄尚未儲存的修改？",
+    "Discard unsaved changes?"
+  ],
+  "columnId": [
+    "词条编号",
+    "詞條編號",
+    "Entry ID"
+  ],
+  "compare": [
+    "对照语言",
+    "對照語言",
+    "Reference language"
+  ],
+  "changesLive": [
+    "保存后新请求会使用新内容，已投放的道具不会重抽。",
+    "儲存後新請求會使用新內容，已投放的道具不會重新抽取。",
+    "New requests use saved changes immediately. Items already in a match are not rerolled."
+  ],
+  "registrationTip": [
+    "每条用户名规则为一个正则表达式，不支持分组。IP 列表可填单个地址或 CIDR 网段。",
+    "每條使用者名稱規則為正規表示式，不支援群組。IP 清單可填單一位址或 CIDR 網段。",
+    "Use one regular expression per name rule, without groups. Enter IP addresses or CIDR ranges in the address list."
+  ],
+  "fileSaved": [
+    "文件已保存并生效。",
+    "檔案已儲存並生效。",
+    "Saved and published."
+  ],
+  "badJson": [
+    "请检查 JSON 格式。",
+    "請檢查 JSON 格式。",
+    "Check your JSON syntax."
+  ],
+  "invalidFields": [
+    "请先选择或填写要修改的内容。",
+    "請先選取或填寫要修改的內容。",
+    "Select a record or enter a change first."
+  ],
+  "mode": [
+    "游戏模式",
+    "遊戲模式",
+    "Mode"
+  ],
+  "roomTitle": [
+    "房间",
+    "房間",
+    "Room"
+  ],
+  "currentGame": [
+    "当前对局",
+    "目前對局",
+    "Current round"
+  ],
+  "players": [
+    "在线人数",
+    "線上人數",
+    "Players"
+  ],
+  "alive": [
+    "生存人数",
+    "存活人數",
+    "Survivors"
+  ],
+  "weather": [
+    "天气",
+    "天氣",
+    "Weather"
+  ],
+  "zones": [
+    "禁区数",
+    "禁區數",
+    "Closed zones"
+  ],
+  "zoneOrder": [
+    "禁区顺序",
+    "禁區順序",
+    "Zone order"
+  ],
+  "schedule": [
+    "设置开局时间",
+    "設定開局時間",
+    "Schedule next round"
+  ],
+  "phase": [
+    "更改阶段",
+    "變更階段",
+    "Set phase"
+  ],
+  "forceEnd": [
+    "紧急中止",
+    "緊急中止",
+    "Abort round"
+  ],
+  "zoneAccess": [
+    "解除禁区",
+    "解除禁區",
+    "Lift zone restrictions"
+  ],
+  "zoneClose": [
+    "恢复禁区",
+    "恢復禁區",
+    "Restore zone restrictions"
+  ],
+  "advance": [
+    "提前加禁",
+    "提前加禁",
+    "Advance zone closure"
+  ],
+  "repair": [
+    "校准人数和移动列表",
+    "校正人數和移動清單",
+    "Recount players and rebuild routes"
+  ],
+  "closeRoom": [
+    "强制关房",
+    "強制關房",
+    "Force room closed"
+  ],
+  "closeIdle": [
+    "关闭闲置房间",
+    "關閉閒置房間",
+    "Close idle rooms"
+  ],
+  "afk": [
+    "清除挂机角色",
+    "清除掛機角色",
+    "Eliminate idle characters"
+  ],
+  "minutes": [
+    "未行动分钟数",
+    "未行動分鐘數",
+    "Minutes inactive"
+  ],
+  "clearCache": [
+    "重建页面缓存",
+    "重建頁面快取",
+    "Refresh page cache"
+  ],
+  "roundHint": [
+    "以游戏服务器时间为准",
+    "以遊戲伺服器時間為準",
+    "Times use the game server’s clock"
+  ],
+  "askAction": [
+    "确认执行“{action}”？",
+    "確認執行「{action}」？",
+    "Proceed with “{action}”?"
+  ],
+  "askRound": [
+    "{room}，第 {n} 局。确认执行“{action}”？",
+    "{room}，第 {n} 局。確認執行「{action}」？",
+    "{room}, round {n}. Proceed with “{action}”?"
+  ],
+  "kill": [
+    "处决",
+    "處決",
+    "Eliminate"
+  ],
+  "revive": [
+    "复活",
+    "復活",
+    "Revive"
+  ],
+  "remove": [
+    "清除角色和携带物",
+    "清除角色和攜帶物",
+    "Eliminate and strip gear"
+  ],
+  "edit": [
+    "编辑",
+    "編輯",
+    "Edit"
+  ],
+  "key": [
+    "字段",
+    "欄位",
+    "Field"
+  ],
+  "value": [
+    "值",
+    "值",
+    "Value"
+  ],
+  "where": [
+    "地点",
+    "地點",
+    "Location"
+  ],
+  "actorHint": [
+    "物品用稳定编号表示，例如 [[i00001]]。只提交已修改的字段。",
+    "物品用固定編號表示，例如 [[i00001]]。只送出已修改的欄位。",
+    "Items use stable IDs such as [[i00001]]. Only modified fields are submitted."
+  ],
+  "findActor": [
+    "姓名、角色编号或地点编号",
+    "姓名、角色編號或地點編號",
+    "Name, character ID or area ID"
+  ],
+  "findUser": [
+    "用户名、UID 或 IP",
+    "使用者名稱、UID 或 IP",
+    "Username, UID or IP"
+  ],
+  "group": [
+    "用户组",
+    "使用者群組",
+    "Group"
+  ],
+  "staff": [
+    "管理组",
+    "管理群組",
+    "Staff"
+  ],
+  "suspended": [
+    "已封停",
+    "已封鎖",
+    "Suspended"
+  ],
+  "inactive": [
+    "从未参战",
+    "從未參戰",
+    "Never played"
+  ],
+  "suspend": [
+    "封停账号",
+    "封鎖帳號",
+    "Suspend accounts"
+  ],
+  "restore": [
+    "解除封停",
+    "解除封鎖",
+    "Restore accounts"
+  ],
+  "role": [
+    "变更用户组",
+    "變更使用者群組",
+    "Change group"
+  ],
+  "purge": [
+    "清理未参战账号",
+    "清理未參戰帳號",
+    "Remove unused accounts"
+  ],
+  "mail": [
+    "发送奖励邮件",
+    "傳送獎勵郵件",
+    "Send reward mail"
+  ],
+  "grant": [
+    "授予头衔",
+    "授予頭銜",
+    "Grant title"
+  ],
+  "revoke": [
+    "移除头衔",
+    "移除頭銜",
+    "Revoke title"
+  ],
+  "titleName": [
+    "头衔",
+    "頭銜",
+    "Title"
+  ],
+  "nickname": [
+    "用户名",
+    "使用者名稱",
+    "Username"
+  ],
+  "sort": [
+    "排序",
+    "排序",
+    "Sort"
+  ],
+  "desc": [
+    "降序",
+    "降序",
+    "Descending"
+  ],
+  "asc": [
+    "升序",
+    "升序",
+    "Ascending"
+  ],
+  "credits": [
+    "战斗力",
+    "戰鬥力",
+    "Battle Points"
+  ],
+  "credits2": [
+    "切糕",
+    "切糕",
+    "Qiegao"
+  ],
+  "validgames": [
+    "参战次数",
+    "參戰次數",
+    "Rounds played"
+  ],
+  "wingames": [
+    "优胜次数",
+    "優勝次數",
+    "Wins"
+  ],
+  "lastgame": [
+    "上次参战",
+    "上次參戰",
+    "Last match"
+  ],
+  "askBatch": [
+    "对选中的 {n} 项执行“{action}”？",
+    "對選取的 {n} 項執行「{action}」？",
+    "Apply “{action}” to {n} selected records?"
+  ],
+  "retire": [
+    "删除后不可恢复，该用户名保留，不能重新注册。",
+    "刪除後無法復原，該使用者名稱保留，不能重新註冊。",
+    "Deletion is permanent. The username stays reserved."
+  ],
+  "award": [
+    "奖励内容",
+    "獎勵內容",
+    "Rewards"
+  ],
+  "stitle": [
+    "邮件标题",
+    "郵件標題",
+    "Subject"
+  ],
+  "scontent": [
+    "邮件正文",
+    "郵件內文",
+    "Message"
+  ],
+  "reward_titles": [
+    "头衔编号，逗号分隔",
+    "頭銜編號，以逗號分隔",
+    "Title IDs, separated by commas"
+  ],
+  "reward_achievements": [
+    "成就编号与阶段，例如 16:1,17:2",
+    "成就編號與階段，例如 16:1,17:2",
+    "Achievement IDs and tiers, e.g. 16:1,17:2"
+  ],
+  "boon": [
+    "入场赐福",
+    "入場賜福",
+    "Entry Blessing"
+  ],
+  "boon_name": [
+    "赐福名称",
+    "賜福名稱",
+    "Blessing name"
+  ],
+  "catalog": [
+    "奖励编号表",
+    "獎勵編號表",
+    "Reward ID reference"
+  ],
+  "titles": [
+    "头衔",
+    "頭銜",
+    "Titles"
+  ],
+  "achievements": [
+    "成就",
+    "成就",
+    "Achievements"
+  ],
+  "code": [
+    "激活码",
+    "啟用碼",
+    "Code"
+  ],
+  "count": [
+    "数量",
+    "數量",
+    "Quantity"
+  ],
+  "seed": [
+    "生成种子",
+    "產生種子",
+    "Generation seed"
+  ],
+  "bound": [
+    "绑定用户",
+    "綁定使用者",
+    "Bound account"
+  ],
+  "custom": [
+    "指定激活码",
+    "指定啟用碼",
+    "Custom code"
+  ],
+  "customHint": [
+    "留空可批量生成。指定激活码不绑定账号。",
+    "留空可批次產生。指定啟用碼不綁定帳號。",
+    "Leave blank for a batch. A custom code is open to all accounts."
+  ],
+  "limited": [
+    "全服仅限使用一次",
+    "全服僅限使用一次",
+    "One redemption server-wide"
+  ],
+  "perOnce": [
+    "每个账号限用一次",
+    "每個帳號限用一次",
+    "Once per account"
+  ],
+  "used": [
+    "已使用",
+    "已使用",
+    "Redeemed"
+  ],
+  "generate": [
+    "生成激活码",
+    "產生啟用碼",
+    "Generate codes"
+  ],
+  "disable": [
+    "停用",
+    "停用",
+    "Disable"
+  ],
+  "disabled": [
+    "已停用",
+    "已停用",
+    "Disabled"
+  ],
+  "enabled": [
+    "生效中",
+    "生效中",
+    "Active"
+  ],
+  "useRules": [
+    "使用限制",
+    "使用限制",
+    "Limits"
+  ],
+  "noLimit": [
+    "无限制",
+    "無限制",
+    "Unlimited"
+  ],
+  "codesCreated": [
+    "本次生成或找回的激活码",
+    "本次產生或找回的啟用碼",
+    "Generated or existing codes"
+  ],
+  "dropFile": [
+    "从文件载入",
+    "從檔案載入",
+    "Load file"
+  ],
+  "note": [
+    "说明",
+    "說明",
+    "Note"
+  ],
+  "noFilter": [
+    "不筛选",
+    "不篩選",
+    "All records"
+  ],
+  "user": [
+    "用户",
+    "使用者",
+    "Account"
+  ],
+  "reset": [
+    "重置",
+    "重設",
+    "Reset"
+  ],
+  "preview": [
+    "预览",
+    "預覽",
+    "Preview"
+  ],
+  "nRows": [
+    "共 {n} 条",
+    "共 {n} 筆",
+    "{n} entries"
+  ],
+  "shop": [
+    "种火商城",
+    "種火商城",
+    "Fireseed shop"
+  ],
+  "newProduct": [
+    "新增商品",
+    "新增商品",
+    "Add product"
+  ],
+  "product": [
+    "商品",
+    "商品",
+    "Product"
+  ],
+  "price": [
+    "售价（切糕）",
+    "售價（切糕）",
+    "Price in Qiegao"
+  ],
+  "category": [
+    "柜台",
+    "櫃檯",
+    "Department"
+  ],
+  "cat_fcg_pack": [
+    "种火卡包铺",
+    "種火卡包舖",
+    "Card packs"
+  ],
+  "cat_title": [
+    "头衔",
+    "頭銜",
+    "Titles"
+  ],
+  "cat_special": [
+    "其他奇物",
+    "其他奇物",
+    "Curios"
+  ],
+  "type_fcg_pack": [
+    "单卡补充包",
+    "單卡補充包",
+    "Single-card pack"
+  ],
+  "type_title": [
+    "头衔",
+    "頭銜",
+    "Title"
+  ],
+  "type_custom": [
+    "扩展商品",
+    "擴充商品",
+    "Custom reward"
+  ],
+  "rewardType": [
+    "发货类型",
+    "發貨類型",
+    "Delivery"
+  ],
+  "reward_payload": [
+    "扩展发货内容（JSON）",
+    "擴充發貨內容（JSON）",
+    "Custom reward (JSON)"
+  ],
+  "deck_slot": [
+    "当前支持卡组槽位，每次增加 1 个。",
+    "目前支援牌組欄位，每次增加 1 個。",
+    "Only an extra deck slot is currently supported. Each purchase adds one slot."
+  ],
+  "pack_series": [
+    "卡包系列",
+    "卡包系列",
+    "Set"
+  ],
+  "pack_color": [
+    "颜色",
+    "顏色",
+    "Colour"
+  ],
+  "pack_upgraded": [
+    "已升级",
+    "已升級",
+    "Upgraded"
+  ],
+  "pack_rare": [
+    "稀有",
+    "稀有",
+    "Rare"
+  ],
+  "col_W": [
+    "白",
+    "白",
+    "White"
+  ],
+  "col_R": [
+    "红",
+    "紅",
+    "Red"
+  ],
+  "col_Y": [
+    "黄",
+    "黃",
+    "Yellow"
+  ],
+  "col_G": [
+    "绿",
+    "綠",
+    "Green"
+  ],
+  "col_B": [
+    "蓝",
+    "藍",
+    "Blue"
+  ],
+  "yes": [
+    "是",
+    "是",
+    "Yes"
+  ],
+  "no": [
+    "否",
+    "否",
+    "No"
+  ],
+  "daily_limit": [
+    "每日限购",
+    "每日限購",
+    "Daily limit"
+  ],
+  "total_limit": [
+    "累计限购",
+    "累計限購",
+    "Lifetime limit"
+  ],
+  "sort_order": [
+    "展示顺序",
+    "顯示順序",
+    "Display order"
+  ],
+  "showProduct": [
+    "上架",
+    "上架",
+    "Available for purchase"
+  ],
+  "productNote": [
+    "限购设为 0 表示不限量。保存后新订单立即使用该配置。",
+    "限購設為 0 表示不限量。儲存後新訂單即使用這項設定。",
+    "A limit of 0 means unlimited. Changes apply to the next purchase."
+  ],
+  "description": [
+    "说明",
+    "說明",
+    "Description"
+  ],
+  "productSaved": [
+    "商品已保存。",
+    "商品已儲存。",
+    "Product saved."
+  ],
+  "objectRef": [
+    "道具编号",
+    "道具編號",
+    "Item ID"
+  ],
+  "itemCode": [
+    "类别代码",
+    "類別代碼",
+    "Type code"
+  ],
+  "itemPower": [
+    "效果值",
+    "效果值",
+    "Effect"
+  ],
+  "itemLife": [
+    "耐久",
+    "耐久",
+    "Durability"
+  ],
+  "itemFlags": [
+    "特殊属性",
+    "特殊屬性",
+    "Attributes"
+  ],
+  "zoneIndex": [
+    "加禁轮次",
+    "加禁輪次",
+    "Closure"
+  ],
+  "mapIndex": [
+    "地点编号",
+    "地點編號",
+    "Area ID"
+  ],
+  "spawnCount": [
+    "投放数量",
+    "投放數量",
+    "Quantity"
+  ],
+  "parameters": [
+    "附加参数",
+    "附加參數",
+    "Extra data"
+  ],
+  "stock": [
+    "库存",
+    "庫存",
+    "Stock"
+  ],
+  "starRank": [
+    "星数",
+    "星數",
+    "Stars"
+  ],
+  "requiredCount": [
+    "素材数量",
+    "素材數量",
+    "Materials"
+  ],
+  "recipePart": [
+    "合成素材",
+    "合成素材",
+    "Ingredient"
+  ],
+  "sourceItem": [
+    "原道具",
+    "原道具",
+    "Original item"
+  ],
+  "commaHint": [
+    "如需增减列，请切换至原文模式。",
+    "如需增減欄位，請切換至原文模式。",
+    "Use source view to add or remove columns."
+  ],
+  "deleteConfirm": [
+    "从草稿中删除第 {n} 行？",
+    "從草稿中刪除第 {n} 列？",
+    "Remove row {n} from this draft?"
+  ],
+  "copyRow": [
+    "复制行",
+    "複製列",
+    "Duplicate row"
+  ],
+  "deleteRow": [
+    "删除行",
+    "刪除列",
+    "Delete row"
+  ]
+}

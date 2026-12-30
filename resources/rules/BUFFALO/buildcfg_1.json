@@ -1,0 +1,29 @@
+{
+    "buildcfg": {
+        "selfy_url": "",
+        "selfy_public_url": "/studio",
+        "selfy_token": "",
+        "selfy_timeout": 4,
+        "selfy_cache_max_bytes": 314572800,
+        "base_qiegao_per_hour": 0.25,
+        "max_qiegao_per_hour": 1.2,
+        "max_qiegao_cap_hours": 24,
+        "base_storage_hours": 12,
+        "max_storage_hours": 36,
+        "daily_free_pulls": 1,
+        "normal_pull_budget": 200,
+        "deep_pull_qiegao": 30,
+        "expand_costs": {
+            "4": 1200,
+            "5": 4500,
+            "6": 15000,
+            "7": 45000
+        },
+        "merge_building_costs": {
+            "1": 120,
+            "2": 360,
+            "3": 1000
+        },
+        "breed_lock_second_cost": 250
+    }
+}

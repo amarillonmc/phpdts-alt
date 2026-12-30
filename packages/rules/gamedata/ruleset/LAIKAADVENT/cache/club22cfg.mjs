@@ -1,0 +1,15 @@
+// BUFFALO · gamedata/ruleset/LAIKAADVENT/cache/club22cfg.php · f9b507c
+import * as R from "../../../../../engine/values.mjs"
+
+export default function run(c, $) {
+  if (R.bool(!R.bool(c.f.defined("IN_GAME")))) {
+    c.exit("Access Denied");
+  }
+  $.fireseed_recruit_rate = 100;
+  $.fireseed_follow_bonus_rate = 1;
+  $.fireseed_search_rate = 60;
+  $.fireseed_drain_rate = 50;
+  $.fireseed_enhance_multipliers = c.table("LAIKAADVENT/club22cfg","fireseed_enhance_multipliers");
+  $.fireseed_deploy_modes = c.table("LAIKAADVENT/club22cfg","fireseed_deploy_modes");
+  return 1;
+}

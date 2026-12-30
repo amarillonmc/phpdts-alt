@@ -1,0 +1,19 @@
+{
+    "fields": [
+        "lvl",
+        "exp",
+        "money",
+        "rp",
+        "mhp",
+        "msp",
+        "att",
+        "def",
+        "skillpoint",
+        "wp",
+        "wk",
+        "wg",
+        "wc",
+        "wd",
+        "wf"
+    ]
+}

@@ -1,0 +1,110 @@
+{
+    "dialogues": {
+        "thiphase": [
+            "⟪002077⟫<br>⟪002078⟫",
+            "⟪002079⟫<br>⟪002080⟫",
+            "⟪002081⟫<br>⟪002082⟫",
+            "<span class=\"grey\">⟪002083⟫<br>⟪002084⟫</span>",
+            "⟪002085⟫",
+            "⟪002086⟫<br>⟪002087⟫"
+        ],
+        "club21entry": [
+            "⟪002088⟫<br>⟪002089⟫",
+            "⟪002092⟫<br>⟪002090⟫<br>⟪002091⟫<br>⟪002093⟫",
+            "⟪002094⟫<br>⟪002095⟫",
+            "<span class=\"grey\">🎶Ρжжηψψρип ρип, ρжжηψψρжжρип ρип<br>\n\t\tρψψρип ρип, ρип ρип ρжжηψψρжж ρδ<br>\n\t\tρжжηψψρип ρип, ρжжηψψρжжρип ρип<br>\n\t\tρψψρип ρип, ρип ρип ρжжηψψρжж ρδ🎶<br></span>\n\t\t<span class=\"glitch1\">⟪002096⟫<br>\n\t\t⟪002097⟫<br>\n\t\t⟪002098⟫<br>\n\t\t⟪002099⟫<br></span>\n\t\t<span class=\"grey\">🎶Ρжжηψψρип ρип, ρжжηψψρжжρип ρип<br>\n\t\tρψψρип ρип, ρип ρип ρжжηψψρжж ρδ<br>\n\t\tρжжηψψρип ρип, ρжжηψψρжжρип ρип<br>\n\t\tρψψρип ρип, ρип ρип ρжжηψψρжж ρδ🎶<br></span>",
+            "⟪002100⟫<br>⟪002101⟫",
+            "⟪002102⟫<br>⟪002103⟫"
+        ],
+        "club22entry": [
+            "⟪002106⟫<br>⟪002104⟫<br>⟪002105⟫<br>⟪002107⟫",
+            "⟪002110⟫<br>⟪002108⟫<br>⟪002109⟫<br>⟪002111⟫"
+        ],
+        "npcplatform": [
+            "⟪002112⟫<br>⟪002113⟫",
+            "⟪002114⟫<br>⟪002115⟫",
+            "⟪002116⟫",
+            "⟪002118⟫<br>⟪002117⟫<br>⟪002119⟫",
+            "⟪002120⟫<br>⟪002121⟫",
+            "⟪002122⟫"
+        ],
+        "testingDialog": [
+            "⟪002123⟫",
+            "⟪002124⟫",
+            "⟪002125⟫"
+        ],
+        "choiceTestingDialog": [
+            "⟪002126⟫",
+            "⟪002127⟫",
+            "⟪002128⟫"
+        ],
+        "opening": [
+            "⟪002129⟫",
+            "⟪002130⟫",
+            "⟪002131⟫"
+        ],
+        "laika_intro": [
+            "⟪010232⟫<br>⟪010233⟫",
+            "⟪010234⟫<br>⟪010235⟫NPC⟪010236⟫",
+            "<span class=\"yellow b\">⟪010237⟫</span>⟪010238⟫<br><br><span class=\"lime b\">⟪010239⟫</span>⟪010240⟫",
+            "<span class=\"red b\">⟪010241⟫</span>：⟦i01152⟧⟪010243⟫",
+            "⟪010246⟫<br><br>⟪010244⟫<br><br><span class=\"grey\">⟪010245⟫</span>"
+        ],
+        "laika_pc_warning": [
+            "⟦i01152⟧⟪010247⟫<br>⟪010248⟫",
+            "⟪010249⟫<br><br>⟪010250⟫",
+            "⟪010253⟫<span class=\"yellow\">⟦i01733⟧⟪026067⟫⟦i01734⟧⟪026067⟫⟦i01735⟧⟪000650⟫⟦i00406⟧</span>⟪010252⟫<br><br>⟪010254⟫"
+        ],
+        "laika_cog_start": [
+            "<span class=\"red b\">⟪010255⟫</span><br>⟪010256⟫"
+        ],
+        "laika_tax": [
+            "<span class=\"yellow b\">⟪010257⟫</span><br>⟪010258⟫"
+        ],
+        "laika_blessing": [
+            "<span class=\"lime b\">⟪010259⟫</span><br>⟪010260⟫"
+        ]
+    },
+    "dialogue_icon": {
+        "thiphase": {
+            "3": "img/n_0.gif"
+        }
+    },
+    "dialogue_log": {
+        "thiphase": "<span class='lime'>⟪002132⟫</span><br>⟪002133⟫<br><br>",
+        "club21entry": "<span class='yellow'>⟪002134⟫<span class='glitchb'>⟪002135⟫</span>⟪002136⟫</span><br>⟪002137⟫<br><br>",
+        "testingDialog": "<span class='yellow'>⟪002138⟫</span><br><br>",
+        "choiceTestingDialog": "<span class='yellow'>⟪002139⟫</span><br><br>",
+        "choiceTestingDialog_choice_0": "<span class='yellow'>⟪002140⟫</span><br>⟪002141⟫<br><br>",
+        "choiceTestingDialog_choice_1": "<span class='yellow'>⟪002142⟫</span><br>⟪002143⟫<br><br>",
+        "choiceTestingDialog_choice_2": "<span class='yellow'>⟪002144⟫</span><br>⟪002145⟫<br><br>",
+        "club22entry": "<span class='yellow'>⟪002146⟫</span><br>⟪002147⟫<br><br>",
+        "opening": "<span class='lime'>⟪002148⟫</span><br>⟪002149⟫<br><br>",
+        "laika_intro": "<span class='yellow'>⟪010261⟫</span><br>⟪010262⟫<br><br>",
+        "laika_pc_warning": "<span class='grey'>⟪010263⟫</span><br><br>",
+        "laika_cog_start": "",
+        "laika_tax": "",
+        "laika_blessing": ""
+    },
+    "dialogue_branch": {
+        "testingDialog": [
+            "⟪002150⟫",
+            "⟪002151⟫",
+            "⟪002152⟫"
+        ],
+        "choiceTestingDialog": [
+            "⟪002150⟫",
+            "⟪002151⟫",
+            "⟪002152⟫"
+        ],
+        "laika_tax": [
+            "⟪010264⟫",
+            "⟪010265⟫"
+        ],
+        "laika_blessing": [
+            "⟪010266⟫",
+            "⟪010267⟫",
+            "⟪010268⟫"
+        ]
+    }
+}

@@ -1,0 +1,204 @@
+{
+    "questiteminfo": {
+        "q1_summon": {
+            "itm": "⟦i02242⟧",
+            "itmk": "YQ",
+            "itme": 1,
+            "itms": 1,
+            "itmsk": "",
+            "itmpara": {
+                "IsQuestItem": 1,
+                "QuestID": "Q1",
+                "QuestAction": "summon"
+            }
+        },
+        "q1_reward": {
+            "itm": "⟦i02022⟧",
+            "itmk": "Y",
+            "itme": 1,
+            "itms": 1,
+            "itmsk": "",
+            "itmpara": []
+        },
+        "q2_summon": {
+            "itm": "⟦i02243⟧",
+            "itmk": "YQ",
+            "itme": 1,
+            "itms": 1,
+            "itmsk": "",
+            "itmpara": {
+                "IsQuestItem": 1,
+                "QuestID": "Q2",
+                "QuestAction": "summon"
+            }
+        },
+        "q2_guard": {
+            "itm": "⟦i02244⟧",
+            "itmk": "YQ",
+            "itme": 1,
+            "itms": 1,
+            "itmsk": "",
+            "itmpara": {
+                "IsQuestItem": 1,
+                "QuestID": "Q2",
+                "QuestAction": "guard"
+            }
+        },
+        "q2_token": {
+            "itm": "⟦i02245⟧",
+            "itmk": "YQ",
+            "itme": 1,
+            "itms": 1,
+            "itmsk": "",
+            "itmpara": {
+                "IsQuestItem": 1,
+                "QuestID": "Q2",
+                "QuestAction": "reward"
+            }
+        },
+        "q2_reward": {
+            "itm": "⟦i02026⟧",
+            "itmk": "Y",
+            "itme": 1,
+            "itms": 1,
+            "itmsk": "",
+            "itmpara": []
+        },
+        "q3_check": {
+            "itm": "⟦i02246⟧",
+            "itmk": "YQ",
+            "itme": 1,
+            "itms": 1,
+            "itmsk": "",
+            "itmpara": {
+                "IsQuestItem": 1,
+                "QuestID": "Q3",
+                "QuestAction": "check"
+            }
+        },
+        "q3_reward": {
+            "itm": "⟦i02023⟧",
+            "itmk": "Y",
+            "itme": 220,
+            "itms": 2,
+            "itmsk": "",
+            "itmpara": []
+        },
+        "q4_photo": {
+            "itm": "⟦i02247⟧",
+            "itmk": "YQ",
+            "itme": 1,
+            "itms": 1,
+            "itmsk": "",
+            "itmpara": {
+                "IsQuestItem": 1,
+                "QuestID": "Q4",
+                "QuestAction": "summon"
+            }
+        },
+        "q4_flower": {
+            "itm": "⟦i02248⟧",
+            "itmk": "YQ",
+            "itme": 1,
+            "itms": 1,
+            "itmsk": "",
+            "itmpara": {
+                "IsQuestItem": 1,
+                "QuestID": "Q4",
+                "QuestAction": "comfort"
+            }
+        },
+        "q4_reward": {
+            "itm": "⟦i02025⟧",
+            "itmk": "Y",
+            "itme": 1,
+            "itms": 1,
+            "itmsk": "",
+            "itmpara": []
+        },
+        "q5_summon": {
+            "itm": "⟦i02249⟧",
+            "itmk": "YQ",
+            "itme": 1,
+            "itms": 1,
+            "itmsk": "",
+            "itmpara": {
+                "IsQuestItem": 1,
+                "QuestID": "Q5",
+                "QuestAction": "summon"
+            }
+        },
+        "q5_purifier": {
+            "itm": "⟦i02250⟧",
+            "itmk": "YQ",
+            "itme": 1,
+            "itms": 1,
+            "itmsk": "",
+            "itmpara": {
+                "IsQuestItem": 1,
+                "QuestID": "Q5",
+                "QuestAction": "purify"
+            }
+        },
+        "q5_reward": {
+            "itm": "⟦i02026⟧",
+            "itmk": "Y",
+            "itme": 1,
+            "itms": 1,
+            "itmsk": "",
+            "itmpara": []
+        },
+        "q6_glasses": {
+            "itm": "⟦i02251⟧",
+            "itmk": "YQ",
+            "itme": 1,
+            "itms": 3,
+            "itmsk": "",
+            "itmpara": {
+                "IsQuestItem": 1,
+                "QuestID": "Q6",
+                "QuestAction": "clue"
+            }
+        },
+        "q6_candy": {
+            "itm": "⟦i02252⟧",
+            "itmk": "YQ",
+            "itme": 1,
+            "itms": 1,
+            "itmsk": "",
+            "itmpara": {
+                "IsQuestItem": 1,
+                "QuestID": "Q6",
+                "QuestAction": "candy"
+            }
+        },
+        "q6_reward": {
+            "itm": "⟦i02027⟧",
+            "itmk": "Y",
+            "itme": 1,
+            "itms": 1,
+            "itmsk": "",
+            "itmpara": []
+        },
+        "q7_cheerstick": {
+            "itm": "⟦i02253⟧",
+            "itmk": "YQ",
+            "itme": 1,
+            "itms": 1,
+            "itmsk": "",
+            "itmpara": {
+                "IsQuestItem": 1,
+                "QuestID": "Q7",
+                "QuestAction": "summon"
+            }
+        },
+        "q7_reward": {
+            "itm": "⟦i02024⟧",
+            "itmk": "Y",
+            "itme": 1,
+            "itms": 1,
+            "itmsk": "",
+            "itmpara": []
+        }
+    }
+}

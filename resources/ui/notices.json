@@ -1,0 +1,122 @@
+{
+  "method": [
+    "请使用本页的操作按钮。",
+    "請使用本頁的操作按鈕。",
+    "Use the controls on this page to submit this request."
+  ],
+  "forbidden": [
+    "无权执行这项操作。",
+    "無權執行這項操作。",
+    "You do not have permission to do that."
+  ],
+  "session": [
+    "请先登录。",
+    "請先登入。",
+    "Please sign in first."
+  ],
+  "login_failed": [
+    "账号或密码不正确。",
+    "帳號或密碼不正確。",
+    "Incorrect account name or password."
+  ],
+  "invalid_current_password": [
+    "当前密码不正确。",
+    "目前的密碼不正確。",
+    "The current password is incorrect."
+  ],
+  "already_signed_in": [
+    "请先退出当前账号。",
+    "請先登出目前的帳號。",
+    "Sign out first."
+  ],
+  "registration_closed": [
+    "暂时停止接受注册。",
+    "暫停接受註冊。",
+    "Registration is closed."
+  ],
+  "suspended": [
+    "账号已停用。",
+    "帳號已停用。",
+    "This account has been suspended."
+  ],
+  "name_taken": [
+    "这个名字已经有人用了。",
+    "這個名字已經有人用了。",
+    "This name is taken."
+  ],
+  "bad_name": [
+    "账号名限 1–15 个字，不能含空格或特殊符号。",
+    "帳號名稱限 1–15 個字，不能含空格或特殊符號。",
+    "Use 1–15 characters. Avoid spaces and special punctuation."
+  ],
+  "bad_password": [
+    "密码至少 8 个字符，至多 256 字节。",
+    "密碼至少 8 個字元，至多 256 位元組。",
+    "Enter a password of at least 8 characters and at most 256 bytes."
+  ],
+  "password_mismatch": [
+    "两次输入的密码不同。",
+    "兩次輸入的密碼不同。",
+    "The passwords do not match."
+  ],
+  "conflict": [
+    "状态已经变化，请刷新后重试。",
+    "狀態已經變化，請重新整理後再試。",
+    "This view is out of date. Refresh before trying again."
+  ],
+  "duplicate": [
+    "该操作编号已用于其他请求。",
+    "此操作編號已用於其他請求。",
+    "That operation ID was used for a different action."
+  ],
+  "rate": [
+    "操作过于频繁，请稍后再试。",
+    "操作過於頻繁，請稍後再試。",
+    "Too many requests. Try again shortly."
+  ],
+  "busy": [
+    "服务繁忙，请稍后重试。",
+    "服務忙碌，請稍後再試。",
+    "The server is busy. Please try again soon."
+  ],
+  "resource_invalid": [
+    "资源格式有误，请检查编号、字段、占位符和取值范围。",
+    "資源格式錯誤，請檢查編號、欄位、佔位符和範圍。",
+    "Check the resource format, IDs, placeholders and allowed values."
+  ],
+  "resource_write": [
+    "磁盘写入失败，已保留待发布版本。请检查资源目录的写入权限。",
+    "磁碟寫入失敗，已保留待發佈版本。請檢查資源目錄權限。",
+    "The edit is pending. Check write permissions on the resources directory."
+  ],
+  "invalid": [
+    "请求参数有误。",
+    "請求參數有誤。",
+    "Please check your input."
+  ],
+  "failure": [
+    "操作遇到了问题，请刷新后再试。",
+    "操作遇到了問題，請重新整理後再試。",
+    "Something went wrong. Refresh and try again."
+  ],
+  "missing": [
+    "找不到该页面。",
+    "找不到這個頁面。",
+    "Page not found."
+  ],
+  "created": [
+    "注册成功",
+    "註冊成功",
+    "Account created."
+  ],
+  "back": [
+    "返回",
+    "返回",
+    "Go back"
+  ],
+  "home": [
+    "大厅",
+    "大廳",
+    "Lobby"
+  ]
+}

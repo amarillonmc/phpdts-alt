@@ -1,0 +1,287 @@
+{
+  "studio": [
+    "纸娃娃工坊",
+    "紙娃娃工坊",
+    "Paper Doll Studio"
+  ],
+  "backToCity": [
+    "重构湾城",
+    "重構灣城",
+    "Rebuild Bay City"
+  ],
+  "fireseed": [
+    "伴生小种火",
+    "伴生小種火",
+    "Companion Fireseed"
+  ],
+  "previewNote": [
+    "自由试穿，游戏内的外观和遗传记录保持不变。",
+    "自由試穿，遊戲內的外觀和遺傳紀錄保持不變。",
+    "Try anything on. Your in-game appearance and inherited traits stay unchanged."
+  ],
+  "preview": [
+    "外观预览",
+    "外觀預覽",
+    "Appearance preview"
+  ],
+  "share": [
+    "分享码",
+    "分享碼",
+    "Share code"
+  ],
+  "copyCode": [
+    "复制分享码",
+    "複製分享碼",
+    "Copy code"
+  ],
+  "copyLink": [
+    "复制工坊链接",
+    "複製工坊連結",
+    "Copy link"
+  ],
+  "copied": [
+    "已复制",
+    "已複製",
+    "Copied"
+  ],
+  "clipboard": [
+    "请手动复制选中的内容。",
+    "請手動複製選取的內容。",
+    "Copy the selected text to your clipboard."
+  ],
+  "export": [
+    "下载透明图",
+    "下載透明圖",
+    "Save transparent SVG"
+  ],
+  "loadCode": [
+    "导入分享码",
+    "匯入分享碼",
+    "Load share code"
+  ],
+  "load": [
+    "试穿",
+    "試穿",
+    "Try on"
+  ],
+  "badCode": [
+    "分享码格式或校验和不正确，请检查后再试。",
+    "分享碼格式或校驗和不正確，請檢查後再試。",
+    "Check your SF1 code. It may be incomplete or mistyped."
+  ],
+  "newLook": [
+    "随机整套",
+    "隨機整套",
+    "Shuffle outfit"
+  ],
+  "undo": [
+    "撤销",
+    "復原",
+    "Undo"
+  ],
+  "redo": [
+    "重做",
+    "重做",
+    "Redo"
+  ],
+  "reset": [
+    "还原初始外观",
+    "還原初始外觀",
+    "Restore original"
+  ],
+  "slots": [
+    "选择部位",
+    "選擇部位",
+    "Choose a slot"
+  ],
+  "filter": [
+    "主题色",
+    "主題色",
+    "Palette"
+  ],
+  "all": [
+    "全部",
+    "全部",
+    "All"
+  ],
+  "W": [
+    "白色",
+    "白色",
+    "White"
+  ],
+  "R": [
+    "红色",
+    "紅色",
+    "Red"
+  ],
+  "Y": [
+    "黄色",
+    "黃色",
+    "Yellow"
+  ],
+  "G": [
+    "绿色",
+    "綠色",
+    "Green"
+  ],
+  "B": [
+    "蓝色",
+    "藍色",
+    "Blue"
+  ],
+  "hair": [
+    "发型",
+    "髮型",
+    "Hair"
+  ],
+  "face": [
+    "表情",
+    "表情",
+    "Face"
+  ],
+  "hat": [
+    "头饰",
+    "頭飾",
+    "Hats"
+  ],
+  "accef": [
+    "面饰",
+    "面飾",
+    "Facewear"
+  ],
+  "top": [
+    "上装",
+    "上裝",
+    "Tops"
+  ],
+  "coat": [
+    "外套",
+    "外套",
+    "Coats"
+  ],
+  "bottom": [
+    "下装",
+    "下裝",
+    "Bottoms"
+  ],
+  "shoe": [
+    "鞋袜",
+    "鞋襪",
+    "Shoes"
+  ],
+  "accen": [
+    "颈饰",
+    "頸飾",
+    "Neckwear"
+  ],
+  "back": [
+    "背饰",
+    "背飾",
+    "Back"
+  ],
+  "acceh": [
+    "灵火",
+    "靈火",
+    "Wisp"
+  ],
+  "motion": [
+    "姿势",
+    "姿勢",
+    "Pose"
+  ],
+  "clear": [
+    "取下",
+    "取下",
+    "Remove"
+  ],
+  "useDefault": [
+    "默认",
+    "預設",
+    "Default"
+  ],
+  "next": [
+    "下一页",
+    "下一頁",
+    "Next"
+  ],
+  "prev": [
+    "上一页",
+    "上一頁",
+    "Previous"
+  ],
+  "page": [
+    "第 {page} / {total} 页",
+    "第 {page} / {total} 頁",
+    "Page {page} of {total}"
+  ],
+  "part": [
+    "{part} · 编号 {id}",
+    "{part} · 編號 {id}",
+    "{part} · No. {id}"
+  ],
+  "equipped": [
+    "已试穿",
+    "已試穿",
+    "Equipped"
+  ],
+  "mood": [
+    "更换预览背景",
+    "更換預覽背景",
+    "Change preview background"
+  ],
+  "number": [
+    "部件编号",
+    "部件編號",
+    "Part ID"
+  ],
+  "badPart": [
+    "请输入有效的部件编号。",
+    "請輸入有效的部件編號。",
+    "Enter a valid part ID."
+  ],
+  "allPalette": [
+    "本部位使用通用部件池。",
+    "此部位使用通用部件池。",
+    "This slot uses the shared collection."
+  ],
+  "compare": [
+    "按住对比",
+    "按住比較",
+    "Hold to compare"
+  ],
+  "original": [
+    "初始外观",
+    "初始外觀",
+    "Original look"
+  ],
+  "newCode": [
+    "粘贴 SF1 分享码或工坊链接",
+    "貼上 SF1 分享碼或工坊連結",
+    "Paste an SF1 code or studio link"
+  ],
+  "copyFallback": [
+    "分享内容",
+    "分享內容",
+    "Share text"
+  ],
+  "close": [
+    "关闭",
+    "關閉",
+    "Close"
+  ],
+  "lookTitle": [
+    "套装预览",
+    "套裝預覽",
+    "Outfit preview"
+  ],
+  "select": [
+    "选择",
+    "選擇",
+    "Select"
+  ],
+  "partHint": [
+    "保留空位时，基础配件将按默认外观显示。",
+    "保留空位時，基礎配件將按預設外觀顯示。",
+    "Empty base slots use their default appearance."
+  ]
+}

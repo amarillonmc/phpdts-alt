@@ -1,0 +1,75 @@
+@media (max-width: 1100px) {
+    body.nouveau-ui.nv-page-index {
+        height: auto;
+        overflow: auto;
+    }
+
+    .nv-index-grid {
+        grid-template-columns: 1fr;
+        max-height: none;
+    }
+
+    .nv-game-workspace {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+        min-height: 0;
+    }
+
+    /* 固定任务栏只占一行，避免挡住状态窗下半部。 */
+    body[data-nv-script~="game"] .nv-taskbar__buttons {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: thin;
+    }
+
+    body[data-nv-script~="game"] .nv-taskbar__btn {
+        flex-shrink: 0;
+    }
+
+    #nv-status,
+    #nv-avatar,
+    #nv-action,
+    #nv-log-window,
+    #nv-chat-window,
+    #nv-inventory,
+    #nv-map {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0;
+    }
+}
+
+@media (max-width: 680px) {
+    .nouveau-desktop {
+        padding: 8px;
+    }
+
+    .nv-header-title {
+        font-size: 20px !important;
+    }
+
+    body[data-nv-script~="game"] .nv-taskbar__status > span {
+        display: none;
+    }
+
+    .nv-item-grid,
+    .nv-index-counters {
+        grid-template-columns: 1fr;
+    }
+
+    .nv-map-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 369px) {
+    .nv-stat-grid,
+    .nv-meters {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,51 @@
+{
+    "bgm_Query": {
+        "1": {
+            "id": "fcg_lobby",
+            "url": "",
+            "name": "⟪008861⟫",
+            "type": "audio/mp3",
+            "loop": 1
+        },
+        "2": {
+            "id": "fcg_classroom",
+            "url": "",
+            "name": "⟪008862⟫",
+            "type": "audio/mp3",
+            "loop": 1
+        },
+        "3": {
+            "id": "fcg_battle_normal",
+            "url": "",
+            "name": "⟪008863⟫",
+            "type": "audio/mp3",
+            "loop": 1
+        },
+        "4": {
+            "id": "fcg_battle_boss",
+            "url": "",
+            "name": "⟪008864⟫",
+            "type": "audio/mp3",
+            "loop": 1
+        },
+        "5": {
+            "id": "fcg_expedition",
+            "url": "",
+            "name": "⟪008865⟫",
+            "type": "audio/mp3",
+            "loop": 1
+        }
+    },
+    "Force_Loop": [
+        1,
+        2,
+        3,
+        4,
+        5
+    ],
+    "event_bgm_list": {
+        "opponent_20": "",
+        "victory": "",
+        "defeat": ""
+    }
+}

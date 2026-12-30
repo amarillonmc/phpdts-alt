@@ -1,0 +1,142 @@
+{
+  "ruby": [
+    "埃尔文·露比",
+    "埃爾文·露比",
+    "Erwin Ruby"
+  ],
+  "snow": [
+    "保琳·斯诺",
+    "保琳·斯諾",
+    "Pauline Snow"
+  ],
+  "turn": [
+    "第 {turn} 回合",
+    "第 {turn} 回合",
+    "Turn {turn}"
+  ],
+  "progress": [
+    "第 {floor} / 5 层 · {wins} 胜",
+    "第 {floor} / 5 層 · {wins} 勝",
+    "Floor {floor} / 5 · Wins {wins}"
+  ],
+  "picks": [
+    "第 {circle} 圈 · 第 {pack} / 8 包",
+    "第 {circle} 圈 · 第 {pack} / 8 包",
+    "Round {circle} · Pack {pack} / 8"
+  ],
+  "passed": [
+    "第 {floor} 层通过 · 胜利奖励三选一",
+    "第 {floor} 層通過 · 勝利獎勵三選一",
+    "Floor {floor} cleared · Choose one reward"
+  ],
+  "versus": [
+    "第 {floor} 层 · 火光的另一端",
+    "第 {floor} 層 · 火光的另一端",
+    "Floor {floor} · Across the Flame"
+  ],
+  "end": [
+    "远征结束 · {wins} 胜",
+    "遠征結束 · {wins} 勝",
+    "Expedition complete · Wins {wins}"
+  ],
+  "receipt": [
+    "{wins} 胜 · 永久卡片 {cards} 张 · 余烬印花 +{stamps} · 入场花费 {price} 切糕",
+    "{wins} 勝 · 永久卡片 {cards} 張 · 餘燼印花 +{stamps} · 入場花費 {price} 切糕",
+    "Wins {wins} · Permanent cards {cards} · Ember Stamps +{stamps} · Entry fee {price} Qiegao"
+  ],
+  "prize": [
+    "本次 {wins} 胜 · {cards} 张永久卡片 · {stamps} 枚余烬印花",
+    "本次 {wins} 勝 · {cards} 張永久卡片 · {stamps} 枚餘燼印花",
+    "Wins {wins} · Permanent cards {cards} · Ember Stamps {stamps}"
+  ],
+  "tier": [
+    "{wins} 胜 {cards} 张",
+    "{wins} 勝 {cards} 張",
+    "Wins {wins} → Cards {cards}"
+  ],
+  "rare": [
+    "{n} 张稀有",
+    "{n} 張稀有",
+    "Rare ×{n}"
+  ],
+  "upgraded": [
+    "{n} 张升级",
+    "{n} 張升級",
+    "Upgraded ×{n}"
+  ],
+  "separator": [
+    "、",
+    "、",
+    ", "
+  ],
+  "break": [
+    "；",
+    "；",
+    " · "
+  ],
+  "guarantee": [
+    "（含 {types} 保底）",
+    "（含 {types} 保底）",
+    " (guaranteed {types})"
+  ],
+  "last": [
+    "上次远征：{wins} 胜，奖励已领取。",
+    "上次遠征：{wins} 勝，獎勵已領取。",
+    "Last expedition · Wins {wins} · Rewards claimed"
+  ],
+  "album": [
+    "第 {page} / {pages} 页 · {total} 张 · 每页 {size} 张",
+    "第 {page} / {pages} 頁 · {total} 張 · 每頁 {size} 張",
+    "Page {page} / {pages} · {total} cards · {size} per page"
+  ],
+  "bought": [
+    "共 {amount} 包 · 花费 {price} 切糕",
+    "共 {amount} 包 · 花費 {price} 切糕",
+    "Packs opened {amount} · Spent {price} Qiegao"
+  ],
+  "bundle5": [
+    "5 连 · {price} 切糕（9折）",
+    "5 連 · {price} 切糕（9折）",
+    "Open 5 · {price} Qiegao (10% off)"
+  ],
+  "bundle10": [
+    "10 连 · {price} 切糕（8折）",
+    "10 連 · {price} 切糕（8折）",
+    "Open 10 · {price} Qiegao (20% off)"
+  ],
+  "free": [
+    "一键领取今日剩余（{amount} 包）",
+    "一鍵領取今日剩餘（{amount} 包）",
+    "Claim all remaining packs today ({amount})"
+  ],
+  "ai": [
+    "{color}色推演 · 第 {generation} 世代",
+    "{color}色推演 · 第 {generation} 世代",
+    "{color} simulation · Generation {generation}"
+  ],
+  "host": [
+    "进入第 {floor} 层战斗",
+    "進入第 {floor} 層戰鬥",
+    "Fight on floor {floor}"
+  ],
+  "shop": [
+    "余烬回收桶 · {stamps} 枚印花",
+    "餘燼回收桶 · {stamps} 枚印花",
+    "Ember Recycling · Stamps {stamps}"
+  ],
+  "held": [
+    "已拥有 {n} 张",
+    "已擁有 {n} 張",
+    "Owned {n}"
+  ],
+  "curve": [
+    "{color}色能量 {cost}",
+    "{color}色能量 {cost}",
+    "{color} energy ×{cost}"
+  ],
+  "cardCap": [
+    "25–100 张，同卡通常最多 7 张。普通与升级卡分别计算。",
+    "25–100 張，同卡通常最多 7 張。普通與升級卡分別計算。",
+    "Use 25–100 cards, usually up to 7 copies each. Base and upgraded cards count separately."
+  ]
+}

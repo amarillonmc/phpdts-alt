@@ -1,0 +1,180 @@
+{
+    "vncreation_npc_count": 3,
+    "vncreation_cfg": {
+        "enabled": true,
+        "item_base": 200,
+        "bag_base": 100,
+        "effect_cost": 1,
+        "durability_cost": 2,
+        "attribute_cost": 100,
+        "infinite_cost": 2000,
+        "max_count": 100,
+        "reroll_cost": 20,
+        "npc_levels": {
+            "1": {
+                "name": "⟪006375⟫",
+                "cost": 200,
+                "lvl": 10,
+                "mhp": 500,
+                "msp": 500,
+                "att": 60,
+                "def": 60,
+                "skill": 80,
+                "money": 100
+            },
+            "2": {
+                "name": "⟪006376⟫",
+                "cost": 400,
+                "lvl": 25,
+                "mhp": 1500,
+                "msp": 1000,
+                "att": 150,
+                "def": 150,
+                "skill": 200,
+                "money": 300
+            },
+            "3": {
+                "name": "⟪006377⟫",
+                "cost": 800,
+                "lvl": 50,
+                "mhp": 4000,
+                "msp": 2000,
+                "att": 350,
+                "def": 350,
+                "skill": 400,
+                "money": 600
+            },
+            "4": {
+                "name": "⟪006378⟫",
+                "cost": 1600,
+                "lvl": 75,
+                "mhp": 8000,
+                "msp": 3000,
+                "att": 700,
+                "def": 700,
+                "skill": 700,
+                "money": 1200
+            },
+            "5": {
+                "name": "⟪006379⟫",
+                "cost": 3200,
+                "lvl": 100,
+                "mhp": 15000,
+                "msp": 5000,
+                "att": 1200,
+                "def": 1200,
+                "skill": 1000,
+                "money": 2400
+            }
+        },
+        "equip_levels": {
+            "1": {
+                "name": "⟪006380⟫",
+                "cost": 20,
+                "e": 30,
+                "s": 30,
+                "basic": 0,
+                "rare": 0
+            },
+            "2": {
+                "name": "⟪006381⟫",
+                "cost": 60,
+                "e": 80,
+                "s": 60,
+                "basic": 1,
+                "rare": 0
+            },
+            "3": {
+                "name": "⟪006382⟫",
+                "cost": 150,
+                "e": 200,
+                "s": 120,
+                "basic": 1,
+                "rare": 1
+            },
+            "4": {
+                "name": "⟪006383⟫",
+                "cost": 400,
+                "e": 500,
+                "s": 240,
+                "basic": 2,
+                "rare": 1
+            },
+            "5": {
+                "name": "⟪006379⟫",
+                "cost": 1000,
+                "e": 1000,
+                "s": 500,
+                "basic": 2,
+                "rare": 2
+            }
+        },
+        "equip_slots": {
+            "wep": "⟦i02205⟧",
+            "arb": "⟦i02206⟧",
+            "arh": "⟦i02207⟧",
+            "ara": "⟦i02208⟧",
+            "arf": "⟦i02209⟧",
+            "art": "⟦i02210⟧"
+        },
+        "equip_kinds": {
+            "wep": [
+                "WP",
+                "WK",
+                "WG",
+                "WJ",
+                "WC",
+                "WD",
+                "WF"
+            ],
+            "arb": [
+                "DB"
+            ],
+            "arh": [
+                "DH"
+            ],
+            "ara": [
+                "DA"
+            ],
+            "arf": [
+                "DF"
+            ],
+            "art": [
+                "A"
+            ]
+        },
+        "rolls": {
+            "weapon": {
+                "basic": [
+                    "p",
+                    "u",
+                    "i",
+                    "e",
+                    "w"
+                ],
+                "rare": [
+                    "n",
+                    "r",
+                    "f",
+                    "k"
+                ]
+            },
+            "armor": {
+                "basic": [
+                    "P",
+                    "K",
+                    "G",
+                    "C",
+                    "D",
+                    "F"
+                ],
+                "rare": [
+                    "A",
+                    "a",
+                    "B",
+                    "b"
+                ]
+            }
+        }
+    }
+}

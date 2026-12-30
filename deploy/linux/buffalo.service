@@ -1,0 +1,26 @@
+[Unit]
+Description=BUFFALO Game Server
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=buffalo
+Group=buffalo
+WorkingDirectory=/opt/buffalo
+ExecStart=/opt/buffalo/runtime/node /opt/buffalo/dist/server.mjs
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=45
+KillSignal=SIGTERM
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/opt/buffalo/resources
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+LimitNOFILE=16384
+
+[Install]
+WantedBy=multi-user.target

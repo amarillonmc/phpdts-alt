@@ -1,0 +1,100 @@
+{
+    "fireseed_enhance_multipliers": {
+        "⟦i00001⟧": 1,
+        "⟦i00400⟧": 8,
+        "⟦i01627⟧": 32,
+        "⟦i00245⟧": 64,
+        "⟦i01644⟧": 128
+    },
+    "fireseed_deploy_modes": [
+        "⟪001015⟫",
+        "⟪001016⟫",
+        "⟪001017⟫",
+        "⟪001018⟫"
+    ],
+    "fireseed_ember_slots": {
+        "1": 0,
+        "2": 0,
+        "3": 5,
+        "4": 9,
+        "5": 13,
+        "6": 17
+    },
+    "fireseed_ember_types": {
+        "refrain": {
+            "name": "⟪001019⟫",
+            "cost": 1,
+            "levels": 3,
+            "msp": 25,
+            "ss": 20,
+            "summary": "⟪001020⟫",
+            "item": {
+                "itm": "⟦i00001⟧",
+                "itmk": "A",
+                "itme": 1,
+                "itms": 1,
+                "itmsk": ""
+            }
+        },
+        "love": {
+            "name": "⟪001021⟫",
+            "cost": 1,
+            "levels": 3,
+            "all_prof": 8,
+            "summary": "⟪001022⟫",
+            "item": {
+                "itm": "⟦i00001⟧",
+                "itmk": "A",
+                "itme": 1,
+                "itms": 1,
+                "itmsk": ""
+            }
+        },
+        "compassion": {
+            "name": "⟪001023⟫",
+            "cost": 1,
+            "levels": 4,
+            "mhp": 15,
+            "summary": "⟪001024⟫",
+            "item": {
+                "itm": "⟦i00001⟧",
+                "itmk": "A",
+                "itme": 1,
+                "itms": 1,
+                "itmsk": ""
+            }
+        },
+        "obsession": {
+            "name": "⟪001025⟫",
+            "cost": 1,
+            "levels": 4,
+            "att": 10,
+            "def": 15,
+            "summary": "⟪001026⟫",
+            "item": {
+                "itm": "⟦i00312⟧",
+                "itmk": "HB",
+                "itme": 13337,
+                "itms": 1,
+                "itmsk": ""
+            }
+        },
+        "hope": {
+            "name": "⟪001027⟫",
+            "cost": 2,
+            "levels": 6,
+            "mhp": 15,
+            "msp": 25,
+            "all_prof": 8,
+            "ss": 20,
+            "summary": "⟪001028⟫",
+            "item": {
+                "itm": "⟦i00400⟧",
+                "itmk": "A",
+                "itme": 50,
+                "itms": 50,
+                "itmsk": "H"
+            }
+        }
+    }
+}

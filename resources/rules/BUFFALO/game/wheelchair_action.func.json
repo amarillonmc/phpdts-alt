@@ -1,0 +1,56 @@
+{
+    "priorities": {
+        "1": [
+            "c1_crit"
+        ],
+        "2": [
+            "c2_butcher",
+            "c2_master"
+        ],
+        "3": [
+            "c3_pitchpow",
+            "c3_enchant"
+        ],
+        "4": [
+            "c4_stable",
+            "c4_break"
+        ],
+        "5": [
+            "c5_focus",
+            "c5_caution"
+        ],
+        "6": [
+            "c6_godluck"
+        ],
+        "7": [
+            "c7_shield"
+        ],
+        "8": [
+            "c8_expert"
+        ],
+        "9": [
+            "c9_spirit"
+        ],
+        "10": [
+            "c10_inspire"
+        ],
+        "11": [
+            "c11_stock"
+        ],
+        "12": [
+            "c12_huge"
+        ],
+        "13": [
+            "c13_kungfu"
+        ],
+        "19": [
+            "c19_purity"
+        ],
+        "20": [
+            "c20_fertile"
+        ],
+        "21": [
+            "c21_stormedge"
+        ]
+    }
+}

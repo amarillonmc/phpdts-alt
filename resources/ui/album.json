@@ -1,0 +1,248 @@
+{
+  "p00001": ["1 次", "1 次", "once"],
+  "p00002": ["、", "、", ", "],
+  "p00003": ["获取方式：完成成就", "取得方式：完成成就", "Unlock:"],
+  "p00004": ["第 1 阶段", "第 1 階段", "Stage 1"],
+  "p00005": ["第 2 阶段", "第 2 階段", "Stage 2"],
+  "p00006": ["第 3 阶段", "第 3 階段", "Stage 3"],
+  "p61100": [
+    "在 RAID：暴走笼中鸟 中完成一次有效积分结算（结算分大于 0）",
+    "在 RAID：暴走籠中鳥 中完成一次有效積分結算（結算分大於 0）",
+    "Finish a round of RAID · Caged Bird Unbound with a positive score."
+  ],
+  "p61110": [
+    "在 RAID：暴走笼中鸟 中单局结算积分达到 50,000 点",
+    "在 RAID：暴走籠中鳥 中單局結算積分達到 50,000 點",
+    "Finish a single RAID · Caged Bird Unbound round with 50,000 points."
+  ],
+  "p61120": [
+    "在 RAID：暴走笼中鸟 中单局结算积分达到 150,000 点",
+    "在 RAID：暴走籠中鳥 中單局結算積分達到 150,000 點",
+    "Finish a single RAID · Caged Bird Unbound round with 150,000 points."
+  ],
+  "p63000": [
+    "首次完成伪·解禁",
+    "首次完成偽·解禁",
+    "Achieve Standard Lock Release for the first time."
+  ],
+  "p63100": [
+    "首次完成真·解禁",
+    "首次完成真·解禁",
+    "Achieve True Lock Release for the first time."
+  ],
+  "p63200": [
+    "首次完成伪·解离",
+    "首次完成偽·解離",
+    "Achieve Decoupling (Sandbox) for the first time."
+  ],
+  "p63300": [
+    "首次完成真·解离",
+    "首次完成真·解離",
+    "Achieve True Decoupling for the first time."
+  ],
+  "p63400": [
+    "首次击破教头·铁城",
+    "首次擊破教頭·鐵城",
+    "Defeat Instructor Rook for the first time."
+  ],
+  "p63500": [
+    "首次击破教头·灵翼",
+    "首次擊破教頭·靈翼",
+    "Defeat Instructor Bishop for the first time."
+  ],
+  "p63600": [
+    "首次击破教头·破石",
+    "首次擊破教頭·破石",
+    "Defeat Instructor Knight for the first time."
+  ],
+  "p63700": [
+    "首次击破教头·银锤",
+    "首次擊破教頭·銀錘",
+    "Defeat Instructor Pawn for the first time."
+  ],
+  "p63800": [
+    "首次击破教头·电反",
+    "首次擊破教頭·電反",
+    "Defeat Instructor King for the first time."
+  ],
+  "p63900": [
+    "首次击破教头·三步",
+    "首次擊破教頭·三步",
+    "Defeat Instructor Queen for the first time."
+  ],
+  "p64000": [
+    "首次击破教头·白凰",
+    "首次擊破教頭·白凰",
+    "Defeat Instructor PAO for the first time."
+  ],
+  "p64100": [
+    "首次击破教头·绯刹",
+    "首次擊破教頭·緋剎",
+    "Defeat Instructor SHI for the first time."
+  ],
+  "p64200": [
+    "首次击破湾城的 Blasty",
+    "首次擊破灣城的 Blasty",
+    "Defeat Blasty in Bay City for the first time."
+  ],
+  "p64300": [
+    "首次击破湾城的 Dante",
+    "首次擊破灣城的 Dante",
+    "Defeat Dante in Bay City for the first time."
+  ],
+  "p64400": [
+    "首次击破湾城的 Akane",
+    "首次擊破灣城的 Akane",
+    "Defeat Akane in Bay City for the first time."
+  ],
+  "p64500": [
+    "首次击破湾城的 Holly",
+    "首次擊破灣城的 Holly",
+    "Defeat Holly in Bay City for the first time."
+  ],
+  "p64600": [
+    "首次击破湾城的 Sandy",
+    "首次擊破灣城的 Sandy",
+    "Defeat Sandy in Bay City for the first time."
+  ],
+  "p64700": [
+    "首次击破湾城的 Albert",
+    "首次擊破灣城的 Albert",
+    "Defeat Albert in Bay City for the first time."
+  ],
+  "p64800": [
+    "首次击破湾城的 Kiko",
+    "首次擊破灣城的 Kiko",
+    "Defeat Kiko in Bay City for the first time."
+  ],
+  "p64900": [
+    "分别首次击破善德与恶德的湾城投影",
+    "分別首次擊破善德與惡德的灣城投影",
+    "Defeat the Bay City Projections of Grace and Disgrace for the first time."
+  ],
+  "p65000": [
+    "首次击破旧教头·裂堡",
+    "首次擊破舊教頭·裂堡",
+    "Defeat former Instructor Rook · Breach for the first time."
+  ],
+  "p65100": [
+    "首次击破旧教头·弑翼",
+    "首次擊破舊教頭·弒翼",
+    "Defeat former Instructor Bishop · Wingbane for the first time."
+  ],
+  "p65200": [
+    "首次击破旧教头·黑岩",
+    "首次擊破舊教頭·黑巖",
+    "Defeat former Instructor Knight · Obsidian for the first time."
+  ],
+  "p65300": [
+    "首次击破旧教头·烬锤",
+    "首次擊破舊教頭·燼錘",
+    "Defeat former Instructor Pawn · Ashhammer for the first time."
+  ],
+  "p65400": [
+    "首次击破旧教头·断序",
+    "首次擊破舊教頭·斷序",
+    "Defeat former Instructor King · Rupture for the first time."
+  ],
+  "p65500": [
+    "首次击破旧教头·瞬刃",
+    "首次擊破舊教頭·瞬刃",
+    "Defeat former Instructor Queen · Swiftblade for the first time."
+  ],
+  "p65600": [
+    "首次击破旧教头·魇凰",
+    "首次擊破舊教頭·魘凰",
+    "Defeat former Instructor PAO · Nightmare for the first time."
+  ],
+  "p65700": [
+    "首次击破旧教头·血翎",
+    "首次擊破舊教頭·血翎",
+    "Defeat former Instructor SHI · Bloodplume for the first time."
+  ],
+  "p65800": [
+    "首次在 FLASH：闪回 中推开出口，达成普通结局【FL1 · 新的一天】",
+    "首次在 FLASH：閃回 中推開出口，達成普通結局【FL1 · 新的一天】",
+    "Push the exit open in FLASH and reach the normal ending, FL1 · A New Day, for the first time."
+  ],
+  "p65900": [
+    "首次在 FLASH：闪回 中跨越三柱执行官与完整监考者，达成真结局【FL2 · 擦肩而过】",
+    "首次在 FLASH：閃回 中跨越三柱執行官與完整監考者，達成真結局【FL2 · 擦肩而過】",
+    "Get past the three Executors and the fully assembled Proctor in FLASH to reach the true ending, FL2 · Ships in the Night, for the first time."
+  ],
+  "p66000": [
+    "首次在 FLASH：闪回 中用终局合成物或奇怪的按钮掀翻布景，达成彩蛋结局【FL4 · 剧本之外】",
+    "首次在 FLASH：閃回 中用終局合成物或奇怪的按鈕掀翻佈景，達成彩蛋結局【FL4 · 劇本之外】",
+    "In FLASH, use a final crafted item or the Strange Button to reach FL4 · Off Script for the first time."
+  ],
+  "p66100": [
+    "首次在 BUILD：重构湾城 中将街区地基扩建至 4×4（Build 0.16）",
+    "首次在 BUILD：重構灣城 中將街區地基擴建至 4×4（Build 0.16）",
+    "Expand Bay City to 4×4 (Build 0.16) for the first time in BUILD."
+  ],
+  "p66200": [
+    "首次在 BUILD：重构湾城 中合筑任意一座 2×2 湾城地标建筑",
+    "首次在 BUILD：重構灣城 中合築任意一座 2×2 灣城地標建築",
+    "Create your first 2×2 Bay City landmark in BUILD."
+  ],
+  "p66300": [
+    "首次在 BUILD：重构湾城 中培育出 3 代及以上或 SSR 罕贵度的伴生小种火",
+    "首次在 BUILD：重構灣城 中培育出 3 代及以上或 SSR 罕貴度的伴生小種火",
+    "Obtain a Companion Fireseed of generation 3 or higher, or one of SSR rarity, for the first time in BUILD."
+  ],
+  "p66400": [
+    "在 BUILD：重构湾城 中将街区扩建至 7×7（Build 1.04b6）并落成任意一座 3×3 湾城奇观",
+    "在 BUILD：重構灣城 中將街區擴建至 7×7（Build 1.04b6）並落成任意一座 3×3 灣城奇觀",
+    "Expand Bay City to 7×7 (Build 1.04b6) and complete any 3×3 wonder in BUILD."
+  ],
+  "p66500": [
+    "在 LAIKAADVENT 中单局累计完成至少 5 次【星辰之代价】支付并获胜",
+    "在 LAIKAADVENT 中單局累計完成至少 5 次【星辰之代價】支付並獲勝",
+    "Pay the Price of the Stars at least 5 times in a single round of LAIKAADVENT and win."
+  ],
+  "p66600": [
+    "在 LAIKAADVENT 中单局累计接受至少 4 次【悖论祝福】（不含放弃跳过），并在带着悖论祝福的状态下获胜或亲手击破路线终局个体",
+    "在 LAIKAADVENT 中單局累計接受至少 4 次【悖論祝福】（不含放棄跳過），並在帶著悖論祝福的狀態下獲勝或親手擊破路線終局個體",
+    "Accept at least 4 Paradox Blessings in a single LAIKAADVENT round, excluding skips. While blessed, either win or personally defeat your route’s final foe."
+  ],
+  "p66700": [
+    "在 LAIKAADVENT 中启动【宇宙公理之齿轮】后，赶在齿轮刻度踏入 65% 重度侵蚀前达成锁定解除或幻境解离获胜",
+    "在 LAIKAADVENT 中啟動【宇宙公理之齒輪】後，趕在齒輪刻度踏入 65% 重度侵蝕前達成鎖定解除或幻境解離獲勝",
+    "In LAIKAADVENT, activate the Cosmic Axiom Gear and win by Lock Release or Decoupling before the gauge hits 65% and severe erosion begins."
+  ],
+  "p66800": [
+    "在 LAIKAADVENT 中累计通过至少 2 条不同齿轮路线达成锁定解除或幻境解离获胜",
+    "在 LAIKAADVENT 中累計通過至少 2 條不同齒輪路線達成鎖定解除或幻境解離獲勝",
+    "Win by Lock Release or Decoupling via at least 2 different gear routes in LAIKAADVENT."
+  ],
+  "p66900": [
+    "在 LAIKAADVENT 中单局累计选择「拒绝支付」被回退进度至少 3 次，最终依然获胜",
+    "在 LAIKAADVENT 中單局累計選擇「拒絕支付」被回退進度至少 3 次，最終依然獲勝",
+    "Win a round of LAIKAADVENT after Refuse Payment has cost you progress at least 3 times."
+  ],
+  "p67000": [
+    "在 RAID：暴走笼中鸟 中单局收纳至少 2 件特殊宝藏（★5 及以上）并成功撤离或平息获胜",
+    "在 RAID：暴走籠中鳥 中單局收納至少 2 件特殊寶藏（★5 及以上）併成功撤離或平息獲勝",
+    "In a single RAID · Caged Bird Unbound round, secure at least 2 special treasures rated ★5 or higher. Extract successfully or win by calming the bird."
+  ],
+  "p67100": [
+    "在 RAID：暴走笼中鸟 中单局通过尸体「继承RAID积分」累计取得至少 20,000 点积分并成功撤离或平息获胜",
+    "在 RAID：暴走籠中鳥 中單局通過屍體「繼承RAID積分」累計取得至少 20,000 點積分併成功撤離或平息獲勝",
+    "Use Inherit RAID Points on bodies to collect at least 20,000 points in one RAID · Caged Bird Unbound round. Extract successfully or win by calming the bird."
+  ],
+  "p67200": [
+    "在 RAID：暴走笼中鸟 中曾自暴走笼中鸟正在充能的区域全身而退，并在高报应锁定下（RP ≥ 150）成功撤离或平息获胜",
+    "在 RAID：暴走籠中鳥 中曾自暴走籠中鳥正在充能的區域全身而退，並在高報應鎖定下（RP ≥ 150）成功撤離或平息獲勝",
+    "In RAID · Caged Bird Unbound, escape an area while the bird is charging there. Then extract or win by calming it while under a high Retribution lock (RP ≥ 150)."
+  ],
+  "p67300": [
+    "在 RAID：暴走笼中鸟 中亲自参与校准或部署封印部件，协助芙蓉达成【平息笼中鸟】结局",
+    "在 RAID：暴走籠中鳥 中親自參與校準或部署封印部件，協助芙蓉達成【平息籠中鳥】結局",
+    "In RAID · Caged Bird Unbound, personally calibrate or deploy a seal component and help Fleur achieve Calm the Caged Bird."
+  ],
+  "p67400": [
+    "在 RAID：暴走笼中鸟 中历经至少 2 次区域充能抹消后，仍以 100,000 点以上最终积分完成结算",
+    "在 RAID：暴走籠中鳥 中歷經至少 2 次區域充能抹消後，仍以 100,000 點以上最終積分完成結算",
+    "In RAID · Caged Bird Unbound, finish with at least 100,000 points after charged strikes have erased at least 2 areas."
+  ]
+}

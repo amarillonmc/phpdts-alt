@@ -1,0 +1,63 @@
+// BUFFALO · gamedata/cache/combatcfg_1.php · f9b507c
+import * as R from "../../../engine/values.mjs"
+
+export default function run(c, $) {
+  $.counter_obbs = c.table("BUFFALO/combatcfg_1","counter_obbs");
+  $.rangeinfo = c.table("BUFFALO/combatcfg_1","rangeinfo");
+  $.hitrate_obbs = c.table("BUFFALO/combatcfg_1","hitrate_obbs");
+  $.hitrate_max_obbs = c.table("BUFFALO/combatcfg_1","hitrate_max_obbs");
+  $.hitrate_r = c.table("BUFFALO/combatcfg_1","hitrate_r");
+  $.dmg_fluc = c.table("BUFFALO/combatcfg_1","dmg_fluc");
+  $.skill_dmg = c.table("BUFFALO/combatcfg_1","skill_dmg");
+  $.def_kind = c.table("BUFFALO/combatcfg_1","def_kind");
+  $.weather_attack_modifier = c.table("BUFFALO/combatcfg_1","weather_attack_modifier");
+  $.weather_defend_modifier = c.table("BUFFALO/combatcfg_1","weather_defend_modifier");
+  $.weather_find_r = c.table("BUFFALO/combatcfg_1","weather_find_r");
+  $.weather_hide_r = c.table("BUFFALO/combatcfg_1","weather_hide_r");
+  $.weather_active_r = c.table("BUFFALO/combatcfg_1","weather_active_r");
+  $.pose_attack_active = 0;
+  $.pose_attack_modifier = c.table("BUFFALO/combatcfg_1","pose_attack_modifier");
+  $.pose_defend_active = 0;
+  $.pose_defend_modifier = c.table("BUFFALO/combatcfg_1","pose_defend_modifier");
+  $.pose_find_modifier = c.table("BUFFALO/combatcfg_1","pose_find_modifier");
+  $.pose_hide_modifier = c.table("BUFFALO/combatcfg_1","pose_hide_modifier");
+  $.pose_active_modifier = c.table("BUFFALO/combatcfg_1","pose_active_modifier");
+  $.pose_counter_modifier = c.table("BUFFALO/combatcfg_1","pose_counter_modifier");
+  $.tactic_attack_active = 0;
+  $.tactic_attack_modifier = c.table("BUFFALO/combatcfg_1","tactic_attack_modifier");
+  $.tactic_defend_active = 0;
+  $.tactic_defend_modifier = c.table("BUFFALO/combatcfg_1","tactic_defend_modifier");
+  $.tactic_hide_modifier = c.table("BUFFALO/combatcfg_1","tactic_hide_modifier");
+  $.tactic_active_modifier = c.table("BUFFALO/combatcfg_1","tactic_active_modifier");
+  $.tactic_counter_modifier = c.table("BUFFALO/combatcfg_1","tactic_counter_modifier");
+  $.pls_attack_modifier = c.table("BUFFALO/combatcfg_1","pls_attack_modifier");
+  $.pls_defend_modifier = c.table("BUFFALO/combatcfg_1","pls_defend_modifier");
+  $.pls_find_modifier = c.table("BUFFALO/combatcfg_1","pls_find_modifier");
+  $.pls_hide_modifier = c.table("BUFFALO/combatcfg_1","pls_hide_modifier");
+  $.infatt = c.table("BUFFALO/combatcfg_1","infatt");
+  $.infatt_rev = c.table("BUFFALO/combatcfg_1","infatt_rev");
+  $.infobbs = c.table("BUFFALO/combatcfg_1","infobbs");
+  $.wepimprate = c.table("BUFFALO/combatcfg_1","wepimprate");
+  $.specialrate = c.table("BUFFALO/combatcfg_1","specialrate");
+  $.ex_attack = c.table("BUFFALO/combatcfg_1","ex_attack");
+  $.ex_def_kind = c.table("BUFFALO/combatcfg_1","ex_def_kind");
+  $.ex_good_wep = c.table("BUFFALO/combatcfg_1","ex_good_wep");
+  $.ex_good_club = c.table("BUFFALO/combatcfg_1","ex_good_club");
+  $.ex_dmg_def = c.table("BUFFALO/combatcfg_1","ex_dmg_def");
+  $.ex_base_dmg = c.table("BUFFALO/combatcfg_1","ex_base_dmg");
+  $.ex_max_dmg = c.table("BUFFALO/combatcfg_1","ex_max_dmg");
+  $.ex_wep_dmg = c.table("BUFFALO/combatcfg_1","ex_wep_dmg");
+  $.ex_skill_dmg = c.table("BUFFALO/combatcfg_1","ex_skill_dmg");
+  $.ex_dmg_fluc = c.table("BUFFALO/combatcfg_1","ex_dmg_fluc");
+  $.ex_inf = c.table("BUFFALO/combatcfg_1","ex_inf");
+  $.ex_inf_punish = c.table("BUFFALO/combatcfg_1","ex_inf_punish");
+  $.ex_inf_r = c.table("BUFFALO/combatcfg_1","ex_inf_r");
+  $.ex_max_inf_r = c.table("BUFFALO/combatcfg_1","ex_max_inf_r");
+  $.ex_skill_inf_r = c.table("BUFFALO/combatcfg_1","ex_skill_inf_r");
+  $.inf_att_p = c.table("BUFFALO/combatcfg_1","inf_att_p");
+  $.inf_def_p = c.table("BUFFALO/combatcfg_1","inf_def_p");
+  $.inf_htr_p = c.table("BUFFALO/combatcfg_1","inf_htr_p");
+  $.inf_active_p = c.table("BUFFALO/combatcfg_1","inf_active_p");
+  $.inf_counter_p = c.table("BUFFALO/combatcfg_1","inf_counter_p");
+  return 1;
+}

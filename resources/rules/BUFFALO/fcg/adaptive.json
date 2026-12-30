@@ -1,0 +1,27 @@
+{
+    "weights": {
+        "lure": 4,
+        "escort": 5,
+        "stealth": 5,
+        "kill_monsters": 5,
+        "rebirth_once": 8,
+        "aura_artillery": 5,
+        "aura_burn_monster_heal": 6,
+        "clean_self_poison": 4,
+        "cleanse_flip_self": 7,
+        "clean_self_poison_to_enemy": 6,
+        "invert_enemy_regen": 5,
+        "endure_lethal": 7,
+        "kill_enemy_monster": 12,
+        "kill_monster_absorb_hp": 16,
+        "code_fu_search": 12,
+        "mystery_upgraded_zero_cost": 10,
+        "mirror_balance_stats": 8,
+        "steal_monster_atk_to_self": 5,
+        "shuffle_stats": 1,
+        "clean_self_poison_on_death": 3,
+        "ephemeral": -5,
+        "weak_to_red": -4,
+        "aura_deadheal": 7
+    }
+}

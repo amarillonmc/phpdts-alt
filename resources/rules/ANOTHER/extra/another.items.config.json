@@ -1,0 +1,414 @@
+{
+    "items": {
+        "digestion": 20,
+        "quick_digestion": 16,
+        "quick_recovery": 0.95,
+        "falcon_seconds": 10,
+        "balloon_seconds": 20,
+        "balloon_loot_chance": 75,
+        "trigger_trap": 35,
+        "trap_evade": 8,
+        "disarm_chance": 70,
+        "disarm_damage": 10,
+        "enhance_failure": 40,
+        "repair_wear": 20,
+        "poison_duration": 20,
+        "poison_power": 5,
+        "trap_duration": 30,
+        "tool_find_bonus": 15,
+        "reload_count": 12,
+        "sharpen_gain": 10,
+        "high_sharpen_gain": 30,
+        "socket_gain": 15,
+        "socket_power": 20,
+        "armor_gain": 10,
+        "high_armor_gain": 25,
+        "craft_rep": 10,
+        "upgrade_rep": 10,
+        "enhance_rep": 5,
+        "rare_enhance_rep": 10,
+        "catalog": {
+            "heal": {
+                "name": "⟪007376⟫",
+                "kind": "HH",
+                "effect": 55,
+                "count": 1,
+                "money": 40,
+                "hp": 55
+            },
+            "strong_heal": {
+                "name": "⟪007377⟫",
+                "kind": "HH",
+                "effect": 75,
+                "count": 1,
+                "money": 70,
+                "hp": 75
+            },
+            "stamina": {
+                "name": "⟪007378⟫",
+                "kind": "HS",
+                "effect": 60,
+                "count": 1,
+                "money": 20,
+                "sp": 60
+            },
+            "meal": {
+                "name": "⟪007379⟫",
+                "kind": "HB",
+                "effect": 55,
+                "count": 1,
+                "money": 60,
+                "hp": 55,
+                "sp": 60
+            },
+            "full_heal": {
+                "name": "⟪007380⟫",
+                "kind": "HB",
+                "effect": 100,
+                "count": 1,
+                "hp": 100,
+                "sp": 100
+            },
+            "emergency_box": {
+                "name": "⟪007381⟫",
+                "kind": "Y",
+                "effect": 1,
+                "count": 1,
+                "rep": 30,
+                "bundle": {
+                    "full_heal": 1,
+                    "antidote": 1
+                }
+            },
+            "poison_food": {
+                "name": "⟪007382⟫",
+                "kind": "HH",
+                "effect": 55,
+                "count": 1,
+                "hp": 55,
+                "poisoned": true
+            },
+            "ammo": {
+                "name": "⟪007383⟫",
+                "kind": "GB",
+                "effect": 1,
+                "count": 12,
+                "money": 30
+            },
+            "slash": {
+                "name": "⟪007237⟫",
+                "kind": "WK",
+                "effect": 140,
+                "count": 1,
+                "money": 80,
+                "tier": 1
+            },
+            "gun": {
+                "name": "⟪007236⟫",
+                "kind": "WG",
+                "effect": 150,
+                "count": 1,
+                "money": 180,
+                "ammo": 12,
+                "tier": 1
+            },
+            "throw": {
+                "name": "⟪007384⟫",
+                "kind": "WC",
+                "effect": 130,
+                "count": 6,
+                "money": 40,
+                "effects": {
+                    "poison": 15
+                },
+                "tier": 1
+            },
+            "slash_mid": {
+                "name": "⟪007385⟫",
+                "kind": "WK",
+                "effect": 170,
+                "count": 1,
+                "tier": 2
+            },
+            "gun_mid": {
+                "name": "⟪007270⟫",
+                "kind": "WG",
+                "effect": 180,
+                "count": 1,
+                "ammo": 12,
+                "effects": {
+                    "pierce": 10
+                },
+                "tier": 2
+            },
+            "throw_mid": {
+                "name": "⟪007386⟫",
+                "kind": "WC",
+                "effect": 155,
+                "count": 6,
+                "money": 90,
+                "effects": {
+                    "slow": 15
+                },
+                "tier": 2
+            },
+            "slash_high": {
+                "name": "⟪007387⟫",
+                "kind": "WK",
+                "effect": 200,
+                "count": 1,
+                "rep": 80,
+                "tier": 3
+            },
+            "gun_high": {
+                "name": "⟪007388⟫",
+                "kind": "WG",
+                "effect": 210,
+                "count": 1,
+                "rep": 80,
+                "ammo": 12,
+                "effects": {
+                    "pierce": 20,
+                    "burn": 10
+                },
+                "tier": 3
+            },
+            "throw_high": {
+                "name": "⟪007389⟫",
+                "kind": "WC",
+                "effect": 180,
+                "count": 6,
+                "rep": 80,
+                "effects": {
+                    "pierce": 20
+                },
+                "tier": 3
+            },
+            "armor": {
+                "name": "⟪007390⟫",
+                "kind": "DB",
+                "effect": 20,
+                "count": 1,
+                "money": 100
+            },
+            "armor_mid": {
+                "name": "⟪007391⟫",
+                "kind": "DB",
+                "effect": 45,
+                "count": 1
+            },
+            "armor_high": {
+                "name": "⟪007392⟫",
+                "kind": "DB",
+                "effect": 70,
+                "count": 1
+            },
+            "null_armor": {
+                "name": "⟪007393⟫",
+                "kind": "DB",
+                "effect": 70,
+                "count": 1,
+                "rep": 160,
+                "nullify": true
+            },
+            "gun_part": {
+                "name": "⟪007394⟫",
+                "kind": "Y",
+                "effect": 1,
+                "count": 1,
+                "money": 120,
+                "stock": 30
+            },
+            "whetstone": {
+                "name": "⟦i00580⟧",
+                "kind": "Y",
+                "effect": 1,
+                "count": 1,
+                "money": 40,
+                "stock": 40
+            },
+            "gem": {
+                "name": "⟪007395⟫",
+                "kind": "Y",
+                "effect": 1,
+                "count": 1,
+                "money": 100,
+                "stock": 20
+            },
+            "armor_patch": {
+                "name": "⟪007264⟫",
+                "kind": "Y",
+                "effect": 1,
+                "count": 1,
+                "money": 60,
+                "stock": 30
+            },
+            "high_part": {
+                "name": "⟪007396⟫",
+                "kind": "Y",
+                "effect": 1,
+                "count": 1,
+                "rep": 60
+            },
+            "repair": {
+                "name": "⟪007397⟫",
+                "kind": "Y",
+                "effect": 1,
+                "count": 1,
+                "money": 30
+            },
+            "radio": {
+                "name": "⟪007246⟫",
+                "kind": "Y",
+                "effect": 1,
+                "count": 1,
+                "money": 50,
+                "reusable": true
+            },
+            "satellite": {
+                "name": "⟪007249⟫",
+                "kind": "Y",
+                "effect": 1,
+                "count": 1,
+                "reusable": true
+            },
+            "poison": {
+                "name": "⟪007398⟫",
+                "kind": "Y",
+                "effect": 1,
+                "count": 1,
+                "money": 30
+            },
+            "poison_test": {
+                "name": "⟪007244⟫",
+                "kind": "Y",
+                "effect": 1,
+                "count": 1,
+                "money": 20
+            },
+            "food_antidote": {
+                "name": "⟪007245⟫",
+                "kind": "Y",
+                "effect": 1,
+                "count": 1,
+                "money": 20
+            },
+            "antidote": {
+                "name": "⟪007399⟫",
+                "kind": "Y",
+                "effect": 1,
+                "count": 1,
+                "money": 30
+            },
+            "disarm_tool": {
+                "name": "⟪007267⟫",
+                "kind": "Y",
+                "effect": 1,
+                "count": 1,
+                "money": 40,
+                "reusable": true,
+                "text": "⟪007400⟫"
+            },
+            "binoculars": {
+                "name": "⟪007247⟫",
+                "kind": "Y",
+                "effect": 1,
+                "count": 1,
+                "money": 40,
+                "reusable": true,
+                "text": "⟪007401⟫"
+            },
+            "detector": {
+                "name": "⟪007252⟫",
+                "kind": "Y",
+                "effect": 1,
+                "count": 1,
+                "money": 40,
+                "reusable": true,
+                "text": "⟪007402⟫"
+            },
+            "trap_alarm": {
+                "name": "⟪007253⟫",
+                "kind": "TO",
+                "effect": 0,
+                "count": 1,
+                "money": 30,
+                "trap": "alarm"
+            },
+            "trap_slow": {
+                "name": "⟪007403⟫",
+                "kind": "TO",
+                "effect": 0,
+                "count": 1,
+                "money": 50,
+                "trap": "slow"
+            },
+            "trap_combo": {
+                "name": "⟪007404⟫",
+                "kind": "TO",
+                "effect": 10,
+                "count": 1,
+                "money": 80,
+                "trap": "combo"
+            },
+            "trap_hazard": {
+                "name": "⟪007405⟫",
+                "kind": "TO",
+                "effect": 20,
+                "count": 1,
+                "trap": "hazard"
+            },
+            "trap_box": {
+                "name": "⟪007406⟫",
+                "kind": "Y",
+                "effect": 1,
+                "count": 1,
+                "rep": 50,
+                "bundle": {
+                    "trap_combo": 3
+                }
+            },
+            "scrap": {
+                "name": "⟪007407⟫",
+                "kind": "Y",
+                "effect": 1,
+                "count": 1
+            }
+        },
+        "recipes": {
+            "gun_part": {
+                "scrap": 3
+            },
+            "whetstone": {
+                "scrap": 1
+            },
+            "armor_patch": {
+                "scrap": 2
+            },
+            "repair": {
+                "scrap": 1
+            },
+            "gem": {
+                "scrap": 3
+            },
+            "trap_alarm": {
+                "scrap": 1
+            },
+            "trap_slow": {
+                "scrap": 2
+            },
+            "trap_combo": {
+                "scrap": 3
+            },
+            "slash": {
+                "scrap": 4
+            },
+            "gun": {
+                "scrap": 6
+            },
+            "armor": {
+                "scrap": 4
+            }
+        }
+    }
+}

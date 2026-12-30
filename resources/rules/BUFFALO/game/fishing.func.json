@@ -1,0 +1,20 @@
+{
+    "knobs": [
+        "fishing_check_interval",
+        "fishing_max_checks",
+        "fishing_base_catch_rate",
+        "fishing_first_catch_bonus",
+        "fishing_spot_tier1",
+        "fishing_spot_tier2",
+        "fishing_spot_tier2_mult",
+        "fishing_spot_depleted_mult",
+        "fishing_rest3_severe_bonus",
+        "fishing_stat_chance",
+        "fishing_chaos_chance",
+        "fishing_anywhere_items",
+        "fishing_straight_hook_empty_rate",
+        "fishing_dryland_mode",
+        "fishing_dryland_empty_rate",
+        "fishing_fishfolk_eat_bonus"
+    ]
+}

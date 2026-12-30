@@ -1,0 +1,422 @@
+{
+  "profile": [
+    "个人资料",
+    "個人資料",
+    "Profile"
+  ],
+  "messages": [
+    "站内邮件",
+    "站內郵件",
+    "Inbox"
+  ],
+  "register": [
+    "注册账号",
+    "註冊帳號",
+    "Create account"
+  ],
+  "map": [
+    "战场地图",
+    "戰場地圖",
+    "Map"
+  ],
+  "news": [
+    "战况",
+    "戰況",
+    "Battle feed"
+  ],
+  "alive": [
+    "当前幸存者",
+    "目前倖存者",
+    "Survivors"
+  ],
+  "winner": [
+    "历届优胜",
+    "歷屆優勝",
+    "Past winners"
+  ],
+  "rank": [
+    "排行榜",
+    "排行榜",
+    "Rankings"
+  ],
+  "help": [
+    "游戏帮助",
+    "遊戲說明",
+    "Guide"
+  ],
+  "fireseed_shop": [
+    "种火商店",
+    "種火商店",
+    "Fireseed Shop"
+  ],
+  "build": [
+    "重构湾城",
+    "重構灣城",
+    "Rebuild Bay City"
+  ],
+  "vnworld": [
+    "幻想世界",
+    "幻想世界",
+    "Fantasy World"
+  ],
+  "npcDesign": [
+    "幻影造物",
+    "幻影造物",
+    "Design a phantom"
+  ],
+  "itemDesign": [
+    "万象投影",
+    "萬象投影",
+    "Design an item"
+  ],
+  "community": [
+    "官方论坛",
+    "官方論壇",
+    "Forum"
+  ],
+  "credits": [
+    "鸣谢名单",
+    "鳴謝名單",
+    "Credits"
+  ],
+  "stopRecording": [
+    "停止录像",
+    "停止錄影",
+    "Stop recording"
+  ],
+  "startRecording": [
+    "开始录像",
+    "開始錄影",
+    "Start recording"
+  ],
+  "other": [
+    "更多",
+    "更多",
+    "More"
+  ],
+  "otherNav": [
+    "全部功能",
+    "全部功能",
+    "All destinations"
+  ],
+  "username": [
+    "用户名",
+    "使用者名稱",
+    "Username"
+  ],
+  "password": [
+    "密码",
+    "密碼",
+    "Password"
+  ],
+  "login": [
+    "登录",
+    "登入",
+    "Sign in"
+  ],
+  "logout": [
+    "退出登录",
+    "登出",
+    "Sign out"
+  ],
+  "profileDetails": [
+    "账号与外观",
+    "帳號與外觀",
+    "Account and appearance"
+  ],
+  "rooms": [
+    "房间列表",
+    "房間列表",
+    "Browse rooms"
+  ],
+  "serverTime": [
+    "服务器时间",
+    "伺服器時間",
+    "Server time"
+  ],
+  "firstGame": [
+    "第一次玩？",
+    "第一次玩？",
+    "First time here?"
+  ],
+  "readGuide": [
+    "进入游戏前请先阅读游戏帮助",
+    "進入遊戲前請先閱讀遊戲說明",
+    "Read the guide before joining your first round"
+  ],
+  "notice": [
+    "站长公告",
+    "站長公告",
+    "Announcements"
+  ],
+  "quiet": [
+    "暂无公告",
+    "暫無公告",
+    "No announcements"
+  ],
+  "announced": [
+    "系统消息",
+    "系統訊息",
+    "Server notices"
+  ],
+  "survivors": [
+    "生存",
+    "存活",
+    "Alive"
+  ],
+  "total": [
+    "激活",
+    "啟用",
+    "Joined"
+  ],
+  "dead": [
+    "死亡",
+    "死亡",
+    "Dead"
+  ],
+  "noRounds": [
+    "暂无记录",
+    "暫無紀錄",
+    "No previous round"
+  ],
+  "lastRound": [
+    "上局结果",
+    "上局結果",
+    "Last round"
+  ],
+  "lastWinner": [
+    "上局优胜者",
+    "上局優勝者",
+    "Last winner"
+  ],
+  "lastDamage": [
+    "上局最高伤害",
+    "上局最高傷害",
+    "Last round’s top damage"
+  ],
+  "bestDamage": [
+    "本局最高伤害",
+    "本局最高傷害",
+    "Top damage"
+  ],
+  "elapsed": [
+    "已进行",
+    "已進行",
+    "Elapsed"
+  ],
+  "startsIn": [
+    "下局倒计时",
+    "下局倒數",
+    "Next round in"
+  ],
+  "pending": [
+    "未定",
+    "未定",
+    "Pending"
+  ],
+  "zones": [
+    "禁区情报",
+    "禁區情報",
+    "Forbidden Zones"
+  ],
+  "openZones": [
+    "当前禁区",
+    "目前禁區",
+    "Closed zones"
+  ],
+  "interval": [
+    "禁区间隔",
+    "禁區間隔",
+    "Interval"
+  ],
+  "minuteCount": [
+    "{n} 分钟",
+    "{n} 分鐘",
+    "{n} min"
+  ],
+  "increase": [
+    "每轮新增",
+    "每輪新增",
+    "Zones added"
+  ],
+  "cutoff": [
+    "停止激活",
+    "停止啟用",
+    "Entry closes"
+  ],
+  "afterZone": [
+    "第 {n} 禁后",
+    "第 {n} 禁後",
+    "After wave {n}"
+  ],
+  "escape": [
+    "自动逃避",
+    "自動逃離",
+    "Auto-escape"
+  ],
+  "on": [
+    "开启",
+    "開啟",
+    "On"
+  ],
+  "off": [
+    "关闭",
+    "關閉",
+    "Off"
+  ],
+  "warning": [
+    "连斗开始时，自动逃避禁区会关闭。",
+    "連鬥開始時，自動逃離禁區會關閉。",
+    "Auto-escape turns off when Free-for-All starts."
+  ],
+  "status": [
+    "状态",
+    "狀態",
+    "Status"
+  ],
+  "gearShort": [
+    "装备",
+    "裝備",
+    "Equipment"
+  ],
+  "bag": [
+    "背包",
+    "背包",
+    "Inventory"
+  ],
+  "radio": [
+    "聊天",
+    "聊天",
+    "Chat"
+  ],
+  "controls": [
+    "行动",
+    "行動",
+    "Actions"
+  ],
+  "details": [
+    "详细信息",
+    "詳細資訊",
+    "Details"
+  ],
+  "combat": [
+    "战斗",
+    "戰鬥",
+    "Combat"
+  ],
+  "move": [
+    "移动",
+    "移動",
+    "Move"
+  ],
+  "chatPlaceholder": [
+    "发送聊天消息…",
+    "傳送聊天訊息…",
+    "Send a message…"
+  ],
+  "playerNo": [
+    "{sex} {n} 号",
+    "{sex} {n} 號",
+    "{sex} #{n}"
+  ],
+  "weather": [
+    "天气",
+    "天氣",
+    "Weather"
+  ],
+  "jumpToGame": [
+    "切换对局面板",
+    "切換對局面板",
+    "Jump to a game panel"
+  ],
+  "gameName": [
+    "ACFUN 大逃杀",
+    "ACFUN 大逃殺",
+    "ACFUN Battle Royale"
+  ],
+  "entryPreview": [
+    "参战形象",
+    "參戰形象",
+    "Character"
+  ],
+  "entryTitle": [
+    "入场手续",
+    "入場手續",
+    "Match Entry"
+  ],
+  "entryWelcome": [
+    "欢迎参加 ACFUN 动漫祭！我是工作人员亮亮。本次活动将在虚拟现实系统中进行。请在下方确认角色资料，领取神经接入装置。",
+    "歡迎參加 ACFUN 動漫祭！我是工作人員亮亮。本次活動將在虛擬實境中進行。請在下方確認角色資料，領取神經接入裝置。",
+    "Welcome to the ACFUN Anime Festival! I’m Gothic, one of the staff. This year we’re going virtual. Confirm your character details below to pick up your neural interface."
+  ],
+  "entryLines": [
+    "角色台词",
+    "角色台詞",
+    "Battle lines"
+  ],
+  "entryLimit": [
+    "各限 30 字，可留空",
+    "每句限 30 字，可留空",
+    "Optional · 30 characters each"
+  ],
+  "entryLoadout": [
+    "头衔与称号",
+    "頭銜與稱號",
+    "Title and starting class"
+  ],
+  "entryClassHelp": [
+    "选「无」时，可在局内使用称号卡转职。",
+    "選「無」時，可在局內使用稱號卡轉職。",
+    "Choose None to pick a class later with a Class Card."
+  ],
+  "entryAppearance": [
+    "种族",
+    "種族",
+    "Race"
+  ],
+  "entryPrev": [
+    "上一张头像",
+    "上一張頭像",
+    "Previous portrait"
+  ],
+  "entryNext": [
+    "下一张头像",
+    "下一張頭像",
+    "Next portrait"
+  ],
+  "entryRandom": [
+    "选 0 随机分配头像",
+    "選 0 隨機分配頭像",
+    "Select 0 for a random portrait"
+  ],
+  "entryStart": [
+    "确认入场",
+    "確認入場",
+    "Enter Match"
+  ],
+  "entryMatch": [
+    "第 {n} 局",
+    "第 {n} 局",
+    "Match {n}"
+  ],
+  "entryWeapon": [
+    "本局设定",
+    "本局設定",
+    "Match setup"
+  ],
+  "hint_motto": [
+    "你的标志性台词",
+    "你的招牌台詞",
+    "Your catchphrase"
+  ],
+  "hint_killmsg": [
+    "击杀对手时显示",
+    "擊殺對手時顯示",
+    "When you defeat an opponent"
+  ],
+  "hint_lastword": [
+    "角色死亡时显示",
+    "角色死亡時顯示",
+    "When you die"
+  ]
+}

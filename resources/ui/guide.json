@@ -1,0 +1,52 @@
+{
+  "q00001": [
+    "26. 本地安装与开服",
+    "26. 本機安裝與開服",
+    "26. Local Setup & Hosting"
+  ],
+  "q00002": [
+    "只想参加游戏的玩家用浏览器注册、登录即可。自己开服请用与系统匹配的 BUFFALO 部署包，内含 Node.js 和游戏资源。",
+    "只想參加遊戲的玩家用瀏覽器註冊、登入即可。自行開服請使用符合系統的 BUFFALO 部署套件，內含 Node.js 和遊戲資源。",
+    "Just playing? Register and sign in from a browser. To host your own game, download the BUFFALO package for your system. It includes Node.js and the game resources."
+  ],
+  "q00003": [
+    "准备独立的 PostgreSQL 空库（UTF8）和该库的所有者账号。将部署包解压到网站公开目录之外。",
+    "準備獨立的 PostgreSQL 空白資料庫（UTF8）和該資料庫的擁有者帳號。將部署套件解壓縮到網站公開目錄以外的位置。",
+    "Create an empty UTF8 PostgreSQL database with a dedicated owner account. Extract the package outside your public web directory."
+  ],
+  "q00004": [
+    "Windows Server 2022 及以上 x64 系统，运行 install.cmd 完成初始化，再运行 start.cmd。",
+    "Windows Server 2022 及更新版本的 x64 系統，執行 install.cmd 完成初始化，再執行 start.cmd。",
+    "On Windows Server 2022 or newer (x64), run install.cmd to initialize the game. Then run start.cmd."
+  ],
+  "q00005": [
+    "宝塔 Linux x64，在终端按 INSTALL.md 设置目录权限，用应用账号运行 ./install.sh。可用 ./start.sh 本机试运行，或按说明启用系统服务。",
+    "寶塔 Linux x64，在終端機依照 INSTALL.md 設定目錄權限，用應用程式帳號執行 ./install.sh。可用 ./start.sh 在本機試跑，或依照說明啟用系統服務。",
+    "On Linux x64 with BT Panel, follow INSTALL.md to set file permissions. Run ./install.sh as the application user. Test with ./start.sh or set up the supplied system service."
+  ],
+  "q00006": [
+    "安装时设置站长账号和密码。本机试玩可留空站点地址，启动后打开 http://127.0.0.1:3300。对外开放前请按 INSTALL.md 配置域名、HTTPS 与反向代理。",
+    "安裝時設定站長帳號與密碼。本機試玩可留空網站位址，啟動後開啟 http://127.0.0.1:3300。對外開放前請依照 INSTALL.md 設定網域、HTTPS 與反向代理。",
+    "Choose a site owner and password during setup. For local play, leave the site address blank and open http://127.0.0.1:3300 after startup. For a public game, follow INSTALL.md to configure your domain, HTTPS and reverse proxy."
+  ],
+  "q00007": [
+    "查看原版经典界面截图（简体中文）",
+    "查看原版經典介面截圖（簡體中文）",
+    "View the original Classic screenshot (Simplified Chinese)"
+  ],
+  "q00008": [
+    "原版入场界面。先选性别和头像，再填写三条宣言。左侧按钮提交，右侧按钮重填。现在还可在本页选头衔、种族和内定称号。",
+    "原版入場介面。先選性別與頭像，再填寫三條宣言。左側按鈕送出，右側按鈕重填。現在還可在此頁選擇頭銜、種族與內定稱號。",
+    "Classic entry form. Choose gender and portrait, then enter your catchphrase, kill message and last words. The left button submits, the right one resets. Today’s form also includes Title, Race and Starting Class."
+  ],
+  "q00009": [
+    "左上为角色状态和装备，左下是聊天。右上显示行动反馈，下面是移动、探索、使用道具等指令。切换外观后位置会变化。",
+    "左上為角色狀態與裝備，左下是聊天。右上顯示行動回饋，下方是移動、探索、使用道具等指令。切換外觀後位置會改變。",
+    "Classic layout. Status and gear are at the top left with chat below. The action log is at the top right. Under it you’ll find Move, Search and Use. Other layouts arrange these controls differently."
+  ],
+  "q00010": [
+    "先制发现敌人时，上方是对手情报，下方是自己的状态。在右侧输入喊话，或直接选攻击或逃跑。攻击按钮会随武器变化，图中为「投掷」。",
+    "先制發現敵人時，上方是對手情報，下方是自己的狀態。在右側輸入喊話，或直接選攻擊或逃跑。攻擊按鈕會隨武器變化，圖中為「投擲」。",
+    "You spotted an enemy first. Their details are above yours. Type an optional shout on the right, then attack or flee. The attack button changes with your weapon. Here it says Throw."
+  ]
+}

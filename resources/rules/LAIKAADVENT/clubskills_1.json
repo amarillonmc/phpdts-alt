@@ -1,0 +1,3477 @@
+{
+    "club_skillslist": {
+        "1": [
+            "s_hp",
+            "s_ad",
+            "f_heal",
+            "c1_def",
+            "c1_crit",
+            "c1_stalk",
+            "c1_burnsp",
+            "c1_bjack",
+            "c1_veteran"
+        ],
+        "2": [
+            "s_hp",
+            "s_ad",
+            "f_heal",
+            "c2_butcher",
+            "c2_intuit",
+            "c2_raiding",
+            "c2_master",
+            "c2_annihil"
+        ],
+        "3": [
+            "s_hp",
+            "s_ad",
+            "f_heal",
+            "c3_pitchpow",
+            "c3_enchant",
+            "c3_potential",
+            "c3_hawkeye",
+            "c3_offset",
+            "c3_numerous"
+        ],
+        "4": [
+            "s_hp",
+            "s_ad",
+            "f_heal",
+            "c4_stable",
+            "c4_break",
+            "c4_aiming",
+            "c4_loot",
+            "c4_roar",
+            "c4_sniper",
+            "c4_headshot"
+        ],
+        "5": [
+            "s_hp",
+            "s_ad",
+            "f_heal",
+            "c5_sneak",
+            "c5_caution",
+            "c5_review",
+            "c5_focus",
+            "c5_higheg",
+            "c5_double"
+        ],
+        "6": [
+            "s_hp",
+            "s_ad",
+            "f_heal",
+            "c6_godluck",
+            "c6_godsend",
+            "c6_godbless",
+            "c6_godpow",
+            "c6_godeyes",
+            "c6_justice"
+        ],
+        "7": [
+            "s_hp",
+            "s_ad",
+            "f_heal",
+            "c7_radar",
+            "c7_shield",
+            "c7_electric",
+            "c7_field",
+            "c7_overload",
+            "c7_emp"
+        ],
+        "8": [
+            "s_hp",
+            "s_ad",
+            "f_heal",
+            "c8_expert",
+            "c8_infilt",
+            "c8_catalyst",
+            "c8_deadheal",
+            "c8_assassin"
+        ],
+        "9": [
+            "s_hp",
+            "s_ad",
+            "f_heal",
+            "c9_spirit",
+            "c9_lb",
+            "c9_iceheart",
+            "c9_charge",
+            "c9_heartfire"
+        ],
+        "10": [
+            "s_hp",
+            "s_ad",
+            "f_heal",
+            "c10_inspire",
+            "c10_insight",
+            "c10_decons"
+        ],
+        "11": [
+            "s_hp",
+            "s_ad",
+            "f_heal",
+            "c11_ebuy",
+            "c11_merc",
+            "c11_stock",
+            "c11_renjie"
+        ],
+        "12": [
+            "s_hp",
+            "s_ad",
+            "f_heal",
+            "c12_huge",
+            "c12_enmity",
+            "c12_garrison",
+            "c12_rage",
+            "c12_bloody",
+            "c12_swell"
+        ],
+        "13": [
+            "s_hp",
+            "s_ad",
+            "f_heal",
+            "c13_master",
+            "c13_kungfu",
+            "c13_quick",
+            "c13_wingchun",
+            "c13_parry",
+            "c13_duel"
+        ],
+        "15": [
+            "f_heal"
+        ],
+        "17": [
+            "f_heal"
+        ],
+        "19": [
+            "s_hp",
+            "s_ad",
+            "f_heal",
+            "c19_nirvana",
+            "c19_reincarn",
+            "c19_purity",
+            "c19_crystal",
+            "c19_redeem",
+            "c19_dispel",
+            "c19_woesea"
+        ],
+        "20": [
+            "s_hp",
+            "s_ad",
+            "f_heal",
+            "c20_fertile",
+            "c20_windfall",
+            "c20_lighting",
+            "c20_zombie",
+            "c20_sparkle",
+            "c20_lotus"
+        ],
+        "21": [
+            "s_hp",
+            "s_ad",
+            "f_heal",
+            "c21_stormedge",
+            "c21_creation",
+            "c21_discovery",
+            "c21_sacrifice",
+            "c21_blaster"
+        ],
+        "22": [
+            "s_hp",
+            "s_ad",
+            "f_heal",
+            "c22_fireseed"
+        ],
+        "98": [
+            "s_hp",
+            "s_ad",
+            "f_heal"
+        ],
+        "99": [
+            "s_hp",
+            "s_ad",
+            "f_heal"
+        ]
+    },
+    "cskills_blist": {
+        "s_hp": [
+            0,
+            17
+        ],
+        "s_ad": [
+            0,
+            17
+        ]
+    },
+    "cskills_tags": {
+        "battle": "<span tooltip=\"⟪001171⟫\" class=\"gold\">⟪001170⟫</span>",
+        "passive": "<span tooltip=\"⟪001173⟫\" class=\"gold\">⟪001172⟫</span>",
+        "switch": "<span tooltip=\"⟪001175⟫\" class=\"gold\">⟪001174⟫</span>",
+        "active": "<span tooltip=\"⟪001177⟫\" class=\"gold\">⟪001176⟫</span>",
+        "openning": "<span tooltip=\"⟪001179⟫\" class=\"gold\">⟪001178⟫</span>",
+        "limit": "<span tooltip=\"⟪001181⟫\" class=\"gold\">⟪001180⟫</span>"
+    },
+    "cskills": {
+        "fireseed1": {
+            "name": "⟪001227⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪025887⟫"
+        },
+        "fireseed2": {
+            "name": "⟪001229⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪025888⟫"
+        },
+        "fireseed3": {
+            "name": "⟪001230⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001231⟫"
+        },
+        "fireseed4": {
+            "name": "⟪001232⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001233⟫"
+        },
+        "tl_2ndchance": {
+            "name": "⟪001234⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001235⟫"
+        },
+        "tl_oncemore": {
+            "name": "⟪001236⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001237⟫"
+        },
+        "npc_overrainbow": {
+            "name": "⟪001238⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001239⟫"
+        },
+        "npc_7colour": {
+            "name": "⟪001240⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001241⟫"
+        },
+        "npc_wrelease": {
+            "name": "⟪001242⟫",
+            "tags": [
+                "switch"
+            ],
+            "desc": "⟪001243⟫",
+            "svars": {
+                "active": 1,
+                "level": 2
+            }
+        },
+        "npc_flying": {
+            "name": "⟪001244⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001245⟫"
+        },
+        "npc_mecstasy": {
+            "name": "⟪001249⟫",
+            "tags": [
+                "switch"
+            ],
+            "desc": "⟪025970⟫",
+            "svars": {
+                "active": 1
+            }
+        },
+        "npc_perfectspy": {
+            "name": "⟪001251⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001252⟫"
+        },
+        "npc_wisp": {
+            "name": "⟪001253⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪025971⟫",
+            "svars": {
+                "targets": []
+            }
+        },
+        "npc_purity": {
+            "name": "⟪001256⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001257⟫"
+        },
+        "c22_fireseed": {
+            "name": "⟪001258⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001259⟫<br>"
+        },
+        "s_hp": {
+            "name": "⟪001280⟫",
+            "tags": [
+                "player"
+            ],
+            "desc": "⟪001282⟫<span class=\"lime\">[:cost:]</span>⟪001281⟫<span class=\"yellow\">+[:hp:]</span>⟪000340⟫",
+            "cost": 1,
+            "input": "⟪001078⟫",
+            "num_input": 1,
+            "log": "⟪001284⟫<span class=\"lime\">[:cost:]</span>⟪001283⟫<span class=\"yellow\">[:hp:]</span>⟪001062⟫<br>",
+            "status": [
+                "hp",
+                "mhp"
+            ],
+            "effect": {
+                "0": {
+                    "hp": "+=::3",
+                    "mhp": "+=::3"
+                },
+                "12": {
+                    "hp": "+=::6",
+                    "mhp": "+=::6"
+                },
+                "20": {
+                    "hp": "+=::4",
+                    "mhp": "+=::4"
+                }
+            }
+        },
+        "s_ad": {
+            "name": "⟪001285⟫",
+            "tags": [
+                "player"
+            ],
+            "desc": "⟪001282⟫<span class=\"lime\">[:cost:]</span>⟪001286⟫<span class=\"yellow\">+[:att:]</span>⟪001287⟫<span class=\"yellow\">+[:def:]</span>⟪000340⟫",
+            "cost": 1,
+            "input": "⟪001078⟫",
+            "num_input": 1,
+            "log": "⟪001284⟫<span class=\"lime\">[:cost:]</span>⟪001288⟫<span class=\"yellow\">[:att:]</span>⟪001289⟫<span class=\"yellow\">[:def:]</span>⟪001062⟫<br>",
+            "status": [
+                "att",
+                "def"
+            ],
+            "effect": {
+                "0": {
+                    "att": "+=::4",
+                    "def": "+=::6"
+                },
+                "12": {
+                    "att": "+=::9",
+                    "def": "+=::12"
+                }
+            }
+        },
+        "f_heal": {
+            "name": "⟪001290⟫",
+            "tags": [
+                "player"
+            ],
+            "desc": "⟪000600⟫<span class=\"lime\">[:cost:]</span>⟪001291⟫",
+            "cost": 1,
+            "input": "⟪001220⟫",
+            "log": "⟪001284⟫<span class=\"lime\">[:cost:]</span>⟪001292⟫<br>",
+            "events": [
+                "heal"
+            ]
+        },
+        "c1_def": {
+            "name": "⟪001293⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001294⟫<span class=\"yellow\">[:trans:]%</span>⟪001295⟫(⟪001296⟫[:maxtrans:]⟪000340⟫)<br>",
+            "vars": {
+                "trans": 40,
+                "maxtrans": 2000
+            },
+            "lockdesc": {
+                "wepk+wep_kind": "⟪001298⟫<span class=\"yellow\">⟪001297⟫</span>⟪001299⟫"
+            },
+            "unlock": {
+                "wepk+wep_kind": "strpos([:wepk:],'P')!==false || (!empty([:wep_kind:]) && [:wep_kind:] == 'P')"
+            }
+        },
+        "c1_crit": {
+            "name": "⟪001300⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001303⟫<span class=\"yellow\">[:rate:]%</span>⟪001301⟫<span class=\"yellow\">[:attgain:]%</span>⟪025707⟫<br>\n\t\t⟪001304⟫<span class=\"clan\">[:stuntime:]</span>⟪001302⟫<br></span>",
+            "maxlvl": 2,
+            "cost": [
+                10,
+                11,
+                -1
+            ],
+            "input": "⟪001078⟫",
+            "log": "<span class=\"yellow\">⟪001305⟫</span>",
+            "status": [
+                "skillpara|c1_crit-lvl"
+            ],
+            "effect": [
+                {
+                    "skillpara|c1_crit-lvl": "+=::1"
+                }
+            ],
+            "svars": {
+                "lvl": 0
+            },
+            "vars": {
+                "attgain": [
+                    20,
+                    50,
+                    80
+                ],
+                "stuntime": [
+                    1,
+                    1,
+                    2
+                ],
+                "rate": 25
+            },
+            "lockdesc": {
+                "wepk+wep_kind": "⟪001298⟫<span class=\"yellow\">⟪001297⟫</span>⟪001299⟫"
+            },
+            "unlock": {
+                "wepk+wep_kind": "strpos([:wepk:],'P')!==false || (!empty([:wep_kind:]) && [:wep_kind:] == 'P')"
+            }
+        },
+        "c1_stalk": {
+            "name": "⟪001306⟫",
+            "tags": [
+                "battle",
+                "opening"
+            ],
+            "wepk": [
+                "P"
+            ],
+            "desc": "⟪001309⟫<span class=\"yellow\">⟪001300⟫</span>⟪001307⟫<br>\n\t\t⟪001310⟫<span class=\"yellow\">[:ragecost:]</span>⟪001308⟫<br>",
+            "bdesc": "⟪001312⟫<span class=\"yellow\">⟪001300⟫</span>⟪001311⟫<span class=\"red\">[:ragecost:]</span>⟪001313⟫",
+            "vars": {
+                "ragecost": 25
+            },
+            "lockdesc": {
+                "lvl": "⟪001314⟫",
+                "wepk+wep_kind": "⟪001298⟫<span class=\"yellow\">⟪001297⟫</span>⟪001315⟫"
+            },
+            "unlock": {
+                "lvl": "[:lvl:] >= 3",
+                "wepk+wep_kind": "strpos([:wepk:],'P')!==false || (!empty([:wep_kind:]) && [:wep_kind:] == 'P')"
+            }
+        },
+        "c1_burnsp": {
+            "name": "⟪001316⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001317⟫<span class=\"yellow\">⟪001318⟫[:burnspr:]%</span><br>\n\t\t⟪001319⟫<span class=\"yellow\">[:mingrg:]⟪025972⟫[:maxgrg:]</span>⟪001337⟫",
+            "vars": {
+                "burnspr": 33,
+                "mingrg": 1,
+                "maxgrg": 2
+            },
+            "lockdesc": {
+                "lvl": "⟪001320⟫",
+                "wepk+wep_kind": "⟪001298⟫<span class=\"yellow\">⟪001297⟫</span>⟪001315⟫"
+            },
+            "unlock": {
+                "lvl": "[:lvl:] >= 6",
+                "wepk+wep_kind": "strpos([:wepk:],'P')!==false || (!empty([:wep_kind:]) && [:wep_kind:] == 'P')"
+            }
+        },
+        "c1_bjack": {
+            "name": "⟪001321⟫",
+            "tags": [
+                "battle"
+            ],
+            "wepk": [
+                "P"
+            ],
+            "desc": "⟪001309⟫<span class=\"yellow\">⟪001300⟫</span>”⟪025707⟫<br>\n\t\t⟪001324⟫(<span class=\"yellow\">⟪001322⟫</span>⟪001323⟫<br>\n\t\t⟪001325⟫<span class=\"yellow\">[:ragecost:]</span>⟪001308⟫",
+            "bdesc": "⟪001312⟫<span class=\"yellow\">⟪001300⟫</span>⟪001326⟫<span class=\"yellow\">⟪001322⟫</span>⟪001327⟫<span class=\"red\">[:ragecost:]</span>⟪001313⟫",
+            "vars": {
+                "ragecost": 85
+            },
+            "lockdesc": {
+                "lvl": "⟪001328⟫",
+                "wepk+wep_kind": "⟪001298⟫<span class=\"yellow\">⟪001297⟫</span>⟪001315⟫"
+            },
+            "unlock": {
+                "lvl": "[:lvl:] >= 11",
+                "wepk+wep_kind": "strpos([:wepk:],'P')!==false || (!empty([:wep_kind:]) && [:wep_kind:] == 'P')"
+            }
+        },
+        "c1_veteran": {
+            "name": "⟪001329⟫",
+            "tags": [
+                "passive"
+            ],
+            "clog": "⟪001330⟫",
+            "choice": [
+                "P",
+                "K",
+                "C",
+                "G",
+                "F",
+                "D",
+                "I",
+                "U",
+                "q",
+                "W",
+                "E"
+            ],
+            "svars": {
+                "choice": "D"
+            },
+            "lockdesc": {
+                "lvl": "⟪001331⟫"
+            },
+            "unlock": {
+                "lvl": "[:lvl:] >= 18"
+            }
+        },
+        "c2_butcher": {
+            "name": "⟪001332⟫",
+            "tags": [
+                "battle"
+            ],
+            "wepk": [
+                "K"
+            ],
+            "desc": "⟪001334⟫<span class=\"yellow\">([:fixdmg:]+<span tooltip=\"⟪001335⟫\">[^lvl^]</span>)</span>⟪001333⟫<br>\n\t\t⟪001336⟫<span class=\"yellow\">[:ragecost:]</span>⟪001337⟫",
+            "bdesc": "⟪001334⟫<span class=\"yellow\">[:fixdmg:]+[^lvl^]</span>⟪001338⟫<span class=\"red\">[:ragecost:]</span>⟪001313⟫",
+            "vars": {
+                "ragecost": 5,
+                "fixdmg": 30,
+                "wepimpr": 0.5
+            },
+            "pvars": [
+                "lvl"
+            ],
+            "lockdesc": {
+                "wepk+wep_kind": "⟪001298⟫<span class=\"yellow\">⟪001339⟫</span>⟪001315⟫"
+            },
+            "unlock": {
+                "wepk+wep_kind": "strpos([:wepk:],'K')!==false || (!empty([:wep_kind:]) && [:wep_kind:] == 'K')"
+            }
+        },
+        "c2_intuit": {
+            "name": "⟪001340⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001344⟫<span class=\"yellow\">+[:accgain:]%</span>⟪001341⟫<span class=\"yellow\">+[:countergain:]%</span>⟪025707⟫<br>\n\t\t⟪001345⟫<span class=\"yellow\">[:rbgain:]%</span>⟪001342⟫<span class=\"yellow\">+[:flucgain:]%</span>⟪025707⟫<br>\n\t\t⟪001346⟫<span class=\"yellow\">[:rangerate:]%</span>⟪001343⟫<br>",
+            "maxlvl": 6,
+            "cost": [
+                4,
+                4,
+                4,
+                4,
+                5,
+                5,
+                -1
+            ],
+            "input": "⟪001078⟫",
+            "log": "<span class=\"yellow\">⟪001347⟫</span>",
+            "status": [
+                "skillpara|c2_intuit-lvl"
+            ],
+            "effect": [
+                {
+                    "skillpara|c2_intuit-lvl": "+=::1"
+                }
+            ],
+            "svars": {
+                "lvl": 0
+            },
+            "vars": {
+                "accgain": [
+                    0,
+                    2,
+                    4,
+                    6,
+                    8,
+                    11,
+                    14
+                ],
+                "rbgain": [
+                    0,
+                    2,
+                    4,
+                    6,
+                    8,
+                    10,
+                    12
+                ],
+                "flucgain": [
+                    0,
+                    5,
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "rangerate": [
+                    0,
+                    20,
+                    40,
+                    60,
+                    80,
+                    100,
+                    100
+                ],
+                "countergain": [
+                    0,
+                    2,
+                    3,
+                    4,
+                    10,
+                    12,
+                    30
+                ]
+            },
+            "lockdesc": {
+                "wepk+wep_kind": "⟪001298⟫<span class=\"yellow\">⟪001339⟫</span>⟪001299⟫"
+            },
+            "unlock": {
+                "wepk+wep_kind": "strpos([:wepk:],'K')!==false || (!empty([:wep_kind:]) && [:wep_kind:] == 'K')"
+            }
+        },
+        "c2_raiding": {
+            "name": "⟪001348⟫",
+            "tags": [
+                "battle"
+            ],
+            "wepk": [
+                "K"
+            ],
+            "desc": "⟪001349⟫<span class=\"yellow\">+[:findmgr:]%</span>",
+            "bdesc": "⟪001351⟫<span class=\"yellow\">+[:findmgr:]%</span>⟪001350⟫<span class=\"red\">[:ragecost:]</span>⟪001313⟫",
+            "vars": {
+                "ragecost": 70,
+                "findmgr": 40
+            },
+            "lockdesc": {
+                "lvl": "⟪001352⟫",
+                "wepk+wep_kind": "⟪001298⟫<span class=\"yellow\">⟪001339⟫</span>⟪001315⟫"
+            },
+            "unlock": {
+                "lvl": "[:lvl:] >= 15",
+                "wepk+wep_kind": "strpos([:wepk:],'K')!==false || (!empty([:wep_kind:]) && [:wep_kind:] == 'K')"
+            }
+        },
+        "c2_master": {
+            "name": "⟪001353⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001354⟫",
+            "lockdesc": {
+                "lvl": "⟪001352⟫",
+                "wepk+wep_kind": "⟪001298⟫<span class=\"yellow\">⟪001339⟫</span>⟪001299⟫"
+            },
+            "unlock": {
+                "lvl": "[:lvl:] >= 15",
+                "wepk+wep_kind": "strpos([:wepk:],'K')!==false || (!empty([:wep_kind:]) && [:wep_kind:] == 'K')"
+            }
+        },
+        "c2_annihil": {
+            "name": "⟪001355⟫",
+            "tags": [
+                "active"
+            ],
+            "desc": "⟪001360⟫<br>\n\t\t⟪001361⟫<span class=\"yellow\">[:rate:]%</span>⟪001356⟫<span class=\"red b\">[:findmgr:]%</span>⟪001357⟫<br>\n\t\t⟪001362⟫<br>\n\t\t⟪001363⟫<span class=\"yellow\">[:lasttimes:]</span>⟪001358⟫<span class=\"clan\">[:cd:]</span>⟪001359⟫<br>",
+            "input": "⟪001123⟫",
+            "log": "<span class=\"lime\">⟪001364⟫</span><br>",
+            "status": [
+                "skillpara|c2_annihil-active"
+            ],
+            "effect": [
+                {
+                    "skillpara|c2_annihil-active": "=::1"
+                }
+            ],
+            "events": [
+                "setstarttimes_c2_annihil",
+                "getskill_buff_annihil",
+                "active_news"
+            ],
+            "link": [
+                "buff_annihil"
+            ],
+            "vars": {
+                "lasttimes": 200,
+                "cd": 900
+            },
+            "svars": {
+                "active": 0
+            },
+            "lockdesc": {
+                "lvl": "⟪001365⟫",
+                "wepk+wep_kind": "⟪001298⟫<span class=\"yellow\">⟪001339⟫</span>⟪001315⟫",
+                "skillpara|c2_annihil-active": "⟪001366⟫",
+                "skillcooldown": "⟪001368⟫<br>⟪001367⟫<span class=\"red\">[:cd:]</span> ⟪000091⟫"
+            },
+            "unlock": {
+                "lvl": "[:lvl:] >= 21",
+                "wepk+wep_kind": "strpos([:wepk:],'K')!==false || (!empty([:wep_kind:]) && [:wep_kind:] == 'K')",
+                "skillpara|c2_annihil-active": "empty([:skillpara|c2_annihil-active:])",
+                "skillcooldown": 0
+            }
+        },
+        "buff_annihil": {
+            "name": "[⟪001369⟫]⟪001355⟫",
+            "tags": [
+                "buff"
+            ],
+            "desc": "<span class=\"lime\">⟪001370⟫<br>\n\t\t⟪001371⟫<span class=\"yellow\">[^lasttimes^]</span> ⟪000091⟫</span>",
+            "vars": {
+                "rate": 20,
+                "findmgr": 200
+            },
+            "slast": {
+                "lasttimes": 200
+            },
+            "pvars": [
+                "lasttimes"
+            ],
+            "lostevents": [
+                "unactive_c2_annihil"
+            ],
+            "lockdesc": {
+                "wepk+wep_kind": "⟪001298⟫<span class=\"yellow\">⟪001339⟫</span>⟪001299⟫"
+            },
+            "unlock": {
+                "wepk+wep_kind": "strpos([:wepk:],'K')!==false || (!empty([:wep_kind:]) && [:wep_kind:] == 'K')"
+            }
+        },
+        "c3_pitchpow": {
+            "name": "⟪001372⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001373⟫<span class=\"yellow\">+[:countergain:]%</span>",
+            "maxlvl": 6,
+            "cost": [
+                2,
+                2,
+                2,
+                2,
+                3,
+                3,
+                -1
+            ],
+            "input": "⟪001078⟫",
+            "log": "<span class=\"yellow\">⟪001374⟫</span>",
+            "status": [
+                "skillpara|c3_pitchpow-lvl"
+            ],
+            "effect": [
+                {
+                    "skillpara|c3_pitchpow-lvl": "+=::1"
+                }
+            ],
+            "svars": {
+                "lvl": 0
+            },
+            "vars": {
+                "countergain": [
+                    0,
+                    20,
+                    40,
+                    60,
+                    80,
+                    100,
+                    125
+                ]
+            },
+            "lockdesc": {
+                "wepk+wep_kind": "⟪001298⟫<span class=\"yellow\">⟪001375⟫</span>⟪001299⟫"
+            },
+            "unlock": {
+                "wepk+wep_kind": "strpos([:wepk:],'C')!==false || strpos([:wepk:],'B')!==false || (!empty([:wep_kind:]) && ([:wep_kind:] == 'C' || [:wep_kind:] == 'B'))"
+            }
+        },
+        "c3_enchant": {
+            "name": "⟪001376⟫",
+            "tags": [
+                "battle",
+                "passive"
+            ],
+            "wepk": [
+                "C"
+            ],
+            "desc": "<span tooltip=\"⟪001379⟫\"><span class=\"grey\">[⟪001380⟫]</span>\n\t\t⟪001381⟫<br>⟪001377⟫<br>⟪001378⟫<span class=\"yellow\">+[:exdmggain:]%</span>(⟪000692⟫[:exdmgmax:]%)⟪025703⟫<br>\n\t\t⟪001382⟫<span class=\"yellow\">[:ragecost:]</span>⟪001308⟫<br>\n\t\t⟪001383⟫<br></span>",
+            "bdesc": "<span tooltip=\"⟪001379⟫\"><span class=\"grey\">[⟪001380⟫]</span>\n\t\t⟪001385⟫<span class=\"yellow\">+[:exdmggain:]%</span>⟪001384⟫<span class=\"red\">[:ragecost:]</span>⟪001313⟫</span>",
+            "vars": {
+                "ragecost": 8,
+                "exdmggain": 3,
+                "exdmgmax": 150,
+                "exdmgarr": {
+                    "u": "ur",
+                    "f": "ur",
+                    "i": "ir",
+                    "k": "ir",
+                    "e": "er",
+                    "p": "pr",
+                    "w": "wr",
+                    "d": "dr"
+                },
+                "exdmgdesc": {
+                    "u": "⟪001386⟫/⟪001387⟫",
+                    "i": "⟪001388⟫/⟪001389⟫",
+                    "p": "⟦m00004⟧",
+                    "w": "⟪001390⟫",
+                    "e": "⟦m00003⟧",
+                    "d": "⟪001391⟫"
+                }
+            },
+            "svars": {
+                "ur": 0,
+                "ir": 0,
+                "pr": 0,
+                "er": 0,
+                "wr": 0,
+                "dr": 0,
+                "active_t": 0
+            },
+            "lockdesc": {
+                "lvl": "⟪001392⟫",
+                "wepk+wep_kind": "⟪001298⟫<span class=\"yellow\">⟪001375⟫</span>⟪001299⟫"
+            },
+            "unlock": {
+                "lvl": "[:lvl:] >= 5",
+                "wepk+wep_kind": "strpos([:wepk:],'C')!==false || strpos([:wepk:],'B')!==false || (!empty([:wep_kind:]) && ([:wep_kind:] == 'C' || [:wep_kind:] == 'B'))"
+            }
+        },
+        "c3_potential": {
+            "name": "⟪001393⟫",
+            "tags": [
+                "battle"
+            ],
+            "wepk": [
+                "C"
+            ],
+            "desc": "⟪001394⟫<span class=\"yellow\">+[:phydmgr:]%</span><br>\n\t\t⟪001395⟫<span class=\"yellow\">[:ragecost:]</span>⟪001337⟫",
+            "bdesc": "⟪001396⟫<span class=\"yellow\">+[:phydmgr:]%</span><br>⟪000600⟫<span class=\"red\">[:ragecost:]</span>⟪001313⟫",
+            "vars": {
+                "ragecost": 70,
+                "phydmgr": 20
+            },
+            "lockdesc": {
+                "lvl": "⟪001397⟫",
+                "wepk+wep_kind": "⟪001298⟫<span class=\"yellow\">⟪001375⟫</span>⟪001299⟫"
+            },
+            "unlock": {
+                "lvl": "[:lvl:] >= 7",
+                "wepk+wep_kind": "strpos([:wepk:],'C')!==false || strpos([:wepk:],'B')!==false || (!empty([:wep_kind:]) && ([:wep_kind:] == 'C' || [:wep_kind:] == 'B'))"
+            }
+        },
+        "c3_hawkeye": {
+            "name": "⟪001398⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001400⟫<span class=\"yellow\">+[:actgain:]%</span>⟪025707⟫<br>\n\t\t⟪001401⟫<span class=\"yellow\">-[:accloss:]%</span>⟪001399⟫<span class=\"yellow\">+[:rbloss:]%</span>",
+            "vars": {
+                "actgain": 10,
+                "accloss": 12,
+                "rbloss": 8
+            },
+            "lockdesc": {
+                "lvl": "⟪001402⟫",
+                "wepk+wep_kind": "⟪001298⟫<span class=\"yellow\">⟪001375⟫</span>⟪001299⟫"
+            },
+            "unlock": {
+                "lvl": "[:lvl:] >= 9",
+                "wepk+wep_kind": "strpos([:wepk:],'C')!==false || strpos([:wepk:],'B')!==false || (!empty([:wep_kind:]) && ([:wep_kind:] == 'C' || [:wep_kind:] == 'B'))"
+            }
+        },
+        "c3_offset": {
+            "name": "⟪001403⟫",
+            "tags": [
+                "switch"
+            ],
+            "desc": "⟪001408⟫<span class=\"yellow\">(<span tooltip=\"⟪001409⟫\">[^wc^]</span>×[:chancegainr:])%</span>⟪001404⟫<span class=\"yellow\">⟪001410⟫[:maxchance:]%</span>)⟪025707⟫<br>\n\t\t⟪001411⟫<span class=\"yellow\">(⟪001412⟫[:wepeffectr:])</span>⟪001405⟫<span class=\"yellow\">⟪001410⟫[:maxeffect:]⟪000340⟫</span>)⟪025703⟫<br>\n\t\t⟪001413⟫<span class=\"red\">[:wepsloss:]%</span><br>\n\t\t⟪001414⟫<span class=\"yellow\">⟪001406⟫</span>⟪001407⟫<br>\n\t\t[^skill-active^]",
+            "input": "⟪001415⟫",
+            "log": "<span class=\"yellow\">⟪001416⟫</span>",
+            "events": [
+                "active|c3_offset"
+            ],
+            "vars": {
+                "maxeffect": 3000,
+                "wepeffectr": 10,
+                "wepsloss": 3,
+                "minchance": 0,
+                "maxchance": 70,
+                "chancegainr": 0.1
+            },
+            "svars": {
+                "active": 1
+            },
+            "pvars": [
+                "wc",
+                "skill-active"
+            ],
+            "lockdesc": {
+                "lvl": "⟪001417⟫",
+                "wepk+wep_kind": "⟪001298⟫<span class=\"yellow\">⟪001375⟫</span>⟪001299⟫"
+            },
+            "unlock": {
+                "lvl": "[:lvl:] >= 13",
+                "wepk+wep_kind": "strpos([:wepk:],'C')!==false || strpos([:wepk:],'B')!==false || (!empty([:wep_kind:]) && ([:wep_kind:] == 'C' || [:wep_kind:] == 'B'))"
+            }
+        },
+        "c3_numerous": {
+            "name": "⟪001418⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001422⟫<span class=\"yellow b\">+([:dmgr:]×[^skillpara|c3_enchant-active_t^])%</span><br>\n\t\t⟪001423⟫<span class=\"yellow\">×</span>⟪001419⟫<span class=\"yellow\">⟪001420⟫</span>⟪001421⟫<br>",
+            "vars": {
+                "dmgr": 2
+            },
+            "pvars": [
+                "skillpara|c3_enchant-active_t"
+            ],
+            "lockdesc": {
+                "skillpara|c3_enchant-ur+skillpara|c3_enchant-ir+skillpara|c3_enchant-pr+skillpara|c3_enchant-er+skillpara|c3_enchant-wr+skillpara|c3_enchant-dr": "⟪001424⟫120%⟪001425⟫",
+                "wepk+wep_kind": "⟪001298⟫<span class=\"yellow\">⟪001375⟫</span>⟪001299⟫"
+            },
+            "unlock": {
+                "skillpara|c3_enchant-ur+skillpara|c3_enchant-ir+skillpara|c3_enchant-pr+skillpara|c3_enchant-er+skillpara|c3_enchant-wr+skillpara|c3_enchant-dr": "[:skillpara|c3_enchant-ur:] >= 120 || [:skillpara|c3_enchant-ir:] >= 120 || [:skillpara|c3_enchant-er:] >= 120 || [:skillpara|c3_enchant-wr:] >= 120 || [:skillpara|c3_enchant-pr:] >= 120 || [:skillpara|c3_enchant-dr:] >= 120",
+                "wepk+wep_kind": "strpos([:wepk:],'C')!==false || strpos([:wepk:],'B')!==false || (!empty([:wep_kind:]) && ([:wep_kind:] == 'C' || [:wep_kind:] == 'B'))"
+            }
+        },
+        "c4_stable": {
+            "name": "⟪001426⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001428⟫<span class=\"yellow\">+[:accgain:]%</span>⟪001427⟫<span class=\"yellow\">[:rbgain:]%</span><br>",
+            "maxlvl": 6,
+            "cost": [
+                2,
+                2,
+                3,
+                3,
+                4,
+                5,
+                -1
+            ],
+            "input": "⟪001078⟫",
+            "log": "<span class=\"yellow\">⟪001429⟫</span><br>",
+            "status": [
+                "skillpara|c4_stable-lvl",
+                "skillpara|c4_stable-costcount"
+            ],
+            "effect": [
+                {
+                    "skillpara|c4_stable-lvl": "+=::1",
+                    "skillpara|c4_stable-costcount": [
+                        "=::2",
+                        "=::4",
+                        "=::7",
+                        "=::10",
+                        "=::14",
+                        "=::19",
+                        "=::19"
+                    ]
+                }
+            ],
+            "svars": {
+                "lvl": 0,
+                "costcount": 0
+            },
+            "vars": {
+                "accgain": [
+                    0,
+                    2,
+                    4,
+                    6,
+                    8,
+                    10,
+                    12
+                ],
+                "rbgain": [
+                    0,
+                    2,
+                    4,
+                    6,
+                    8,
+                    10,
+                    12
+                ]
+            },
+            "lockdesc": {
+                "wepk+wep_kind": "⟪001298⟫<span class=\"yellow\">⟪001430⟫</span>⟪000650⟫<span class=\"yellow\">⟪001431⟫</span>⟪001299⟫",
+                "weps": "⟪001432⟫"
+            },
+            "unlock": {
+                "wepk+wep_kind": "strpos([:wepk:],'G')!==false || strpos([:wepk:],'J')!==false || (!empty([:wep_kind:]) && ([:wep_kind:] == 'G' || [:wep_kind:] == 'J' ))",
+                "weps": "[:weps:] != '∞'"
+            }
+        },
+        "c4_break": {
+            "name": "⟪001433⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001435⟫<span class=\"yellow\">[:infrgain:]</span>⟪001434⟫<span class=\"yellow\">+[:inftfix:]</span><br>\n\t\t⟪001436⟫<span class=\"yellow\">[:infdmgr:]%</span>",
+            "maxlvl": 3,
+            "cost": [
+                6,
+                6,
+                7,
+                -1
+            ],
+            "input": "⟪001078⟫",
+            "log": "<span class=\"yellow\">⟪001437⟫</span><br>",
+            "status": [
+                "skillpara|c4_break-lvl",
+                "skillpara|c4_break-costcount"
+            ],
+            "effect": [
+                {
+                    "skillpara|c4_break-lvl": "+=::1",
+                    "skillpara|c4_break-costcount": [
+                        "=::6",
+                        "=::12",
+                        "=::19",
+                        "=::19"
+                    ]
+                }
+            ],
+            "svars": {
+                "lvl": 0,
+                "costcount": 0
+            },
+            "vars": {
+                "infrgain": [
+                    0,
+                    50,
+                    100,
+                    150
+                ],
+                "inftfix": [
+                    0,
+                    1,
+                    2,
+                    4
+                ],
+                "infdmgr": [
+                    0,
+                    10,
+                    20,
+                    30
+                ]
+            },
+            "lockdesc": {
+                "wepk+wep_kind": "⟪001298⟫<span class=\"yellow\">⟪001430⟫</span>⟪000650⟫<span class=\"yellow\">⟪001431⟫</span>⟪001299⟫",
+                "weps": "⟪001432⟫"
+            },
+            "unlock": {
+                "wepk+wep_kind": "strpos([:wepk:],'G')!==false || strpos([:wepk:],'J')!==false || (!empty([:wep_kind:]) && ([:wep_kind:] == 'G' || [:wep_kind:] == 'J' ))",
+                "weps": "[:weps:] != '∞'"
+            }
+        },
+        "c4_aiming": {
+            "name": "⟪001438⟫",
+            "tags": [
+                "battle"
+            ],
+            "wepk": [
+                "G",
+                "J"
+            ],
+            "desc": "⟪001440⟫<span class=\"yellow\">+[:phydmgr:]%</span>⟪001439⟫<span class=\"yellow\">+[:accgain:]%</span><br>\n\t\t⟪001441⟫<span class=\"yellow\">[:ragecost:]</span>⟪001337⟫",
+            "bdesc": "⟪001440⟫<span class=\"yellow\">+[:phydmgr:]%</span>⟪025707⟫<br>⟪001442⟫<span class=\"yellow\">+[:accgain:]%</span><br>\n\t\t⟪000600⟫<span class=\"red\">[:ragecost:]</span>⟪001313⟫",
+            "vars": {
+                "ragecost": 20,
+                "accgain": 15,
+                "phydmgr": 20
+            },
+            "lockdesc": {
+                "lvl": "⟪001314⟫",
+                "wepk+wep_kind": "⟪001298⟫<span class=\"yellow\">⟪001430⟫</span>⟪000650⟫<span class=\"yellow\">⟪001431⟫</span>⟪001299⟫",
+                "weps": "⟪001432⟫"
+            },
+            "unlock": {
+                "lvl": "[:lvl:] >= 3",
+                "wepk+wep_kind": "strpos([:wepk:],'G')!==false || strpos([:wepk:],'J')!==false || (!empty([:wep_kind:]) && ([:wep_kind:] == 'G' || [:wep_kind:] == 'J' ))",
+                "weps": "[:weps:] != '∞'"
+            }
+        },
+        "c4_loot": {
+            "name": "⟪001443⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001444⟫<span class=\"yellow\">(<span tooltip=\"⟪001335⟫\">[^lvl^]</span>×[:goldr:])</span>⟪001445⟫",
+            "vars": {
+                "goldr": 2
+            },
+            "pvars": [
+                "lvl"
+            ],
+            "lockdesc": {
+                "lvl": "⟪001446⟫"
+            },
+            "unlock": {
+                "lvl": "[:lvl:] >= 8"
+            }
+        },
+        "c4_roar": {
+            "name": "⟪001447⟫",
+            "tags": [
+                "battle",
+                "unlock_battle_hidden"
+            ],
+            "wepk": [
+                "G",
+                "J"
+            ],
+            "desc": "⟪001440⟫<span class=\"yellow\">+[:phydmgr:]%</span>⟪001448⟫<span class=\"yellow\">+[:exdmgr:]%</span>⟪025707⟫<br>\n\t\t⟪001450⟫<span class=\"yellow\">+[:inftfix:]</span>⟪001449⟫<span class=\"yellow\">[:ragecost:]</span>⟪001337⟫",
+            "bdesc": "⟪001452⟫<span class=\"yellow\">+[:phydmgr:]%</span>⟪001448⟫<span class=\"yellow\">+[:exdmgr:]%</span>⟪025707⟫\n\t\t⟪001450⟫<span class=\"yellow\">+[:inftfix:]</span>⟪001451⟫<span class=\"red\">[:ragecost:]</span>⟪001313⟫",
+            "vars": {
+                "ragecost": 75,
+                "inftfix": 2,
+                "phydmgr": 20,
+                "exdmgr": 80,
+                "disableskill": "c4_sniper"
+            },
+            "lockdesc": {
+                "skillpara|c4_roar-disable": "⟪001453⟫",
+                "skillpara|c4_roar-active": "⟪001454⟫<br>",
+                "lvl": "⟪001455⟫",
+                "wepk+wep_kind": "⟪001298⟫<span class=\"yellow\">⟪001430⟫</span>⟪000650⟫<span class=\"yellow\">⟪001431⟫</span>⟪001299⟫",
+                "weps": "⟪001432⟫"
+            },
+            "unlock": {
+                "skillpara|c4_roar-disable": "empty([:skillpara|c4_roar-disable:])",
+                "skillpara|c4_roar-active": "!empty([:skillpara|c4_roar-active:])",
+                "lvl": "[:lvl:] >= 15",
+                "wepk+wep_kind": "strpos([:wepk:],'G')!==false || strpos([:wepk:],'J')!==false || (!empty([:wep_kind:]) && ([:wep_kind:] == 'G' || [:wep_kind:] == 'J' ))",
+                "weps": "[:weps:] != '∞'"
+            }
+        },
+        "c4_sniper": {
+            "name": "⟪001456⟫",
+            "tags": [
+                "battle",
+                "unlock_battle_hidden"
+            ],
+            "wepk": [
+                "G",
+                "J"
+            ],
+            "desc": "⟪001452⟫<span class=\"yellow\">+[:phydmgr:]%</span>⟪001439⟫<span class=\"yellow\">+[:accgain:]%</span>⟪001457⟫<span class=\"yellow\">+[:rangegain:]</span>⟪025707⟫<span class=\"yellow\">⟪001458⟫</span>⟪001459⟫<br>\n\t\t⟪001462⟫<span class=\"yellow\">[:prfix:]%⟪001463⟫</span>⟪001460⟫/⟪001461⟫<span class=\"yellow\">[:ragecost:]</span>⟪001337⟫",
+            "bdesc": "⟪001452⟫<span class=\"yellow\">+[:phydmgr:]%</span>⟪001439⟫<span class=\"yellow\">+[:accgain:]%</span>⟪001457⟫<span class=\"yellow\">+[:rangegain:]</span>⟪025707⟫<span class=\"yellow\">⟪001458⟫</span>⟪001459⟫\n\t\t⟪001462⟫<span class=\"yellow\">[:prfix:]%⟪001463⟫</span>⟪001451⟫<span class=\"yellow\">[:ragecost:]</span>⟪001337⟫",
+            "vars": {
+                "ragecost": 95,
+                "rangegain": 1,
+                "phydmgr": 80,
+                "accgain": 20,
+                "prfix": 90,
+                "disableskill": "c4_roar"
+            },
+            "lockdesc": {
+                "skillpara|c4_sniper-disable": "⟪001453⟫",
+                "skillpara|c4_sniper-active": "⟪001464⟫<br>",
+                "lvl": "⟪001455⟫",
+                "wepk+wep_kind": "⟪001298⟫<span class=\"yellow\">⟪001430⟫</span>⟪000650⟫<span class=\"yellow\">⟪001431⟫</span>⟪001299⟫",
+                "weps": "⟪001432⟫"
+            },
+            "unlock": {
+                "skillpara|c4_sniper-disable": "empty([:skillpara|c4_sniper-disable:])",
+                "skillpara|c4_sniper-active": "!empty([:skillpara|c4_sniper-active:])",
+                "lvl": "[:lvl:] >= 15",
+                "wepk+wep_kind": "strpos([:wepk:],'G')!==false || strpos([:wepk:],'J')!==false || (!empty([:wep_kind:]) && ([:wep_kind:] == 'G' || [:wep_kind:] == 'J' ))",
+                "weps": "[:weps:] != '∞'"
+            }
+        },
+        "c4_headshot": {
+            "name": "⟪001465⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001466⟫<span class=\"yellow\">[:killline:]%</span>⟪001467⟫",
+            "vars": {
+                "killline": 85
+            },
+            "lockdesc": {
+                "lvl": "⟪001352⟫",
+                "skillpara|c4_stable-costcount+skillpara|c4_break-costcount": "⟪001468⟫",
+                "wepk+wep_kind": "⟪001298⟫<span class=\"yellow\">⟪001430⟫</span>⟪000650⟫<span class=\"yellow\">⟪001431⟫</span>⟪001299⟫",
+                "weps": "⟪001432⟫"
+            },
+            "unlock": {
+                "lvl": "[:lvl:] >= 15",
+                "skillpara|c4_stable-costcount+skillpara|c4_break-costcount": "[:skillpara|c4_stable-costcount:]+[:skillpara|c4_break-costcount:] >= 15",
+                "wepk+wep_kind": "strpos([:wepk:],'G')!==false || strpos([:wepk:],'J')!==false || (!empty([:wep_kind:]) && ([:wep_kind:] == 'G' || [:wep_kind:] == 'J' ))",
+                "weps": "[:weps:] != '∞'"
+            }
+        },
+        "c5_sneak": {
+            "name": "⟪001469⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001471⟫<span class=\"yellow\">[:hidegain:]%</span>⟪001470⟫<span class=\"yellow\">[:actgain:]%</span>",
+            "maxlvl": 5,
+            "cost": [
+                2,
+                3,
+                3,
+                4,
+                4,
+                -1
+            ],
+            "input": "⟪001078⟫",
+            "log": "<span class=\"yellow\">⟪001472⟫</span><br>",
+            "status": [
+                "skillpara|c5_sneak-lvl"
+            ],
+            "effect": [
+                {
+                    "skillpara|c5_sneak-lvl": "+=::1"
+                }
+            ],
+            "svars": {
+                "lvl": 0
+            },
+            "vars": {
+                "hidegain": [
+                    0,
+                    2,
+                    4,
+                    6,
+                    8,
+                    10
+                ],
+                "actgain": [
+                    0,
+                    2,
+                    4,
+                    6,
+                    8,
+                    10
+                ]
+            }
+        },
+        "c5_caution": {
+            "name": "⟪001473⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001475⟫<span class=\"yellow\">[:evgain:]%</span>⟪001474⟫<span class=\"yellow\">[:reugain:]%</span>",
+            "maxlvl": 5,
+            "cost": [
+                2,
+                2,
+                2,
+                3,
+                3,
+                -1
+            ],
+            "input": "⟪001078⟫",
+            "log": "<span class=\"yellow\">⟪001476⟫</span><br>",
+            "status": [
+                "skillpara|c5_caution-lvl"
+            ],
+            "effect": [
+                {
+                    "skillpara|c5_caution-lvl": "+=::1"
+                }
+            ],
+            "svars": {
+                "lvl": 0
+            },
+            "vars": {
+                "evgain": [
+                    0,
+                    2,
+                    4,
+                    6,
+                    8,
+                    10
+                ],
+                "reugain": [
+                    0,
+                    4,
+                    8,
+                    12,
+                    16,
+                    20
+                ]
+            }
+        },
+        "c5_review": {
+            "name": "⟪001477⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001478⟫<br>⟪001479⟫[:expgain:]⟪001480⟫",
+            "vars": {
+                "expgain": 1
+            },
+            "lockdesc": {
+                "wepk+wep_kind": "⟪001298⟫<span class=\"yellow\">⟪001481⟫</span>⟪001299⟫"
+            },
+            "unlock": {
+                "wepk+wep_kind": "strpos([:wepk:],'D')!==false || (!empty([:wep_kind:]) && [:wep_kind:] == 'D')"
+            }
+        },
+        "c5_focus": {
+            "name": "⟪001482⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001483⟫",
+            "clog": "⟪001484⟫",
+            "choice": [
+                0,
+                1,
+                2
+            ],
+            "svars": {
+                "choice": 1
+            },
+            "vars": {
+                "meetgain": 15,
+                "itmgain": 15
+            },
+            "lockdesc": {
+                "lvl": "⟪001314⟫"
+            },
+            "unlock": {
+                "lvl": "[:lvl:] >= 3"
+            }
+        },
+        "c5_higheg": {
+            "name": "⟪001485⟫",
+            "tags": [
+                "battle"
+            ],
+            "wepk": [
+                "D"
+            ],
+            "desc": "⟪001486⟫<br>\n\t\t⟪001487⟫<span class=\"yellow\">[:ragecost:]</span>⟪001308⟫",
+            "bdesc": "⟪001488⟫<span class=\"red\">[:ragecost:]</span>⟪001313⟫",
+            "vars": {
+                "ragecost": 40
+            },
+            "lockdesc": {
+                "lvl": "⟪001320⟫",
+                "wepk+wep_kind": "⟪001298⟫<span class=\"yellow\">⟪001481⟫</span>⟪001299⟫"
+            },
+            "unlock": {
+                "lvl": "[:lvl:] >= 6",
+                "wepk+wep_kind": "strpos([:wepk:],'D')!==false || (!empty([:wep_kind:]) && [:wep_kind:] == 'D')"
+            }
+        },
+        "c5_double": {
+            "name": "⟪001489⟫",
+            "tags": [
+                "battle",
+                "limit"
+            ],
+            "wepk": [
+                "D"
+            ],
+            "desc": "⟪001490⟫<span class=\"redseed\"> [^skillpara|c5_double-active_t^]/[:maxactive_t:] </span>⟪000574⟫<br>⟪001491⟫<span class=\"gold\" tooltip2=\"⟪001183⟫\">⟪001182⟫</span>[:chase_t:]⟪001492⟫",
+            "bdesc": "⟪001493⟫<span class=\"gold\" tooltip2=\"⟪001183⟫\">⟪001182⟫</span>[:chase_t:]⟪001494⟫<span class=\"redseed\">[^skillpara|c5_double-active_t^]/[:maxactive_t:]</span>⟪000574⟫",
+            "svars": {
+                "active_t": 0
+            },
+            "vars": {
+                "ragecost": 0,
+                "chase_t": 2,
+                "maxactive_t": 2
+            },
+            "pvars": [
+                "skillpara|c5_double-active_t"
+            ],
+            "lockdesc": {
+                "skillpara|c5_double-active_t": "⟪001495⟫",
+                "lvl": "⟪001496⟫",
+                "wepk+wep_kind": "⟪001298⟫<span class=\"yellow\">⟪001481⟫</span>⟪001299⟫"
+            },
+            "unlock": {
+                "skillpara|c5_double-active_t": "[:skillpara|c5_double-active_t:] < 2",
+                "lvl": "[:lvl:] >= 19",
+                "wepk+wep_kind": "strpos([:wepk:],'D')!==false || (!empty([:wep_kind:]) && [:wep_kind:] == 'D')"
+            }
+        },
+        "c9_kotodama": {
+            "name": "⟪001497⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001498⟫<br>\n\t\t⟪001499⟫",
+            "maxlvl": 3,
+            "cost": [
+                3,
+                3,
+                4,
+                -1
+            ],
+            "input": "⟪001078⟫",
+            "log": "<span class=\"yellow\">⟪001500⟫</span>",
+            "status": [
+                "skillpara|c9_kotodama-lvl"
+            ],
+            "effect": [
+                {
+                    "skillpara|c9_kotodama-lvl": "+=::1"
+                }
+            ],
+            "svars": {
+                "lvl": 0
+            },
+            "vars": []
+        },
+        "c9_spirit": {
+            "name": "⟪001501⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001502⟫<span class=\"yellow\">[:accloss:]%</span>⟪001399⟫<span class=\"yellow\">+[:rbloss:]%</span><br>\n\t\t⟪001503⟫<span class=\"yellow\">[:spcloss:]%</span>",
+            "maxlvl": 3,
+            "cost": [
+                3,
+                3,
+                4,
+                -1
+            ],
+            "input": "⟪001078⟫",
+            "log": "<span class=\"yellow\">⟪001504⟫</span>",
+            "status": [
+                "skillpara|c9_spirit-lvl"
+            ],
+            "effect": [
+                {
+                    "skillpara|c9_spirit-lvl": "+=::1"
+                }
+            ],
+            "svars": {
+                "lvl": 0
+            },
+            "vars": {
+                "accloss": [
+                    0,
+                    4,
+                    8,
+                    12
+                ],
+                "rbloss": [
+                    0,
+                    2,
+                    3,
+                    4
+                ],
+                "spcloss": [
+                    40,
+                    50,
+                    60,
+                    70
+                ]
+            }
+        },
+        "c9_lb": {
+            "name": "⟪001505⟫",
+            "tags": [
+                "battle"
+            ],
+            "desc": "⟪001509⟫<span class=\"yellow\">×[:phydmgr:]</span><br>\n\t\t⟪000600⟫<span class=\"yellow\">[:ragecost:]</span>⟪001506⟫<span class=\"yellow\">⟪001507⟫</span>⟪001508⟫<span class=\"yellow\">[:rageback:]</span>⟪001337⟫",
+            "bdesc": "⟪001440⟫<span class=\"yellow\">×[:phydmgr:]</span>⟪001510⟫<span class=\"red\">[:ragecost:]</span>⟪001313⟫",
+            "vars": {
+                "ragecost": 40,
+                "rageback": 6,
+                "phydmgr": 2
+            },
+            "lockdesc": {
+                "lvl": "⟪001314⟫"
+            },
+            "unlock": {
+                "lvl": "[:lvl:] >= 3"
+            }
+        },
+        "c9_iceheart": {
+            "name": "⟪001511⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001514⟫<span class=\"yellow\">[:hpshloss:]%</span><br>\n\t\t⟪001515⟫<span class=\"yellow\">[:purify:]</span>⟪001512⟫/⟪001513⟫<br>\n\t\t⟪001516⟫1⟪001512⟫/⟪001517⟫<span class=\"yellow\">[:ragegain:]</span>⟪000340⟫",
+            "vars": {
+                "hpshloss": 80,
+                "purify": 1,
+                "ragegain": 40
+            },
+            "lockdesc": {
+                "lvl": "⟪001397⟫",
+                "wepk+wep_kind": "⟪001298⟫<span class=\"yellow\">⟪001518⟫</span>⟪001299⟫"
+            },
+            "unlock": {
+                "lvl": "[:lvl:] >= 7",
+                "wepk+wep_kind": "strpos([:wepk:],'F')!==false || (!empty([:wep_kind:]) && [:wep_kind:] == 'F')"
+            }
+        },
+        "c9_charge": {
+            "name": "⟪001519⟫",
+            "tags": [
+                "active"
+            ],
+            "desc": "⟪001521⟫<span class=\"yellow\">[:rageadd:]</span>⟪001308⟫<br>\n\t\t⟪001522⟫<span class=\"yellow\">[:freet:]</span>⟪001520⟫<span class=\"clan\">[:cd:]</span>⟪000091⟫<br>\n\t\t⟪001523⟫<span class=\"redseed\"> [^skillpara|c9_charge-active_t^] </span>⟪000574⟫",
+            "input": "⟪001123⟫",
+            "log": "<span class=\"lime\">⟪001524⟫</span><br>",
+            "events": [
+                "charge",
+                "active_news"
+            ],
+            "status": [
+                "skillpara|c9_charge-active_t"
+            ],
+            "effect": [
+                {
+                    "skillpara|c9_charge-active_t": "+=::1"
+                }
+            ],
+            "svars": {
+                "active_t": 0
+            },
+            "vars": {
+                "rageadd": 100,
+                "freet": 2,
+                "cd": 600
+            },
+            "pvars": [
+                "skillpara|c9_charge-active_t"
+            ],
+            "lockdesc": {
+                "lvl": "⟪001328⟫",
+                "skillcooldown": "⟪001368⟫<br>⟪001367⟫<span class=\"red\">[:cd:]</span> ⟪000091⟫"
+            },
+            "unlock": {
+                "lvl": "[:lvl:] >= 11",
+                "skillcooldown": 0
+            }
+        },
+        "c9_heartfire": {
+            "name": "⟪001525⟫",
+            "tags": [
+                "battle"
+            ],
+            "desc": "⟪001526⟫<span class=\"yellow\">×[:findmgr:]</span>⟪001451⟫<span class=\"yellow\">[:ragecost:]</span>⟪001337⟫<br>",
+            "bdesc": "⟪001527⟫<span class=\"yellow\">×[:findmgr:]</span>⟪001510⟫<span class=\"red\">[:ragecost:]</span>⟪001313⟫",
+            "vars": {
+                "ragecost": 60,
+                "findmgr": 2
+            },
+            "lockdesc": {
+                "lvl": "⟪001496⟫"
+            },
+            "unlock": {
+                "lvl": "[:lvl:] >= 19"
+            }
+        },
+        "c6_godluck": {
+            "name": "⟪001528⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001529⟫<span class=\"yellow\">[:flucmin:]~[:flucmax:]%</span><br>\n\t\t<span class=\"grey\">(1)⟪001530⟫ +[^skillpara|c6_godluck-accloss^]%⟪001531⟫ -[^skillpara|c6_godluck-rbloss^]%<br>\n\t\t(2)⟪001442⟫ +[^skillpara|c6_godluck-accgain^]%⟪001532⟫ +[^skillpara|c6_godluck-rbgain^]%</span>",
+            "maxlvl": 10,
+            "cost": [
+                1,
+                1,
+                2,
+                2,
+                2,
+                3,
+                3,
+                3,
+                4,
+                4,
+                -1
+            ],
+            "input": "⟪001078⟫",
+            "log": "<span class=\"yellow\">⟪001533⟫</span><br>",
+            "events": [
+                "c6_godluck"
+            ],
+            "status": [
+                "skillpara|c6_godluck-lvl"
+            ],
+            "effect": [
+                {
+                    "skillpara|c6_godluck-lvl": "+=::1"
+                }
+            ],
+            "svars": {
+                "lvl": 0,
+                "accgain": 0,
+                "rbgain": 0,
+                "accloss": 0,
+                "rbloss": 0
+            },
+            "vars": {
+                "flucmin": 1,
+                "flucmax": 3
+            },
+            "pvars": [
+                "skillpara|c6_godluck-accgain",
+                "skillpara|c6_godluck-rbgain",
+                "skillpara|c6_godluck-accloss",
+                "skillpara|c6_godluck-rbloss"
+            ]
+        },
+        "c6_godsend": {
+            "name": "⟪001534⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001535⟫<span class=\"yellow\">[:flucmin:]~[:flucmax:]%</span><br>\n\t\t<span class=\"grey\">(1)⟪001536⟫ +[^skillpara|c6_godsend-hidegain^]%⟪001537⟫ +[^skillpara|c6_godsend-actgain^]%<br>\n\t\t(2)⟪001538⟫ +[^skillpara|c6_godsend-countergain^]% </span>",
+            "maxlvl": 10,
+            "cost": [
+                2,
+                2,
+                2,
+                2,
+                2,
+                4,
+                4,
+                4,
+                4,
+                4,
+                -1
+            ],
+            "input": "⟪001078⟫",
+            "log": "<span class=\"yellow\">⟪001539⟫</span><br>",
+            "events": [
+                "c6_godsend"
+            ],
+            "status": [
+                "skillpara|c6_godsend-lvl"
+            ],
+            "effect": [
+                {
+                    "skillpara|c6_godsend-lvl": "+=::1"
+                }
+            ],
+            "svars": {
+                "lvl": 0,
+                "actgain": 0,
+                "countergain": 0,
+                "hidegain": 0
+            },
+            "vars": {
+                "flucmin": 1,
+                "flucmax": 3
+            },
+            "pvars": [
+                "skillpara|c6_godsend-actgain",
+                "skillpara|c6_godsend-countergain",
+                "skillpara|c6_godsend-hidegain"
+            ]
+        },
+        "c6_godbless": {
+            "name": "⟪001540⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001543⟫<span class=\"yellow\">[:actmhp:]%</span>⟪001541⟫<br>\n\t\t⟪001544⟫<span class=\"yellow\">[:lasttimes:]</span>⟪001545⟫\n\t\t<span tooltip=\"⟪001546⟫NPC⟪001547⟫■■\"><a>⟪001542⟫</a></span><br>",
+            "link": [
+                "buff_godbless"
+            ],
+            "vars": {
+                "actmhp": 35,
+                "lasttimes": 5
+            }
+        },
+        "buff_godbless": {
+            "name": "[⟪001369⟫]⟪001540⟫",
+            "tags": [
+                "buff"
+            ],
+            "desc": "<span class=\"lime\">⟪001548⟫<br>\n\t\t⟪001371⟫<span class=\"yellow\">[^lasttimes^]</span>⟪000091⟫</span>",
+            "vars": {
+                "no_type": [
+                    1,
+                    9,
+                    20,
+                    21,
+                    22,
+                    23,
+                    24,
+                    88
+                ]
+            },
+            "slast": {
+                "lasttimes": 30
+            },
+            "pvars": [
+                "lasttimes"
+            ]
+        },
+        "c6_godpow": {
+            "name": "⟪001549⟫",
+            "tags": [
+                "battle"
+            ],
+            "desc": "⟪001550⟫<span class=\"yellow\"><span tooltip=\"(⟪001551⟫/6)\">([^rage^]×[^lvl^]/6)</span></span>⟪000340⟫<br>\n\t\t(⟪000692⟫[:skmax:]⟪000340⟫)⟪001552⟫<span class=\"yellow\">[:ragecost:]</span>⟪001337⟫<br>\n\t\t⟪001553⟫[:mhpr:]⟪001554⟫<span class=\"yellow\">[:rageback:]</span>⟪001337⟫",
+            "bdesc": "⟪001556⟫<span class=\"yellow\">([^rage^]×[^lvl^]/6)</span>⟪001555⟫<span class=\"red\">[:ragecost:]</span>⟪001313⟫",
+            "vars": {
+                "ragecost": 25,
+                "rageback": 25,
+                "skmax": 220,
+                "mhpr": 1.5
+            },
+            "pvars": [
+                "rage",
+                "lvl"
+            ],
+            "lockdesc": {
+                "lvl": "⟪001392⟫"
+            },
+            "unlock": {
+                "lvl": "[:lvl:] >= 5"
+            }
+        },
+        "c6_godeyes": {
+            "name": "⟪001557⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001558⟫<br>\n\t\t⟪001559⟫",
+            "lockdesc": {
+                "lvl": "⟪001397⟫"
+            },
+            "unlock": {
+                "lvl": "[:lvl:] >= 7"
+            }
+        },
+        "c6_justice": {
+            "name": "⟪001560⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001562⟫<span class=\"yellow\">⟪001561⟫</span><br>\n\t\t⟪001563⟫<span class=\"yellow\">×[:pdefbkr:]</span>",
+            "vars": {
+                "pdefbkr": "3"
+            },
+            "lockdesc": {
+                "lvl": "⟪001352⟫"
+            },
+            "unlock": {
+                "lvl": "[:lvl:] >= 15"
+            }
+        },
+        "c7_radar": {
+            "name": "⟪001564⟫",
+            "desc": "⟪000600⟫<span class=\"lime\">1</span>⟪001565⟫",
+            "cost": 1,
+            "input": "⟪001564⟫",
+            "no_reload_page": 1,
+            "log": "⟪001284⟫<span class=\"lime\">[:cost:]</span>⟪001566⟫<br>",
+            "events": [
+                "radar"
+            ]
+        },
+        "c7_shield": {
+            "name": "⟪001184⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001568⟫<span class='yellow'>[:hpalert:]%</span>⟪001567⟫<span class='yellow'>[:svar:]</span>⟪001569⟫<span class=\"gold\" tooltip2=\"⟪001185⟫\">⟪001184⟫</span><br>\n\t\t⟪001570⟫<span class='clan'>[:cd:]</span>⟪001571⟫",
+            "maxlvl": 5,
+            "cost": [
+                4,
+                4,
+                5,
+                7,
+                9,
+                -1
+            ],
+            "input": "⟪001078⟫",
+            "log": "<span class=\"yellow\">⟪001572⟫</span><br>",
+            "status": [
+                "skillpara|c7_shield-lvl"
+            ],
+            "effect": [
+                {
+                    "skillpara|c7_shield-lvl": "+=::1"
+                }
+            ],
+            "svars": {
+                "lvl": 0,
+                "accgain": 0,
+                "rbgain": 0,
+                "accloss": 0,
+                "rbloss": 0
+            },
+            "vars": {
+                "svar": [
+                    110,
+                    155,
+                    185,
+                    225,
+                    265,
+                    355
+                ],
+                "cd": [
+                    150,
+                    120,
+                    120,
+                    90,
+                    60,
+                    45
+                ],
+                "hpalert": [
+                    35,
+                    40,
+                    45,
+                    50,
+                    60,
+                    70
+                ]
+            },
+            "lockdesc": {
+                "skillpara|buff_shield-svar": "⟪001573⟫",
+                "skillcooldown": "⟪001575⟫<br>⟪001574⟫<span class=\"red\">[:cd:]</span> ⟪000091⟫"
+            },
+            "unlock": {
+                "skillpara|buff_shield-svar": "empty([:skillpara|buff_shield-svar:])",
+                "skillcooldown": 0
+            }
+        },
+        "c7_electric": {
+            "name": "⟪001576⟫",
+            "tags": [
+                "battle"
+            ],
+            "desc": "⟪000600⟫<span class=\"yellow\">[:ragecost:]</span>⟪001577⟫<span class=\"yellow\">⟪001578⟫</span>⟪001579⟫<span class=\"yellow\">+[:exdmgfix:]</span>⟪001586⟫\n\t\t⟪001587⟫<span class=\"yellow\">[:infr:]%</span>⟪001580⟫<span class=\"yellow\">⟪001581⟫</span>⟪001582⟫<br>\n\t\t⟪001588⟫<span class=\"yellow\">⟪001581⟫</span>⟪001583⟫<span class=\"yellow\">⟪001584⟫</span>⟪001585⟫<span class=\"clan\">[:lasttimes:]</span>⟪000091⟫",
+            "bdesc": "⟪001593⟫<span class=\"yellow\">⟪001578⟫</span>⟪001579⟫<span class=\"yellow\">+[:exdmgfix:]</span>⟪001589⟫<span class=\"yellow\">[:infr:]%</span>⟪001590⟫<span class=\"yellow\">⟪001581⟫</span>⟪001591⟫<span class=\"yellow\">[:lasttimes:]</span>⟪001592⟫<span class=\"red\">[:ragecost:]</span>⟪001313⟫",
+            "vars": {
+                "ragecost": 25,
+                "exdmgfix": 60,
+                "infr": 40,
+                "lasttimes": 2
+            },
+            "lockdesc": {
+                "lvl": "⟪001314⟫"
+            },
+            "unlock": {
+                "lvl": "[:lvl:] >= 3"
+            }
+        },
+        "c7_field": {
+            "name": "⟪001594⟫",
+            "tags": [
+                "active"
+            ],
+            "desc": "⟪000600⟫<span class=\"lime\">[:cost:]</span>⟪001595⟫<span class=\"gold\" tooltip2=\"⟪001185⟫\">⟪001184⟫</span>",
+            "cost": 2,
+            "input": "⟪001596⟫",
+            "log": "<span class=\"yellow\">⟪001597⟫</span><br>",
+            "events": [
+                "getskill_buff_shield",
+                "setskillvars_buff_shield|c7_shield|svar",
+                "active_news"
+            ],
+            "link": [
+                "c7_shield"
+            ],
+            "lockdesc": {
+                "lvl": "⟪001392⟫",
+                "skillpara|buff_shield-svar": "⟪001573⟫"
+            },
+            "unlock": {
+                "lvl": "[:lvl:] >= 5",
+                "skillpara|buff_shield-svar": "empty([:skillpara|buff_shield-svar:])"
+            }
+        },
+        "buff_shield": {
+            "name": "[⟪001369⟫]⟪001184⟫",
+            "tags": [
+                "buff"
+            ],
+            "desc": "<span class=\"lime\"><span class=\"gold\" tooltip2=\"⟪001185⟫\">⟪001184⟫</span>⟪001598⟫<br>\n\t\t⟪001599⟫<span class=\"yellow\">[^skillpara|buff_shield-svar^]</span> ⟪000340⟫</span>",
+            "svars": {
+                "svar": 0
+            },
+            "pvars": [
+                "skillpara|buff_shield-svar"
+            ],
+            "lostevents": [
+                "setstarttimes_c7_shield"
+            ]
+        },
+        "c7_overload": {
+            "name": "⟪001600⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001601⟫",
+            "lockdesc": {
+                "lvl": "⟪001352⟫"
+            },
+            "unlock": {
+                "lvl": "[:lvl:] >= 15"
+            }
+        },
+        "c7_emp": {
+            "name": "⟪001602⟫",
+            "tags": [
+                "battle",
+                "limit"
+            ],
+            "desc": "⟪001490⟫<span class=\"redseed\"> [^skillpara|c7_emp-active_t^]/[:maxactive_t:] </span>⟪000574⟫<br>\n\t\t⟪000600⟫<span class=\"yellow\">[:ragecost:]</span>⟪001603⟫<span class=\"yellow\">⟪001604⟫/⟪001605⟫</span>⟪001606⟫<br>\n\t\t⟪001608⟫<span class=\"yellow\">⟪001581⟫</span>⟪001582⟫<br>\n\t\t⟪001588⟫<span class=\"yellow\">⟪001581⟫</span>⟪001607⟫<span class=\"clan\">[:lasttimes:]</span>⟪000091⟫<br>",
+            "bdesc": "⟪001610⟫<span class=\"yellow\">⟪001604⟫/⟪001605⟫</span>⟪001609⟫<span class=\"yellow\">⟪001581⟫</span>⟪001591⟫<span class=\"yellow\">[:lasttimes:]</span>⟪001611⟫\n\t\t⟪000600⟫<span class=\"red\">[:ragecost:]</span>⟪001313⟫<br>⟪001490⟫<span class=\"redseed\"> [^skillpara|c7_emp-active_t^]/[:maxactive_t:] </span>⟪000574⟫",
+            "vars": {
+                "ragecost": 60,
+                "maxactive_t": 2,
+                "lasttimes": 3
+            },
+            "svars": {
+                "active_t": 0
+            },
+            "pvars": [
+                "skillpara|c7_emp-active_t"
+            ],
+            "lockdesc": {
+                "skillpara|c7_emp-active_t": "⟪001495⟫",
+                "lvl": "⟪001365⟫"
+            },
+            "unlock": {
+                "skillpara|c7_emp-active_t": "[:skillpara|c7_emp-active_t:] < 2",
+                "lvl": "[:lvl:] >= 21"
+            }
+        },
+        "c8_expert": {
+            "name": "⟪001612⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001613⟫<span class=\"yellow\">[:exdmgr:]%</span>",
+            "maxlvl": 4,
+            "cost": [
+                6,
+                6,
+                6,
+                6,
+                -1
+            ],
+            "input": "⟪001078⟫",
+            "log": "<span class=\"yellow\">⟪001614⟫</span><br>",
+            "status": [
+                "skillpara|c8_expert-lvl"
+            ],
+            "effect": [
+                {
+                    "skillpara|c8_expert-lvl": "+=::1"
+                }
+            ],
+            "svars": {
+                "lvl": 0
+            },
+            "vars": {
+                "exdmgr": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ]
+            }
+        },
+        "c8_infilt": {
+            "name": "⟪001615⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001621⟫<span class=\"purple\">⟪001616⟫</span>⟪001617⟫<span class=\"yellow\">[:exext:]</span>⟪001618⟫<br>\n\t\t⟪001587⟫<span class=\"yellow\">[:infr:]%</span>⟪001580⟫<span class=\"purple\">⟪001616⟫</span>⟪001619⟫<span class=\"purple\">⟪001620⟫</span>",
+            "maxlvl": 6,
+            "cost": [
+                2,
+                3,
+                4,
+                5,
+                6,
+                9,
+                -1
+            ],
+            "input": "⟪001078⟫",
+            "log": "<span class=\"yellow\">⟪001622⟫</span><br>",
+            "status": [
+                "skillpara|c8_infilt-lvl"
+            ],
+            "effect": [
+                {
+                    "skillpara|c8_infilt-lvl": "+=::1"
+                }
+            ],
+            "svars": {
+                "lvl": 0
+            },
+            "vars": {
+                "exext": [
+                    1,
+                    1,
+                    1,
+                    2,
+                    2,
+                    2,
+                    3
+                ],
+                "infr": [
+                    0,
+                    10,
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ]
+            },
+            "lockdesc": {
+                "inf": "⟪001623⟫<span class=\"purple\">⟪001616⟫</span>⟪001624⟫"
+            },
+            "unlock": {
+                "inf": "strpos([:inf:],'p')!==false"
+            }
+        },
+        "c8_catalyst": {
+            "name": "⟪001625⟫",
+            "tags": [
+                "battle"
+            ],
+            "desc": "⟪000600⟫<span class=\"yellow\">[:ragecost:]</span>⟪001626⟫<br>\n\t\t⟪001627⟫1⟪001628⟫<span class=\"yellow\">+[:exdmgr:]%</span>",
+            "bdesc": "⟪001627⟫1⟪000574⟫<span class=\"purple\">⟪001629⟫</span>⟪001630⟫<span class=\"yellow\">+[:exdmgr:]%</span>⟪001384⟫<span class=\"red\">[:ragecost:]</span>⟪001313⟫",
+            "vars": {
+                "ragecost": 50,
+                "exdmgr": 25
+            },
+            "lockdesc": {
+                "lvl": "⟪001397⟫"
+            },
+            "unlock": {
+                "lvl": "[:lvl:] >= 7"
+            }
+        },
+        "c8_deadheal": {
+            "name": "⟪001631⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001634⟫<span class=\"purple\">⟪001632⟫</span>⟪001633⟫<span class=\"yellow\">[:exdmgr:]%</span>⟪001635⟫",
+            "vars": {
+                "exdmgr": 75
+            },
+            "lockdesc": {
+                "lvl": "⟪001636⟫"
+            },
+            "unlock": {
+                "lvl": "[:lvl:] >= 12"
+            }
+        },
+        "c8_assassin": {
+            "name": "⟪001637⟫",
+            "tags": [
+                "active",
+                "limit"
+            ],
+            "desc": "⟪001490⟫<span class=\"redseed\"> [^skillpara|c8_assassin-active_t^]/[:maxactive_t:] </span>⟪000574⟫<br>\n\t\t⟪001641⟫<span class=\"yellow\">+[:hidegain:]%</span>⟪001638⟫<span class=\"yellow\">+[:actgain:]%</span>⟪001639⟫<span class=\"yellow\">60</span>⟪001611⟫<br>\n\t\t⟪001642⟫<span class=\"yellow\">⟪001640⟫</span>⟪025707⟫<br>\n\t\t⟪001643⟫(⟪001644⟫)⟪001645⟫<span class=\"yellow\">+[:pdefbkr:]%</span>",
+            "input": "⟪001123⟫",
+            "log": "<span class=\"lime\">⟪001646⟫</span><br>",
+            "status": [
+                "skillpara|c8_assassin-active",
+                "skillpara|c8_assassin-active_t"
+            ],
+            "effect": [
+                {
+                    "skillpara|c8_assassin-active": "=::1",
+                    "skillpara|c8_assassin-active_t": "+=::1"
+                }
+            ],
+            "events": [
+                "getskill_buff_assassin",
+                "active_news"
+            ],
+            "link": [
+                "buff_assassin"
+            ],
+            "vars": {
+                "maxactive_t": 2
+            },
+            "svars": {
+                "active": 0,
+                "active_t": 0
+            },
+            "pvars": [
+                "skillpara|c8_assassin-active_t"
+            ],
+            "lockdesc": {
+                "skillpara|c8_assassin-active_t": "⟪001495⟫",
+                "lvl": "⟪001365⟫",
+                "skillpara|c8_assassin-active": "⟪001366⟫"
+            },
+            "unlock": {
+                "skillpara|c8_assassin-active_t": "[:skillpara|c8_assassin-active_t:] < 2",
+                "lvl": "[:lvl:] >= 21",
+                "skillpara|c8_assassin-active": "empty([:skillpara|c8_assassin-active:])"
+            }
+        },
+        "buff_assassin": {
+            "name": "[⟪001369⟫]⟪001637⟫",
+            "tags": [
+                "buff"
+            ],
+            "desc": "<span class=\"lime\">⟪001647⟫<br>\n\t\t⟪001371⟫<span class=\"yellow\">[^lasttimes^]</span> ⟪000091⟫</span>",
+            "vars": {
+                "hidegain": 90,
+                "actgain": 100,
+                "pdefbkr": 25
+            },
+            "slast": {
+                "lasttimes": 60
+            },
+            "pvars": [
+                "lasttimes"
+            ],
+            "lostevents": [
+                "unactive_c8_assassin"
+            ]
+        },
+        "c10_inspire": {
+            "name": "⟪001648⟫",
+            "tags": [
+                "active"
+            ],
+            "desc": "⟪001652⟫<span class='yellow'>⟪001649⟫</span>⟪001650⟫<span class='yellow'>⟪001651⟫</span><br>\n\t\t⟪001653⟫<br>",
+            "maxlvl": 8,
+            "cost": [
+                4,
+                5,
+                7,
+                9,
+                11,
+                14,
+                17,
+                20,
+                -1
+            ],
+            "input": "⟪001654⟫",
+            "log": "……<br>",
+            "choice": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                12
+            ],
+            "clog": "<span class=\"yellow\">⟪001655⟫</span><br>",
+            "events": [
+                "inspire"
+            ],
+            "status": [
+                "skillpara|c10_inspire-lvl"
+            ],
+            "effect": [
+                {
+                    "skillpara|c10_inspire-lvl": "+=::1"
+                }
+            ],
+            "svars": {
+                "lvl": 0,
+                "choice": 1
+            }
+        },
+        "c10_insight": {
+            "name": "⟪001656⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001660⟫<span class=\"gold\" tooltip2=\"⟪001661⟫+(⟪001662⟫0.25)\">⟪001657⟫</span>⟪001658⟫<br>\n\t\t⟪001663⟫<span class=\"yellow\">+[:accgain:]%</span>⟪001659⟫<span class=\"yellow\">+[:actgain:]%</span><br>\n\t\t⟪001664⟫<span class=\"yellow\">-[:accloss:]%</span>⟪001532⟫<span class=\"yellow\">-[:rbloss:]%</span>",
+            "maxlvl": 4,
+            "cost": [
+                2,
+                3,
+                4,
+                6,
+                -1
+            ],
+            "input": "⟪001078⟫",
+            "log": "<span class=\"yellow\">⟪001665⟫</span><br>",
+            "status": [
+                "skillpara|c10_insight-lvl"
+            ],
+            "effect": [
+                {
+                    "skillpara|c10_insight-lvl": "+=::1"
+                }
+            ],
+            "svars": {
+                "lvl": 0
+            },
+            "vars": {
+                "accgain": [
+                    5,
+                    7,
+                    10,
+                    17,
+                    30
+                ],
+                "actgain": [
+                    3,
+                    5,
+                    8,
+                    12,
+                    17
+                ],
+                "accloss": [
+                    3,
+                    6,
+                    11,
+                    15,
+                    17
+                ],
+                "rbloss": [
+                    4,
+                    7,
+                    14,
+                    18,
+                    22
+                ]
+            }
+        },
+        "c10_decons": {
+            "name": "⟪001666⟫",
+            "tags": [
+                "battle"
+            ],
+            "desc": "⟪000600⟫<span class=\"yellow\">[:ragecost:]</span>⟪001667⟫<span class=\"yellow\">+[:phydmgr:]%</span><br>\n\t\t⟪001669⟫<span class=\"lime\">⟪001668⟫<span tooltip2=\"⟪001670⟫\">[^lvl^])</span></span>⟪001671⟫",
+            "bdesc": "⟪001452⟫<span class=\"yellow\">+[:phydmgr:]%</span>,⟪001672⟫<span class=\"lime\">⟪001668⟫<span tooltip2=\"⟪001670⟫\">[^lvl^]</span>)</span>⟪001673⟫<span class=\"red\">[:ragecost:]</span>⟪001313⟫",
+            "vars": {
+                "ragecost": 18,
+                "phydmgr": 20
+            },
+            "pvars": [
+                "lvl"
+            ],
+            "lockdesc": {
+                "lvl": "⟪001314⟫"
+            },
+            "unlock": {
+                "lvl": "[:lvl:] >= 3"
+            }
+        },
+        "c11_ebuy": {
+            "name": "⟪001674⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001675⟫"
+        },
+        "c11_tutor": {
+            "name": "⟪001676⟫",
+            "tags": [
+                "active"
+            ],
+            "desc": "⟪001678⟫<span class='yellow'>⟪001649⟫</span>⟪001677⟫<span class='yellow'>⟪001651⟫</span><br>\n\t\t⟪001653⟫",
+            "input": "⟪001679⟫",
+            "log": "……<br>",
+            "events": [
+                "inspire"
+            ]
+        },
+        "c11_merc": {
+            "name": "⟪001680⟫",
+            "tags": [
+                "active",
+                "limit"
+            ],
+            "desc": "⟪001490⟫<span class=\"redseed\"> [^skillpara|c11_merc-active_t^]/[:maxactive_t:] </span>⟪000574⟫<br>\n\t\t⟪000600⟫<span class='yellow'>[:mcost:]</span>⟪001681⟫<br>\n\t\t⟪001685⟫<span class='gold' tooltip2='⟪001686⟫'>⟪001682⟫</span>⟪025707⟫\n\t\t⟪001687⟫<span class='gold' tooltip2='⟪001688⟫'>⟪001683⟫</span>⟪025706⟫<br>\n\t\t⟪001689⟫/⟪001690⟫<span class='yellow'>[:mst:]</span>⟪001684⟫<br>\n\t\t⟪001691⟫(⟪001692⟫)<br>",
+            "input": "⟪001693⟫",
+            "no_reload_page": 1,
+            "log": "⟪001694⟫<br>",
+            "status": [
+                "skillpara|c11_merc-active_t"
+            ],
+            "effect": [
+                {
+                    "skillpara|c11_merc-active_t": "+=::1"
+                }
+            ],
+            "events": [
+                "hiremerc",
+                "active_news"
+            ],
+            "svars": {
+                "active_t": 0
+            },
+            "vars": {
+                "mcost": 1500,
+                "mst": 25,
+                "movep": 2,
+                "atkp": 10,
+                "maxactive_t": 4
+            },
+            "pvars": [
+                "lvl",
+                "skillpara|c11_merc-active_t"
+            ],
+            "lockdesc": {
+                "skillpara|c11_merc-active_t": "⟪001695⟫",
+                "money": "⟪001696⟫"
+            },
+            "unlock": {
+                "skillpara|c11_merc-active_t": "[:skillpara|c11_merc-active_t:] < 4",
+                "money": "[:money:] >= 1500"
+            }
+        },
+        "c11_stock": {
+            "name": "⟪001697⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001700⟫/⟪001701⟫<span class='yellow'>[:mst:]</span>⟪001698⟫<span class='yellow'>[:earn:]%</span>⟪025706⟫<br>\n\t\t⟪001702⟫<span class='yellow'>[:minmoney:]</span>⟪001699⟫<span class='yellow'>[:maxmoney:]</span>⟪000047⟫<br>\n\t\t<span class='grey'>⟪001703⟫/⟪001704⟫[^skillpara|c11_stock-ms^] ⟪000574⟫</span>",
+            "svars": {
+                "ms": 0
+            },
+            "vars": {
+                "mst": 50,
+                "earn": 20,
+                "minmoney": 100,
+                "maxmoney": 2500
+            },
+            "pvars": [
+                "lvl",
+                "skillpara|c11_stock-ms"
+            ],
+            "lockdesc": {
+                "lvl": "⟪001397⟫"
+            },
+            "unlock": {
+                "lvl": "[:lvl:] >= 7"
+            }
+        },
+        "c11_renjie": {
+            "name": "⟪001705⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001706⟫",
+            "lockdesc": {
+                "lvl": "⟪001496⟫"
+            },
+            "unlock": {
+                "lvl": "[:lvl:] >= 19"
+            }
+        },
+        "c12_huge": {
+            "name": "⟪001707⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001709⟫<span class=\"yellow\">-[:hidegain:]%</span>⟪001708⟫<span class=\"yellow\">-[:hideloss:]%</span>",
+            "vars": {
+                "hidegain": 100,
+                "hideloss": 75
+            }
+        },
+        "c12_enmity": {
+            "name": "⟪001710⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001712⟫<br>\n\t\t⟪001713⟫<span class=\"yellow\">[:findmgr:]%</span>×<span class=\"gold\" tooltip2=\"⟪001714⟫(1+2⟪001715⟫)⟪001715⟫\">⟪001711⟫</span>",
+            "maxlvl": 6,
+            "cost": [
+                1,
+                1,
+                2,
+                2,
+                2,
+                3,
+                -1
+            ],
+            "input": "⟪001078⟫",
+            "log": "<span class=\"yellow\">⟪001716⟫</span><br>",
+            "status": [
+                "skillpara|c12_enmity-lvl"
+            ],
+            "effect": [
+                {
+                    "skillpara|c12_enmity-lvl": "+=::1"
+                }
+            ],
+            "svars": {
+                "lvl": 0
+            },
+            "vars": {
+                "findmgr": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    35,
+                    45,
+                    55
+                ]
+            }
+        },
+        "c12_garrison": {
+            "name": "⟪001717⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001719⟫<br>\n\t\t⟪001720⟫<span class=\"yellow\">[:defgain:]%</span>×<span class=\"gold\" tooltip2=\"⟪001721⟫(-1⟪001715⟫^3)+4⟪001715⟫\">⟪001718⟫</span>",
+            "maxlvl": 8,
+            "cost": [
+                2,
+                2,
+                2,
+                3,
+                4,
+                5,
+                7,
+                11,
+                -1
+            ],
+            "input": "⟪001078⟫",
+            "log": "<span class=\"yellow\">⟪025968⟫</span><br>",
+            "status": [
+                "skillpara|c12_garrison-lvl"
+            ],
+            "effect": [
+                {
+                    "skillpara|c12_garrison-lvl": "+=::1"
+                }
+            ],
+            "svars": {
+                "lvl": 0
+            },
+            "vars": {
+                "defgain": [
+                    19,
+                    24,
+                    29,
+                    34,
+                    42,
+                    52,
+                    63,
+                    75,
+                    90
+                ]
+            }
+        },
+        "c12_rage": {
+            "name": "⟪001722⟫",
+            "tags": [
+                "battle"
+            ],
+            "desc": "⟪001727⟫<span class=\"red\">[:hpcost:]%</span>⟪001723⟫<br>\n\t\t⟪001728⟫<span class=\"yellow\">⟪001724⟫</span>⟪001725⟫<span class=\"yellow\">⟪001726⟫</span>⟪001729⟫<span class=\"gold\" tooltip2=\"⟪001188⟫\">⟪001187⟫</span><br>\n\t\t⟪001730⟫<span class=\"yellow\">[:ragecost:]</span>⟪001337⟫",
+            "bdesc": "⟪000600⟫<span class=\"red\">[:hpcost:]%</span>⟪001731⟫<span class=\"yellow\">⟪001726⟫</span>⟪001729⟫<span class=\"gold\" tooltip2=\"⟪001188⟫\">⟪001187⟫</span>⟪001732⟫<span class=\"red\">[:ragecost:]</span>⟪001313⟫",
+            "vars": {
+                "ragecost": 50,
+                "hpcost": 25
+            },
+            "lockdesc": {
+                "lvl": "⟪001397⟫",
+                "hp+mhp": "⟪001733⟫<span class=\"red\">25%</span>⟪001734⟫"
+            },
+            "unlock": {
+                "lvl": "[:lvl:] >= 7",
+                "hp+mhp": "[:hp:] > [:mhp:]*0.25"
+            }
+        },
+        "c12_bloody": {
+            "name": "⟪001735⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001738⟫<span class=\"yellow\">75%/50%/30%</span>⟪001736⟫<br>\n\t\t⟪001739⟫<span class=\"yellow\">2/3/11</span>⟪001737⟫<span class=\"yellow\">4/5/15</span>⟪001740⟫",
+            "vars": {
+                "hplimit": [
+                    75,
+                    50,
+                    30
+                ],
+                "attgain": [
+                    2,
+                    3,
+                    11
+                ],
+                "defgain": [
+                    4,
+                    5,
+                    15
+                ]
+            },
+            "lockdesc": {
+                "lvl": "⟪001417⟫",
+                "hp+mhp": "⟪001741⟫<span class=\"red\">75%</span>⟪001742⟫"
+            },
+            "unlock": {
+                "lvl": "[:lvl:] >= 13",
+                "hp+mhp": "[:hp:] <= [:mhp:]*0.75"
+            }
+        },
+        "c12_swell": {
+            "name": "⟪001743⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001738⟫<span class=\"yellow\">50%/30%</span>⟪001736⟫<br>\n\t\t⟪001346⟫<span class=\"yellow\">[:swellr:]%×</span><span class=\"gold\" tooltip2=\"⟪001714⟫(1+2⟪001715⟫)⟪001715⟫\">⟪001711⟫</span>⟪001356⟫<span class=\"yellow\">2/3</span>⟪000574⟫<span class=\"gold\" tooltip2=\"⟪001183⟫\">⟪001182⟫</span>",
+            "vars": {
+                "swellr": 19
+            },
+            "lockdesc": {
+                "lvl": "⟪001365⟫",
+                "hp+mhp": "⟪001741⟫<span class=\"red\">50%</span>⟪001742⟫"
+            },
+            "unlock": {
+                "lvl": "[:lvl:] >= 21",
+                "hp+mhp": "[:hp:] <= [:mhp:]*0.5"
+            }
+        },
+        "c13_kungfu": {
+            "name": "⟪001744⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001747⟫<br>\n\t\t⟪001748⟫<span class=\"yellow\">35%/15%/5%/3%</span>⟪001745⟫<span class=\"yellow\">1/2/3/4</span>⟪001746⟫<br>",
+            "lockdesc": {
+                "wepk+wep_kind": "⟪001749⟫"
+            },
+            "unlock": {
+                "wepk+wep_kind": "strpos([:wepk:],'N')!==false || (!empty([:wep_kind:]) && [:wep_kind:] == 'N')"
+            }
+        },
+        "c13_master": {
+            "name": "⟪001750⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001751⟫<span class=\"red\">[:phydmgloss:]%</span>⟪025706⟫<br>\n\t\t⟪025969⟫<span class=\"red\">[:phydmgloss_2:]%</span>⟪025706⟫<br>\n\t\t⟪001753⟫<span class=\"yellow\">[:trapdmgloss:]%</span><br>",
+            "vars": {
+                "phydmgloss": 90,
+                "phydmgloss_2": 50,
+                "trapdmgloss": 60
+            }
+        },
+        "c13_quick": {
+            "name": "⟪001754⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001755⟫<span class=\"yellow\">[:rapidr:]%</span>⟪001590⟫<span class=\"gold\" tooltip2=\"⟪001183⟫\">⟪001182⟫</span>⟪001756⟫",
+            "maxlvl": 4,
+            "cost": [
+                3,
+                3,
+                4,
+                4,
+                -1
+            ],
+            "input": "⟪001078⟫",
+            "log": "<span class=\"yellow\">⟪001757⟫</span><br>",
+            "status": [
+                "skillpara|c13_quick-lvl"
+            ],
+            "effect": [
+                {
+                    "skillpara|c13_quick-lvl": "+=::1"
+                }
+            ],
+            "svars": {
+                "lvl": 0
+            },
+            "vars": {
+                "rapidr": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ]
+            },
+            "lockdesc": {
+                "wepk+wep_kind": "⟪001749⟫"
+            },
+            "unlock": {
+                "wepk+wep_kind": "strpos([:wepk:],'N')!==false || (!empty([:wep_kind:]) && [:wep_kind:] == 'N')"
+            }
+        },
+        "c13_wingchun": {
+            "name": "⟪001758⟫",
+            "tags": [
+                "battle"
+            ],
+            "maxlvl": 2,
+            "cost": [
+                6,
+                9,
+                -1
+            ],
+            "input": "⟪001078⟫",
+            "log": "<span class=\"yellow\">⟪001759⟫</span><br>",
+            "status": [
+                "skillpara|c13_wingchun-lvl"
+            ],
+            "effect": [
+                {
+                    "skillpara|c13_wingchun-lvl": "+=::1"
+                }
+            ],
+            "svars": {
+                "lvl": 0
+            },
+            "desc": "⟪001762⟫<span class=\"yellow\">[:ragecost:]</span>⟪001760⟫<br>\n\t\t⟪001334⟫<span class=\"yellow\">[:phydmgr:]%</span>⟪001761⟫<br>\n\t\t⟪001763⟫<span class=\"yellow\">+[:rapidr:]</span>%<br>",
+            "bdesc": "⟪000600⟫<span class=\"red\">[:ragecost:]</span>⟪001764⟫<span class=\"yellow\">[:phydmgr:]%</span>⟪001765⟫<span class=\"yellow\">+[:rapidr:]</span>%",
+            "vars": {
+                "ragecost": [
+                    30,
+                    40,
+                    45
+                ],
+                "phydmgr": [
+                    25,
+                    33,
+                    50
+                ],
+                "rapidr": [
+                    5,
+                    15,
+                    25
+                ]
+            },
+            "lockdesc": {
+                "lvl": "⟪001397⟫",
+                "wepk+wep_kind": "⟪001749⟫"
+            },
+            "unlock": {
+                "lvl": "[:lvl:] >= 7",
+                "wepk+wep_kind": "strpos([:wepk:],'N')!==false || (!empty([:wep_kind:]) && [:wep_kind:] == 'N')"
+            }
+        },
+        "c13_parry": {
+            "name": "⟪001766⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001772⟫<span class=\"yellow\">⟪001767⟫</span>⟪001768⟫<br>\n\t\t⟪001773⟫<span class=\"yellow\">[:parryr:]%</span>⟪001769⟫<span class=\"yellow\">⟪001767⟫</span>⟪001770⟫<span class=\"yellow\">[:maxparry:]</span>⟪001771⟫<br>",
+            "vars": {
+                "parryr": 20,
+                "maxparry": 800
+            },
+            "lockdesc": {
+                "lvl": "⟪001328⟫"
+            },
+            "unlock": {
+                "lvl": "[:lvl:] >= 11"
+            }
+        },
+        "c13_duel": {
+            "name": "⟪001774⟫",
+            "tags": [
+                "active",
+                "limit"
+            ],
+            "desc": "⟪001360⟫<br>\n\t\t⟪001776⟫/⟪001777⟫<span class=\"red\">[:wploss:]</span>⟪001775⟫<br>\n\t\t⟪001778⟫<span class=\"yellow\">+[:rapidr:]%</span>",
+            "input": "⟪001123⟫",
+            "no_reload_page": 1,
+            "log": "<span class=\"L5\">⟪001779⟫</span><br>",
+            "status": [
+                "wp",
+                "skillpara|c13_duel-active_t"
+            ],
+            "effect": [
+                {
+                    "wp": "*=::2",
+                    "skillpara|c13_duel-active_t": "+=::1"
+                }
+            ],
+            "events": [
+                "getskill_buff_duel",
+                "active_news"
+            ],
+            "link": [
+                "buff_duel"
+            ],
+            "vars": [],
+            "svars": {
+                "active_t": 0
+            },
+            "lockdesc": {
+                "skillpara|c13_duel-active_t": "⟪001495⟫",
+                "lvl": "⟪001365⟫",
+                "wp": "⟪001780⟫"
+            },
+            "unlock": {
+                "skillpara|c13_duel-active_t": "[:skillpara|c13_duel-active_t:] < 1",
+                "lvl": "[:lvl:] >= 21",
+                "wp": "[:wp:] >= 250"
+            }
+        },
+        "buff_duel": {
+            "name": "[⟪001369⟫]⟪001774⟫",
+            "tags": [
+                "buff"
+            ],
+            "desc": "<span class=\"lime\">⟪001781⟫",
+            "vars": {
+                "wploss": 5,
+                "rapidr": 20
+            },
+            "lockdesc": {
+                "wp": "⟪001782⟫"
+            },
+            "unlock": {
+                "wp": "[:wp:] >= 5"
+            }
+        },
+        "c19_nirvana": {
+            "name": "⟪001783⟫",
+            "tags": [
+                "passive",
+                "limit"
+            ],
+            "desc": "⟪001784⟫<span class=\"redseed\"> [^skillpara|c19_nirvana-active_t^]/[:maxactive_t:] </span>⟪000574⟫<br>\n\t\t⟪001785⟫/⟪001786⟫<span class=\"yellow\">⟪001186⟫</span>⟪001787⟫<br>\n\t\t⟪001788⟫<span class='yellow'>[:rpr:]</span><span class=\"yellow\">⟪001186⟫</span>⟪001789⟫<span class='yellow'>+[:hpgain:]</span>",
+            "svars": {
+                "active_t": 0
+            },
+            "vars": {
+                "maxactive_t": 1,
+                "rpr": 2,
+                "hpgain": 1
+            },
+            "pvars": [
+                "skillpara|c19_nirvana-active_t"
+            ],
+            "lockdesc": {
+                "skillpara|c19_nirvana-active_t": "⟪001790⟫"
+            },
+            "unlock": {
+                "skillpara|c19_nirvana-active_t": "[:skillpara|c19_nirvana-active_t:] < 1"
+            }
+        },
+        "c19_reincarn": {
+            "name": "⟪001791⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001792⟫<span class=\"yellow\">⟪001186⟫</span>⟪001794⟫<span class=\"yellow\">-[:rpgain:]%</span>⟪001793⟫<span class=\"yellow\">+[:rploss:]%</span>",
+            "maxlvl": 6,
+            "cost": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                -1
+            ],
+            "input": "⟪001078⟫",
+            "log": "<span class=\"yellow\">⟪001795⟫</span><br>",
+            "status": [
+                "skillpara|c19_reincarn-lvl"
+            ],
+            "effect": [
+                {
+                    "skillpara|c19_reincarn-lvl": "+=::1"
+                }
+            ],
+            "svars": {
+                "lvl": 0
+            },
+            "vars": {
+                "rpgain": [
+                    7,
+                    15,
+                    24,
+                    34,
+                    45,
+                    57,
+                    69
+                ],
+                "rploss": [
+                    5,
+                    15,
+                    25,
+                    35,
+                    45,
+                    55,
+                    65
+                ]
+            }
+        },
+        "c19_purity": {
+            "name": "⟪001796⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001798⟫<span class=\"yellow\">[:findmgdefr:]%</span>⟪001797⟫<span class=\"yellow\">[:findmgr:]%</span>",
+            "maxlvl": 6,
+            "cost": [
+                5,
+                6,
+                6,
+                3,
+                2,
+                1,
+                -1
+            ],
+            "input": "⟪001078⟫",
+            "log": "<span class=\"yellow\">⟪001799⟫</span><br>",
+            "status": [
+                "skillpara|c19_purity-lvl"
+            ],
+            "effect": [
+                {
+                    "skillpara|c19_purity-lvl": "+=::1"
+                }
+            ],
+            "svars": {
+                "lvl": 0
+            },
+            "vars": {
+                "findmgdefr": [
+                    15,
+                    30,
+                    45,
+                    60,
+                    80,
+                    85,
+                    90
+                ],
+                "findmgr": [
+                    7,
+                    25,
+                    35,
+                    60,
+                    85,
+                    90,
+                    98
+                ]
+            }
+        },
+        "c19_crystal": {
+            "name": "⟪001800⟫",
+            "tags": [
+                "active"
+            ],
+            "desc": "⟪000600⟫<span class='yellow'>[:ragecost:]</span>⟪001801⟫<span class=\"gold\" tooltip2=\"⟪001185⟫\">⟪001184⟫</span><br>\n\t\t⟪001803⟫<span class='yellow'>(<span tooltip2='⟪001804⟫'>[^rp^]</span>×[:sldr:]%)</span>⟪001802⟫<br>\n\t\t⟪001805⟫(⟪001806⟫)⟪001807⟫<span class=\"gold\" tooltip2=\"⟪001185⟫\">⟪001184⟫</span>⟪001808⟫<span class=\"yellow\">⟪001186⟫</span>⟪001809⟫<span class='yellow'>[:rploss:]</span>⟪000340⟫",
+            "input": "⟪001123⟫",
+            "no_reload_page": 1,
+            "log": "……<br>",
+            "events": [
+                "crystal",
+                "active_news"
+            ],
+            "status": [
+                "skillpara|c19_crystal-lvl"
+            ],
+            "effect": [
+                {
+                    "skillpara|c19_crystal-lvl": "+=::1"
+                }
+            ],
+            "svars": {
+                "lvl": 0
+            },
+            "vars": {
+                "ragecost": 75,
+                "sldr": 10,
+                "rploss": 160
+            },
+            "pvars": [
+                "rp"
+            ],
+            "lockdesc": {
+                "lvl": "⟪001397⟫",
+                "rage": "⟪001810⟫",
+                "rp": "⟪001811⟫"
+            },
+            "unlock": {
+                "lvl": "[:lvl:] >= 7",
+                "rage": "[:rage:] >= 75",
+                "rp": "!empty([:rp:])"
+            }
+        },
+        "c19_redeem": {
+            "name": "⟪001812⟫",
+            "tags": [
+                "battle"
+            ],
+            "desc": "⟪000600⟫<span class=\"yellow\">[:ragecost:]</span>⟪001813⟫<span class=\"gold\" tooltip2=\"⟪001188⟫\">⟪001187⟫</span>⟪025707⟫<br>\n\t\t⟪001816⟫<span class=\"yellow\">⟪001814⟫</span>⟪025706⟫<br>\n\t\t<span class=\"yellow\">⟪001815⟫</span>⟪001817⟫<span class=\"yellow\">⟪001186⟫</span>⟪001818⟫<br>\n\t\t⟪001819⟫<span class=\"yellow\">[:rpmin:]</span>⟪001820⟫<span class=\"yellow\">⟪001186⟫</span>⟪001821⟫",
+            "bdesc": "⟪001823⟫<span class=\"yellow\">⟪001822⟫</span>⟪001824⟫<span class=\"gold\" tooltip2=\"⟪001188⟫\">⟪001187⟫</span>⟪001825⟫<span class=\"red\">[:ragecost:]</span>⟪001313⟫",
+            "vars": {
+                "ragecost": 40,
+                "rpmin": 100
+            },
+            "lockdesc": {
+                "lvl": "⟪001328⟫"
+            },
+            "unlock": {
+                "lvl": "[:lvl:] >= 11"
+            }
+        },
+        "c19_dispel": {
+            "name": "⟪001826⟫",
+            "tags": [
+                "switch"
+            ],
+            "desc": "⟪001830⟫<br>\n\t\t⟪001831⟫<span class=\"red\">1</span>⟪001827⟫<br>\n\t\t⟪001832⟫<span class=\"red\">1</span>⟪001828⟫<br>\n\t\t⟪001414⟫<span class=\"yellow\">⟪001406⟫</span>⟪001829⟫<br>\n\t\t[^skill-active^]",
+            "input": "⟪001415⟫",
+            "log": "<span class=\"yellow\">⟪001833⟫</span>",
+            "events": [
+                "active|c19_dispel"
+            ],
+            "svars": {
+                "active": 0
+            },
+            "pvars": [
+                "skill-active"
+            ],
+            "lockdesc": {
+                "lvl": "⟪001834⟫"
+            },
+            "unlock": {
+                "lvl": "[:lvl:] >= 17"
+            }
+        },
+        "c19_woesea": {
+            "name": "⟪001835⟫",
+            "tags": [
+                "active",
+                "limit"
+            ],
+            "desc": "⟪001490⟫<span class=\"redseed\"> [^skillpara|c19_woesea-active_t^]/[:maxactive_t:] </span>⟪000574⟫<br>\n\t\t⟪000600⟫<span class=\"yellow\">[:sscost:]</span>⟪001836⟫<span class=\"minirainbow\">⟪001837⟫</span>⟪025706⟫<br>\n\t\t<span class=\"minirainbow\">⟪001837⟫</span>⟪001838⟫<span class=\"yellow\">[:wtht:]</span>⟪001839⟫<br>\n\t\t⟪001849⟫<span class=\"yellow\">⟪025974⟫</span><span class=\"yellow\">⟪001842⟫</span>⟪025706⟫<br>\n\t\t⟪001850⟫<span class=\"yellow\">⟪001843⟫</span>⟪001844⟫<span class=\"yellow\">⟪001845⟫</span>⟪025706⟫<br>\n\t\t⟪001851⟫<span class=\"yellow\">⟪001846⟫</span>⟪001847⟫<br>\n\t\t⟪001852⟫<span class=\"yellow\">7</span>⟪001848⟫<br>",
+            "input": "⟪001123⟫",
+            "no_reload_page": 1,
+            "log": "<br><br>",
+            "status": [
+                "skillpara|c19_woesea-active_t"
+            ],
+            "effect": [
+                {
+                    "skillpara|c19_woesea-active_t": "+=::1"
+                }
+            ],
+            "events": [
+                "woesea",
+                "active_news"
+            ],
+            "vars": {
+                "sscost": 100,
+                "wtht": 600,
+                "maxactive_t": 1
+            },
+            "svars": {
+                "active_t": 0
+            },
+            "pvars": [
+                "skillpara|c19_woesea-active_t"
+            ],
+            "lockdesc": {
+                "skillpara|c19_woesea-active_t": "⟪001495⟫",
+                "lvl": "⟪001365⟫",
+                "ss": "⟪001853⟫"
+            },
+            "unlock": {
+                "skillpara|c19_woesea-active_t": "[:skillpara|c19_woesea-active_t:] < 1",
+                "lvl": "[:lvl:] >= 21",
+                "ss": "[:ss:] >= 100"
+            }
+        },
+        "c20_fertile": {
+            "name": "⟪001854⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001856⟫<span class=\"yellow\">+0%~[:emsgain:]%</span>⟪025706⟫<br>\n\t\t⟪001700⟫/⟪001701⟫<span class=\"yellow\">[:mst:]</span>⟪001855⟫<span class=\"yellow\">+[:minemsgain:]%</span><br>\n\t\t<span class=\"grey\">⟪001703⟫/⟪001704⟫[^skillpara|c20_fertile-ms^] ⟪000574⟫</span>",
+            "maxlvl": 6,
+            "cost": [
+                2,
+                3,
+                3,
+                4,
+                4,
+                5,
+                -1
+            ],
+            "input": "⟪001078⟫",
+            "log": "<span class=\"yellow\">⟪001857⟫</span><br>",
+            "status": [
+                "skillpara|c20_fertile-lvl"
+            ],
+            "effect": [
+                {
+                    "skillpara|c20_fertile-lvl": "+=::1"
+                }
+            ],
+            "svars": {
+                "lvl": 0,
+                "ms": 0
+            },
+            "vars": {
+                "emsgain": [
+                    1,
+                    2,
+                    2,
+                    3,
+                    3,
+                    4,
+                    5
+                ],
+                "mst": [
+                    35,
+                    35,
+                    30,
+                    30,
+                    25,
+                    25,
+                    20
+                ],
+                "minemsgain": [
+                    1,
+                    1,
+                    2,
+                    2,
+                    3,
+                    3,
+                    4
+                ]
+            },
+            "pvars": [
+                "skillpara|c20_fertile-ms"
+            ]
+        },
+        "c20_windfall": {
+            "name": "⟪001858⟫",
+            "tags": [
+                "active",
+                "cd"
+            ],
+            "desc": "⟪001859⟫<br>\n\t\t⟪001860⟫<span class=\"clan\">[:cd:]</span>⟪000091⟫",
+            "input": "⟪001123⟫",
+            "log": "……<br>",
+            "events": [
+                "windfall",
+                "setstarttimes_c20_windfall",
+                "active_news"
+            ],
+            "vars": {
+                "cd": 900
+            },
+            "lockdesc": {
+                "skillcooldown": "⟪001368⟫<br>⟪001367⟫<span class=\"red\">[:cd:]</span> ⟪000091⟫"
+            },
+            "unlock": {
+                "skillcooldown": 0
+            }
+        },
+        "c20_lighting": {
+            "name": "⟪001861⟫",
+            "tags": [
+                "battle"
+            ],
+            "desc": "⟪000600⟫<span class='yellow'>[:ragecost:]</span>⟪001862⟫<span class='yellow'>[:emcost:]</span>⟪001863⟫<br>\n\t\t⟪001864⟫<span class=\"gold\" tooltip2=\"⟪001195⟫\r⟪001196⟫\r⟪001197⟫\r⟪001198⟫\r⟪001199⟫\r⟪001200⟫\">⟪025973⟫/⟪001187⟫</span>⟪025706⟫<br>\n\t\t⟪001869⟫<span class='yellow'>(1+...+n)</span>⟪001865⟫<br>\n\t\t⟪000600⟫<span class='yellow'>(30×n)</span>⟪001866⟫<span class='yellow'>(n)</span>⟪001867⟫<br>\n\t\t<span class='grey'>⟪001870⟫[^skillpara|c20_lighting-active_t^] ⟪000574⟫</span>",
+            "bdesc": "⟪000600⟫<span class='yellow'>[:emcost:]</span>⟪001871⟫<span class=\"gold\" tooltip2=\"⟪001195⟫\r⟪001196⟫\r⟪001197⟫\r⟪001198⟫\r⟪001199⟫\r⟪001200⟫\">⟪025973⟫/⟪001187⟫</span>⟪001384⟫<span class='red'>[:ragecost:]</span>⟪001313⟫</span>",
+            "vars": {
+                "ragecost": 15,
+                "emcost": 30,
+                "emextype": [
+                    "white",
+                    "u",
+                    "i",
+                    "p",
+                    "e",
+                    "w"
+                ]
+            },
+            "svars": {
+                "active_t": 0
+            },
+            "pvars": [
+                "skillpara|c20_lighting-active_t"
+            ],
+            "lockdesc": {
+                "lvl": "⟪001392⟫",
+                "element0+element1+element2+element3+element4+element5": "⟪001872⟫"
+            },
+            "unlock": {
+                "lvl": "[:lvl:] >= 5",
+                "element0+element1+element2+element3+element4+element5": "[:element0:]>=30 || [:element1:]>=30 || [:element2:]>=30 || [:element3:]>=30 || [:element4:]>=30 || [:element5:]>=30"
+            }
+        },
+        "c20_zombie": {
+            "name": "⟪001189⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001874⟫<span class=\"yellow\">⟪001873⟫</span>⟪001875⟫<span class=\"gold\" tooltip2=\"⟪001190⟫50%⟪001191⟫25%⟪001192⟫\">⟪001189⟫</span>⟪025706⟫<br>\n\t\t⟪001876⟫<span class=\"gold\" tooltip2=\"⟪001190⟫50%⟪001191⟫25%⟪001192⟫\">⟪001189⟫</span>⟪001346⟫<span class=\"yellow\">50%</span>⟪001877⟫<span class='gold' tooltip2='⟪001879⟫'>⟪001683⟫</span>⟪001878⟫<br>\n\t\t⟪001880⟫<span class=\"yellow\">[:maxdefhp:]%</span>⟪001881⟫",
+            "vars": {
+                "maxdefhp": 50,
+                "notype": [
+                    1,
+                    9,
+                    19,
+                    88,
+                    92
+                ]
+            },
+            "lockdesc": {
+                "lvl": "⟪001328⟫"
+            },
+            "unlock": {
+                "lvl": "[:lvl:] >= 11"
+            }
+        },
+        "c20_sparkle": {
+            "name": "⟪001882⟫",
+            "tags": [
+                "switch",
+                "limit"
+            ],
+            "desc": "⟪001888⟫<br>\n\t\t⟪001889⟫<span class=\"yellow\">[:tpr:]%</span>⟪001883⟫<br>\n\t\t⟪001890⟫<br>\n\t\t⟪001891⟫<span class=\"red\">⟪001884⟫</span>⟪001885⟫<span class=\"red\">⟪001886⟫</span>⟪001887⟫<br>\n\t\t⟪001414⟫<span class=\"yellow\">⟪001406⟫</span>⟪001829⟫<br>\n\t\t[^skill-active^]",
+            "input": "⟪001415⟫",
+            "log": "<span class=\"yellow\">⟪001892⟫</span>",
+            "events": [
+                "active|c20_sparkle"
+            ],
+            "svars": {
+                "active": 0,
+                "active_t": 0
+            },
+            "vars": {
+                "tpr": 15,
+                "maxactive_t": 1
+            },
+            "pvars": [
+                "skill-active",
+                "skillpara|c20_sparkle-active_t"
+            ],
+            "lockdesc": {
+                "skillpara|c20_sparkle-active_t": "⟪001893⟫",
+                "lvl": "⟪001417⟫"
+            },
+            "unlock": {
+                "skillpara|c20_sparkle-active_t": "[:skillpara|c20_sparkle-active_t:] < 1",
+                "lvl": "[:lvl:] >= 13"
+            }
+        },
+        "c20_lotus": {
+            "name": "⟪001894⟫",
+            "tags": [
+                "active",
+                "limit"
+            ],
+            "desc": "⟪001895⟫<span class=\"redseed\"> [^skillpara|c20_lotus-active_t^]/[:maxactive_t:] </span>⟪000574⟫<br>\n\t\t⟪001896⟫<span class=\"yellow\">x3</span><br>",
+            "input": "⟪001897⟫",
+            "no_reload_page": 1,
+            "log": "<span class=\"mtgblack\">⟪001898⟫<br>\n\t\t⟪001899⟫</span><br>\n\t\t……<br>",
+            "status": [
+                "skillpara|c20_lotus-active_t"
+            ],
+            "effect": [
+                {
+                    "skillpara|c20_lotus-active_t": "+=::1"
+                }
+            ],
+            "events": [
+                "lotus",
+                "active_news"
+            ],
+            "vars": {
+                "emsgain": 3,
+                "maxactive_t": 3
+            },
+            "svars": {
+                "active_t": 0
+            },
+            "pvars": [
+                "skillpara|c20_lotus-active_t"
+            ],
+            "lockdesc": {
+                "skillpara|c20_lotus-active_t": "⟪001900⟫",
+                "lvl": "⟪001834⟫"
+            },
+            "unlock": {
+                "skillpara|c20_lotus-active_t": "[:skillpara|c20_lotus-active_t:] < 3",
+                "lvl": "[:lvl:] >= 17"
+            }
+        },
+        "c21_stormedge": {
+            "name": "⟪001901⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001904⟫<br>\n\t\t⟪001905⟫<br>\n\t\t⟪001906⟫<span class=\"yellow\">[:burn_rate:]%</span>×<span class=\"yellow\">⟪001902⟫</span><br>\n\t\t⟪001907⟫<br>\n\t\t⟪001908⟫<br>\n\t\t⟪001909⟫<span class=\"yellow\">[:consume_rate:]%</span>×<span class=\"yellow\">⟪001903⟫</span>",
+            "vars": {
+                "burn_rate": 0.03,
+                "consume_rate": 0.3,
+                "gain_rate": 0.006
+            },
+            "pvars": [
+                "skillpara|c21_stormedge-ms",
+                "skillpara|c21_stormedge-consumpt"
+            ]
+        },
+        "c21_creation": {
+            "name": "⟪001910⟫",
+            "tags": [
+                "active"
+            ],
+            "desc": "⟪001914⟫<span class=\"yellow\">[:sp_rate:]</span>⟪001911⟫<br>⟪001912⟫<br>\n\t\t⟪001915⟫<span class=\"yellow\">[:skillpoint_value:]</span>⟪001913⟫<br>",
+            "input": "⟪001916⟫",
+            "log": "……<br>",
+            "clog": "……<br>",
+            "events": [
+                "creation"
+            ],
+            "choice": [
+                "A",
+                "a",
+                "B",
+                "b",
+                "C",
+                "c",
+                "D",
+                "d",
+                "E",
+                "e",
+                "F",
+                "f",
+                "G",
+                "g",
+                "H",
+                "h",
+                "I",
+                "i",
+                "J",
+                "j",
+                "K",
+                "k",
+                "l",
+                "M",
+                "m",
+                "N",
+                "n",
+                "o",
+                "P",
+                "p",
+                "q",
+                "R",
+                "r",
+                "S",
+                "s",
+                "U",
+                "u",
+                "V",
+                "v",
+                "W",
+                "w",
+                "X",
+                "x",
+                "y",
+                "Z",
+                "z",
+                "-",
+                "*",
+                "+",
+                "^",
+                "🧰",
+                "🍎"
+            ],
+            "svars": {
+                "choice": "A"
+            },
+            "vars": {
+                "sp_rate": 2,
+                "skillpoint_value": 30
+            },
+            "lockdesc": {
+                "lvl": "⟪001392⟫"
+            },
+            "unlock": {
+                "lvl": "[:lvl:] >= 5"
+            }
+        },
+        "c21_discovery": {
+            "name": "⟪001917⟫",
+            "tags": [
+                "active"
+            ],
+            "desc": "⟪000600⟫<span class=\"yellow\">[:spcost:]</span>⟪001918⟫<span class=\"yellow\">[:hpcost:]</span>⟪001919⟫<span class=\"yellow\">[^skillpara|c21_discovery-rank^]</span>⟪001920⟫<br>\n\t\t⟪001923⟫<span class=\"yellow\">[:task:]</span>⟪001921⟫<br>\n\t\t<span class=\"grey\">⟪001922⟫</span><span class=\"yellow\">[^skillpara|c21_discovery-frag^]</span><br>\n\t\t<span class=\"grey\">⟪001924⟫[^skillpara|c21_discovery-count^]⟪000574⟫</span>",
+            "input": "⟪001925⟫",
+            "log": "<span class=\"yellow\">……</span>",
+            "events": [
+                "discovery"
+            ],
+            "svars": {
+                "frag": "⟦v00013⟧",
+                "count": 0,
+                "rank": 1
+            },
+            "vars": {
+                "spcost": 15,
+                "hpcost": 20,
+                "task": 7
+            },
+            "pvars": [
+                "skillpara|c21_discovery-frag",
+                "skillpara|c21_discovery-count",
+                "skillpara|c21_discovery-rank"
+            ],
+            "lockdesc": {
+                "lvl": "⟪001402⟫"
+            },
+            "unlock": {
+                "lvl": "[:lvl:] >= 9"
+            }
+        },
+        "c21_sacrifice": {
+            "name": "⟪001926⟫",
+            "tags": [
+                "switch"
+            ],
+            "desc": "⟪001929⟫<br>\n\t\t⟪001930⟫<br>\n\t\t⟪001931⟫<span class=\"yellow\">[:death_obbs:]%</span>⟪001927⟫<span class=\"yellow\">1</span>⟪001928⟫<br>\n\t\t[^skill-active^]",
+            "input": "⟪001415⟫",
+            "log": "<span class=\"yellow\">⟪001932⟫</span>",
+            "events": [
+                "active|c21_sacrifice"
+            ],
+            "vars": {
+                "death_obbs": 50
+            },
+            "svars": {
+                "active": 0
+            },
+            "pvars": [
+                "skill-active"
+            ],
+            "lockdesc": {
+                "lvl": "⟪001933⟫"
+            },
+            "unlock": {
+                "lvl": "[:lvl:] >= 16"
+            }
+        },
+        "c21_blaster": {
+            "name": "⟪001934⟫",
+            "tags": [
+                "battle"
+            ],
+            "desc": "⟪000600⟫<span class=\"yellow\">[:ragecost:]</span>⟪001935⟫<br>\n\t\t⟪001936⟫<br>\n\t\t⟪001937⟫<br>\n\t\t⟪001938⟫<span class=\"yellow\">[:dmgrate:]</span>⟪001939⟫",
+            "bdesc": "⟪001940⟫<span class='red'>[:ragecost:]</span>⟪001313⟫</span>",
+            "vars": {
+                "ragecost": 100,
+                "dmgrate": 100
+            },
+            "lockdesc": {
+                "lvl": "⟪001941⟫"
+            },
+            "unlock": {
+                "lvl": "[:lvl:] >= 20"
+            }
+        },
+        "inf_zombie": {
+            "name": "⟪001189⟫",
+            "tags": [
+                "inf"
+            ],
+            "desc": "⟪001943⟫<br>\n\t\t⟪001944⟫<span class=\"yellow\">[:findmgloss:]%</span>⟪001942⟫<span class=\"yellow\">[:findmgr:]%</span>",
+            "vars": {
+                "findmgloss": 50,
+                "findmgr": 25
+            }
+        },
+        "tl_cstick": {
+            "name": "⟪001945⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001955⟫<span class=\"red\">[:ragecost:]</span>⟪001946⟫<span class=\"yellow\">⟪001297⟫</span>⟪001947⟫<br>\n\t\t⟪001956⟫<span class=\"yellow\">⟪001948⟫</span>⟪001949⟫<span class=\"yellow\">⟪001950⟫</span>⟪001951⟫<span class=\"yellow\">⟪001913⟫</span>⟪001952⟫<span class=\"red\">[:limit:]</span>⟪001062⟫<br>\n\t\t⟪001957⟫<span class=\"yellow\">⟪001953⟫</span>⟪001951⟫<span class=\"yellow\">⟪001954⟫</span>⟪001193⟫",
+            "vars": {
+                "ragecost": 100,
+                "limit": 117007,
+                "notype": [
+                    88,
+                    92
+                ]
+            }
+        },
+        "tl_pickpocket": {
+            "name": "⟪001958⟫",
+            "tags": [
+                "battle",
+                "passive"
+            ],
+            "desc": "⟪000600⟫<span class=\"yellow\">[:ragecost:]</span>⟪001959⟫<br>\n\t\t⟪001961⟫<span class=\"yellow\">[:picklimit:]%</span>⟪001960⟫<br>\n\t\t⟪001955⟫<span class=\"yellow\">[:ragecost:]</span>⟪001962⟫",
+            "bdesc": "⟪001964⟫<span class=\"yellow\">[:picklimit:]%</span>⟪001963⟫<span class=\"red\">[:ragecost:]</span>⟪001313⟫</span>",
+            "vars": {
+                "picklimit": 10,
+                "ragecost": 30
+            }
+        },
+        "tl_cursetouch": {
+            "name": "⟪001965⟫",
+            "tags": [
+                "passive"
+            ],
+            "desc": "⟪001969⟫<span class=\"yellow\">[:curse_obbs:]%</span>⟪001966⟫<span class=\"red\">⟪001967⟫</span>⟪025707⟫<br>\n\t\t⟪001970⟫<span class=\"red\">⟪001967⟫</span>⟪001968⟫<span class=\"yellow\">[:curserate:]</span>⟪001971⟫",
+            "vars": {
+                "curse_obbs": 1,
+                "curserate": 5
+            }
+        },
+        "inf_dizzy": {
+            "name": "⟪001584⟫",
+            "tags": [
+                "inf"
+            ],
+            "desc": "⟪001973⟫<br>⟪001972⟫<span class=\"red\">[^lasttimes^]</span>⟪000091⟫",
+            "pvars": [
+                "lasttimes"
+            ],
+            "slast": {
+                "lasttimes": 0
+            }
+        },
+        "inf_cursed": {
+            "name": "⟪001974⟫",
+            "tags": [
+                "inf"
+            ],
+            "desc": "<span class=\"red b\">⟪001975⟫</span>"
+        }
+    }
+}

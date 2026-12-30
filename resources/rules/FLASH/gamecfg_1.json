@@ -1,0 +1,46 @@
+{
+    "validlimit": 1,
+    "corpseprotect": 0,
+    "flash_config": {
+        "seconds": 3600,
+        "revivals": 11,
+        "ban_steps": [
+            1,
+            1,
+            2,
+            2,
+            3,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+        ],
+        "deaths_per_tier": 3,
+        "boundary_revives": 7,
+        "sweep_hp": 0.3,
+        "battle_batch": 5,
+        "sweep_batch": 6,
+        "scout_sp": 15,
+        "rush_sp": 30,
+        "return_sp": 30,
+        "erosion_hp": 0.1,
+        "erosion_max": 2,
+        "clue_searches": 3,
+        "mine_places": [
+            3,
+            25,
+            26
+        ],
+        "idle_seconds": 10,
+        "idle_hp": 2,
+        "idle_sp": 3,
+        "credits_win": {
+            "normal": 5,
+            "true": 12,
+            "easter": 8
+        }
+    }
+}

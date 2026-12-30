@@ -1,0 +1,888 @@
+{
+  "game": {
+    "scoped": false,
+    "columns": {
+      "gamenum": ["integer", 0, "mediumint(8)"],
+      "gamestate": ["integer", 0, "tinyint(3)"],
+      "groomid": ["integer", 0, "tinyint(3)"],
+      "groomnums": ["integer", 0, "tinyint(3)"],
+      "groomownid": ["text", "", "char(15)"],
+      "starttime": ["integer", 0, "int(10)"],
+      "winmode": ["integer", 0, "tinyint(3)"],
+      "winner": ["text", "", "char(40)"],
+      "arealist": ["text", "", "varchar(255)"],
+      "areanum": ["integer", 0, "tinyint(3)"],
+      "areatime": ["integer", 0, "int(10)"],
+      "areawarn": ["integer", 0, "tinyint(3)"],
+      "validnum": ["integer", 0, "smallint(5)"],
+      "alivenum": ["integer", 0, "smallint(5)"],
+      "deathnum": ["integer", 0, "smallint(5)"],
+      "afktime": ["integer", 0, "int(10)"],
+      "optime": ["integer", 0, "int(10)"],
+      "weather": ["integer", 0, "tinyint(3)"],
+      "hack": ["integer", 0, "tinyint(1)"],
+      "hdamage": ["integer", 0, "int(10)"],
+      "hplayer": ["text", "", "char(15)"],
+      "combonum": ["integer", 0, "smallint(5)"],
+      "gamevars": ["text", "", "text"],
+      "noisevars": ["text", "", "varchar(1000)"],
+      "gruleset": ["text", "", "varchar(50)"]
+    },
+    "pk": [
+      "groomid"
+    ],
+    "auto": false,
+    "unique": [],
+    "indices": []
+  },
+  "users": {
+    "scoped": false,
+    "columns": {
+      "uid": ["integer", 0, "mediumint(8)"],
+      "username": ["text", "", "char(15)"],
+      "password": ["text", "", "char(32)"],
+      "groupid": ["integer", 0, "tinyint(3)"],
+      "roomid": ["integer", 0, "tinyint(3)"],
+      "lastgame": ["integer", 0, "smallint(5)"],
+      "ip": ["text", "", "char(15)"],
+      "credits": ["integer", 0, "int(10)"],
+      "credits2": ["integer", 0, "mediumint(9)"],
+      "achievement": ["text", "", "text"],
+      "achrev": ["text", "", "text"],
+      "daily": ["text", "", "varchar(255)"],
+      "nick": ["text", "", "text"],
+      "nicks": ["text", "", "text"],
+      "nicksrev": ["text", "", "text"],
+      "validgames": ["integer", 0, "smallint(5)"],
+      "wingames": ["integer", 0, "smallint(5)"],
+      "gender": ["text", "0", "char(1)"],
+      "icon": ["integer", 0, "tinyint(3)"],
+      "club": ["integer", 0, "tinyint(3)"],
+      "motto": ["text", "", "char(30)"],
+      "killmsg": ["text", "", "char(30)"],
+      "lastword": ["text", "", "char(30)"],
+      "u_templateid": ["integer", 0, "tinyint(3)"],
+      "paperdoll": ["text", null, "text"],
+      "showcase": ["text", null, "text"],
+      "boons": ["text", null, "mediumtext"],
+      "citydata": ["text", null, "mediumtext"],
+      "talentdata": ["text", null, "mediumtext"],
+      "fcgdata": ["text", null, "mediumtext"]
+    },
+    "pk": [
+      "uid"
+    ],
+    "auto": true,
+    "unique": [
+      [
+        "username"
+      ]
+    ],
+    "indices": [
+      [
+        "roomid",
+        "uid"
+      ]
+    ]
+  },
+  "winners": {
+    "scoped": false,
+    "columns": {
+      "gid": ["integer", 0, "smallint(5)"],
+      "type": ["integer", 0, "tinyint(3)"],
+      "nick": ["text", "", "text"],
+      "skillpoint": ["integer", 0, "smallint(5)"],
+      "name": ["text", "", "char(15)"],
+      "pass": ["text", "", "char(32)"],
+      "gd": ["text", "m", "char(1)"],
+      "sNo": ["integer", 0, "smallint(5)"],
+      "icon": ["text", "0", "varchar(255)"],
+      "club": ["integer", 0, "tinyint(3)"],
+      "endtime": ["integer", 0, "int(10)"],
+      "hp": ["integer", 0, "smallint(5)"],
+      "mhp": ["integer", 0, "smallint(5)"],
+      "sp": ["integer", 0, "smallint(5)"],
+      "msp": ["integer", 0, "smallint(5)"],
+      "ss": ["integer", 0, "smallint"],
+      "mss": ["integer", 0, "smallint"],
+      "att": ["integer", 0, "smallint(5)"],
+      "def": ["integer", 0, "smallint(5)"],
+      "pls": ["integer", 0, "int"],
+      "lvl": ["integer", 0, "tinyint(3)"],
+      "exp": ["integer", 0, "smallint(5)"],
+      "money": ["integer", 0, "smallint(5)"],
+      "bid": ["integer", 0, "smallint(5)"],
+      "inf": ["text", "", "char(10)"],
+      "rage": ["integer", 0, "tinyint(3)"],
+      "pose": ["integer", 0, "tinyint(1)"],
+      "tactic": ["integer", 0, "tinyint(1)"],
+      "killnum": ["integer", 0, "smallint(5)"],
+      "killnum2": ["integer", 0, "smallint(5)"],
+      "state": ["integer", 0, "tinyint(3)"],
+      "wp": ["integer", 0, "smallint(5)"],
+      "wk": ["integer", 0, "smallint(5)"],
+      "wg": ["integer", 0, "smallint(5)"],
+      "wc": ["integer", 0, "smallint(5)"],
+      "wd": ["integer", 0, "smallint(5)"],
+      "wf": ["integer", 0, "smallint(5)"],
+      "teamID": ["text", "", "char(15)"],
+      "teamPass": ["text", "", "char(15)"],
+      "teamMate": ["text", "", "text"],
+      "clbpara": ["text", "", "text"],
+      "teamIcon": ["integer", 0, "smallint(5)"],
+      "wep": ["text", "", "char(30)"],
+      "wepk": ["text", "", "char(40)"],
+      "wepe": ["integer", 0, "int(10)"],
+      "weps": ["text", "0", "char(10)"],
+      "wepsk": ["text", "", "char(40)"],
+      "arb": ["text", "", "char(30)"],
+      "arbk": ["text", "", "char(40)"],
+      "arbe": ["integer", 0, "int(10)"],
+      "arbs": ["text", "0", "char(10)"],
+      "arbsk": ["text", "", "char(40)"],
+      "arh": ["text", "", "char(30)"],
+      "arhk": ["text", "", "char(40)"],
+      "arhe": ["integer", 0, "int(10)"],
+      "arhs": ["text", "0", "char(10)"],
+      "arhsk": ["text", "", "char(40)"],
+      "ara": ["text", "", "char(30)"],
+      "arak": ["text", "", "char(40)"],
+      "arae": ["integer", 0, "int(10)"],
+      "aras": ["text", "0", "char(10)"],
+      "arask": ["text", "", "char(40)"],
+      "arf": ["text", "", "char(30)"],
+      "arfk": ["text", "", "char(40)"],
+      "arfe": ["integer", 0, "int(10)"],
+      "arfs": ["text", "0", "char(10)"],
+      "arfsk": ["text", "", "char(40)"],
+      "art": ["text", "", "char(30)"],
+      "artk": ["text", "", "char(40)"],
+      "arte": ["integer", 0, "int(10)"],
+      "arts": ["text", "0", "char(10)"],
+      "artsk": ["text", "", "char(40)"],
+      "itm0": ["text", "", "char(30)"],
+      "itmk0": ["text", "", "char(40)"],
+      "itme0": ["integer", 0, "int(10)"],
+      "itms0": ["text", "0", "char(10)"],
+      "itmsk0": ["text", "", "char(40)"],
+      "itm1": ["text", "", "char(30)"],
+      "itmk1": ["text", "", "char(40)"],
+      "itme1": ["integer", 0, "int(10)"],
+      "itms1": ["text", "0", "char(10)"],
+      "itmsk1": ["text", "", "char(40)"],
+      "itm2": ["text", "", "char(30)"],
+      "itmk2": ["text", "", "char(40)"],
+      "itme2": ["integer", 0, "int(10)"],
+      "itms2": ["text", "0", "char(10)"],
+      "itmsk2": ["text", "", "char(40)"],
+      "itm3": ["text", "", "char(30)"],
+      "itmk3": ["text", "", "char(40)"],
+      "itme3": ["integer", 0, "int(10)"],
+      "itms3": ["text", "0", "char(10)"],
+      "itmsk3": ["text", "", "char(40)"],
+      "itm4": ["text", "", "char(30)"],
+      "itmk4": ["text", "", "char(40)"],
+      "itme4": ["integer", 0, "int(10)"],
+      "itms4": ["text", "0", "char(10)"],
+      "itmsk4": ["text", "", "char(40)"],
+      "itm5": ["text", "", "char(30)"],
+      "itmk5": ["text", "", "char(40)"],
+      "itme5": ["integer", 0, "int(10)"],
+      "itms5": ["text", "0", "char(10)"],
+      "itmsk5": ["text", "", "char(40)"],
+      "itm6": ["text", "", "char(30)"],
+      "itmk6": ["text", "", "char(40)"],
+      "itme6": ["integer", 0, "int(10)"],
+      "itms6": ["text", "0", "char(10)"],
+      "itmsk6": ["text", "", "char(40)"],
+      "motto": ["text", "", "char(30)"],
+      "wmode": ["integer", 0, "tinyint(3)"],
+      "vnum": ["integer", 0, "smallint(5)"],
+      "gtime": ["integer", 0, "int(10)"],
+      "gstime": ["integer", 0, "int(10)"],
+      "getime": ["integer", 0, "int(10)"],
+      "hdmg": ["integer", 0, "int(10)"],
+      "hdp": ["text", "", "char(15)"],
+      "hkill": ["integer", 0, "smallint(5)"],
+      "hkp": ["text", "", "char(15)"]
+    },
+    "pk": [
+      "gid"
+    ],
+    "auto": false,
+    "unique": [],
+    "indices": []
+  },
+  "vnmixitem": {
+    "scoped": false,
+    "columns": {
+      "iid": ["integer", 0, "mediumint"],
+      "creator": ["text", "", "varchar(40)"],
+      "istatus": ["integer", 0, "int(10)"],
+      "class": ["text", "", "varchar(30)"],
+      "stf0": ["text", "", "varchar(30)"],
+      "stf1": ["text", "", "varchar(30)"],
+      "stf2": ["text", "", "varchar(30)"],
+      "stf3": ["text", "", "varchar(30)"],
+      "stf4": ["text", "", "varchar(30)"],
+      "itm": ["text", "", "varchar(30)"],
+      "itmk": ["text", "", "varchar(40)"],
+      "itme": ["integer", 0, "int(10)"],
+      "itms": ["text", "0", "char(10)"],
+      "itmsk": ["text", "", "varchar(40)"]
+    },
+    "pk": [
+      "iid"
+    ],
+    "auto": true,
+    "unique": [],
+    "indices": []
+  },
+  "messages": {
+    "scoped": false,
+    "columns": {
+      "mid": ["integer", 0, "int(10)"],
+      "timestamp": ["integer", 0, "int(10)"],
+      "rd": ["integer", 0, "tinyint(1)"],
+      "checked": ["integer", 0, "tinyint(1)"],
+      "receiver": ["text", "", "char(15)"],
+      "sender": ["text", "", "char(15)"],
+      "title": ["text", "", "varchar(255)"],
+      "content": ["text", "", "text"],
+      "enclosure": ["text", "", "text"]
+    },
+    "pk": [
+      "mid"
+    ],
+    "auto": true,
+    "unique": [],
+    "indices": [
+      [
+        "receiver"
+      ],
+      [
+        "sender"
+      ]
+    ]
+  },
+  "del_messages": {
+    "scoped": false,
+    "columns": {
+      "mid": ["integer", 0, "int(10)"],
+      "timestamp": ["integer", 0, "int(10)"],
+      "dtimestamp": ["integer", 0, "int(10)"],
+      "rd": ["integer", 0, "tinyint(1)"],
+      "checked": ["integer", 0, "tinyint(1)"],
+      "receiver": ["text", "", "char(15)"],
+      "sender": ["text", "", "char(15)"],
+      "title": ["text", "", "varchar(255)"],
+      "content": ["text", "", "text"],
+      "enclosure": ["text", "", "text"]
+    },
+    "pk": [
+      "mid"
+    ],
+    "auto": true,
+    "unique": [],
+    "indices": [
+      [
+        "receiver"
+      ],
+      [
+        "sender"
+      ]
+    ]
+  },
+  "activation_codes": {
+    "scoped": false,
+    "columns": {
+      "id": ["integer", 0, "int"],
+      "code": ["text", "", "char(32)"],
+      "bound_uid": ["integer", 0, "mediumint"],
+      "per_account_once": ["integer", 1, "tinyint"],
+      "limited": ["integer", 0, "tinyint"],
+      "enabled": ["integer", 1, "tinyint"],
+      "title": ["text", "", "varchar(255)"],
+      "content": ["text", "", "text"],
+      "enclosure": ["text", "", "text"],
+      "created_at": ["integer", 0, "int"]
+    },
+    "pk": [
+      "id"
+    ],
+    "auto": true,
+    "unique": [
+      [
+        "code"
+      ]
+    ],
+    "indices": []
+  },
+  "activation_uses": {
+    "scoped": false,
+    "columns": {
+      "id": ["integer", 0, "int"],
+      "code_id": ["integer", 0, "int"],
+      "uid": ["integer", 0, "mediumint"],
+      "request_key": ["text", "", "char(32)"],
+      "mid": ["integer", 0, "int"],
+      "used_at": ["integer", 0, "int"]
+    },
+    "pk": [
+      "id"
+    ],
+    "auto": true,
+    "unique": [
+      [
+        "uid",
+        "request_key"
+      ]
+    ],
+    "indices": [
+      [
+        "code_id",
+        "uid"
+      ]
+    ]
+  },
+  "vncreation": {
+    "scoped": false,
+    "columns": {
+      "id": ["integer", 0, "int"],
+      "uid": ["integer", 0, "mediumint"],
+      "creator": ["text", "", "char(15)"],
+      "kind": ["text", "", "varchar(4)"],
+      "status": ["integer", 0, "tinyint"],
+      "content": ["text", "", "text"],
+      "spent": ["integer", 0, "int"],
+      "note": ["text", "", "varchar(255)"],
+      "updated": ["integer", 0, "int"]
+    },
+    "pk": [
+      "id"
+    ],
+    "auto": true,
+    "unique": [],
+    "indices": [
+      [
+        "kind",
+        "status"
+      ],
+      [
+        "uid"
+      ]
+    ]
+  },
+  "log": {
+    "scoped": true,
+    "columns": {
+      "lid": ["integer", 0, "mediumint"],
+      "toid": ["integer", 0, "smallint"],
+      "type": ["text", "", "char(1)"],
+      "prcsd": ["integer", 0, "tinyint(1)"],
+      "time": ["integer", 0, "int(10)"],
+      "log": ["text", "", "text"]
+    },
+    "pk": [
+      "lid"
+    ],
+    "auto": true,
+    "unique": [],
+    "indices": [
+      [
+        "toid",
+        "prcsd"
+      ]
+    ]
+  },
+  "chat": {
+    "scoped": true,
+    "columns": {
+      "cid": ["integer", 0, "smallint"],
+      "type": ["text", "0", "enum('0','1','2','3','4','5')"],
+      "time": ["integer", 0, "int(10)"],
+      "send": ["text", "", "char(24)"],
+      "recv": ["text", "", "char(15)"],
+      "msg": ["text", "", "varchar(255)"]
+    },
+    "pk": [
+      "cid"
+    ],
+    "auto": true,
+    "unique": [],
+    "indices": [
+      [
+        "time"
+      ]
+    ]
+  },
+  "mapitem": {
+    "scoped": true,
+    "columns": {
+      "iid": ["integer", 0, "mediumint"],
+      "itm": ["text", "", "char(30)"],
+      "itmk": ["text", "", "char(40)"],
+      "itme": ["integer", 0, "int(10)"],
+      "itms": ["text", "0", "char(10)"],
+      "itmsk": ["text", "", "char(40)"],
+      "itmpara": ["text", "", "text"],
+      "pls": ["integer", 0, "int"]
+    },
+    "pk": [
+      "iid"
+    ],
+    "auto": true,
+    "unique": [],
+    "indices": [
+      [
+        "pls"
+      ]
+    ]
+  },
+  "maptrap": {
+    "scoped": true,
+    "columns": {
+      "tid": ["integer", 0, "mediumint"],
+      "itm": ["text", "", "char(30)"],
+      "itmk": ["text", "", "char(40)"],
+      "itme": ["integer", 0, "int(10)"],
+      "itms": ["text", "0", "char(10)"],
+      "itmsk": ["text", "", "char(40)"],
+      "itmpara": ["text", "", "text"],
+      "pls": ["integer", 0, "int"]
+    },
+    "pk": [
+      "tid"
+    ],
+    "auto": true,
+    "unique": [],
+    "indices": [
+      [
+        "pls"
+      ]
+    ]
+  },
+  "newsinfo": {
+    "scoped": true,
+    "columns": {
+      "nid": ["integer", 0, "mediumint"],
+      "time": ["integer", 0, "int(10)"],
+      "news": ["text", "", "char(30)"],
+      "a": ["text", "", "varchar(255)"],
+      "b": ["text", "", "varchar(255)"],
+      "c": ["text", "", "varchar(255)"],
+      "d": ["text", "", "varchar(255)"],
+      "e": ["text", "", "varchar(255)"]
+    },
+    "pk": [
+      "nid"
+    ],
+    "auto": true,
+    "unique": [],
+    "indices": [
+      [
+        "time"
+      ]
+    ]
+  },
+  "gambling": {
+    "scoped": true,
+    "columns": {
+      "gid": ["integer", 0, "mediumint"],
+      "uid": ["integer", 0, "mediumint(8)"],
+      "uname": ["text", "", "char(15)"],
+      "bid": ["integer", 0, "smallint"],
+      "bname": ["text", "", "char(15)"],
+      "wager": ["integer", 0, "int"],
+      "odds": ["real", 0, "decimal(8,4)"],
+      "bnid": ["integer", 0, "smallint"]
+    },
+    "pk": [
+      "gid"
+    ],
+    "auto": true,
+    "unique": [],
+    "indices": []
+  },
+  "itemdepot": {
+    "scoped": true,
+    "columns": {
+      "iid": ["integer", 0, "mediumint"],
+      "itm": ["text", "", "varchar(30)"],
+      "itmk": ["text", "", "varchar(40)"],
+      "itme": ["integer", 0, "int(10)"],
+      "itms": ["text", "0", "char(10)"],
+      "itmsk": ["text", "", "varchar(40)"],
+      "itmpara": ["text", "", "text"],
+      "itmowner": ["text", "", "char(15)"],
+      "itmpw": ["text", "", "char(5)"]
+    },
+    "pk": [
+      "iid"
+    ],
+    "auto": true,
+    "unique": [],
+    "indices": []
+  },
+  "players": {
+    "scoped": true,
+    "columns": {
+      "pid": ["integer", 0, "smallint"],
+      "type": ["integer", 0, "tinyint"],
+      "name": ["text", "", "char(40)"],
+      "pass": ["text", "", "char(32)"],
+      "ip": ["text", "", "char(15)"],
+      "gd": ["text", "m", "char(1)"],
+      "race": ["text", "0", "char(32)"],
+      "sNo": ["integer", 0, "smallint"],
+      "icon": ["text", "0", "varchar(255)"],
+      "club": ["integer", 0, "tinyint"],
+      "endtime": ["integer", 0, "int(10)"],
+      "validtime": ["integer", 0, "int(10)"],
+      "deathtime": ["integer", 0, "int(10)"],
+      "cmdnum": ["integer", 0, "int"],
+      "nick": ["text", "", "text"],
+      "nicks": ["text", "", "text"],
+      "skillpoint": ["integer", 0, "smallint"],
+      "skills": ["integer", 0, "smallint"],
+      "cdsec": ["integer", 0, "int(10)"],
+      "cdmsec": ["integer", 0, "smallint(3)"],
+      "cdtime": ["integer", 0, "int(10)"],
+      "horizon": ["integer", 0, "tinyint"],
+      "action": ["text", "", "char(12)"],
+      "bid": ["integer", 0, "smallint"],
+      "hp": ["integer", 0, "int(10)"],
+      "mhp": ["integer", 0, "int(10)"],
+      "sp": ["integer", 0, "int(10)"],
+      "msp": ["integer", 0, "int(10)"],
+      "ss": ["integer", 0, "int(10)"],
+      "mss": ["integer", 0, "int(10)"],
+      "att": ["integer", 0, "int(10)"],
+      "def": ["integer", 0, "int(10)"],
+      "pgroup": ["integer", 0, "tinyint"],
+      "pls": ["integer", 0, "int"],
+      "lvl": ["integer", 0, "smallint"],
+      "exp": ["integer", 0, "smallint"],
+      "money": ["integer", 0, "int(10)"],
+      "rp": ["integer", 0, "int(10)"],
+      "inf": ["text", "", "char(10)"],
+      "rage": ["integer", 0, "tinyint"],
+      "pose": ["integer", 0, "tinyint(1)"],
+      "tactic": ["integer", 0, "tinyint(1)"],
+      "killnum": ["integer", 0, "smallint"],
+      "state": ["integer", 0, "tinyint"],
+      "wp": ["integer", 0, "smallint"],
+      "wk": ["integer", 0, "smallint"],
+      "wg": ["integer", 0, "smallint"],
+      "wc": ["integer", 0, "smallint"],
+      "wd": ["integer", 0, "smallint"],
+      "wf": ["integer", 0, "smallint"],
+      "teamID": ["text", "", "char(40)"],
+      "teamPass": ["text", "", "char(40)"],
+      "teamIcon": ["integer", 0, "smallint"],
+      "getitem": ["text", "", "text"],
+      "itembag": ["text", "", "text"],
+      "itmnum": ["integer", 0, "smallint"],
+      "itmnumlimit": ["integer", 0, "smallint"],
+      "wep": ["text", "", "char(30)"],
+      "wepk": ["text", "", "char(40)"],
+      "wepe": ["integer", 0, "int(10)"],
+      "weps": ["text", "0", "char(10)"],
+      "wepsk": ["text", "", "char(40)"],
+      "weppara": ["text", "", "text"],
+      "wep2": ["text", "", "char(30)"],
+      "wep2k": ["text", "", "char(40)"],
+      "wep2e": ["integer", 0, "int(10)"],
+      "wep2s": ["text", "0", "char(10)"],
+      "wep2sk": ["text", "", "char(40)"],
+      "wep2para": ["text", "", "text"],
+      "arb": ["text", "", "char(30)"],
+      "arbk": ["text", "", "char(40)"],
+      "arbe": ["integer", 0, "int(10)"],
+      "arbs": ["text", "0", "char(10)"],
+      "arbsk": ["text", "", "char(40)"],
+      "arbpara": ["text", "", "text"],
+      "arh": ["text", "", "char(30)"],
+      "arhk": ["text", "", "char(40)"],
+      "arhe": ["integer", 0, "int(10)"],
+      "arhs": ["text", "0", "char(10)"],
+      "arhsk": ["text", "", "char(40)"],
+      "arhpara": ["text", "", "text"],
+      "ara": ["text", "", "char(30)"],
+      "arak": ["text", "", "char(40)"],
+      "arae": ["integer", 0, "int(10)"],
+      "aras": ["text", "0", "char(10)"],
+      "arask": ["text", "", "char(40)"],
+      "arapara": ["text", "", "text"],
+      "arf": ["text", "", "char(30)"],
+      "arfk": ["text", "", "char(40)"],
+      "arfe": ["integer", 0, "int(10)"],
+      "arfs": ["text", "0", "char(10)"],
+      "arfsk": ["text", "", "char(40)"],
+      "arfpara": ["text", "", "text"],
+      "art": ["text", "", "char(30)"],
+      "artk": ["text", "", "char(40)"],
+      "arte": ["integer", 0, "int(10)"],
+      "arts": ["text", "0", "char(10)"],
+      "artsk": ["text", "", "char(40)"],
+      "artpara": ["text", "", "text"],
+      "itm0": ["text", "", "char(30)"],
+      "itmk0": ["text", "", "char(40)"],
+      "itme0": ["integer", 0, "int(10)"],
+      "itms0": ["text", "0", "char(10)"],
+      "itmsk0": ["text", "", "char(40)"],
+      "itmpara0": ["text", "", "text"],
+      "itm1": ["text", "", "char(30)"],
+      "itmk1": ["text", "", "char(40)"],
+      "itme1": ["integer", 0, "int(10)"],
+      "itms1": ["text", "0", "char(10)"],
+      "itmsk1": ["text", "", "char(40)"],
+      "itmpara1": ["text", "", "text"],
+      "itm2": ["text", "", "char(30)"],
+      "itmk2": ["text", "", "char(40)"],
+      "itme2": ["integer", 0, "int(10)"],
+      "itms2": ["text", "0", "char(10)"],
+      "itmsk2": ["text", "", "char(40)"],
+      "itmpara2": ["text", "", "text"],
+      "itm3": ["text", "", "char(30)"],
+      "itmk3": ["text", "", "char(40)"],
+      "itme3": ["integer", 0, "int(10)"],
+      "itms3": ["text", "0", "char(10)"],
+      "itmsk3": ["text", "", "char(40)"],
+      "itmpara3": ["text", "", "text"],
+      "itm4": ["text", "", "char(30)"],
+      "itmk4": ["text", "", "char(40)"],
+      "itme4": ["integer", 0, "int(10)"],
+      "itms4": ["text", "0", "char(10)"],
+      "itmsk4": ["text", "", "char(40)"],
+      "itmpara4": ["text", "", "text"],
+      "itm5": ["text", "", "char(30)"],
+      "itmk5": ["text", "", "char(40)"],
+      "itme5": ["integer", 0, "int(10)"],
+      "itms5": ["text", "0", "char(10)"],
+      "itmsk5": ["text", "", "char(40)"],
+      "itmpara5": ["text", "", "text"],
+      "itm6": ["text", "", "char(30)"],
+      "itmk6": ["text", "", "char(40)"],
+      "itme6": ["integer", 0, "int(10)"],
+      "itms6": ["text", "0", "char(10)"],
+      "itmsk6": ["text", "", "char(40)"],
+      "itmpara6": ["text", "", "text"],
+      "flare": ["integer", 0, "int(10)"],
+      "dcloak": ["integer", 0, "int(10)"],
+      "auraa": ["integer", 0, "int(10)"],
+      "aurab": ["integer", 0, "int(10)"],
+      "aurac": ["integer", 0, "int(10)"],
+      "aurad": ["integer", 0, "int(10)"],
+      "aurae": ["integer", 0, "int(10)"],
+      "souls": ["integer", 0, "int(10)"],
+      "debuffa": ["integer", 0, "int(10)"],
+      "debuffb": ["integer", 0, "int(10)"],
+      "debuffc": ["integer", 0, "int(10)"],
+      "vcode": ["text", "", "char(1)"],
+      "statusa": ["integer", 0, "int(10)"],
+      "statusb": ["integer", 0, "int(10)"],
+      "statusc": ["integer", 0, "int(10)"],
+      "statusd": ["integer", 0, "int(10)"],
+      "statuse": ["integer", 0, "int(10)"],
+      "clbpara": ["text", "", "mediumtext"],
+      "clbstatusa": ["integer", 0, "int(10)"],
+      "clbstatusb": ["integer", 0, "int(10)"],
+      "clbstatusc": ["integer", 0, "int(10)"],
+      "clbstatusd": ["integer", 0, "int(10)"],
+      "clbstatuse": ["integer", 0, "int(10)"],
+      "nikstatusa": ["integer", 0, "int(10)"],
+      "nikstatusb": ["integer", 0, "int(10)"],
+      "nikstatusc": ["integer", 0, "int(10)"],
+      "nikstatusd": ["integer", 0, "int(10)"],
+      "nikstatuse": ["integer", 0, "int(10)"],
+      "element0": ["integer", 0, "int(10)"],
+      "element1": ["integer", 0, "int(10)"],
+      "element2": ["integer", 0, "int(10)"],
+      "element3": ["integer", 0, "int(10)"],
+      "element4": ["integer", 0, "int(10)"],
+      "element5": ["integer", 0, "int(10)"]
+    },
+    "pk": [
+      "pid"
+    ],
+    "auto": true,
+    "unique": [],
+    "indices": [
+      [
+        "type",
+        "sNo"
+      ],
+      [
+        "name",
+        "type"
+      ],
+      ["pls", "pgroup", "hp"],
+      [
+        "type",
+        "hp"
+      ]
+    ]
+  },
+  "shopitem": {
+    "scoped": true,
+    "columns": {
+      "sid": ["integer", 0, "smallint"],
+      "kind": ["integer", 0, "tinyint"],
+      "num": ["integer", 0, "smallint"],
+      "price": ["integer", 0, "smallint"],
+      "area": ["integer", 0, "tinyint"],
+      "item": ["text", "", "char(30)"],
+      "itmk": ["text", "", "char(40)"],
+      "itme": ["integer", 0, "int(10)"],
+      "itms": ["text", "0", "char(10)"],
+      "itmsk": ["text", "", "char(40)"],
+      "itmpara": ["text", "", "text"]
+    },
+    "pk": [
+      "sid"
+    ],
+    "auto": true,
+    "unique": [],
+    "indices": [
+      [
+        "kind",
+        "area"
+      ]
+    ]
+  },
+  "shop_items": {
+    "scoped": false,
+    "columns": {
+      "item_id": ["integer", 0, "int"],
+      "category": ["text", "", "varchar(20)"],
+      "name": ["text", "", "varchar(120)"],
+      "description": ["text", "", "text"],
+      "price_credits2": ["integer", 0, "int"],
+      "reward_type": ["text", "", "varchar(20)"],
+      "reward_payload": ["text", "", "text"],
+      "daily_limit": ["integer", 0, "int"],
+      "total_limit": ["integer", 0, "int"],
+      "sort_order": ["integer", 0, "int"],
+      "enabled": ["integer", 1, "tinyint"],
+      "locales": ["text", "{}", "text"]
+    },
+    "pk": [
+      "item_id"
+    ],
+    "auto": true,
+    "unique": [],
+    "indices": []
+  },
+  "fcg_mirrors": {
+    "scoped": false,
+    "columns": {
+      "uid": ["integer", 0, "int"],
+      "updated": ["integer", 0, "int"],
+      "data": ["text", "", "mediumtext"]
+    },
+    "pk": [
+      "uid"
+    ],
+    "auto": false,
+    "unique": [],
+    "indices": []
+  },
+  "fcg_matches": {
+    "scoped": false,
+    "columns": {
+      "id": ["text", "", "char(24)"],
+      "roomid": ["integer", 0, "int"],
+      "roomkey": ["text", "", "varchar(80)"],
+      "p0": ["integer", 0, "int"],
+      "p1": ["integer", 0, "int"],
+      "updated": ["integer", 0, "int"],
+      "data": ["text", "", "mediumtext"]
+    },
+    "pk": [
+      "id"
+    ],
+    "auto": false,
+    "unique": [],
+    "indices": [
+      [
+        "p0"
+      ],
+      [
+        "p1"
+      ],
+      [
+        "updated"
+      ]
+    ]
+  },
+  "elevator_floor": {
+    "scoped": true,
+    "columns": {
+      "floor": ["integer", 0, "int"],
+      "data": ["text", "", "mediumtext"]
+    },
+    "pk": [
+      "floor"
+    ],
+    "auto": false,
+    "unique": [],
+    "indices": []
+  },
+  "elevator_results": {
+    "scoped": false,
+    "columns": {
+      "round_id": ["text", "", "char(24)"],
+      "username": ["text", "", "varchar(40)"],
+      "roomid": ["integer", 0, "int"],
+      "result": ["text", "", "varchar(12)"],
+      "phase": ["text", "", "varchar(12)"],
+      "direction": ["integer", 0, "tinyint"],
+      "depth": ["integer", 0, "int"],
+      "depth_time": ["integer", 0, "int"],
+      "finished_at": ["integer", 0, "int"],
+      "reward": ["integer", 0, "int"],
+      "paid": ["integer", 0, "tinyint"],
+      "details": ["text", "", "text"]
+    },
+    "pk": [
+      "round_id",
+      "username"
+    ],
+    "auto": false,
+    "unique": [],
+    "indices": [
+      [
+        "phase",
+        "direction",
+        "depth",
+        "depth_time"
+      ]
+    ]
+  },
+  "approved_recipes": {
+    "scoped": false,
+    "columns": {
+      "iid": ["integer", 0, "mediumint"],
+      "creator": ["text", "", "varchar(40)"],
+      "istatus": ["integer", 0, "int(10)"],
+      "class": ["text", "", "varchar(30)"],
+      "stf0": ["text", "", "varchar(30)"],
+      "stf1": ["text", "", "varchar(30)"],
+      "stf2": ["text", "", "varchar(30)"],
+      "stf3": ["text", "", "varchar(30)"],
+      "stf4": ["text", "", "varchar(30)"],
+      "itm": ["text", "", "varchar(30)"],
+      "itmk": ["text", "", "varchar(40)"],
+      "itme": ["integer", 0, "int(10)"],
+      "itms": ["text", "0", "char(10)"],
+      "itmsk": ["text", "", "varchar(40)"]
+    },
+    "pk": [
+      "iid"
+    ],
+    "auto": false,
+    "unique": [],
+    "indices": []
+  }
+}

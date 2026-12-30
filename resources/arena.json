@@ -1,0 +1,20 @@
+{
+  "title": "ACFUN 大逃杀",
+  "version": "BUFFALO",
+  "utcOffsetMinutes": 480,
+  "registration": true,
+  "startmode": 3,
+  "starthour": 3,
+  "startmin": 1,
+  "iplimit": 0,
+  "iconlimit": 20,
+  "newslimit": 50,
+  "alivelimit": 30,
+  "ranklimit": 20,
+  "winlimit": 50,
+  "noiselimit": 300,
+  "chatlimit": 50,
+  "chatrefresh": 15000,
+  "chatinnews": 50,
+  "gamecfg": 1
+}

@@ -1,0 +1,187 @@
+{
+  "W03": [
+    "红杀",
+    "紅殺",
+    "Crimson Swear"
+  ],
+  "W04": [
+    "红杀八大教头",
+    "紅殺八大教頭",
+    "The Eight Instructors of Crimson Swear"
+  ],
+  "W05": [
+    "湾城",
+    "灣城",
+    "Bay City"
+  ],
+  "W07": [
+    "虚拟幻境",
+    "虛擬幻境",
+    "the simulation"
+  ],
+  "E03": [
+    "精神锁定解除！",
+    "精神鎖定解除！",
+    "Mental lock released!"
+  ],
+  "E04": [
+    "伪·解禁",
+    "偽·解禁",
+    "Standard Lock Release"
+  ],
+  "E05": [
+    "真·解禁",
+    "真·解禁",
+    "True Lock Release"
+  ],
+  "E09": [
+    "伪·解离",
+    "偽·解離",
+    "Decoupling (Sandbox)"
+  ],
+  "E10": [
+    "真·解离",
+    "真·解離",
+    "True Decoupling"
+  ],
+  "E15": [
+    "解离凭证·幻境",
+    "解離憑證·幻境",
+    "Decoupling Token (Simulation)"
+  ],
+  "E16": [
+    "解离凭证·真实",
+    "解離憑證·真實",
+    "Decoupling Token (Reality)"
+  ],
+  "E19": [
+    "撤离",
+    "撤離",
+    "Extract"
+  ],
+  "E20": [
+    "脱出",
+    "脫出",
+    "Escape"
+  ],
+  "A09": [
+    "积分／战斗力",
+    "積分／戰鬥力",
+    "Battle Points"
+  ],
+  "A13": [
+    "成就展柜",
+    "成就展櫃",
+    "Trophy Showcase"
+  ],
+  "A14": [
+    "每日挑战盘",
+    "每日挑戰盤",
+    "Daily Challenge Board"
+  ],
+  "A18": [
+    "分体",
+    "分體",
+    "Secondary Body"
+  ],
+  "F02": [
+    "规则集",
+    "規則集",
+    "Ruleset"
+  ],
+  "F09": [
+    "禁区预警",
+    "禁區預警",
+    "Zone Warning"
+  ],
+  "F10": [
+    "加禁",
+    "新增禁區",
+    "Zone Closure"
+  ],
+  "F17": [
+    "视野栏",
+    "視野欄",
+    "In Sight"
+  ],
+  "F18": [
+    "时空锚定",
+    "時空錨定",
+    "Spacetime Anchor"
+  ],
+  "B09": [
+    "殴系",
+    "毆系",
+    "Blunt"
+  ],
+  "B10": [
+    "斩系",
+    "斬系",
+    "Blades"
+  ],
+  "B11": [
+    "射系",
+    "射系",
+    "Firearms"
+  ],
+  "B12": [
+    "投系",
+    "投系",
+    "Throwing & Bows"
+  ],
+  "B13": [
+    "爆系",
+    "爆系",
+    "Explosives"
+  ],
+  "B14": [
+    "灵系",
+    "靈系",
+    "Spirit Weapons"
+  ],
+  "B15": [
+    "反击",
+    "反擊",
+    "Counterattack"
+  ],
+  "B16": [
+    "反噬",
+    "反噬",
+    "Backlash"
+  ],
+  "B17": [
+    "反伤",
+    "反傷",
+    "Damage Reflection"
+  ],
+  "I08": [
+    "随身背包",
+    "隨身背包",
+    "Backpack"
+  ],
+  "I13": [
+    "附加属性",
+    "附加屬性",
+    "Traits"
+  ],
+  "C02": [
+    "字段",
+    "關鍵詞",
+    "Keyword"
+  ],
+  "C07": [
+    "提取字段",
+    "提取關鍵詞",
+    "Extract Keyword"
+  ],
+  "C08": [
+    "插入代码片段",
+    "插入程式碼片段",
+    "Insert Code Fragment"
+  ],
+  "A04": [
+    "社团",
+    "社團",
+    "Club"
+  ]
+}
