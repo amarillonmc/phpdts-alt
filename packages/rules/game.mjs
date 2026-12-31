@@ -1,3 +1,6 @@
+import {heard} from "../engine/combat-text.mjs"
+import {preparePlayDraft} from "../engine/play-draft.mjs"
+import {resumeContact} from "../engine/contact.mjs"
 // BUFFALO · game.php · f9b507c
 import * as R from "../engine/values.mjs"
 
@@ -84,10 +87,10 @@ export default function run(c, $) {
     if (R.bool((R.bool((R.bool((R.bool((R.cmp($.now, R.add($.noisetime, $.noiselimit)) <= 0)) && R.bool($.noisemode))) && R.bool(!R.eq($.noiseid, $.pid)))) && R.bool(!R.eq($.noiseid2, $.pid))))) {
       if (R.bool((R.cmp((R.num($.now) - R.num($.noisetime)), 60) < 0))) {
         $.noisesec = (R.num($.now) - R.num($.noisetime));
-        R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">" + R.str($.noisesec) + "⟪000086⟫" + R.str(R.at($.plsinfo, $.noisepls)) + "⟪000087⟫" + R.str(R.at($.noiseinfo, $.noisemode)) + "⟪025703⟫</span><br>"));
+        R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(heard($,"Seconds",$.noisesec))+'</span>'+"<br>");
       } else {
         $.noisemin = R.copy(c.f.floor(R.arithmetic((R.num($.now) - R.num($.noisetime)), "/", 60)));
-        R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">" + R.str($.noisemin) + "⟪000088⟫" + R.str(R.at($.plsinfo, $.noisepls)) + "⟪000087⟫" + R.str(R.at($.noiseinfo, $.noisemode)) + "⟪025703⟫</span><br>"));
+        R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(heard($,"Minutes",$.noisemin))+'</span>'+"<br>");
       }
     }
     if (R.bool($.coldtimeon)) {
@@ -137,42 +140,7 @@ export default function run(c, $) {
   }
   $.command = "enter";
   $.cmd = R.copy(($.main = ""));
-  if (R.bool((R.bool(R.eq($.action, "corpse")) || R.bool((R.bool(R.eq($.action, "pacorpse")) && R.bool((R.cmp($.gamestate, 40) < 0))))))) {
-    $.cid = R.copy($.bid);
-    if (R.bool($.cid)) {
-      $.result = R.copy($.db.query(("SELECT * FROM " + R.str($.tablepre) + "players WHERE pid='" + R.str($.cid) + "' AND hp=0")));
-      if (R.bool((R.cmp($.db.num_rows($.result), 0) > 0))) {
-        $.edata = R.copy($.db.fetch_array($.result));
-        c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/game/battle.func.php")), $, true, false);
-        c.f.findcorpse(R.slot($, "edata"));
-        R.extract($, $.edata, c.constant("EXTR_PREFIX_ALL"), "w");
-        c.f.init_battle_rev($.pdata, $.edata, 1);
-        $.main = "battle_rev";
-      }
-    }
-  } else if (R.bool((R.bool((R.bool(R.eq($.action, "chase")) || R.bool(R.eq($.action, "pchase")))) || R.bool(R.eq($.action, "dfight"))))) {
-    $.enemyid = R.copy($.bid);
-    $.result = R.copy($.db.query(("SELECT * FROM " + R.str($.tablepre) + "players WHERE pid='" + R.str($.enemyid) + "' AND hp>0 AND pls='" + R.str($.pls) + "'")));
-    if (R.bool((R.cmp($.db.num_rows($.result), 0) > 0))) {
-      $.edata = R.copy($.db.fetch_array($.result));
-      c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/game/revbattle.func.php")), $, true, false);
-      c.f["revbattle\\findenemy_rev"]($.edata);
-      $.main = "battle_rev";
-    }
-  } else if (R.bool(R.eq($.action, "neut"))) {
-    $.nid = R.copy($.bid);
-    if (R.bool($.nid)) {
-      $.result = R.copy($.db.query(("SELECT * FROM " + R.str($.tablepre) + "players WHERE pid='" + R.str($.nid) + "' AND hp>0")));
-      if (R.bool((R.cmp($.db.num_rows($.result), 0) > 0))) {
-        $.edata = R.copy($.db.fetch_array($.result));
-        c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/game/revbattle.func.php")), $, true, false);
-        c.f["revbattle\\findneut"](R.slot($, "edata"), 1);
-        R.extract($, $.edata, c.constant("EXTR_PREFIX_ALL"), "w");
-        c.f.init_battle_rev($.pdata, $.edata, 1);
-        $.main = "battle_rev";
-      }
-    }
-  }
+  resumeContact(c,$);
   if (R.bool((R.bool((R.bool((R.bool((R.cmp($.hp, 0) > 0)) && R.bool($.coldtimeon))) && R.bool($.showcoldtimer))) && R.bool($.rmcdtime)))) {
     R.modify(R.slot($, "log"), ".", ("⟪000152⟫<span id=\"timer\" class=\"yellow\">0.0</span>⟪000091⟫<script type=\"text/javascript\">demiSecTimerStarter(" + R.str($.rmcdtime) + ");</script><br>"));
   }
@@ -219,7 +187,8 @@ export default function run(c, $) {
   if (R.bool((R.lookup(c.globals._GET, "is_new") != null))) {
     c.include("./api.php", $, false, false);
   } else {
-    c.include(c.f.template("game"), $, false, false);
+    preparePlayDraft(c,$);
+  c.include(c.f.template("game"), $, false, false);
   }
   return 1;
 }

@@ -1,3 +1,4 @@
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · include/fcg/adaptive.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -755,9 +756,9 @@ export default function run(c, $) {
       _loop14: for (const _loop14Key of R.keys(_loop14Source)) {
         c.tick();
         $.pair = R.copy(_loop14Source[_loop14Key]);
-        R.child(R.slot($, "lines")).value = (R.str((R.str((R.str((R.str("「") + R.str(R.at(R.at($.cards, R.at($.pair, 0)), "name")))) + R.str("⟪018712⟫"))) + R.str(R.at(R.at($.cards, R.at($.pair, 1)), "name")))) + R.str("」"));
+        R.child(R.slot($,"lines")).value=event("fcgSwap",{old:$.cards[$.pair[0]].name,next:$.cards[$.pair[1]].name});
       }
-      R.child(R.slot($, "d"), "last_change").value = R.copy((R.bool($.lines) ? (R.str((R.str("⟪018713⟫") + R.str(c.f.implode("；", $.lines)))) + R.str("。")) : "⟪018714⟫"));
+      R.child(R.slot($,"d"),"last_change").value=R.bool($.lines)?event("fcgAdapt",{changes:c.f.implode(event("list"),$.lines)}):"⟪018714⟫";
       R.child(R.slot($, "d"), "matches").value = R.copy((R.child(R.slot($, "d"), "total_turns").value = R.copy((R.child(R.slot($, "d"), "energy_starved").value = R.copy((R.child(R.slot($, "d"), "hand_starved").value = 0))))));
       const _loop15Source = R.at($.state, "card_stats");
       _loop15: for (const _loop15Key of R.keys(_loop15Source)) {

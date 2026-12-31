@@ -1,3 +1,5 @@
+import {npcCaption} from "../../../engine/combat-text.mjs"
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · gamedata/templates/1_battle_rev.tpl.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -34,7 +36,7 @@ export default function run(c, $) {
   c.emit(R.at($.tdata, "sNoinfo"));
   c.emit("</span>\n");
   if (R.bool(R.eq(R.at($.sdata, "club"), 19))) {
-    c.emit(" 【<span class=\"lime\">⟪011816⟫<span id=\"anum\">");
+    c.emit(" 【<span class=\"lime\">⟪011816⟫<span data-roll=\"rp\">");
     c.emit(R.at($.tdata, "rp"));
     c.emit("</span></span>】\n");
   }
@@ -92,9 +94,8 @@ export default function run(c, $) {
   c.emit("</div>\n</td>\n</TR>\n<tr>\n<td colspan=2 width=580px>\n<table border=\"0\" width=580px height=80px cellspacing=\"0\" cellpadding=\"0\" valign=\"middle\">\n<tr>\n<td class=\"b1\" colspan=2 height=20px><span>");
   c.emit(R.at($.typeinfo, R.at($.sdata, "type")));
   c.emit("(");
-  c.emit(R.at($.sexinfo, R.at($.sdata, "gd")));
-  c.emit(R.at($.sdata, "sNo"));
-  c.emit("⟪000055⟫)</span></td>\n<td class=\"b1\" colspan=2><span>");
+  c.emit(event("arenaNumber",{sex:R.str(R.at($.sexinfo,$.sdata.gd)),n:R.str($.sdata.sNo)}));
+  c.emit(")</span></td>\n<td class=\"b1\" colspan=2><span>");
   c.emit(R.at($.sdata, "nameinfo"));
   if (R.bool(!R.bool(!R.bool(R.lookup(R.lookup($.sdata, "clbpara", true), "PlatformName"))))) {
     c.emit(" （");
@@ -141,7 +142,7 @@ export default function run(c, $) {
     c.emit("<dialog id=\"enemy_skillpage\" style=\"width: 568px; max-width: 90%;max-height: 80%;\">\n\n<p style=\"margin-left:0px; margin-top:0px; margin-right:0px; margin-bottom:0px;\">\n⟪011824⟫<span class=\"yellow\">");
     c.emit(R.at($.typeinfo, R.at($.tdata, "type")));
     c.emit(" ");
-    c.emit(R.at($.tdata, "name"));
+    c.emit(npcCaption($.tdata));
     c.emit("</span>⟪011827⟫\n⟪011828⟫<span class=\"yellow\">⟪011825⟫</span>⟪011829⟫\n<br><br>\n<table class=\"skilltable\" style=\"width:559px\">\n<tr>\n<td class=\"b1\" width=\"40\">\n<span>⟪011680⟫</span>\n</td>\n<td class=\"b1\">\n<span>⟪011826⟫</span>\n</td>\n</tr>\n");
     $.uidata = R.copy($.tdata);
     $.no_skill_input = 1;

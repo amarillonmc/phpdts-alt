@@ -1607,7 +1607,7 @@ export default function run(c, $) {
       } else if (R.bool(R.eq($.fnumber, 603))) {
         R.modify(R.slot($, "log"), ".", "<span class=\"lime\">⟪021019⟫</span><br>");
       } else if (R.bool(R.eq($.fnumber, 604))) {
-        R.modify(R.slot($, "log"), ".", "<span class=\"lime\">⟪021020⟫ <!--{if ...}--> ⟪021021⟫</span><br>");
+        R.modify(R.slot($, "log"), ".", "<span class=\"lime\">⟪021020⟫ <code>&lt;!--{if ...}--&gt;</code> ⟪021021⟫</span><br>");
       } else if (R.bool(R.eq($.fnumber, 605))) {
         R.modify(R.slot($, "log"), ".", "<span class=\"lime\">⟪021022⟫</span><br>");
       } else if (R.bool(R.eq($.fnumber, 606))) {

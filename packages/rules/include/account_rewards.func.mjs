@@ -1,3 +1,4 @@
+import {event} from "../../engine/events.mjs"
 // BUFFALO · include/account_rewards.func.php · f9b507c
 import * as R from "../../engine/values.mjs"
 
@@ -381,13 +382,13 @@ export default function run(c, $) {
       R.child(R.slot($, "parts")).value = (R.str((R.str(R.at(c.f.account_boon_stats(), $.key)) + R.str(" +"))) + R.str($.value));
     }
     if (R.bool(!R.bool(!R.bool(R.lookup(R.lookup($.boon, "item", true), "itm"))))) {
-      R.child(R.slot($, "parts")).value = (R.str((R.str("⟪017730⟫") + R.str(R.at(R.at($.boon, "item"), "itm")))) + R.str("」"));
+      R.child(R.slot($,"parts")).value=event("cityCarry",{item:$.boon.item.itm});
     }
     if (R.bool((R.bool(!R.bool(!R.bool(R.lookup($.boon, "perk")))) && R.bool((R.lookup(c.f.account_boon_perks(), R.at($.boon, "perk")) != null))))) {
       R.child(R.slot($, "parts")).value = R.copy(R.at(c.f.account_boon_perks(), R.at($.boon, "perk")));
     }
     $.prefix = R.copy((R.bool(!R.bool(!R.bool(R.lookup($.boon, "rarity")))) ? (R.str((R.str("[") + R.str(R.at($.boon, "rarity")))) + R.str("] ")) : ""));
-    return (R.str((R.str((R.str((R.str($.prefix) + R.str(R.at($.boon, "name")))) + R.str("（"))) + R.str(c.f.implode("、", $.parts)))) + R.str("）"));
+    return $.prefix+event("cityBenefit",{name:$.boon.name,benefits:c.f.implode(event("list"),$.parts)});
     return null;
   });
   c.declare("account_boons_ensure_storage", function rule_account_boons_ensure_storage(..._args) {

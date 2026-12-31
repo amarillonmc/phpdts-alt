@@ -16,4 +16,14 @@ foreach($input['avatars'] as $items){
   $code=build_selfy_encode($items);
   $out['avatars'][]=['code'=>$code,'svg'=>build_selfy_fallback_svg($items,$code)];
 }
+foreach($input['sharing'] as $fixture){
+  $rejected=false;
+  try { build_selfy_decode($fixture['broken']); }
+  catch(InvalidArgumentException $expected) { $rejected=true; }
+  $out['sharing'][]=[
+    'code'=>build_selfy_encode($fixture['items']),
+    'items'=>build_selfy_decode($fixture['code']),
+    'rejected'=>$rejected
+  ];
+}
 echo json_encode($out,JSON_THROW_ON_ERROR);

@@ -1,3 +1,4 @@
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · gamedata/templates/1_validover.tpl.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -24,9 +25,8 @@ export default function run(c, $) {
   c.emit("_");
   c.emit($.icon);
   c.emit(".gif\" border=\"0\" /></span></td>\n</tr>\n<tr>\n<td class=\"b1\"><span>⟪011579⟫</span></td>\n<td class=\"b3\"><span>");
-  c.emit(R.at($.sexinfo, $.gd));
-  c.emit($.sNo);
-  c.emit("⟪000055⟫</span></td>\n\n</tr>\n<tr>\n<td class=\"b1\"><span>⟪011670⟫</span></td>\n<td class=\"b3\"><span>");
+  c.emit(event("arenaNumber",{sex:R.str(R.at($.sexinfo,$.gd)),n:R.str($.sNo)}));
+  c.emit("</span></td>\n\n</tr>\n<tr>\n<td class=\"b1\"><span>⟪011670⟫</span></td>\n<td class=\"b3\"><span>");
   c.emit($.nickinfo);
   c.emit("</span></td>\n</tr>\n<tr>\n<td class=\"b1\"><span>⟪001280⟫</span></td>\n<td class=\"b3\"><span>");
   c.emit($.hp);

@@ -1,3 +1,4 @@
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · include/game/item.quest.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -99,7 +100,7 @@ export default function run(c, $) {
         $.buff_level = R.copy(c.f.min(9, R.add($.buff_level, 1)));
         R.child(R.slot($, "itmpara"), "BuffLevel").value = R.copy($.buff_level);
         $.itmpara_raw = R.copy(c.f.json_encode($.itmpara, c.constant("JSON_UNESCAPED_UNICODE")));
-        R.modify(R.slot($, "log"), ".", ("⟪021912⟫" + R.str($.hp_cost) + "⟪021913⟫" + R.str($.heal) + "⟪019346⟫<br>"));
+        R.modify(R.slot($,"log"),".",event("questHeal",{cost:$.hp_cost,heal:$.heal})+"<br>");
         R.child(R.child(R.slot($, "npcdata"), "clbpara"), "buff_level").value = R.copy($.buff_level);
         $.db.query((R.str((R.str(("UPDATE " + R.str($.tablepre) + "players SET hp='" + R.str(R.at($.npcdata, "hp")) + "', clbpara='")) + R.str(c.f.json_encode(R.at($.npcdata, "clbpara"), c.constant("JSON_UNESCAPED_UNICODE"))))) + R.str(("' WHERE pid='" + R.str($.linked_npc) + "'"))));
         ((_items1) => {
@@ -256,7 +257,7 @@ export default function run(c, $) {
         $.linked_npc = R.copy((R.bool(!R.bool(!R.bool(R.lookup($.qstate, "linked_npc_id")))) ? c.f.intval(R.at($.qstate, "linked_npc_id")) : 0));
         if (R.bool((R.bool($.linked_npc) && R.bool(c.f.quest_is_npc_alive($.linked_npc))))) {
           $.target_name = R.copy((R.bool((R.lookup($.qstate, "target_pls") != null && R.lookup($.plsinfo, R.at($.qstate, "target_pls")) != null)) ? R.at($.plsinfo, R.at($.qstate, "target_pls")) : "⟪021927⟫"));
-          R.modify(R.slot($, "log"), ".", (R.str((R.str("⟪021928⟫") + R.str($.target_name))) + R.str("⟪025703⟫<br>")));
+          R.modify(R.slot($,"log"),".",event("questStill",{place:$.target_name})+"<br>");
           return true;
         }
         $.is_replacement = (R.cmp($.linked_npc, 0) > 0);
@@ -271,8 +272,8 @@ export default function run(c, $) {
           R.child(R.slot($, "qstate"), "target_pls").value = R.copy($.target_pls);
           R.child(R.slot($, "qstate"), "linked_npc_id").value = R.copy($.npc_id);
           R.child(R.slot($, "qstate"), "step").value = 1;
-          R.child(R.slot($, "qstate"), "step_desc").value = (R.str((R.str((R.str((R.str("⟪021930⟫") + R.str(R.add($.progress, 1)))) + R.str("/"))) + R.str($.need))) + R.str("⟪021931⟫"));
-          R.modify(R.slot($, "log"), ".", (R.str((R.str("⟪021932⟫") + R.str(R.at($.plsinfo, $.target_pls)))) + R.str("⟪025703⟫<br>")));
+          R.child(R.slot($,"qstate"),"step_desc").value = event("questFind",{index:R.add($.progress,1),need:$.need});
+          R.modify(R.slot($,"log"),".",event("questSee",{place:R.at($.plsinfo,$.target_pls)})+"<br>");
           c.f.quest_q6_consume_clue_charge(R.slot($, "itms"), $.nosta, $.is_replacement);
         } else {
           R.modify(R.slot($, "log"), ".", "⟪021933⟫<br>");

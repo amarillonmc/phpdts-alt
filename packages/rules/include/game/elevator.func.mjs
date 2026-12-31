@@ -280,7 +280,7 @@ export default function run(c, $) {
       _loop7: for (const _loop7Key of R.keys(_loop7Source)) {
         c.tick();
         $.r = R.copy(_loop7Source[_loop7Key]);
-        if (R.bool(R.eq(R.at($.r, "floor"), $.floor, true))) {
+        if ($.r.floor===$.floor && !($.via==="call" && $.e.state==="closing" && $.e.floor===$.floor && !R.bool($.e.reqs))) {
           return true;
         }
       }

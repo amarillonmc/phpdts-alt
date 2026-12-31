@@ -57,7 +57,7 @@ export class ObjectIndex{
   }
   width(name){
     let out=0,from=0
-    const s=R.str(name)
+    const s=R.str(name).replace(/⟬r\d{1,15}⟭/gu,'')
     for(const m of s.matchAll(parts)){
       out+=Array.from(s.slice(from,m.index)).length+(this.data.get(m[1])?.width??0)
       from=m.index+m[0].length

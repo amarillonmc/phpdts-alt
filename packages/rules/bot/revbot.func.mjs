@@ -1,3 +1,4 @@
+import {event} from "../../engine/events.mjs"
 // BUFFALO · bot/revbot.func.php · f9b507c
 import * as R from "../../engine/values.mjs"
 
@@ -60,7 +61,7 @@ export default function run(c, $) {
             $.db.array_insert((R.str($.tablepre) + "players"), $.ndata);
           }
           R.child(R.slot($, "ids")).value = R.copy($.db.insert_id());
-          c.f.addnews($.now, "newpc", $.name, (R.str(R.at($.sexinfo, $.gd)) + R.str($.sNo) + "⟪000055⟫"), $.ip, $.nick);
+          c.f.addnews($.now, "newpc", $.name, event("newsBadge",{gender:R.str(R.at($.sexinfo,$.gd)),number:R.str($.sNo)}), $.ip, $.nick);
         }
         return $.ids;
       }

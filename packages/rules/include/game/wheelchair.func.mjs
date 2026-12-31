@@ -1,3 +1,5 @@
+import {clipReview} from "../../../engine/excerpt.mjs"
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · include/game/wheelchair.func.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -90,7 +92,7 @@ export default function run(c, $) {
     const $ = R.bindArgs(R.scope(), _args, ["skill","message"]);
     try {
       R.alias(R.slot($, "log"), R.slot(c.globals, "log"));
-      R.modify(R.slot($, "log"), ".", (R.str((R.str((R.str((R.str("<span class=\"lime\">【") + R.str($.skill))) + R.str("】"))) + R.str(c.f.htmlspecialchars($.message, c.constant("ENT_QUOTES"), "UTF-8")))) + R.str("</span><br>")));
+      R.modify(R.slot($, "log"), ".", '<span class="lime">'+event("assistNote",{skill:$.skill,text:c.f.htmlspecialchars($.message,c.constant("ENT_QUOTES"),"UTF-8")})+'</span><br>');
       return null;
     } finally { R.release($); }
   });
@@ -351,7 +353,7 @@ export default function run(c, $) {
         "low", R.copy(c.f.max(0, R.int((R.num(c.f.floor(R.arithmetic((R.num($.power) * R.num(.7)), "/", $.step))) * R.num($.step))))),
         "high", R.int((R.num(c.f.ceil(R.arithmetic((R.num($.power) * R.num(1.4)), "/", $.step))) * R.num($.step)))
       ]);
-      if (R.bool((R.bool(c.f.wheelchair_has($.self, "wc_hunt")) && R.bool(!R.bool($.fog))))) {
+      if (!c.revisiting && R.bool((R.bool(c.f.wheelchair_has($.self, "wc_hunt")) && R.bool(!R.bool($.fog))))) {
         R.child(R.child(R.child(R.child(R.temp(c.globals), "pdata"), "clbpara"), "wheelchair"), "seen").value = R.dict(["name", R.copy(R.at($.enemy, "name")), "type", R.int(R.at($.enemy, "type")), "pls", R.int(R.at($.enemy, "pls")), "time", R.copy($.now)]);
       }
       return null;
@@ -397,8 +399,8 @@ export default function run(c, $) {
       }
       $.details = R.copy(c.f.html_entity_decode(c.f.strip_tags(c.f.str_replace(R.list(["<br>", "<br />"]), " ", c.f.substr($.log, R.at($.before, "loglen")))), c.constant("ENT_QUOTES"), "UTF-8"));
       $.details = R.copy(c.f.preg_replace("/\\s+/u", " ", $.details));
-      $.details = R.copy((R.bool(c.f.function_exists("mb_substr")) ? c.f.mb_substr($.details, 0, 240, "UTF-8") : c.f.substr($.details, 0, 720)));
-      $.row = (R.str((R.str((R.str((R.str(c.f.date("H:i:s", $.now)) + R.str(" "))) + R.str(((_v) => R.bool(_v) ? _v : "⟪024201⟫")(c.f.implode("，", $.delta))))) + R.str("。"))) + R.str($.details));
+      $.details = clipReview($.details);
+    $.row = event("reviewStep",{time:c.f.date("H:i:s",$.now),changes:c.f.implode(event("list"),$.delta)||"⟪024201⟫",excerpt:$.details});
       R.child(R.child(R.child(R.child(R.slot($, "data"), "clbpara"), "wheelchair"), "review")).value = R.copy($.row);
       R.child(R.child(R.child(R.slot($, "data"), "clbpara"), "wheelchair"), "review").value = R.copy(c.f.array_slice(R.at(R.at(R.at($.data, "clbpara"), "wheelchair"), "review"), (-R.num(12))));
       if (R.bool(R.eq($.command, "search", true))) {
@@ -479,17 +481,17 @@ export default function run(c, $) {
           }
         }
         if (R.bool((R.lookup($.owned, "wc_route") != null))) {
-          R.modify(R.slot($, "html"), ".", (R.str((R.str((R.str((R.str("<br>⟪024216⟫ <input name=\"wc_target\" id=\"wc_target\" maxlength=\"100\" size=\"14\" value=\"") + R.str(c.f.htmlspecialchars((R.lookup($.wc, "target", true) ?? ""), c.constant("ENT_QUOTES"), "UTF-8")))) + R.str("\">"))) + R.str(c.f.wheelchair_button("wc_route_find", "⟪011611⟫")))) + R.str(c.f.wheelchair_button("wc_route_stop", "⟪016656⟫"))));
+          R.modify(R.slot($, "html"), ".", (R.str((R.str((R.str((R.str("<br>⟪024216⟫ <input aria-label=\"⟪024216⟫\" name=\"wc_target\" id=\"wc_target\" maxlength=\"100\" size=\"14\" value=\"") + R.str(c.f.htmlspecialchars((R.lookup($.wc, "target", true) ?? ""), c.constant("ENT_QUOTES"), "UTF-8")))) + R.str("\">"))) + R.str(c.f.wheelchair_button("wc_route_find", "⟪011611⟫")))) + R.str(c.f.wheelchair_button("wc_route_stop", "⟪016656⟫"))));
           if (R.bool(!R.bool(!R.bool(R.lookup($.wc, "recipe"))))) {
             c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/game/wheelchair_route.func.php")), $, true, false);
             $.plan = R.copy(c.f.wheelchair_route_plan($.data));
             $.next = R.copy(c.f.wheelchair_plan_next($.plan, $.data));
             R.modify(R.slot($, "html"), ".", (R.str("<br>⟪024217⟫") + R.str(c.f.htmlspecialchars((R.bool(R.eq(R.at($.next, "kind"), "blocked", true)) ? R.at($.next, "reason") : (R.str((R.bool(R.eq(R.at($.next, "kind"), "mix", true)) ? "⟪000614⟫ " : (R.bool(R.eq(R.at($.next, "kind"), "have", true)) ? "⟪024218⟫ " : "⟪024219⟫ "))) + R.str(R.at($.next, "name")))), c.constant("ENT_QUOTES"), "UTF-8"))));
-            R.modify(R.slot($, "html"), ".", (R.str((R.str("<details><summary>⟪024220⟫</summary>") + R.str(c.f.htmlspecialchars(c.f.implode("、", c.f.wheelchair_plan_names($.plan)), c.constant("ENT_QUOTES"), "UTF-8")))) + R.str("</details>")));
+            R.modify(R.slot($, "html"), ".", (R.str((R.str("<details><summary>⟪024220⟫</summary>") + R.str(c.f.htmlspecialchars(c.f.implode(event("list"), c.f.wheelchair_plan_names($.plan)), c.constant("ENT_QUOTES"), "UTF-8")))) + R.str("</details>")));
           }
         }
         if (R.bool((R.lookup($.owned, "wc_hunt") != null))) {
-          R.modify(R.slot($, "html"), ".", (R.str((R.str("<br>⟪005493⟫ <select name=\"wc_hunt_kind\"><option value=\"minion\">⟪024221⟫</option><option value=\"npc\">⟪024222⟫</option><option value=\"player\">⟪024223⟫</option></select><input name=\"wc_hunt_target\" maxlength=\"60\" size=\"10\" placeholder=\"⟪024224⟫／⟪011574⟫\">") + R.str(c.f.wheelchair_button("wc_hunt_set", "⟪024225⟫")))) + R.str(c.f.wheelchair_button("wc_hunt_stop", "⟪016656⟫"))));
+          R.modify(R.slot($, "html"), ".", (R.str((R.str("<br>⟪005493⟫ <select aria-label=\"⟪005493⟫\" name=\"wc_hunt_kind\"><option value=\"minion\">⟪024221⟫</option><option value=\"npc\">⟪024222⟫</option><option value=\"player\">⟪024223⟫</option></select><input aria-label=\"⟪024224⟫／⟪011574⟫\" name=\"wc_hunt_target\" maxlength=\"60\" size=\"10\" placeholder=\"⟪024224⟫／⟪011574⟫\">") + R.str(c.f.wheelchair_button("wc_hunt_set", "⟪024225⟫")))) + R.str(c.f.wheelchair_button("wc_hunt_stop", "⟪016656⟫"))));
           if (R.bool(!R.bool(!R.bool(R.lookup($.wc, "hunt"))))) {
             R.modify(R.slot($, "html"), ".", (R.str("<br>⟪024226⟫") + R.str(c.f.htmlspecialchars(R.at(R.at($.wc, "hunt"), "label"), c.constant("ENT_QUOTES"), "UTF-8"))));
           }

@@ -1,3 +1,4 @@
+import {npcCaption} from "../../../engine/combat-text.mjs"
 import {event} from "../../../engine/events.mjs"
 // BUFFALO · include/game/battle.func.php · f9b507c
 import * as R from "../../../engine/values.mjs"
@@ -81,7 +82,7 @@ export default function run(c, $) {
       }
       c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/game/depot.func.php")), $, true, false);
       $.loot_depot_flag = 0;
-      if (R.bool(c.f.in_array($.w_type, $.can_lootdepot_type))) {
+      if (R.bool(c.f.in_array($.w_type,c.globals.can_lootdepot_type))) {
         $.loot_depot_flag = R.copy((R.bool(c.f.depot_getlist($.w_name, $.w_type)) ? 1 : 0));
       }
       $.cstick_flag = 0;
@@ -94,6 +95,7 @@ export default function run(c, $) {
       }
       $.corpsebox_flag = 0;
       $.w_cpara_arr = R.copy(c.f.get_clbpara(($.w_clbpara ?? "")));
+      $.w_clbpara = $.w_cpara_arr;
       if (R.bool((R.bool((R.bool(!R.bool(R.lookup($.w_cpara_arr, "corpse_prank"))) && R.bool(!R.bool(c.f.check_skill_unlock("tl_corpsebox", $.pdata))))) && R.bool(!R.bool(c.f.check_skill_cost("tl_corpsebox", $.pdata)))))) {
         $.corpsebox_flag = 1;
       }
@@ -153,7 +155,7 @@ export default function run(c, $) {
         return null;
       }
       $.edata = R.copy($.db.fetch_array($.result));
-      if (R.bool(!R.eq(R.at($.edata, "pls"), $.pls))) {
+      if (R.bool(!R.eq(R.at($.edata, "pls"), $.pls) || !R.eq($.edata.pgroup,$.pgroup))) {
         const _loop2Source = $.hplsinfo;
         _loop2: for (const _loop2Key of R.keys(_loop2Source)) {
           c.tick();
@@ -161,33 +163,33 @@ export default function run(c, $) {
           $.hpls = R.copy(_loop2Source[_loop2Key]);
           R.modify(R.slot($, "plsinfo"), "+", $.hpls);
         }
-        R.modify(R.slot($,"log"),".",event("teamDeparted",{name:'<span class="yellow">'+R.str(R.at($.edata,"name"))+'</span>',place:'<span class="yellow">'+R.str(R.at($.plsinfo,$.pls))+'</span>'})+"<br>");
+        R.modify(R.slot($,"log"),".",event("teamDeparted",{name:'<span class="yellow">'+R.str(npcCaption($.edata))+'</span>',place:'<span class="yellow">'+R.str(R.at($.plsinfo,$.pls))+'</span>'})+"<br>");
         $.mode = "command";
         $.action = "";
         $.bid = 0;
         return null;
       } else if (R.bool((R.cmp(R.at($.edata, "hp"), 0) <= 0))) {
-        R.modify(R.slot($, "log"), ".", (R.str((R.str("<span class=\"yellow\">") + R.str(R.at($.edata, "name")))) + R.str("</span>⟪019169⟫<br>")));
+        R.modify(R.slot($, "log"), ".", (R.str((R.str("<span class=\"yellow\">") + R.str(npcCaption($.edata)))) + R.str("</span>⟪019169⟫<br>")));
         $.mode = "command";
         $.action = "";
         $.bid = 0;
         return null;
-      } else if (R.bool((R.bool(!R.bool($.teamID)) || R.bool(!R.eq(R.at($.edata, "teamID"), $.teamID))))) {
-        R.modify(R.slot($, "log"), ".", (R.str((R.str("<span class=\"yellow\">") + R.str(R.at($.edata, "name")))) + R.str("</span>⟪019170⟫<br>")));
+      } else if (R.bool((R.bool(!R.bool($.teamID)) || R.bool(R.str($.edata.teamID)!==R.str($.teamID))))) {
+        R.modify(R.slot($, "log"), ".", (R.str((R.str("<span class=\"yellow\">") + R.str(npcCaption($.edata)))) + R.str("</span>⟪019170⟫<br>")));
         $.mode = "command";
         $.action = "";
         $.bid = 0;
         return null;
       }
       if (R.bool(!R.bool(!R.bool($.message)))) {
-        R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str(event("teamTell",{name:R.at($.edata,"name"),text:$.message}))+'</span>'+"<br>");
+        R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str(event("teamTell",{name:npcCaption($.edata),text:$.message}))+'</span>'+"<br>");
         $.w_log = '<span class="lime">'+R.str(event("teamHear",{name:$.name,text:$.message}))+'</span>'+"<br>";
         if (R.bool(!R.bool(R.at($.edata, "type")))) {
           c.f.logsave(R.at($.edata, "pid"), $.now, $.w_log, "c");
         }
       }
       if (R.bool(!R.eq($.command, "back"))) {
-        $.itmn = R.copy(c.f.substr($.command, 3));
+        $.itmn = /^itm[1-6]$/.test(R.str($.command)) ? $.command.slice(3) : -1;
         if (R.bool(!R.bool($[R.str((R.str("itms") + R.str($.itmn)))]))) {
           R.modify(R.slot($, "log"), ".", "⟪019174⟫");
           $.action = "";

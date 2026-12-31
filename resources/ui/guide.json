@@ -48,5 +48,85 @@
     "先制发现敌人时，上方是对手情报，下方是自己的状态。在右侧输入喊话，或直接选攻击或逃跑。攻击按钮会随武器变化，图中为「投掷」。",
     "先制發現敵人時，上方是對手情報，下方是自己的狀態。在右側輸入喊話，或直接選攻擊或逃跑。攻擊按鈕會隨武器變化，圖中為「投擲」。",
     "You spotted an enemy first. Their details are above yours. Type an optional shout on the right, then attack or flee. The attack button changes with your weapon. Here it says Throw."
+  ],
+  "q00011": [
+    "此类NPC对玩家",
+    "此類NPC對玩家",
+    "All of these NPCs"
+  ],
+  "q00012": [
+    "当然，如果成功击杀了这些NPC，它们也会掉落",
+    "當然，如果成功擊殺了這些NPC，它們也會掉落",
+    "Defeat them for a chance to obtain"
+  ],
+  "q00013": [
+    "以下BOSS NPC将于开局时刷出：",
+    "以下BOSS NPC將於開局時出現：",
+    "These bosses appear at the start of the match:"
+  ],
+  "q00014": [
+    "以下BOSS NPC将于使用二阶段NPC解除钥匙（",
+    "以下BOSS NPC將於使用二階段NPC解除鑰匙（",
+    "These bosses appear when the Stage 2 NPC Release Key ("
+  ],
+  "q00015": [
+    "此类NPC在开局对",
+    "此類NPC在開局對",
+    "Early in a match, these NPCs are"
+  ],
+  "q00016": [
+    "当然，击杀这些NPC后可以获取",
+    "當然，擊殺這些NPC後可以取得",
+    "Defeat them to get"
+  ],
+  "q00017": [
+    "以下NPC将于开局时刷出：",
+    "以下NPC將於開局時出現：",
+    "These NPCs appear at the start of the match:"
+  ],
+  "q00018": [
+    "以下全息幻象NPC将于使用对应的NPC解除钥匙后刷出：",
+    "以下全像幻象NPC將於使用相應的NPC解除鑰匙後出現：",
+    "Use the corresponding NPC Release Keys to summon these holograms:"
+  ],
+  "q00019": [
+    "使用特殊NPC钥匙",
+    "使用特殊NPC鑰匙",
+    "The special NPC Key"
+  ],
+  "q00020": [
+    "点击查看电掣NPC第二形态",
+    "點選查看電掣NPC第二型態",
+    "View Thunder NPCs in Phase Two"
+  ],
+  "q00021": [
+    "初始不会出现，可通过合成或商店售卖的一阶段NPC钥匙召唤。此类NPC对玩家基本没有主动危险性，",
+    "開局時不會出現，可透過合成或商店販售的一階段NPC鑰匙召喚。此類NPC對玩家幾乎沒有直接威脅，",
+    "These NPCs only appear when summoned with a Stage 1 NPC Key. You can craft one or buy it at the shop. They pose little direct threat and"
+  ],
+  "q00022": [
+    "此NPC危险性极高，但只会追击满足",
+    "此NPC危險性極高，但只會追擊滿足",
+    "This NPC is extremely dangerous. It only pursues targets who meet the"
+  ],
+  "q00023": [
+    "佣兵是「富家子弟」称号技能召唤出的NPC。不同的佣兵实力差距很大，能召唤出哪位佣兵取决于运气与资金投入：",
+    "傭兵是「富家子弟」稱號技能召喚出的NPC。不同的傭兵實力差距很大，能召喚出哪位傭兵取決於運氣與資金投入：",
+    "Heirs can use their class skill to hire mercenaries. Their strength varies widely. Who answers the call depends on luck and how much you spend."
+  ],
+  "q00024": [
+    "天神称号授予对ACFUN大逃杀的创造和发展有里程碑式贡献的人物。该等级的NPC对玩家基本是",
+    "天神稱號授予對ACFUN大逃殺的創造和發展有里程碑式貢獻的人物。此等級的NPC對玩家基本是",
+    "The Celestial title honors people who shaped the creation and development of ACFUN Battle Royale. An attack from a Celestial is usually"
+  ],
+  "q00025": [
+    "、",
+    "、",
+    "."
+  ],
+  "q00026": [
+    "拾取",
+    "拾取",
+    "and pick up the"
   ]
 }

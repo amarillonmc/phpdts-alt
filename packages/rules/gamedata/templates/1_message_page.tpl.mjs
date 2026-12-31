@@ -6,7 +6,7 @@ export default function run(c, $) {
     c.exit("Access Denied");
   }
   c.include(c.f.template("header"), $, false, false);
-  c.emit("<div class=\"subtitle\" align=\"center\">⟪013168⟫</div>\n<center>\n<div class=\"yellow b\" id=\"info\"></div>\n<div>\n<form method=\"post\" name=\"message_cmd\" onsubmit=\"messages.php\">\n<input type=\"hidden\" id=\"mode\" name=\"mode\" value=\"show\">\n<input type=\"hidden\" id=\"extracmd\" name=\"extracmd\" value=\"\">\n<input type=\"hidden\" name=\"reward_csrf\" value=\"");
+  c.emit("<div class=\"subtitle\" align=\"center\">⟪013168⟫</div>\n<center>\n<div class=\"yellow b\" id=\"info\" role=\"status\"></div>\n<div>\n<form method=\"post\" name=\"message_cmd\" onsubmit=\"return false\">\n<input type=\"hidden\" id=\"mode\" name=\"mode\" value=\"show\">\n<input type=\"hidden\" id=\"extracmd\" name=\"extracmd\" value=\"\">\n<input type=\"hidden\" name=\"reward_csrf\" value=\"");
   c.emit($.message_csrf);
   c.emit("\">\n<div id=\"messages\">\n");
   c.include(c.f.template("messages"), $, false, false);

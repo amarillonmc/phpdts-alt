@@ -1,5 +1,6 @@
 import type {Catalog} from './catalog.ts'
 import {notice} from './notices.ts'
+import {battleLine} from '../../packages/engine/strings.mjs'
 import {createHash,randomBytes,scrypt,timingSafeEqual} from 'node:crypto'
 import type {WorldStore,Turn,Tx} from '../../packages/storage/postgres.ts'
 import type {Projection} from '../../packages/storage/projection.ts'
@@ -38,10 +39,6 @@ export async function verify(pass:string,stored:string|undefined){
   const expected=Buffer.from(result||'','base64url')
   return version==='s1'&&k.length===expected.length&&timingSafeEqual(k,expected)
 }
-function description(text:string){
-  return [...text.normalize('NFC')].slice(0,30).join('').replace(/[\p{C}\\']/gu,'')
-    .replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-}
 export function participant(view:Projection,uid:number):Caller|undefined{
   const row=view.read(`SELECT u.username,u.groupid,u.roomid,g.gamenum,g.gruleset FROM bra_users u
     LEFT JOIN bra_game g ON g.groomid=u.roomid WHERE u.uid=?`,uid)[0]
@@ -61,7 +58,7 @@ export async function registerAccount(turn:Turn,data:Fields,password:string,ip:s
     (username,password,groupid,ip,credits,gender,icon,motto,killmsg,lastword,nick,nicksrev)
     VALUES(?,?,?,?,0,?,?,?,?,?,'0',?)`,
     username,key,group,ip,value(data,'gender')==='f'?'f':'m',Number.isInteger(icon)&&icon>=0&&icon<=20?icon:0,
-    ...['motto','killmsg','lastword'].map(k=>description(value(data,k))),JSON.stringify({nicks:[0]}))
+    ...['motto','killmsg','lastword'].map(k=>battleLine(value(data,k))),JSON.stringify({nicks:[0]}))
   const uid=Number(result.lastInsertRowid)
   turn.onCommit(async db=>{
     await db.insertInto('buffalo.credentials').values({uid,handle:name,verifier:encoded,locked:false,created:new Date()}).execute()

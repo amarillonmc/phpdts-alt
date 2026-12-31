@@ -1,3 +1,4 @@
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · include/game/console.func.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -30,7 +31,7 @@ export default function run(c, $) {
           return null;
         }
         $.weather = R.copy($.w);
-        R.modify(R.slot($, "log"), ".", ("⟪019715⟫<br>⟪019714⟫<br>\n\t\t\t" + R.str(R.at($.console_tips, 1)) + "⟪019716⟫" + R.str(R.at($.wthinfo, $.weather)) + "】</span><br>\n\t\t\t" + R.str(R.at($.console_tips, 2)) + "<br><br>"));
+        R.modify(R.slot($,"log"),".","⟪019715⟫<br>⟪019714⟫<br>"+R.str(R.at($.console_tips,1))+event("cslWeather",{sky:R.at($.wthinfo,$.weather)})+"</span><br>"+R.str(R.at($.console_tips,2))+"<br><br>");
         R.increment(R.child(R.slot($, "gamevars"), "api"), -1, true);
         c.f.save_gameinfo();
         c.f.addnews($.now, "csl_wthchange", $.name, $.weather, $.nick);
@@ -73,11 +74,11 @@ export default function run(c, $) {
         $.result = R.copy($.db.locate($.tablepre, "players", $.nm, $.ntype));
         R.modify(R.slot($, "log"), ".", "⟪019719⟫<br>⟪019720⟫");
         if (R.bool(!R.bool($.db.num_rows($.result)))) {
-          R.modify(R.slot($, "log"), ".", ("⟪019721⟫<br><br>\n\t\t\t\t" + R.str(R.at($.console_tips, 1)) + "⟪019722⟫" + R.str(R.at($.typeinfo, $.ntype)) + " " + R.str($.nm) + "⟪019723⟫ta⟪019724⟫</span><br><br>"));
+          R.modify(R.slot($,"log"),".","⟪019721⟫<br><br>"+R.str(R.at($.console_tips,1))+event("cslMissingActor",{who:R.str(R.at($.typeinfo,$.ntype))+" "+R.str($.nm)})+"</span><br><br>");
           return null;
         } else {
           $.spnums = R.copy($.db.num_rows($.result));
-          R.modify(R.slot($, "log"), ".", ("⟪019725⟫<br><br>\n\t\t\t\t" + R.str(R.at($.console_tips, 1)) + "⟪019726⟫<span class='clan'>" + R.str($.spnums) + "</span>⟪019727⟫</span><br><br>"));
+          R.modify(R.slot($,"log"),".","⟪019725⟫<br><br>"+R.str(R.at($.console_tips,1))+event("cslGroup",{count:'<span class="clan">'+R.str($.spnums)+'</span>'})+"</span><br><br>");
         }
         if (R.bool((R.cmp($.db.num_rows($.result), 1) > 0))) {
           $.sparr = R.copy(($.spdata = R.record()));
@@ -90,7 +91,7 @@ export default function run(c, $) {
             c.tick();
             $.spls = _loop2Key;
             $.snums = R.copy(_loop2Source[_loop2Key]);
-            R.modify(R.slot($, "log"), ".", ("·⟪019728⟫<span class='yellow'>【" + R.str(R.at($.plsinfo, $.spls)) + "】</span>⟪019726⟫<span class='yellow'>【" + R.str($.snums) + "】</span>⟪019729⟫<br>"));
+            R.modify(R.slot($,"log"),".","· "+event("cslActorsAt",{place:'<span class="yellow">'+R.str(R.at($.plsinfo,$.spls))+'</span>',count:'<span class="yellow">'+R.str($.snums)+'</span>'})+"<br>");
           }
         } else {
           $.spdata = R.copy($.db.fetch_array($.result));
@@ -101,19 +102,19 @@ export default function run(c, $) {
           } else {
             $.shp = 0;
           }
-          R.modify(R.slot($, "log"), ".", ("·⟪019728⟫<span class='yellow'>【" + R.str(R.at($.plsinfo, $.spls)) + "】</span>⟪019730⟫" + R.str($.snm) + "】<br>⟪019731⟫" + R.str(R.at($.hpinfo, $.shp)) + "】<br>"));
+          R.modify(R.slot($,"log"),".","· "+event("cslActorAt",{place:'<span class="yellow">'+R.str(R.at($.plsinfo,$.spls))+'</span>',who:$.snm})+"<br>"+event("cslHealth",{health:R.at($.hpinfo,$.shp)})+"<br>");
         }
       } else if (R.bool((R.bool(R.eq(R.at($.skind, $.kind), "itm")) || R.bool(R.eq(R.at($.skind, $.kind), "trap"))))) {
         $.tablename = R.copy((R.bool(R.eq(R.at($.skind, $.kind), "itm")) ? "mapitem" : "maptrap"));
-        $.tipdesc = R.copy((R.bool(R.eq(R.at($.skind, $.kind), "itm")) ? "⟪019732⟫" : "⟪019733⟫"));
+
         $.result = R.copy($.db.locate($.tablepre, $.tablename, $.nm));
         R.modify(R.slot($, "log"), ".", "⟪019719⟫<br>⟪019720⟫");
         if (R.bool(!R.bool($.db.num_rows($.result)))) {
-          R.modify(R.slot($, "log"), ".", ("⟪019721⟫<br><br>\n\t\t\t\t" + R.str(R.at($.console_tips, 1)) + "⟪019722⟫" + R.str($.nm) + "⟪019734⟫</span><br><br>"));
+          R.modify(R.slot($,"log"),".","⟪019721⟫<br><br>"+R.str(R.at($.console_tips,1))+event("cslMissingItem",{what:$.nm})+"</span><br><br>");
           return null;
         } else {
           $.inums = R.copy($.db.num_rows($.result));
-          R.modify(R.slot($, "log"), ".", ("⟪019725⟫<br><br>\n\t\t\t\t" + R.str(R.at($.console_tips, 1)) + "⟪019726⟫<span class='clan'>【" + R.str($.inums) + "】</span>⟪019735⟫</span><br><br>"));
+          R.modify(R.slot($,"log"),".","⟪019725⟫<br><br>"+R.str(R.at($.console_tips,1))+event("cslItems",{count:'<span class="clan">'+R.str($.inums)+'</span>'})+"</span><br><br>");
         }
         $.sumidata = R.copy(($.idata = R.record()));
         _loop3: while (R.bool(($.idata = R.copy($.db.fetch_array($.result))))) {
@@ -125,7 +126,7 @@ export default function run(c, $) {
           c.tick();
           $.ipls = _loop4Key;
           $.inums = R.copy(_loop4Source[_loop4Key]);
-          R.modify(R.slot($, "log"), ".", ("\n\t\t\t\t<span class='yellow'>【" + R.str($.inums) + "】</span>⟪000026⟫" + R.str($.nm) + R.str($.tipdesc) + "<span class='yellow'>【" + R.str(R.at($.plsinfo, $.ipls)) + "】</span>⟪025706⟫<br>"));
+          R.modify(R.slot($,"log"),".",event(R.eq($.kind,0)?"cslItemAt":"cslTrapAt",{what:$.nm,place:'<span class="yellow">'+R.str(R.at($.plsinfo,$.ipls))+'</span>',count:'<span class="yellow">'+R.str($.inums)+'</span>'})+"<br>");
         }
       }
       R.modify(R.slot($, "log"), ".", ("<br>" + R.str(R.at($.console_tips, 2)) + "<br><br>"));
@@ -173,7 +174,7 @@ export default function run(c, $) {
         }
       } else if (R.bool(R.eq(R.at($.skind, $.kind), "addarea"))) {
         if (R.bool(!R.bool($.areawarn))) {
-          R.modify(R.slot($, "log"), ".", ("⟪019737⟫<br>⟪019714⟫<br>" + R.str(R.at($.console_tips, 1)) + "⟪019740⟫5⟪019741⟫</span><br>" + R.str(R.at($.console_tips, 2)) + "<br><br>"));
+          R.modify(R.slot($,"log"),".","⟪019737⟫<br>⟪019714⟫<br>"+R.str(R.at($.console_tips,1))+event("cslDeadline",{seconds:5})+"</span><br>"+R.str(R.at($.console_tips,2))+"<br><br>");
           $.areatime = R.add($.now, 5);
           c.f.addnews($.now, "csl_addarea", $.name, $.nick);
           c.f.areawarn();

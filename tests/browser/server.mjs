@@ -8,12 +8,13 @@ import {randomBytes} from 'node:crypto'
 import assert from 'node:assert/strict'
 
 // Fresh DB and a private copy for edit, publication, restart and export tests.
-export async function temporaryServer({database,scratch,copyFiles=true,bots=false,seed,createGateway,username='Operator'},exercise){
+export async function temporaryServer({database,scratch,copyFiles=true,bots=false,seed,prepare,createGateway,username='Operator'},exercise){
   const root=copyFiles?fs.mkdtempSync(path.resolve(scratch,'web-')):process.cwd()
   if(copyFiles){
     fs.cpSync('resources',path.join(root,'resources'),{recursive:true})
     fs.cpSync('public',path.join(root,'public'),{recursive:true,filter:f=>!/\.(mp4|mp3|wav|flac|ogg)$/i.test(f)})
   }
+  if(prepare){assert.ok(copyFiles);await prepare(root)}
   const settings=parseSettings(root,{database,bots,founder:username,secret:randomBytes(42).toString('hex'),logLevel:'error'})
   const password=randomBytes(16).toString('hex')
   const world=new World(settings)

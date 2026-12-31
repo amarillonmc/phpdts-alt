@@ -1,4 +1,4 @@
-import {raidPart} from "../../../../../engine/raid.mjs"
+import {raidPart,raidReturn} from "../../../../../engine/raid.mjs"
 import {event} from "../../../../../engine/events.mjs"
 // BUFFALO · gamedata/ruleset/RAIDCAGEDBIRD/include/raid.routes.php · f9b507c
 import * as R from "../../../../../engine/values.mjs"
@@ -460,7 +460,7 @@ export default function run(c, $) {
       $.score = R.copy(R.at($.res, "score"));
       $.rarity = R.copy(R.at($.res, "rarity"));
       c.f.raid_clear_item_slot(R.slot($, "data"), $.slot);
-      c.f.raid_routes_log((R.str((R.str((R.str((R.str("⟪010780⟫") + R.str(R.at($.entry, "name")))) + R.str("⟪010781⟫ "))) + R.str($.score))) + R.str(" ⟪010775⟫")), "lime");
+      c.f.raid_routes_log(event("raidBank",{item:$.entry.name,points:$.score}),"lime");
       $.rp_cfg = R.copy(c.f.raid_get_config("rp"));
       $.per_1k = R.copy((R.bool((R.lookup($.rp_cfg, "stash_rp_per_1000_score") != null)) ? c.f.intval(R.at($.rp_cfg, "stash_rp_per_1000_score")) : 5));
       $.sp_bonus = R.copy((R.bool((R.bool((R.cmp($.rarity, 5) >= 0)) && R.bool((R.lookup($.rp_cfg, "special_treasure_bonus_rp") != null)))) ? c.f.intval(R.at($.rp_cfg, "special_treasure_bonus_rp")) : 0));
@@ -544,7 +544,7 @@ export default function run(c, $) {
       if (R.bool(c.f.function_exists("addnews"))) {
         c.f.addnews($.now, "raid_extract", R.at($.data, "name"), $.final_score);
       }
-      c.f.raid_routes_log((R.str((R.str("⟪010784⟫ ") + R.str($.final_score))) + R.str(" ⟪010775⟫")), "lime");
+      c.f.raid_routes_log(event("raidExtracted",{score:$.final_score}),"lime");
       if (R.bool((R.cmp($.final_score, 0) > 0))) {
         c.f.raid_routes_log("⟪010785⟫", "cyan");
       } else {
@@ -768,7 +768,7 @@ export default function run(c, $) {
       $.need = R.copy(c.f.max(1, c.f.intval(c.f.ceil((R.num((R.num($.target) - R.num($.progress))) * R.num($.margin))))));
       $.material = R.copy(R.at($.state, "material"));
       $.current_value = 0;
-      $.result = R.copy($.db.query(("SELECT * FROM " + R.str($.tablepre) + "mapitem WHERE itms<>'0'")));
+      $.result = R.copy((typeof $.db.mapMaterial==="function"?$.db.mapMaterial($.tablepre,$.material):$.db.query(("SELECT * FROM " + R.str($.tablepre) + "mapitem WHERE itms<>'0'"))));
       _loop12: while (R.bool(($.item = R.copy($.db.fetch_array($.result))))) {
         c.tick();
         if (R.bool(!R.bool(c.f.raid_routes_location_is_safe(c.f.intval(R.at($.item, "pls")))))) {
@@ -857,7 +857,7 @@ export default function run(c, $) {
       }
       $.material = R.copy(R.at($.state, "material"));
       $.by_pls = R.record();
-      $.result = R.copy($.db.query(("SELECT * FROM " + R.str($.tablepre) + "mapitem WHERE itms<>'0'")));
+      $.result = R.copy((typeof $.db.mapMaterial==="function"?$.db.mapMaterial($.tablepre,$.material):$.db.query(("SELECT * FROM " + R.str($.tablepre) + "mapitem WHERE itms<>'0'"))));
       _loop17: while (R.bool(($.item = R.copy($.db.fetch_array($.result))))) {
         c.tick();
         $.pls = R.copy(c.f.intval(R.at($.item, "pls")));
@@ -1003,7 +1003,7 @@ export default function run(c, $) {
       }
       R.child(R.slot($, "state"), "progress").value = R.copy(c.f.min($.target, R.add(c.f.intval(R.at($.state, "progress")), $.value)));
       R.modify(R.child(R.child(R.child(R.slot($, "data"), "clbpara"), "raid"), "pve_contribution"), "+", $.value);
-      c.f.raid_routes_log((R.str((R.str((R.str((R.str("「") + R.str(R.at($.item, "itm")))) + R.str("⟪010801⟫ "))) + R.str($.value))) + R.str(" ⟪010802⟫")), "lime");
+      c.f.raid_routes_log(event("raidConverted",{item:$.item.itm,points:$.value}),"lime");
       if (R.bool((R.bool((R.cmp(c.f.intval(R.at($.state, "progress")), $.target) >= 0)) && R.bool(!R.bool(R.lookup($.state, "parts_released")))))) {
         c.f.raid_release_seal_parts();
       }
@@ -1101,8 +1101,8 @@ export default function run(c, $) {
         $.pinfo = R.copy(_loop24Source[_loop24Key]);
         R.child(R.slot($, "part_coords")).value = (R.str((R.str((R.str(R.at($.pinfo, "name")) + R.str("→【"))) + R.str(c.f.raid_routes_location_name(R.at($.pinfo, "pickup"))))) + R.str("】"));
       }
-      $.coord_summary = R.copy((R.bool(!R.bool(!R.bool($.part_coords))) ? (R.str((R.str("（") + R.str(c.f.implode(event("list"), $.part_coords)))) + R.str("）")) : ""));
-      c.f.raid_routes_log((R.str((R.str("⟪010803⟫") + R.str($.coord_summary))) + R.str("⟪010804⟫")), "evergreen");
+
+      c.f.raid_routes_log(event("raidDelivered",{list:c.f.implode(event("list"),$.part_coords)}),"evergreen");
       if (R.bool(c.f.function_exists("systemputchat"))) {
         c.f.systemputchat($.now, "raid_pve_ready", "⟪010805⟫");
       }
@@ -1195,7 +1195,7 @@ export default function run(c, $) {
       R.child(R.slot($, "part"), "holder_pid").value = 0;
       R.child(R.slot($, "part"), "holder_name").value = "";
       if (R.bool(!R.eq($.reason, "", true))) {
-        c.f.raid_routes_log((R.str((R.str((R.str((R.str((R.str(R.at($.part, "name")) + R.str("⟪007650⟫"))) + R.str($.reason))) + R.str("⟪010806⟫"))) + R.str(c.f.raid_routes_location_name($.pickup)))) + R.str("。")), "cyan");
+        c.f.raid_routes_log(raidReturn($.part.name,$.reason,c.f.raid_routes_location_name($.pickup)),"cyan");
       }
       return true;
       return null;
@@ -1441,7 +1441,7 @@ export default function run(c, $) {
       }
       R.alias(R.slot($, "part"), R.child(R.child(R.slot($, "state"), "parts"), $.part_id));
       if (R.bool(!R.eq(c.f.intval(R.at($.data, "pls")), c.f.intval(R.at($.part, "deploy")), true))) {
-        c.f.raid_routes_log((R.str((R.str((R.str(R.at($.part, "name")) + R.str("⟪010812⟫"))) + R.str(c.f.raid_routes_location_name(R.at($.part, "deploy"))))) + R.str("⟪010813⟫")), "red");
+        c.f.raid_routes_log(event("raidWhere",{part:$.part.name,place:c.f.raid_routes_location_name($.part.deploy)}),"red");
         return true;
       }
       c.f.raid_clear_item_slot(R.slot($, "data"), $.slot);
@@ -1451,7 +1451,7 @@ export default function run(c, $) {
       R.child(R.slot($, "part"), "holder_pid").value = 0;
       R.child(R.slot($, "part"), "holder_name").value = "";
       R.child(R.child(R.child(R.slot($, "data"), "clbpara"), "raid"), "parts_deployed").value = R.add(c.f.intval((R.bool((R.lookup(R.lookup(R.lookup($.data, "clbpara", true), "raid", true), "parts_deployed") != null)) ? R.at(R.at(R.at($.data, "clbpara"), "raid"), "parts_deployed") : 0)), 1);
-      c.f.raid_routes_log((R.str(R.at($.part, "name")) + R.str("⟪010814⟫")), "lime");
+      c.f.raid_routes_log(event("raidLocked",{part:$.part.name}),"lime");
       c.f.raid_routes_save_state();
       $.deployed_count = 0;
       $.total_parts = R.copy(c.f.count(R.at($.state, "parts")));
@@ -1472,13 +1472,13 @@ export default function run(c, $) {
       } else {
         $.deploy_loc_name = R.copy(c.f.raid_routes_location_name(R.at($.part, "deploy")));
         if (R.bool(R.eq($.deployed_count, 1, true))) {
-          c.f.raid_routes_log((R.str((R.str((R.str((R.str("⟪010815⟫") + R.str($.deploy_loc_name))) + R.str("⟪010816⟫1/"))) + R.str($.total_parts))) + R.str("⟪010817⟫")), "cyan");
+          c.f.raid_routes_log(event("raidAnchorOne",{place:$.deploy_loc_name,total:$.total_parts}),"cyan");
         } else {
-          $.rem_hint = R.copy((R.bool(c.f.is_array($.remaining_part)) ? (R.str((R.str((R.str((R.str("⟪010818⟫") + R.str(R.at($.remaining_part, "name")))) + R.str("⟪010819⟫"))) + R.str(c.f.raid_routes_location_name(R.at($.remaining_part, "deploy"))))) + R.str("】，")) : ""));
-          c.f.raid_routes_log((R.str((R.str((R.str((R.str((R.str((R.str("⟪010820⟫") + R.str($.deployed_count))) + R.str("/"))) + R.str($.total_parts))) + R.str("⟪010821⟫"))) + R.str($.rem_hint))) + R.str("⟪010822⟫")), "evergreen");
+          $.rem_hint=c.f.is_array($.remaining_part)?event("raidLastSite",{part:$.remaining_part.name,place:c.f.raid_routes_location_name($.remaining_part.deploy)}):"";
+          c.f.raid_routes_log(event("raidAnchorTwo",{count:$.deployed_count,total:$.total_parts,hint:$.rem_hint}),"evergreen");
         }
         if (R.bool(c.f.function_exists("systemputchat"))) {
-          c.f.systemputchat($.now, "raid_part_deploy", (R.str((R.str((R.str((R.str((R.str((R.str((R.str((R.str("⟪010823⟫") + R.str(R.at($.part, "name")))) + R.str("⟪010824⟫"))) + R.str($.deploy_loc_name))) + R.str("⟪010825⟫"))) + R.str($.deployed_count))) + R.str("/"))) + R.str($.total_parts))) + R.str("）。")));
+          c.f.systemputchat($.now,"raid_part_deploy",event("raidAnchorNotice",{part:$.part.name,place:$.deploy_loc_name,count:$.deployed_count,total:$.total_parts}));
         }
         c.f.raid_sync_tasks(R.slot($, "data"), false);
       }
@@ -1597,7 +1597,7 @@ export default function run(c, $) {
         }
         R.child(R.slot($, "data"), "pls").value = R.copy($.return_pls);
         R.child(R.slot($, "data"), "pgroup").value = 0;
-        c.f.raid_routes_log((R.str((R.str("⟪010826⟫") + R.str(c.f.raid_routes_location_name($.return_pls)))) + R.str("。")), "cyan");
+        c.f.raid_routes_log(event("raidWarpBack",{place:c.f.raid_routes_location_name($.return_pls)}),"cyan");
       } else {
         $.forbid_with_parts = (R.bool(!R.bool((R.lookup($.pve, "forbid_warp_with_seal_parts") != null))) || R.bool(!R.bool(!R.bool(R.lookup($.pve, "forbid_warp_with_seal_parts")))));
         if (R.bool($.forbid_with_parts)) {

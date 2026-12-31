@@ -1,7 +1,7 @@
 import {json,Notice} from './contracts.ts'
 import {Office,batch,marks,numberOf,plainText} from './office.ts'
 import {tables,ident,type Row,type Cell} from '../../packages/storage/projection.ts'
-import {plain,at} from '../../packages/engine/values.mjs'
+import {plain,at,keys,put} from '../../packages/engine/values.mjs'
 import type {Context} from '../../packages/engine/game.mjs'
 import {digest} from './identity.ts'
 
@@ -20,27 +20,43 @@ function refreshRooms(o:Office,c:Context){
     else c.f.roommng_close_room!(Number(row.groomid),0,0)
   }
 }
-function checkRound(o:Office,c:Context){
-  if(o.writing&&o.integer('round')!==Number(c.globals.gamenum))throw new Notice('conflict',409)
+// Match numbers can repeat after closing and reopening a numbered room.
+const roomKey=(instance:unknown)=>instance?digest('office/room/'+String(instance)):''
+function checkRoom(o:Office,round:unknown,instance:unknown){
+  if(o.writing&&(o.integer('round')!==Number(round)||o.text('roomKey')!==roomKey(instance)))
+    throw new Notice('conflict',409)
 }
 function round(o:Office){
   const action=o.action
   if(o.writing)o.permit(action==='repair'?2:action==='afk'?4:5)
   return json(o.rules(c=>{
     const f=c.f,g=c.globals
-    checkRound(o,c)
+    checkRoom(o,c.globals.gamenum,c.roomInstance)
     const now=Number(g.now),state=Number(g.gamestate)
     const log=(what:string,...args:unknown[])=>f.addnews!(now,what,...args)
     if(!o.writing){
-      const base={round:Number(g.gamenum),state,room:o.room,alive:Number(g.alivenum),weather:Number(g.weather),
+      const base={round:Number(g.gamenum),state,room:o.room,roomKey:roomKey(c.roomInstance),alive:Number(g.alivenum),weather:Number(g.weather),
         hack:Number(g.hack),starttime:Number(g.starttime),areatime:Number(g.areatime),now,
         zones:Number(g.areanum),afkMin:minimumIdleMinutes}
       if(o.rank<5)return base
-      return {...base,states:plain(g.gstate,true),weathers:plain(g.wthinfo,true),places:plain(g.plsinfo,true),
+      const bots=o.room===0?{
+        enabled:o.world.settings.bots,paused:!!at(g.gamevars,'botsPaused'),
+        waiting:Number(at(g.gamevars,'botplayer')||0),scheduled:keys(at(g.gamevars,'botid')).length,
+        start:Number(g.rsgame_bots||0),respawn:Number(o.world.arena.settings.botRespawnChance??35)
+      }:undefined
+      return {...base,bots,states:plain(g.gstate,true),weathers:plain(g.wthinfo,true),places:plain(g.plsinfo,true),
         order:plain(g.arealist),areaadd:Number(g.areaadd)}
     }
     let affected=1,selected=0
     switch(action){
+      case 'bots':{
+        if(o.room!==0||state<20||!o.world.settings.bots)throw new Notice('conflict',409)
+        selected=o.integer('value',0,1)
+        if(!!at(g.gamevars,'botsPaused')===!!selected)throw new Notice('conflict',409)
+        put(g.gamevars,'botsPaused',!!selected)
+        affected=keys(at(g.gamevars,'botid')).length+Number(at(g.gamevars,'botplayer')||0)
+        break
+      }
       case 'repair':
         if(state>=20){
           recount(o,c)
@@ -111,12 +127,15 @@ function round(o:Office){
 }
 function rooms(o:Office){
   o.permit(5)
-  if(!o.writing)return json({rows:o.view.read('SELECT * FROM bra_game WHERE groomid>0').map(r=>({
-    room:r.groomid,round:r.gamenum,state:r.gamestate,people:r.groomnums,alive:r.alivenum,mode:r.gruleset,owner:r.groomownid
+  if(!o.writing)return json({rows:o.view.read('SELECT groomid,gamenum,gamestate,groomnums,alivenum,gruleset,groomownid,roominstance FROM bra_game WHERE groomid>0').map(r=>({
+    room:r.groomid,round:r.gamenum,roomKey:roomKey(r.roominstance),state:r.gamestate,people:r.groomnums,alive:r.alivenum,mode:r.gruleset,owner:r.groomownid
   }))})
   if(o.action!=='close'&&o.action!=='idle')throw new Notice('invalid')
   const ids=o.action==='idle'?o.view.read('SELECT groomid FROM bra_game WHERE groomid>0').map(row=>Number(row.groomid)):[o.integer('room',1)]
-  if(o.action==='close'&&Number(o.roomInfo().gamenum)!==o.integer('round'))throw new Notice('conflict',409)
+  if(o.action==='close'){
+    const game=o.roomInfo()
+    checkRoom(o,game.gamenum,game.roominstance)
+  }
   const closed=o.rules(c=>{
     const changed:number[]=[]
     for(const id of ids){
@@ -197,15 +216,15 @@ function actors(o:Office){
       return json({id,name:row.name,fields:displayFields(row),stamp:actorStamp(row),round:game.gamenum})
     }
     const search=plainText(o.text('q'),100).toLocaleLowerCase()
-    const npc=o.text('kind')==='npc'
+    const kind=o.text('kind')
     const rows=o.view.read('SELECT pid,name,type,pls,hp,mhp,sp,msp,club,lvl,state,killnum,endtime FROM '+bucket+
-      (npc?' WHERE type!=0':' WHERE type=0')+' ORDER BY pid')
+      (kind==='bot'?" WHERE pass='bot'":kind==='npc'?' WHERE type!=0':' WHERE type=0')+' ORDER BY pid')
       .filter(row=>!search||[String(row.pid),String(row.pls)].includes(search)||
         o.world.catalog.matches(String(row.name),search,o.req.language))
     return json({round:game.gamenum,next:rows.length>o.offset+50,rows:rows.slice(o.offset,o.offset+50)})
   }
   return json(o.rules(c=>{
-    checkRound(o,c)
+    checkRoom(o,c.globals.gamenum,c.roomInstance)
     const {action}=o
     let changed:number[]=[]
     if(action==='edit'){

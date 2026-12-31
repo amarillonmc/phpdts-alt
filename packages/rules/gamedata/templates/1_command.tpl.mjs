@@ -191,23 +191,23 @@ export default function run(c, $) {
   }
   c.emit("<br>\n\n<!-- ⟪007132⟫ -1 ⟪011920⟫-->\n");
   if (R.bool(R.eq($.club, 19))) {
-    c.emit("【<span class=\"lime\">⟪011816⟫<span id=\"anum\">");
+    c.emit("【<span class=\"lime\">⟪011816⟫<span data-roll=\"rp\">");
     c.emit($.rp);
     c.emit("</span></span>】<br>\n");
   }
   if (R.bool(R.eq($.nick, 69))) {
-    c.emit("【<span class=\"lime\">⟪011921⟫<span id=\"anum\">");
+    c.emit("【<span class=\"lime\">⟪011921⟫<span data-roll=\"randver1\">");
     c.emit(R.at($.clbpara, "randver1"));
-    c.emit("</span>，<span id=\"anum\">");
+    c.emit("</span>，<span data-roll=\"randver2\">");
     c.emit(R.at($.clbpara, "randver2"));
-    c.emit("</span>，<span id=\"anum\">");
+    c.emit("</span>，<span data-roll=\"randver3\">");
     c.emit(R.at($.clbpara, "randver3"));
     c.emit("</span></span>】<br>\n");
   }
   if (R.bool(R.eq(R.at($.clbpara, "BGMBrand"), "rixolamal"))) {
-    c.emit("【<span class=\"lime\">⟪011922⟫<span id=\"anum\">");
+    c.emit("【<span class=\"lime\">⟪011922⟫<span data-roll=\"diceRolled\">");
     c.emit(R.at($.clbpara, "diceRolled"));
-    c.emit("</span></span>】<br>\n<br>\n【🍀<span class=\"minirainbow\">⟪011923⟫</span>🍀】<br>\n💥⟪011933⟫<span class=\"lime\">⟪011924⟫</span>⟪011925⟫<span class=\"yellow\">⟪011926⟫</span>⟪025704⟫<br>\n💥⟪011933⟫<span class=\"lime\">⟪011924⟫</span>⟪011925⟫<span class=\"yellow\">⟪011927⟫</span>⟪025704⟫<br>\n💥⟪011934⟫<span class=\"lime\">⟪011928⟫</span>⟪011929⟫<span class=\"yellow\">⟪011930⟫</span>⟪025704⟫<br>\n💥⟪011935⟫<span class=\"lime\">⟪011931⟫</span>⟪011929⟫<span class=\"yellow\">⟪011930⟫</span>⟪025704⟫<br>\n<br>\n【<span class=\"lime\">⟪011932⟫<span id=\"anum\">");
+    c.emit("</span></span>】<br>\n<br>\n【🍀<span class=\"minirainbow\">⟪011923⟫</span>🍀】<br>\n💥⟪011933⟫<span class=\"lime\">⟪011924⟫</span>⟪011925⟫<span class=\"yellow\">⟪011926⟫</span>⟪025704⟫<br>\n💥⟪011933⟫<span class=\"lime\">⟪011924⟫</span>⟪011925⟫<span class=\"yellow\">⟪011927⟫</span>⟪025704⟫<br>\n💥⟪011934⟫<span class=\"lime\">⟪011928⟫</span>⟪011929⟫<span class=\"yellow\">⟪011930⟫</span>⟪025704⟫<br>\n💥⟪011935⟫<span class=\"lime\">⟪011931⟫</span>⟪011929⟫<span class=\"yellow\">⟪011930⟫</span>⟪025704⟫<br>\n<br>\n【<span class=\"lime\">⟪011932⟫<span data-roll=\"traitorRoll\">");
     c.emit(R.at($.clbpara, "traitorRoll"));
     c.emit("</span></span>】<br>\n");
   }
@@ -276,7 +276,7 @@ export default function run(c, $) {
   }
   c.emit("<br />\n\n<!-- ⟪011992⟫ -->\n<span tooltip=\"⟪011993⟫\">\n<input type=\"button\" class=\"cmdbutton\" id=\"s\" name=\"sp_terminal\" value=\"[S]⟪011992⟫\" onclick=\"showModalDialog($('terminal'));\">\n</span>\n");
   c.include(c.f.template("sp_terminal"), $, false, false);
-  if (R.bool((R.lookup($.gamevars, "apis") != null))) {
+  if (R.bool((R.bool((R.lookup($.gamevars, "apis") != null)) && R.bool((R.lookup($.clbpara, "console") != null))))) {
     c.include(c.f.template("sp_console_search"), $, false, false);
   }
   c.emit("<!-- ⟪011994⟫ -->\n<span tooltip=\"⟪011995⟫\">\n<input type=\"button\" class=\"cmdbutton\" id=\"v\" name=\"skillstable\" value=\"[V]⟪011996⟫\" onclick=\"showModalDialog($('skillpage'));\">\n</span>\n");

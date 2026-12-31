@@ -1,3 +1,4 @@
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · include/game/club21.func.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -39,6 +40,7 @@ export default function run(c, $) {
       R.alias(R.slot($, "itme"), R.slot($, R.str((R.str("itme") + R.str($.item_position)))));
       R.alias(R.slot($, "itms"), R.slot($, R.str((R.str("itms") + R.str($.item_position)))));
       R.alias(R.slot($, "itmsk"), R.slot($, R.str((R.str("itmsk") + R.str($.item_position)))));
+      if(!["itm","itme","itms","itmsk"].includes($.which)) { R.modify(R.slot($,"log"),".","⟪019237⟫<br>"); $.mode="command"; return null; }
       $.tmp_trait = R.copy($[R.str((R.str($.which) + R.str($.item_position)))]);
       if (R.bool((R.lookup(R.lookup(R.lookup($.clbpara, "skillpara", true), "c21_sacrifice", true), "active") != null))) {
         $.sacrifice_flag = R.copy(R.at(R.at(R.at($.clbpara, "skillpara"), "c21_sacrifice"), "active"));
@@ -57,7 +59,7 @@ export default function run(c, $) {
                 $.discover_frag = R.copy(R.at(R.at(R.at($.clbpara, "skillpara"), "c21_discovery"), "frag"));
               }
               if (R.bool(!R.eq(c.objects.findFragment($.itm,$.discover_frag), false, true))) {
-                R.modify(R.slot($, "log"), ".", (R.str((R.str("⟪019241⟫<span class='yellow'>「") + R.str($.discover_frag))) + R.str("」</span>⟪025703⟫<br>")));
+                R.modify(R.slot($,"log"),".",event("fragmentFind",{fragment:'<span class="yellow">'+R.str($.discover_frag)+'</span>'})+"<br>");
                 R.child(R.child(R.child(R.slot($, "clbpara"), "skillpara"), "c21_discovery"), "frag").value = "⟦v00013⟧";
                 if (R.bool(!R.bool(R.lookup(R.lookup(R.lookup($.clbpara, "skillpara", true), "c21_discovery", true), "count")))) {
                   R.child(R.child(R.child(R.slot($, "clbpara"), "skillpara"), "c21_discovery"), "count").value = 1;
@@ -107,7 +109,7 @@ export default function run(c, $) {
             }
           }
           $.itm = (R.str((R.str("🥚") + R.str($.oriitm))) + R.str("⟪019247⟫"));
-          R.modify(R.slot($, "log"), ".", (R.str((R.str("⟪019248⟫") + R.str($.sp_cost))) + R.str("⟪001062⟫<br>")));
+          R.modify(R.slot($,"log"),".",event("fragmentCost",{points:$.sp_cost})+"<br>");
           R.modify(R.slot($, "sp"), "-", $.sp_cost);
         } else if (R.bool(R.eq($.which, "itms"))) {
           if (R.bool(R.eq($.itms, "∞"))) {
@@ -130,7 +132,7 @@ export default function run(c, $) {
               }
             }
             $.itm = (R.str((R.str("🥚") + R.str($.oriitm))) + R.str("⟪019249⟫"));
-            R.modify(R.slot($, "log"), ".", (R.str((R.str("⟪019248⟫") + R.str($.sp_cost))) + R.str("⟪001062⟫<br>")));
+            R.modify(R.slot($,"log"),".",event("fragmentCost",{points:$.sp_cost})+"<br>");
             R.modify(R.slot($, "sp"), "-", $.sp_cost);
             $.itmk = "";
             $.itme = "0";
@@ -160,7 +162,7 @@ export default function run(c, $) {
             }
           }
           $.itm = (R.str((R.str("🥚") + R.str($.oriitm))) + R.str("⟪019249⟫"));
-          R.modify(R.slot($, "log"), ".", (R.str((R.str("⟪019248⟫") + R.str($.sp_cost))) + R.str("⟪001062⟫<br>")));
+          R.modify(R.slot($,"log"),".",event("fragmentCost",{points:$.sp_cost})+"<br>");
           R.modify(R.slot($, "sp"), "-", $.sp_cost);
         } else if (R.bool(R.eq($.which, "itmsk"))) {
           c.f.preg_match_all("/./u", $.itmsk, R.slot($, "matches"));
@@ -195,7 +197,7 @@ export default function run(c, $) {
             }
           }
           $.itm = (R.str((R.str("🥚") + R.str($.oriitm))) + R.str("⟪019250⟫"));
-          R.modify(R.slot($, "log"), ".", (R.str((R.str("⟪019248⟫") + R.str($.sp_cost))) + R.str("⟪001062⟫<br>")));
+          R.modify(R.slot($,"log"),".",event("fragmentCost",{points:$.sp_cost})+"<br>");
           R.modify(R.slot($, "sp"), "-", $.sp_cost);
         }
         $.itmk = "";
@@ -302,7 +304,7 @@ export default function run(c, $) {
       $.itmskc2 = (R.str($.itmskc1) + R.str($.itmskc2));
       R.modify(R.slot($, "log"), ".", "⟪019256⟫<br>");
       c.f.destory_single_item(R.slot($, "pdata"), $.choice1);
-      $.itmskc2 = R.copy(c.f.implode(c.f.array_unique(c.f.str_split($.itmskc2))));
+      $.itmskc2 = R.copy([...new Set(R.str($.itmskc2))].join(""));
       $.itmkc2 = R.copy(c.f.str_replace("🥚", "", $.itmkc2));
       return null;
       return null;
@@ -367,6 +369,7 @@ export default function run(c, $) {
         R.alias(R.slot($, "data"), R.slot($, "pdata"));
       }
       R.extract($, $.data, c.constant("EXTR_REFS"));
+      if($.data["itmk"+$.item_position]!=="🥚"||!R.bool($.data["itms"+$.item_position])) { R.modify(R.slot($,"log"),".","⟪019237⟫<br>"); $.mode="command"; return null; }
       R.alias(R.slot($, "itme"), R.slot($, R.str((R.str("itme") + R.str($.item_position)))));
       R.alias(R.slot($, "itms"), R.slot($, R.str((R.str("itms") + R.str($.item_position)))));
       if (R.bool(R.eq($.itms, "∞", true))) {
@@ -394,36 +397,36 @@ export default function run(c, $) {
         $.hp_difference = (R.num($.hp) - R.num($.mhp));
         if (R.bool((R.cmp($.hp_reset_dice, 90) > 0))) {
           $.hp = R.copy($.mhp);
-          R.modify(R.slot($, "log"), ".", "⟪019258⟫<span class=\"glitchb\">⟪002135⟫</span>⟪019259⟫");
+          R.modify(R.slot($,"log"),".",event("fragmentReset",{storm:'<span class="glitchb">'+R.str("⟪002135⟫")+'</span>'})+"<br>");
         } else if (R.bool((R.cmp($.hp_reset_dice, 75) > 0))) {
           R.modify(R.slot($, "hp"), "-", c.f.round(R.arithmetic($.hp_difference, "/", 2)));
-          R.modify(R.slot($, "log"), ".", "⟪019258⟫<span class=\"glitchb\">⟪002135⟫</span>⟪019260⟫");
+          R.modify(R.slot($,"log"),".",event("fragmentDrain",{storm:'<span class="glitchb">'+R.str("⟪002135⟫")+'</span>'})+"<br>");
         } else if (R.bool((R.cmp($.hp_reset_dice, 50) > 0))) {
           R.modify(R.slot($, "hp"), "-", c.f.round(R.arithmetic($.hp_difference, "/", 3)));
-          R.modify(R.slot($, "log"), ".", "⟪019258⟫<span class=\"glitchb\">⟪002135⟫</span>⟪019260⟫");
+          R.modify(R.slot($,"log"),".",event("fragmentDrain",{storm:'<span class="glitchb">'+R.str("⟪002135⟫")+'</span>'})+"<br>");
         } else {
           R.modify(R.slot($, "hp"), "-", c.f.round(R.arithmetic($.hp_difference, "/", 4)));
-          R.modify(R.slot($, "log"), ".", "⟪019258⟫<span class=\"glitchb\">⟪002135⟫</span>⟪019260⟫");
+          R.modify(R.slot($,"log"),".",event("fragmentDrain",{storm:'<span class="glitchb">'+R.str("⟪002135⟫")+'</span>'})+"<br>");
         }
       }
       if (R.bool((R.cmp(R.add($.sp, $.hp), $.sp_cost) <= 0))) {
         $.sacrifice_dice = R.copy(c.f.rand(0, 99));
         $.death_obbs = R.copy(c.f.get_skillvars("c21_sacrifice", "death_obbs"));
         if (R.bool((R.cmp($.sacrifice_dice, $.death_obbs) < 0))) {
-          R.modify(R.slot($, "log"), ".", "⟪019263⟫<span class=\"glitchb\">⟪002135⟫</span>⟪019261⟫<br>⟪019262⟫<br>");
+          R.modify(R.slot($,"log"),".",event("fragmentBurn",{storm:'<span class="glitchb">'+R.str("⟪002135⟫")+'</span>'})+"<br>⟪019262⟫"+"<br>");
           $.death_flag = (-R.num(1));
           return $.death_flag;
         } else {
           $.hp_cost = (R.num($.hp) - R.num(1));
           R.modify(R.slot($, "hp"), "-", $.hp_cost);
           $.sp_cost = R.copy($.sp);
-          R.modify(R.slot($, "log"), ".", (R.str((R.str("⟪019265⟫<span class=\"glitchb\">⟪002135⟫</span>⟪019264⟫<br>⟪019266⟫") + R.str($.hp_cost))) + R.str("⟪019267⟫<br>")));
+          R.modify(R.slot($,"log"),".",event("fragmentLimit",{storm:'<span class="glitchb">'+R.str("⟪002135⟫")+'</span>',points:$.hp_cost})+"<br>");
         }
       } else {
         $.hp_cost = (R.num($.sp_cost) - R.num($.sp));
         R.modify(R.slot($, "hp"), "-", $.hp_cost);
         $.sp_cost = R.copy($.sp);
-        R.modify(R.slot($, "log"), ".", (R.str((R.str("⟪019268⟫") + R.str($.hp_cost))) + R.str("⟪019267⟫<br>")));
+        R.modify(R.slot($,"log"),".",event("fragmentBlood",{points:$.hp_cost})+"<br>");
       }
       return $.sp_cost;
       return null;

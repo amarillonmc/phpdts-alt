@@ -119,8 +119,8 @@ export default function run(c, $) {
       }
       R.child(R.slot($, "club23_contacts"), R.at($.target, "pid")).value = true;
       R.child(R.slot($, "source"), "club23_memory_hit").value = true;
-      $.lead = R.copy((R.bool($.vacancy) ? "⟪019348⟫" : "⟪019349⟫"));
-      R.modify(R.slot($, "log"), ".", ("<span class=\"purple\">" + R.str($.lead) + R.str(R.at($.target, "nm")) + "⟪019350⟫</span><br>"));
+
+      R.modify(R.slot($,"log"),".",'<span class="purple">'+R.str(event(R.bool($.vacancy)?"battleEmptySeat":"battleForget",{target:target(R.at($.target,"nm"))}))+'</span>'+"<br>");
       R.child(R.slot($, "target"), "logsave").value = (R.str((R.bool((R.lookup($.target, "logsave") != null)) ? R.at($.target, "logsave") : "")) + R.str(("<span class=\"purple\">⟪019351⟫</span><br>⟪019352⟫" + R.str($.gain) + "⟪019353⟫" + R.str(R.at(R.at($.target, "clbpara"), "subliminal")) + "。<br>")));
       return $.gain;
       return null;

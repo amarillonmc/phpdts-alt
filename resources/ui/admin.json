@@ -1073,5 +1073,45 @@
     "删除行",
     "刪除列",
     "Delete row"
+  ],
+  "botRoster": [
+    "主房 BOT",
+    "主房 BOT",
+    "Main room bots"
+  ],
+  "botOff": [
+    "服务未启用",
+    "服務未啟用",
+    "Service disabled"
+  ],
+  "botPaused": [
+    "本局已暂停",
+    "本局已暫停",
+    "Paused for this round"
+  ],
+  "botOn": [
+    "已启用",
+    "已啟用",
+    "Enabled"
+  ],
+  "botPause": [
+    "暂停本局 BOT",
+    "暫停本局 BOT",
+    "Pause bots for this round"
+  ],
+  "botResume": [
+    "恢复本局 BOT",
+    "恢復本局 BOT",
+    "Resume bots"
+  ],
+  "botCounts": [
+    "开局配置 {start} 名 · 行动队列 {scheduled} 名 · 等待入场 {waiting} 名 · 阵亡后补位概率 {rate}%",
+    "開局配置 {start} 名 · 行動佇列 {scheduled} 名 · 等待入場 {waiting} 名 · 陣亡後補位機率 {rate}%",
+    "Configured at start {start} · In rotation {scheduled} · Waiting to join {waiting} · Replacement chance {rate}%"
+  ],
+  "botHelp": [
+    "暂停只会停止本局 BOT 的入场和自主行动。玩家仍可与它们交战，对局计时继续。下一局按开局配置运行。",
+    "暫停只會停止本局 BOT 的入場和自主行動。玩家仍可與它們交戰，對局計時繼續。下一局按開局配置執行。",
+    "Pausing stops bots from joining or taking turns in this round. Players can still fight them and the round clock keeps running. The next round uses the configured starting roster."
   ]
 }

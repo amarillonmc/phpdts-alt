@@ -651,7 +651,7 @@ export default function run(c, $) {
       }
       R.alias(R.slot($, "gamevars"), R.slot(c.globals, "gamevars"));
       R.child(R.child(R.child(R.child(R.child(R.child(R.child(R.slot($, "a"), "clbpara"), "elevator"), "floors"), R.at($.meta, "floor")), "objects"), $.id), "done").value = true;
-      $.drops = R.dict([204, "⟪008810⟫", 402, "⟦i03029⟧", 601, "⟪008811⟫", 801, "⟪008812⟫"]);
+      $.drops = R.dict([204, "⟦i03292⟧", 402, "⟦i03029⟧", 601, "⟦i03293⟧", 801, "⟦i03294⟧"]);
       if (R.bool(R.eq($.id, 205, true))) {
         $.pool = R.record();
         const _loop16Source = c.f.elevator_catalog();
@@ -776,10 +776,10 @@ export default function run(c, $) {
   c.declare("ruleset_death_page_copy_hook", function rule_ruleset_death_page_copy_hook(..._args) {
     const $ = R.bindArgs(R.scope(), _args, ["state"]);
     if (R.bool(R.eq(R.int($.state), 64, true))) {
-      return R.dict(["time_label", "⟪008817⟫", "status", "⟪008818⟫", "button", "⟪008819⟫"]);
+      return R.dict(["time_label", "⟪008817⟫", "status", "⟪008818⟫", "button", "⟪008819⟫","controls","<a class=\"bf-lift-journal\" href=\"end.php\">⟪008819⟫</a>"]);
     }
     if (R.bool(R.eq(R.int($.state), 65, true))) {
-      return R.dict(["time_label", "⟪008517⟫", "status", "⟪008820⟫", "button", "⟪008819⟫"]);
+      return R.dict(["time_label", "⟪008517⟫", "status", "⟪008820⟫", "button", "⟪008819⟫","controls","<a class=\"bf-lift-journal\" href=\"end.php\">⟪008819⟫</a>"]);
     }
     return null;
     return null;

@@ -39,22 +39,45 @@ function replyWith(req:FastifyRequest,res:FastifyReply,item:Content,fixed:boolea
 export class BrowserAssets{
   readonly catalog:Catalog
   readonly root:string
+  readonly pixelFaces:string
   #packed=new Map<string,Bundle>()
   #static=new Map<string,Content>()
   #known=new Map<string,Content>()
   constructor(root:string,catalog:Catalog){
     this.root=path.join(root,'public')
     this.catalog=catalog
+    this.pixelFaces=fs.readFileSync(path.join(this.root,'shell/pixel/faces.css'),'utf8')
     for(const lang of languages){
       this.#make('base',lang,repeatedScripts,false)
-      this.#make('panel',lang,['shell/panel.js'],false)
+      this.#make('panel',lang,['shell/panel.js','shell/play-draft.js'],false)
+      this.#make('story',lang,['shell/story.js'],false)
+      this.#make('story-style',lang,['shell/story.css'],true)
+      this.#make('drops',lang,['shell/drops.js'],false)
+      this.#make('drops-style',lang,['shell/drops.css'],true)
+      this.#make('mailbox',lang,['shell/mailbox.js'],false)
+      this.#make('mailbox-style',lang,['shell/mailbox.css'],true)
+      this.#make('community',lang,['shell/community.js'],false)
+      this.#make('community-style',lang,['shell/community.css'],true)
+      this.#make('survivors',lang,['shell/survivors.js'],false)
+      this.#make('survivor-style',lang,['shell/survivors.css'],true)
       this.#make('panel-style',lang,['shell/panel.css'],true)
       this.#make('classic',lang,repeatedStyles,true)
       this.#make('universal',lang,[...repeatedStyles,'shell/arena.css'],true)
     }
   }
   #read(key:string,lang:Language){
-    return this.catalog.script(key,lang)??fs.readFileSync(path.join(this.root,key),'utf8')
+    const source=this.catalog.script(key,lang)??fs.readFileSync(path.join(this.root,key),'utf8')
+    if(key==='shell/bridge.js')return source+'\n;\n'+fs.readFileSync(path.join(this.root,'shell/hints.js'),'utf8')
+    if(key==='shell/base.css')return source+'\n'+fs.readFileSync(path.join(this.root,'shell/hints.css'),'utf8')
+    if(!key.endsWith('.css')||!source.includes('fusion-pixel-'))return source
+    // Keep the original CSS family selectors for every skin. Only the
+    // supplied pixel typefaces are split; their metrics and coverage match.
+    let inserted=false
+    return source.replace(/@font-face\s*\{[^{}]*\bfusion-pixel-(?:8|10|12)px-proportional-zh_hans\.woff2[^{}]*\}/gi,()=>{
+      if(inserted)return ''
+      inserted=true
+      return this.pixelFaces
+    })
   }
   #make(kind:string,lang:Language,files:string[],css:boolean){
     const text=files.map(name=>{
@@ -105,6 +128,31 @@ export class BrowserAssets{
       })
     }
     let tail=html.slice(end)
+    if((request.page==='end'||request.page==='game')&&tail.includes('id="op_sht_markpage"')){
+      const ui=this.#packed.get('story@'+request.language)!
+      const style=this.#packed.get('story-style@'+request.language)!
+      head+='<link rel="stylesheet" href="/'+style.url+'"><script defer src="/'+ui.url+'"></script>'
+    }
+    if(request.page==='itemhelp'){
+      const ui=this.#packed.get('drops@'+request.language)!
+      const style=this.#packed.get('drops-style@'+request.language)!
+      head+='<link rel="stylesheet" href="/'+style.url+'"><script defer src="/'+ui.url+'"></script>'
+    }
+    if(request.page==='messages'){
+      const ui=this.#packed.get('mailbox@'+request.language)!
+      const style=this.#packed.get('mailbox-style@'+request.language)!
+      head+='<link rel="stylesheet" href="/'+style.url+'"><script defer src="/'+ui.url+'"></script>'
+    }
+    if(['vnworld','vn_create','vn_postitem'].includes(request.page)){
+      const ui=this.#packed.get('community@'+request.language)!
+      const style=this.#packed.get('community-style@'+request.language)!
+      head+='<link rel="stylesheet" href="/'+style.url+'"><script defer src="/'+ui.url+'"></script>'
+    }
+    if(request.page==='alive'&&tail.includes('id="aliveinfo"')){
+      const js=this.#packed.get('survivors@'+request.language)!
+      const style=this.#packed.get('survivor-style@'+request.language)!
+      head+='<link rel="stylesheet" href="/'+style.url+'"><script defer src="/'+js.url+'"></script>'
+    }
     // All four layouts include the same task controls. The bundle contains
     // no per-player data, and its content hash changes with the locale.
     const marker='<link rel="stylesheet" href="/shell/panel.css"><script defer src="/shell/panel.js"></script>'

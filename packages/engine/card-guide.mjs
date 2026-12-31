@@ -80,6 +80,37 @@ export class CardGuide{
     this.#cache.set(language,body)
     return body
   }
+  #opponents
+  // Only accept the viewer-oriented response after fcg_public_side has
+  // hidden the opponent's hand, traps and both players' deck order.
+  replay(c,m){
+    if(!m.id||!m.sides?.[0]||!m.sides[1])return
+    const values=a=>['W','R','Y','G','B'].map(color=>R.int(a?.[color]))
+    const card=id=>{
+      const info=this.#cards[R.int(id)]?.info
+      return {id:R.int(id),name:R.str(info?.name),color:R.str(info?.color)}
+    }
+    const side=(s,done,enemy)=>{
+      const monster=s.monster,field=s.field
+      return {
+        hp:R.int(s.hp),attack:R.int(s.atk),defense:R.int(s.def),done:R.bool(done),
+        deck:R.int(s.deck_count),hand:enemy?R.int(s.hand_count):R.size(s.hand),
+        energy:values(s.energy),growth:values(s.gen),
+        monster:monster?{...card(monster.id),hp:R.int(monster.hp),attack:R.int(monster.atk),defense:R.int(monster.def)}:null,
+        field:!field?null:field.hidden||enemy&&field.kind==='trap'?'hidden':{...card(field.id),turns:R.int(field.turns)}
+      }
+    }
+    const self=m.sides[0]
+    this.#opponents??=R.plain(c.f.fcg_opponents())
+    const name=m.names?.[1]??this.#opponents[m.opponent]?.name
+    const board={
+      kind:m.live?'live':m.draft?'draft':m.pvp?'mirror':m.hard?'hard':'practice',
+      turn:R.int(m.turn),result:m.result??null,opponent:R.str(name),
+      self:side(self,m.my_turn_done,false),opponentSide:side(m.sides[1],m.opp_turn_done,true),
+      hand:R.keys(self.hand).map(i=>({...card(self.hand[i]),cost:R.int(self.costs?.[i])}))
+    }
+    return {match:R.str(m.id),board,lines:R.vals(m.log).slice(-8).map(R.str),command:R.str(c.globals.input?.action??'status')}
+  }
   bootstrap(c,state,csrf,shop){
     // Only the public card definitions are reused. The player, shop offers,
     // revision, room titles, unlocks and request token are always read afresh.

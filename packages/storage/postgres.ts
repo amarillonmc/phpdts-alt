@@ -11,6 +11,7 @@ interface Tables {
   'buffalo.sessions':{digest:string,uid:number,expires:Date,issued:Date,forms:Generated<Record<string,unknown>>}
   'buffalo.receipts':{uid:number,nonce:string,fingerprint:string,created:Date,payload:Buffer}
   'buffalo.recording':{uid:number,enabled:boolean}
+  'buffalo.card_cursor':{uid:number,signature:string}
   'buffalo.replays':{id:string,uid:number,room:number,round:number,mode:string,actor:string,started:Date,updated:Date,complete:boolean,published:boolean,frames:number,bytes:number}
   'buffalo.frames':{replay:string,seq:number,at:Date,kind:string,base:boolean,body:Buffer}
   'buffalo.edits':{id:Generated<number>,uid:number,at:Date,file:string,previous:Buffer,next:Buffer,state:string}
@@ -52,6 +53,10 @@ const initialSchema=`
   CREATE TABLE IF NOT EXISTS buffalo.recording(
     uid bigint PRIMARY KEY REFERENCES buffalo.credentials(uid) ON DELETE CASCADE,
     enabled boolean NOT NULL DEFAULT true
+  );
+  CREATE TABLE IF NOT EXISTS buffalo.card_cursor(
+    uid bigint PRIMARY KEY REFERENCES buffalo.credentials(uid) ON DELETE CASCADE,
+    signature text NOT NULL
   );
   CREATE TABLE IF NOT EXISTS buffalo.replays(
     id text PRIMARY KEY, uid bigint NOT NULL, room integer NOT NULL, round bigint NOT NULL,
@@ -168,6 +173,26 @@ export class WorldStore {
                 .onConflict(c=>c.column('id').doUpdateSet({body,revision})).execute()
             }
             for(const fn of tasks)await fn(tx)
+            // PHP assigns the final hall number globally, including matches
+            // that started before another room finished. Close everyone’s
+            // film on that number even if only one player visits the ending.
+            for(const {bucket,body} of rows){
+              if(bucket!=='bra_game'||!body||body.gamestate!==0)continue
+              const vars=String(body.gamevars)
+              if(!vars.includes('"replayOrigin":'))continue
+              const origin=Number(JSON.parse(vars).replayOrigin)
+              if(!origin||origin===Number(body.gamenum))continue
+              await tx.updateTable('buffalo.replays').set({round:Number(body.gamenum),complete:true})
+                .where('room','=',Number(body.groomid)).where('round','=',origin)
+                .where('mode','=',String(body.gruleset||'BUFFALO')).where('complete','=',false).execute()
+            }
+            // Closing a room seals its existing survival recordings in the
+            // same transaction. The number can be reused on the next turn.
+            // Only a completed match can seal a private FCG hand.
+            const closed=rows.filter(r=>r.bucket==='bra_game'&&!r.body)
+              .map(r=>Number(JSON.parse(r.identity)[0])).filter(n=>n>0)
+            if(closed.length)await tx.updateTable('buffalo.replays').set({complete:true})
+              .where('room','in',closed).where('complete','=',false).where('mode','!=','FCG').execute()
             if(!this.#healthy)throw Error('Lost coordinator lease')
             committing=true
           })

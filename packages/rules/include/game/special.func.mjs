@@ -1,3 +1,4 @@
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · include/game/special.func.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -31,13 +32,13 @@ export default function run(c, $) {
       R.alias(R.slot($, "udata"), R.slot(c.globals, "udata"));
       $.userinfo = R.copy($.udata);
       if (R.bool(!R.eq($.nmotto, R.at($.userinfo, "motto")))) {
-        R.modify(R.slot($, "log"), ".", (R.bool(R.eq($.nmotto, "")) ? "⟪023881⟫" : (R.str((R.str("⟪023882⟫<span class=\"yellow\">") + R.str($.nmotto))) + R.str("</span>⟪025703⟫<br>"))));
+        R.modify(R.slot($,"log"),".",R.eq($.nmotto,"")?"⟪023881⟫":event("fieldMotto",{message:'<span class="yellow">'+R.str($.nmotto)+'</span>'})+"<br>");
       }
       if (R.bool(!R.eq($.nlastword, R.at($.userinfo, "lastword")))) {
-        R.modify(R.slot($, "log"), ".", (R.bool(R.eq($.nlastword, "")) ? "⟪023883⟫" : (R.str((R.str("⟪023884⟫<span class=\"yellow\">") + R.str($.nlastword))) + R.str("</span>⟪025703⟫<br>"))));
+        R.modify(R.slot($,"log"),".",R.eq($.nlastword,"")?"⟪023883⟫":event("fieldLast",{message:'<span class="yellow">'+R.str($.nlastword)+'</span>'})+"<br>");
       }
       if (R.bool(!R.eq($.nkillmsg, R.at($.userinfo, "killmsg")))) {
-        R.modify(R.slot($, "log"), ".", (R.bool(R.eq($.nkillmsg, "")) ? "⟪023885⟫" : (R.str((R.str("⟪023886⟫<span class=\"yellow\">") + R.str($.nkillmsg))) + R.str("</span>⟪025703⟫<br>"))));
+        R.modify(R.slot($,"log"),".",R.eq($.nkillmsg,"")?"⟪023885⟫":event("fieldKill",{message:'<span class="yellow">'+R.str($.nkillmsg)+'</span>'})+"<br>");
       }
       $.db.query(("UPDATE " + R.str($.gtablepre) + "users SET motto='" + R.str($.nmotto) + "', lastword='" + R.str($.nlastword) + "', killmsg='" + R.str($.nkillmsg) + "' WHERE username='" + R.str($.name) + "'"));
       $.mode = "command";
@@ -112,7 +113,7 @@ export default function run(c, $) {
       $.a3 = R.copy(R.at($.edata, "pid"));
       $.a4 = R.copy(R.at($.edata, "hp"));
       if (R.bool(!R.bool($.a3))) {
-        R.modify(R.slot($, "log"), ".", "⟪023893⟫ID⟪022737⟫<br>");
+        R.modify(R.slot($,"log"),".",event("challengeAbsent")+"<br>");
         return null;
       }
       if (R.bool(!R.bool($.a4))) {
@@ -123,7 +124,7 @@ export default function run(c, $) {
       $.edata = R.copy($.db.fetch_array($.result));
       $.a1 = R.copy(R.at($.edata, "money"));
       if (R.bool((R.cmp($.a1, 1500) < 0))) {
-        R.modify(R.slot($, "log"), ".", "⟪023895⟫1500G⟪023896⟫<br>");
+        R.modify(R.slot($,"log"),".",event("challengeFunds",{cost:1500})+"<br>");
         return null;
       }
       $.result = R.copy($.db.query(("SELECT * FROM " + R.str($.gtablepre) + "users WHERE username='" + R.str($.sb) + "'")));
@@ -144,7 +145,7 @@ export default function run(c, $) {
       $.arte = 1;
       $.arts = 1;
       $.artsk = "";
-      $.taunt = (R.str((R.str((R.str($.sf) + R.str("⟪023898⟫"))) + R.str($.sb))) + R.str("⟪023899⟫"));
+      $.taunt=event("challengeCry",{actor:$.sf,target:$.sb});
       $.db.query(("INSERT INTO " + R.str($.tablepre) + "chat (type,`time`,send,msg) VALUES ('4','" + R.str($.now) + "','" + R.str($.name) + "','" + R.str($.taunt) + "')"));
       $.result = R.copy($.db.query(("SELECT * FROM " + R.str($.tablepre) + "players WHERE name='" + R.str($.sb) + "' AND type = 0")));
       $.edata = R.copy($.db.fetch_array($.result));
@@ -210,11 +211,11 @@ export default function run(c, $) {
           }
           R.modify(R.slot($, R.str((R.str("itms") + R.str($.position)))), "-", 1);
           $.itm = R.copy($[R.str((R.str("itm") + R.str($.position)))]);
-          R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">⟪011625⟫" + R.str($.itm) + "⟪023904⟫" + R.str($.wep) + "⟪025707⟫" + R.str($.wep) + "⟪023905⟫</span><br />"));
+          R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("modElectric",{material:$.itm,item:$.wep}))+'</span>'+"<br>");
           $.wep = (R.str("⟦m00003⟧") + R.str($.wep));
           R.modify(R.slot($, "wepsk"), ".", "e");
           if (R.bool(R.eq($[R.str((R.str("itms") + R.str($.position)))], 0))) {
-            R.modify(R.slot($, "log"), ".", ("<span class=\"red\">" + R.str($.itm) + "</span>⟪021479⟫<br />"));
+            R.modify(R.slot($,"log"),".",event("itemSpent",{item:'<span class="red">'+R.str($.itm)+'</span>'})+"<br>");
             $[R.str((R.str("itm") + R.str($.position)))] = R.copy(($[R.str((R.str("itmk") + R.str($.position)))] = R.copy(($[R.str((R.str("itmsk") + R.str($.position)))] = R.copy(($[R.str((R.str("itmpara") + R.str($.position)))] = ""))))));
             $[R.str((R.str("itme") + R.str($.position)))] = R.copy(($[R.str((R.str("itms") + R.str($.position)))] = 0));
           }
@@ -253,12 +254,12 @@ export default function run(c, $) {
             return null;
           }
           R.modify(R.slot($, "wepsk"), ".", "p");
-          R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">⟪023908⟫" + R.str($.wep) + "⟪023909⟫" + R.str($.wep) + "⟪023910⟫</span><br />"));
+          R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("modToxic",{material:"⟦i00751⟧",item:$.wep}))+'</span>'+"<br>");
           $.wep = (R.str("⟦m00004⟧") + R.str($.wep));
           R.modify(R.slot($, R.str((R.str("itms") + R.str($.position)))), "-", 1);
           $.itm = R.copy($[R.str((R.str("itm") + R.str($.position)))]);
           if (R.bool(R.eq($[R.str((R.str("itms") + R.str($.position)))], 0))) {
-            R.modify(R.slot($, "log"), ".", ("<span class=\"red\">" + R.str($.itm) + "</span>⟪021479⟫<br />"));
+            R.modify(R.slot($,"log"),".",event("itemSpent",{item:'<span class="red">'+R.str($.itm)+'</span>'})+"<br>");
             $[R.str((R.str("itm") + R.str($.position)))] = R.copy(($[R.str((R.str("itmk") + R.str($.position)))] = R.copy(($[R.str((R.str("itmsk") + R.str($.position)))] = R.copy(($[R.str((R.str("itmpara") + R.str($.position)))] = ""))))));
             $[R.str((R.str("itme") + R.str($.position)))] = R.copy(($[R.str((R.str("itms") + R.str($.position)))] = 0));
           }
@@ -323,10 +324,10 @@ export default function run(c, $) {
           R.modify(R.slot($, R.str((R.str("itms") + R.str($.position)))), "-", 1);
           $.itm = R.copy($[R.str((R.str("itm") + R.str($.position)))]);
           $.citm = R.copy($[R.str((R.str("itm") + R.str($.which)))]);
-          R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">⟪011625⟫" + R.str($.itm) + "⟪023904⟫" + R.str($.citm) + "⟪025707⟫" + R.str($.citm) + "⟪023905⟫</span><br />"));
+          R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("modElectric",{material:$.itm,item:$.citm}))+'</span>'+"<br>");
           $[R.str((R.str("itm") + R.str($.which)))] = (R.str("⟦m00003⟧") + R.str($[R.str((R.str("itm") + R.str($.which)))]));
           if (R.bool(R.eq($[R.str((R.str("itms") + R.str($.position)))], 0))) {
-            R.modify(R.slot($, "log"), ".", ("<span class=\"red\">" + R.str($.itm) + "</span>⟪021479⟫<br />"));
+            R.modify(R.slot($,"log"),".",event("itemSpent",{item:'<span class="red">'+R.str($.itm)+'</span>'})+"<br>");
             $[R.str((R.str("itm") + R.str($.position)))] = R.copy(($[R.str((R.str("itmk") + R.str($.position)))] = R.copy(($[R.str((R.str("itmsk") + R.str($.position)))] = R.copy(($[R.str((R.str("itmpara") + R.str($.position)))] = ""))))));
             $[R.str((R.str("itme") + R.str($.position)))] = R.copy(($[R.str((R.str("itms") + R.str($.position)))] = 0));
           }
@@ -362,10 +363,10 @@ export default function run(c, $) {
           R.modify(R.slot($, R.str((R.str("itms") + R.str($.position)))), "-", 1);
           $.itm = R.copy($[R.str((R.str("itm") + R.str($.position)))]);
           $.citm = R.copy($[R.str((R.str("itm") + R.str($.which)))]);
-          R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">⟪011625⟫" + R.str($.itm) + "⟪023904⟫" + R.str($.citm) + "⟪025707⟫" + R.str($.citm) + "⟪023910⟫</span><br />"));
+          R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("modToxic",{material:$.itm,item:$.citm}))+'</span>'+"<br>");
           $[R.str((R.str("itm") + R.str($.which)))] = (R.str("⟦m00004⟧") + R.str($[R.str((R.str("itm") + R.str($.which)))]));
           if (R.bool(R.eq($[R.str((R.str("itms") + R.str($.position)))], 0))) {
-            R.modify(R.slot($, "log"), ".", ("<span class=\"red\">" + R.str($.itm) + "</span>⟪021479⟫<br />"));
+            R.modify(R.slot($,"log"),".",event("itemSpent",{item:'<span class="red">'+R.str($.itm)+'</span>'})+"<br>");
             $[R.str((R.str("itm") + R.str($.position)))] = R.copy(($[R.str((R.str("itmk") + R.str($.position)))] = R.copy(($[R.str((R.str("itmsk") + R.str($.position)))] = R.copy(($[R.str((R.str("itmpara") + R.str($.position)))] = ""))))));
             $[R.str((R.str("itme") + R.str($.position)))] = R.copy(($[R.str((R.str("itms") + R.str($.position)))] = 0));
           }
@@ -462,11 +463,11 @@ export default function run(c, $) {
           $.weps = R.copy($.ns);
           $.wepsk = R.copy($.nsk);
           $.weppara = R.copy($.npara);
-          R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">" + R.str($.oldw) + "</span>⟪023918⟫<span class=\"yellow\">" + R.str($.wep) + "</span>⟪025703⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("modSwitch",{old:'<span class="yellow">'+R.str($.oldw)+'</span>',next:'<span class="yellow">'+R.str($.wep)+'</span>'})+"<br>");
           return null;
         }
       }
-      R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">" + R.str($.oldw) + "</span>⟪023919⟫<br>"));
+      R.modify(R.slot($,"log"),".",event("healTransformDenied",{weapon:'<span class="yellow">'+R.str($.oldw)+'</span>'})+"<br>");
       return null;
     } finally { R.release($); }
   });
@@ -493,7 +494,7 @@ export default function run(c, $) {
         if (R.bool(R.eq($.status, "u"))) {
           R.remove(R.at($.data, "clbpara"), "phosphorus_burn");
         }
-        R.modify(R.slot($, "log"), ".", ("⟪023921⟫" + R.str(R.at($.exdmginf, $.status)) + "⟪021531⟫<br>"));
+        R.modify(R.slot($,"log"),".",event("healInject",{status:R.str(R.at($.exdmginf,$.status))})+"<br>");
         if (R.bool((R.cmp(R.increment(R.child(R.slot($, "data"), "weps"), -1, false), 0) <= 0))) {
           R.modify(R.slot($, "log"), ".", "⟪023922⟫<br>");
           c.f.destory_single_equip(R.slot($, "data"), "wep");
@@ -541,7 +542,7 @@ export default function run(c, $) {
             $.mode = "command";
             return null;
           } else if (R.bool((R.cmp($.sp, $.spdown) <= 0))) {
-            R.modify(R.slot($, "log"), ".", ("⟪023925⟫" + R.str($.spdown) + "⟪023926⟫"));
+            R.modify(R.slot($,"log"),".",event("healAllShort",{sp:$.spdown}));
             $.mode = "command";
             return null;
           }
@@ -550,7 +551,7 @@ export default function run(c, $) {
           $.inf = R.copy(c.f.str_replace("a", "", $.inf));
           $.inf = R.copy(c.f.str_replace("f", "", $.inf));
           R.modify(R.slot($, "sp"), "-", $.spdown);
-          R.modify(R.slot($, "log"), ".", ("⟪000600⟫<span class=\"yellow\">" + R.str($.spdown) + "</span>⟪023927⟫"));
+          R.modify(R.slot($,"log"),".",event("healAll",{sp:'<span class="yellow">'+R.str($.spdown)+'</span>'}));
           $.mode = "command";
           return null;
         } else {
@@ -562,7 +563,7 @@ export default function run(c, $) {
         if (R.bool((R.bool(c.f.is_array($.clbpara)) && R.bool(!R.bool(!R.bool(R.lookup($.clbpara, "boon_bandage_left"))))))) {
           R.child(R.slot($, "clbpara"), "boon_bandage_left").value = (R.num(R.int(R.at($.clbpara, "boon_bandage_left"))) - R.num(1));
           $.inf = R.copy(c.f.str_replace($.infpos, "", $.inf));
-          R.modify(R.slot($, "log"), ".", ("⟪023929⟫" + R.str(R.at($.infinfo, $.infpos)) + "<span class=\"red\">⟪017052⟫</span>⟪023930⟫ " + R.str(R.at($.clbpara, "boon_bandage_left")) + " ⟪019190⟫"));
+          R.modify(R.slot($,"log"),".",event("healBoon",{part:R.str(R.at($.infinfo,$.infpos)),left:R.at($.clbpara,"boon_bandage_left")}));
           $.mode = "command";
           return null;
         }
@@ -570,30 +571,30 @@ export default function run(c, $) {
           if (R.bool(c.f.set_skill_equipped($.pdata, "set_bandage"))) {
             c.f.armor_hurt(R.slot($, "pdata"), "arb", 1);
             $.inf = R.copy(c.f.str_replace($.infpos, "", $.inf));
-            R.modify(R.slot($, "log"), ".", ("⟪023931⟫" + R.str(R.at($.infinfo, $.infpos)) + "⟪023932⟫<br>"));
+            R.modify(R.slot($,"log"),".",event("healWhiteCoat",{part:R.str(R.at($.infinfo,$.infpos))})+"<br>");
             $.mode = "command";
             return null;
           }
-          R.modify(R.slot($, "log"), ".", ("⟪023933⟫" + R.str($.inf_sp) + "⟪023926⟫"));
+          R.modify(R.slot($,"log"),".",event("healWoundShort",{sp:$.inf_sp}));
           $.mode = "command";
           return null;
         } else {
           $.inf = R.copy(c.f.str_replace($.infpos, "", $.inf));
           R.modify(R.slot($, "sp"), "-", $.inf_sp);
-          R.modify(R.slot($, "log"), ".", ("⟪000600⟫<span class=\"yellow\">" + R.str($.inf_sp) + "</span>⟪023048⟫" + R.str(R.at($.infinfo, $.infpos)) + "<span class=\"red\">⟪017052⟫</span>⟪023934⟫"));
+          R.modify(R.slot($,"log"),".",event("healWound",{part:R.str(R.at($.infinfo,$.infpos)),sp:'<span class="yellow">'+R.str($.inf_sp)+'</span>'}));
           $.mode = "command";
           return null;
         }
       } else if (R.bool(!R.eq(c.f.strpos($.inf, $.infpos), false, true))) {
         if (R.bool(R.eq($.club, 16))) {
           if (R.bool((R.cmp($.sp, $.inf_sp_2) <= 0))) {
-            R.modify(R.slot($, "log"), ".", ("⟪023935⟫" + R.str($.inf_sp_2) + "⟪023926⟫"));
+            R.modify(R.slot($,"log"),".",event("healStatusShort",{sp:$.inf_sp_2}));
             $.mode = "command";
             return null;
           } else {
             $.inf = R.copy(c.f.str_replace($.infpos, "", $.inf));
             R.modify(R.slot($, "sp"), "-", $.inf_sp_2);
-            R.modify(R.slot($, "log"), ".", ("⟪000600⟫<span class=\"yellow\">" + R.str($.inf_sp_2) + "</span>⟪023048⟫" + R.str(R.at($.exdmginf, $.infpos)) + "⟪023936⟫"));
+            R.modify(R.slot($,"log"),".",event("healStatus",{status:R.str(R.at($.exdmginf,$.infpos)),sp:'<span class="yellow">'+R.str($.inf_sp_2)+'</span>'}));
             $.mode = "command";
             return null;
           }
@@ -642,9 +643,9 @@ export default function run(c, $) {
         return null;
       }
       if (R.bool(R.eq(c.f.strpos($.itmk, "P"), 0, true))) {
-        R.modify(R.slot($, "log"), ".", (R.str((R.str("<span class=\"red\">") + R.str($.itm))) + R.str("⟪023940⟫</span>")));
+        R.modify(R.slot($,"log"),".",'<span class="red">'+R.str(event("modFoodToxic",{item:$.itm}))+'</span>');
       } else {
-        R.modify(R.slot($, "log"), ".", (R.str((R.str("<span class=\"yellow\">") + R.str($.itm))) + R.str("⟪023941⟫</span>")));
+        R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("modFoodSafe",{item:$.itm}))+'</span>');
       }
       $.mode = "command";
       return null;

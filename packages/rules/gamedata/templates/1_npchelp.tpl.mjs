@@ -26,7 +26,7 @@ export default function run(c, $) {
     }
   }
   if (R.bool((R.bool(!R.bool(!R.bool(R.lookup(R.lookup($.npcinfo, "1", true), "sub")))) || R.bool(!R.bool(!R.bool(R.lookup(R.lookup($.npcinfo, "88", true), "sub"))))))) {
-    c.emit("<p><span class=\"lime\">⟪016218⟫</span>⟪025705⟫</p>\n⟪016228⟫NPC⟪016229⟫<span class=\"yellow\">⟪016219⟫</span>⟪016220⟫<span class=\"yellow\">⟪016221⟫</span>⟪016222⟫<span class=\"yellow\">⟪016223⟫</span>⟪016224⟫<span class=\"yellow\">⟪016225⟫</span>⟪016226⟫<br>\n⟪016230⟫NPC⟪016231⟫<span class=\"lime\">⟪016227⟫</span>⟪025703⟫<br>\n⟪016232⟫BOSS NPC⟪016233⟫<br>\n<br>\n");
+    c.emit("<p><span class=\"lime\">⟪016218⟫</span>⟪025705⟫</p>\n⟪q00011⟫<span class=\"yellow\">⟪016219⟫</span>⟪016220⟫<span class=\"yellow\">⟪016221⟫</span>⟪016222⟫<span class=\"yellow\">⟪016223⟫</span>⟪016224⟫<span class=\"yellow\">⟪016225⟫</span>⟪016226⟫<br>\n⟪q00012⟫<span class=\"lime\">⟪016227⟫</span>⟪025703⟫<br>\n⟪q00013⟫<br>\n<br>\n");
     if (R.bool(c.f.is_array($.ty1))) {
       const _loop2Source = $.ty1;
       _loop2: for (const _loop2Key of R.keys(_loop2Source)) {
@@ -38,7 +38,7 @@ export default function run(c, $) {
     }
   }
   if (R.bool((R.bool((R.bool(!R.bool(!R.bool(R.lookup(R.lookup($.npcinfo, "5", true), "asub")))) || R.bool(!R.bool(!R.bool(R.lookup(R.lookup($.npcinfo, "6", true), "asub")))))) || R.bool(!R.bool(!R.bool(R.lookup(R.lookup($.npcinfo, "9", true), "asub"))))))) {
-    c.emit("⟪016232⟫BOSS NPC⟪016235⟫NPC⟪016236⟫<span class=\"yellow\">⟪015774⟫</span>⟪016234⟫<br>\n<br>\n");
+    c.emit("⟪q00014⟫<span class=\"yellow\">⟪015774⟫</span>⟪016234⟫<br>\n<br>\n");
     if (R.bool(c.f.is_array($.ty2))) {
       const _loop3Source = $.ty2;
       _loop3: for (const _loop3Key of R.keys(_loop3Source)) {
@@ -51,7 +51,7 @@ export default function run(c, $) {
     c.emit("<br>\n");
   }
   if (R.bool($.help_ending_v2)) {
-    c.emit("<p><span class=\"lime\">⟪016237⟫</span>⟪025705⟫<br>\n⟪013413⟫<span class=\"yellow\">⟪000491⟫</span>⟪016238⟫<br>\n1. ⟪000486⟫<span class=\"yellow\">⟪013352⟫</span>⟪016239⟫<span class=\"lime\">HOROU、ORIHIME、SAYA</span>⟪016251⟫ID⟪016252⟫\n<input class=\"cmdbutton\" onclick=\"showModalDialog($('ty7_ibis'))\" value=\"⟪016253⟫\" type=\"button\"><br>\n2. ⟪000486⟫<span class=\"yellow\">⟪013359⟫</span>⟪016240⟫<span class=\"ltcrimson\">⟪016241⟫</span>⟪016242⟫<span class=\"yellow\">⟪016243⟫</span>⟪016244⟫<span class=\"ltcrimson\">⟪013363⟫</span>⟪001951⟫<span class=\"clan\">⟪000492⟫</span>⟪016254⟫·⟪016255⟫\n<input class=\"cmdbutton\" onclick=\"showModalDialog($('ty34'))\" value=\"⟪016256⟫\" type=\"button\">\n<input class=\"cmdbutton\" onclick=\"showModalDialog($('ty2a'))\" value=\"⟪016257⟫ ⟪000491⟫&⟪000492⟫\" type=\"button\"><br>\n<span class=\"grey\">⟪016245⟫ <a href=\"help.php#guide-23\"><u>⟪016246⟫</u></a>⟪016247⟫</span>\n</p>\n<dialog id=\"ty7_ibis\">\n<p><span class=\"lime b\">⟪016248⟫HOROU / ORIHIME / SAYA⟪016249⟫</span></p>\n<p>⟪016250⟫</p>\n<br>\n");
+    c.emit("<p><span class=\"lime\">⟪016237⟫</span>⟪025705⟫<br>\n⟪013413⟫<span class=\"yellow\">⟪000491⟫</span>⟪016238⟫<br>\n1. ⟪000486⟫<span class=\"yellow\">⟪013352⟫</span>⟪016239⟫<span class=\"lime\">HOROU⟪r00030⟫⟪r99999⟫ORIHIME⟪r00030⟫⟪r99999⟫SAYA</span>⟪016251⟫ID⟪016252⟫\n<input class=\"cmdbutton\" onclick=\"showModalDialog($('ty7_ibis'))\" value=\"⟪016253⟫\" type=\"button\"><br>\n2. ⟪000486⟫<span class=\"yellow\">⟪013359⟫</span>⟪016240⟫<span class=\"ltcrimson\">⟪016241⟫</span>⟪016242⟫<span class=\"yellow\">⟪016243⟫</span>⟪016244⟫<span class=\"ltcrimson\">⟪013363⟫</span>⟪001951⟫<span class=\"clan\">⟪000492⟫</span>⟪016254⟫·⟪016255⟫\n<input class=\"cmdbutton\" onclick=\"showModalDialog($('ty34'))\" value=\"⟪016256⟫\" type=\"button\">\n<input class=\"cmdbutton\" onclick=\"showModalDialog($('ty2a'))\" value=\"⟪016257⟫ ⟪000491⟫&⟪000492⟫\" type=\"button\"><br>\n<span class=\"grey\">⟪016245⟫ <a href=\"help.php#guide-23\"><u>⟪016246⟫</u></a>⟪016247⟫</span>\n</p>\n<dialog id=\"ty7_ibis\">\n<p><span class=\"lime b\">⟪016248⟫HOROU / ORIHIME / SAYA⟪016249⟫</span></p>\n<p>⟪016250⟫</p>\n<br>\n");
     if (R.bool(c.f.is_array($.ty7_ibis))) {
       const _loop4Source = $.ty7_ibis;
       _loop4: for (const _loop4Key of R.keys(_loop4Source)) {
@@ -130,7 +130,7 @@ export default function run(c, $) {
     c.emit("<br>\n");
   }
   if (R.bool(!R.bool(!R.bool(R.lookup(R.lookup($.npcinfo, "11", true), "asub"))))) {
-    c.emit("<p><span class=\"lime\">⟪016287⟫</span>⟪025705⟫</p>\n⟪016228⟫NPC⟪016300⟫<span class=\"yellow\">⟪016288⟫</span>⟪016289⟫<span class=\"yellow\">⟪016290⟫</span>⟪016291⟫<span class=\"yellow\">⟪016292⟫</span>⟪016293⟫<br>⟪016294⟫<br>\n⟪016301⟫NPC⟪016302⟫<span class=\"lime\">⟪016295⟫</span>⟪016296⟫<span class=\"lime\">⟪016297⟫</span>⟪016298⟫<span class=\"yellow\">⟪015773⟫</span>⟪016299⟫<br>\n<br>\n");
+    c.emit("<p><span class=\"lime\">⟪016287⟫</span>⟪025705⟫</p>\n⟪q00015⟫<span class=\"yellow\">⟪016288⟫</span>⟪016289⟫<span class=\"yellow\">⟪016290⟫</span>⟪016291⟫<span class=\"yellow\">⟪016292⟫</span>⟪016293⟫<br>⟪016294⟫<br>\n⟪q00016⟫<span class=\"lime\">⟪016295⟫</span>⟪016296⟫<span class=\"lime\">⟪016297⟫</span>⟪016298⟫<span class=\"yellow\">⟪015773⟫</span>⟪016299⟫<br>\n<br>\n");
     if (R.bool(c.f.is_array($.ty3))) {
       const _loop10Source = $.ty3;
       _loop10: for (const _loop10Key of R.keys(_loop10Source)) {
@@ -143,7 +143,7 @@ export default function run(c, $) {
     c.emit("<br>\n");
   }
   if (R.bool((R.bool(!R.bool(!R.bool(R.lookup(R.lookup($.npcinfo, "90", true), "sub")))) || R.bool(!R.bool(!R.bool(R.lookup(R.lookup($.npcinfo, "92", true), "sub"))))))) {
-    c.emit("<p><span class=\"lime\">⟪016303⟫</span>⟪025705⟫</p>\n⟪016310⟫<span class=\"yellow\">⟪016304⟫</span>⟪016305⟫<br>\n⟪016311⟫<span class=\"lime\">⟪016306⟫</span>⟪016307⟫<span class=\"lime\">⟪016308⟫</span>⟪016309⟫<br>\n⟪016232⟫NPC⟪016233⟫<br>\n<br>\n");
+    c.emit("<p><span class=\"lime\">⟪016303⟫</span>⟪025705⟫</p>\n⟪016310⟫<span class=\"yellow\">⟪016304⟫</span>⟪016305⟫<br>\n⟪016311⟫<span class=\"lime\">⟪016306⟫</span>⟪016307⟫<span class=\"lime\">⟪016308⟫</span>⟪016309⟫<br>\n⟪q00017⟫<br>\n<br>\n");
     if (R.bool(c.f.is_array($.ty4))) {
       const _loop11Source = $.ty4;
       _loop11: for (const _loop11Key of R.keys(_loop11Source)) {
@@ -168,7 +168,7 @@ export default function run(c, $) {
       c.emit("<input class=\"cmdbutton\" onclick=\"closeDialog($('ty13'))\" value=\"⟪016260⟫\" type=\"button\">\n<img class=\"dialog-background\" src=\"img/profile.gif\" onclick=\"closeDialog($('ty13'))\">\n</dialog>\n<br>\n");
     }
     if (R.bool(!R.bool(!R.bool(R.lookup(R.lookup($.npcinfo, "2", true), "asub"))))) {
-      c.emit("⟪016322⟫NPC⟪016323⟫NPC⟪016324⟫<br>\n<br>\n");
+      c.emit("⟪q00018⟫<br>\n<br>\n");
       if (R.bool(c.f.is_array($.ty5))) {
         const _loop13Source = $.ty5;
         _loop13: for (const _loop13Key of R.keys(_loop13Source)) {
@@ -182,7 +182,7 @@ export default function run(c, $) {
     }
   }
   if (R.bool((R.bool(!R.bool(!R.bool(R.lookup(R.lookup($.npcinfo, "14", true), "sub")))) || R.bool(!R.bool(!R.bool(R.lookup(R.lookup($.npcinfo, "4", true), "sub"))))))) {
-    c.emit("<p><span class=\"lime\">⟪016325⟫</span>⟪025705⟫</p>\n⟪016334⟫<span class=\"yellow\">⟪016326⟫</span>⟪016327⟫<span class=\"yellow\">⟪016328⟫</span>⟪016329⟫<span class=\"yellow\">⟪016330⟫</span>⟪016331⟫ <a href=\"help.php#guide-23\"><u>⟪016332⟫</u></a> ⟪016333⟫<br>\n");
+    c.emit("<p><span class=\"lime\">⟪016325⟫</span>⟪025705⟫</p>\n⟪016334⟫<span class=\"yellow\">⟪016326⟫</span>⟪016327⟫<span class=\"yellow\">⟪016328⟫</span>⟪016329⟫<span class=\"yellow\">⟪016330⟫</span>⟪016331⟫ <a href=\"help.php#guide-23\"><u>⟪016332⟫</u></a>⟪016333⟫<br>\n");
     if (R.bool(!R.bool(!R.bool(R.lookup(R.lookup($.npcinfo, "14", true), "esub"))))) {
       c.emit("<input class=\"cmdbutton\" onclick=\"showModalDialog($('ty6e'))\" value=\"⟪016339⟫\" type=\"button\"><br>\n<dialog id=\"ty6e\">\n<p><span class=\"lime b\">⟪016335⟫</span>⟪025705⟫</p>\n<p>⟪016336⟫<span class=\"yellow b\">⟪016337⟫</span>⟪016338⟫</p>\n<br>\n");
       if (R.bool(c.f.is_array($.ty6e))) {
@@ -209,9 +209,9 @@ export default function run(c, $) {
     c.emit("<br>\n");
   }
   if (R.bool(!R.bool(!R.bool(R.lookup(R.lookup($.npcinfo, "89", true), "asub"))))) {
-    c.emit("<p><span class=\"lime\">⟪016340⟫</span>⟪025705⟫</p>\n⟪016345⟫NPC⟪016346⟫<span class=\"yellow\">⟪016341⟫</span>⟪016342⟫<span class=\"spitem\">⟪016343⟫</span>⟪016344⟫<br>\n");
+    c.emit("<p><span class=\"lime\">⟪016340⟫</span>⟪025705⟫</p>\n⟪q00019⟫<span class=\"yellow\">⟪016341⟫</span>⟪016342⟫<span class=\"spitem\">⟪016343⟫</span>⟪016344⟫<br>\n");
     if (R.bool(!R.bool(!R.bool(R.lookup(R.lookup($.npcinfo, "89", true), "esub"))))) {
-      c.emit("<input class=\"cmdbutton\" onclick=\"showModalDialog($('ty11e'))\" value=\"⟪016349⟫NPC⟪005657⟫\" type=\"button\"><br>\n<dialog id=\"ty11e\">\n<p><span class=\"lime b\">⟪016347⟫</span>⟪025705⟫</p>\n<p>⟪016348⟫</p>\n<br>\n");
+      c.emit("<input class=\"cmdbutton\" onclick=\"showModalDialog($('ty11e'))\" value=\"⟪q00020⟫\" type=\"button\"><br>\n<dialog id=\"ty11e\">\n<p><span class=\"lime b\">⟪016347⟫</span>⟪025705⟫</p>\n<p>⟪016348⟫</p>\n<br>\n");
       if (R.bool(c.f.is_array($.ty11e))) {
         const _loop16Source = $.ty11e;
         _loop16: for (const _loop16Key of R.keys(_loop16Source)) {
@@ -236,7 +236,7 @@ export default function run(c, $) {
     c.emit("<br>\n");
   }
   if (R.bool(!R.bool(!R.bool(R.lookup(R.lookup($.npcinfo, "13", true), "asub"))))) {
-    c.emit("<p><span class=\"lime\">⟪016350⟫</span>⟪025705⟫</p>\n⟪016356⟫NPC⟪016357⟫NPC⟪016358⟫<span class=\"yellow\">⟪016351⟫</span>⟪016352⟫<br>\n⟪016359⟫<span class=\"yellow\">⟪016353⟫</span><br>\n⟪016360⟫<span class=\"yellow\">⟪016354⟫</span><br>\n⟪016361⟫<span class=\"yellow\">⟪016355⟫</span><br>\n<br>\n");
+    c.emit("<p><span class=\"lime\">⟪016350⟫</span>⟪025705⟫</p>\n⟪q00021⟫<span class=\"yellow\">⟪016351⟫</span>⟪016352⟫<br>\n⟪016359⟫<span class=\"yellow\">⟪016353⟫</span><br>\n⟪016360⟫<span class=\"yellow\">⟪016354⟫</span><br>\n⟪016361⟫<span class=\"yellow\">⟪016355⟫</span><br>\n<br>\n");
     if (R.bool(c.f.is_array($.ty7))) {
       const _loop18Source = $.ty7;
       _loop18: for (const _loop18Key of R.keys(_loop18Source)) {
@@ -249,7 +249,7 @@ export default function run(c, $) {
     c.emit("<br>\n");
   }
   if (R.bool(!R.bool(!R.bool(R.lookup(R.lookup($.npcinfo, "15", true), "asub"))))) {
-    c.emit("<p><span class=\"lime\">⟪016362⟫</span>⟪025705⟫</p>\n⟪016370⟫<span class=\"yellow\">⟪016363⟫</span>⟪016364⟫<br>\n⟪016371⟫NPC⟪016372⟫<span class=\"yellow\">⟪016365⟫</span>⟪016366⟫<span class=\"yellow\">⟪016367⟫</span>⟪025703⟫<br>\n<span class=\"yellow\">⟪016368⟫</span>⟪016369⟫<br>\n<br>\n");
+    c.emit("<p><span class=\"lime\">⟪016362⟫</span>⟪025705⟫</p>\n⟪016370⟫<span class=\"yellow\">⟪016363⟫</span>⟪016364⟫<br>\n⟪q00022⟫<span class=\"yellow\">⟪016365⟫</span>⟪016366⟫<span class=\"yellow\">⟪016367⟫</span>⟪025703⟫<br>\n<span class=\"yellow\">⟪016368⟫</span>⟪016369⟫<br>\n<br>\n");
     if (R.bool(c.f.is_array($.ty8))) {
       const _loop19Source = $.ty8;
       _loop19: for (const _loop19Key of R.keys(_loop19Source)) {
@@ -262,7 +262,7 @@ export default function run(c, $) {
     c.emit("<br>\n");
   }
   if (R.bool(!R.bool(!R.bool(R.lookup(R.lookup($.npcinfo, "25", true), "asub"))))) {
-    c.emit("<p><span class=\"lime\">⟪016373⟫</span>⟪025705⟫</p>\n⟪016375⟫NPC⟪016376⟫\n<input class=\"cmdbutton\" onclick=\"showModalDialog($('ty25a'))\" value=\"⟪016377⟫\" type=\"button\">\n<br>\n<dialog id=\"ty25a\">\n<p><span class=\"lime b\">⟪016374⟫</span></p>\n<br>\n");
+    c.emit("<p><span class=\"lime\">⟪016373⟫</span>⟪025705⟫</p>\n⟪q00023⟫\n<input class=\"cmdbutton\" onclick=\"showModalDialog($('ty25a'))\" value=\"⟪016377⟫\" type=\"button\">\n<br>\n<dialog id=\"ty25a\">\n<p><span class=\"lime b\">⟪016374⟫</span></p>\n<br>\n");
     if (R.bool(c.f.is_array($.ty25a))) {
       const _loop20Source = $.ty25a;
       _loop20: for (const _loop20Key of R.keys(_loop20Source)) {
@@ -307,7 +307,7 @@ export default function run(c, $) {
       c.emit("<input class=\"cmdbutton\" onclick=\"closeDialog($('ty_valhalla'))\" value=\"⟪016260⟫\" type=\"button\">\n<img class=\"dialog-background\" src=\"img/profile.gif\" onclick=\"closeDialog($('ty_valhalla'))\">\n</dialog>\n<br>\n");
     } else {
       if (R.bool(!R.bool(!R.bool(R.lookup(R.lookup($.npcinfo, "22", true), "sub"))))) {
-        c.emit("<p><span class=\"lime\">⟪016398⟫</span>⟪025705⟫</p>\n⟪016401⟫ACFUN⟪016402⟫NPC⟪016403⟫<span class=\"yellow\">⟪016399⟫</span>⟪016400⟫<br>\n<br>\n");
+        c.emit("<p><span class=\"lime\">⟪016398⟫</span>⟪025705⟫</p>\n⟪q00024⟫<span class=\"yellow\">⟪016399⟫</span>⟪016400⟫<br>\n<br>\n");
         if (R.bool(c.f.is_array($.ty9))) {
           const _loop24Source = $.ty9;
           _loop24: for (const _loop24Key of R.keys(_loop24Source)) {

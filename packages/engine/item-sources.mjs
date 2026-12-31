@@ -1,6 +1,7 @@
 // Build a reverse index once per ruleset revision. Lookup cost no longer scales
 // with the product of recipe count and the entire NPC inventory.
 import * as R from './values.mjs'
+import {event} from './events.mjs'
 const equip=['wep','arb','arh','ara','arf','art','itm1','itm2','itm3','itm4','itm5','itm6']
 export function itemSources(c){
   if(c.itemIndex)return c.itemIndex
@@ -18,8 +19,16 @@ export function itemSources(c){
   const add=(name,line)=>{if(name)places.set(name,(places.get(name)??'')+line)}
   const mapNames={...$.plsinfo}
   for(const group of R.vals($.hplsinfo))for(const k of R.keys(group))mapNames[k]??=group[k]
-  for(const [zone,place,n,name] of rows('mapitem'))add(name,(zone==99?'⟪022781⟫':zone+'⟪010133⟫')+(place==99?'⟪014713⟫':'⟪019728⟫'+(mapNames[place]??''))+'⟪011871⟫'+n+'⟪007061⟫ \r')
-  for(const [,,price,zone,name] of rows('shopitem'))add(name,zone+'⟪015858⟫('+price+'⟪000047⟫) \r')
+  for(const [zone,place,count,name] of rows('mapitem')){
+    const when=zone==99?event('sourceEach'):zone==0?event('sourceStart'):event('sourceWave',{wave:zone})
+    const row=place==99?event('sourceRandom',{when,count}):event('sourceSpot',{when,count,place:mapNames[place]??''})
+    add(name,row+' \r')
+  }
+  for(const [category,,price,wave,name] of rows('shopitem')){
+    if(category=='0')continue // Column 5 of a category header is a menu label.
+    const row=wave==0?event('sourceShopStart',{price}):event('sourceShop',{wave,price})
+    add(name,row+' \r')
+  }
   for(const name of new Set(R.vals(f.get_mixinfo()).map(x=>R.str(x.result?.[0]).trimEnd())))add(name,'⟪015859⟫ \r')
   for(const [source,description] of [['synitem','⟪015903⟫'],['overlay','⟪015902⟫'],['present','⟪015865⟫'],['box','⟪015901⟫']]){
     for(const name of new Set(rows(source).map(x=>x[0])))add(name,description+' \r')
@@ -43,7 +52,7 @@ export function itemSources(c){
   for(const {npc,sub} of groups.values())for(const k of equip)for(const child of sub.values()){
     const item=child?.[k]??npc[k],who=child?.name??npc.name
     if(!item||!who)continue
-    const line='⟪007199⟫'+who+'⟪022786⟫ \r'
+    const line=event('sourceBody',{who})+' \r'
     if(!loot.has(item))loot.set(item,new Set())
     loot.get(item).add(line)
   }
@@ -51,7 +60,7 @@ export function itemSources(c){
   for(const [name,d] of drops)add(name,d)
   for(const id of R.keys($.title_valid)){
     const data=$.title_valid[id]
-    for(const name of new Set(equip.map(k=>data?.[k])))add(name,'⟪022782⟫'+R.str($.titles_list?.[id])+'⟪022783⟫ \r')
+    for(const name of new Set(equip.map(k=>data?.[k])))add(name,event('sourceTitle',{name:R.str($.titles_list?.[id])})+' \r')
   }
   add(c.objects.refs.grief,'⟪015875⟫ \r')
   return c.itemIndex={places,drops}

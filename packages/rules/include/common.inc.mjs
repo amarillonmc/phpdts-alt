@@ -33,10 +33,12 @@ export default function run(c, $) {
     $.cpass = null;
   }
   $.roomlist = R.record();
-  $.result = R.copy($.db.query(("SELECT * FROM " + R.str($.gtablepre) + "game WHERE groomid>0")));
-  _loop2: while (R.bool(($.roominfo = R.copy($.db.fetch_array($.result))))) {
-    c.tick();
-    R.child(R.slot($, "roomlist"), R.at($.roominfo, "groomid")).value = R.copy($.roominfo);
+  if (c.constants.CURSCRIPT==="index" && c.options.systemRoom==null) {
+    $.result = R.copy($.db.query(("SELECT groomid,groomownid,groomnums,gamestate,gamenum,gruleset,roominstance FROM " + R.str($.gtablepre) + "game WHERE groomid>0")));
+    _loop2: while (R.bool(($.roominfo = R.copy($.db.fetch_array($.result))))) {
+      c.tick();
+      R.child(R.slot($, "roomlist"), R.at($.roominfo, "groomid")).value = R.copy($.roominfo);
+    }
   }
   $.udata = null;
   if (R.bool(!R.bool(!R.bool($.cuser)))) {
@@ -59,7 +61,7 @@ export default function run(c, $) {
     }
   }
   if (R.bool(!R.bool(!R.bool($.groomid)))) {
-    $.result = R.copy($.db.query(("SELECT * FROM " + R.str($.gtablepre) + "game WHERE groomid='" + R.str($.groomid) + "'")));
+    $.result = R.copy($.db.query(("SELECT groomid FROM " + R.str($.gtablepre) + "game WHERE groomid='" + R.str($.groomid) + "'")));
     if (R.bool(!R.bool($.db.num_rows($.result)))) {
       c.f.roommng_create_new_room(R.slot($, "udata"));
     }

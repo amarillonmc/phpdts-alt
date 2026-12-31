@@ -1,4 +1,7 @@
+import {event} from "../../../engine/events.mjs"
 import {roseHint} from "../../../engine/clues.mjs"
+import {currentProduct} from "../../../engine/recipes.mjs"
+import {checkMixChoice} from "../../../engine/mix-choice.mjs"
 // BUFFALO · include/game/itemmix.func.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -22,6 +25,7 @@ export default function run(c, $) {
         return null;
       }
       $.mix_res = R.copy(c.f.itemmix_get_result($.mlist, R.slot($, "data")));
+      if(!checkMixChoice(c,$)){ $.log=R.str($.log)+"⟪010055⟫<br>"; $.mode="itemmix"; $.itemcmd="itemmix"; return null; }
       if (R.bool(!R.bool(R.lookup(R.lookup($.clbpara, "achvars", true), "immix")))) {
         R.child(R.child(R.slot($, "clbpara"), "achvars"), "immix").value = 1;
       }
@@ -32,10 +36,10 @@ export default function run(c, $) {
         $.val = R.copy(_loop1Source[_loop1Key]);
         R.child(R.slot($, "mixitemname")).value = R.copy($[R.str((R.str("itm") + R.str($.val)))]);
       }
-      $.itmstr = R.copy(c.f.implode(" ", $.mixitemname));
+      $.itmstr = R.copy(c.f.implode(" + ", $.mixitemname));
       $.mixmask = R.copy(c.f.calc_mixmask($.mlist));
       if (R.bool(!R.bool($.mix_res))) {
-        R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">" + R.str($.itmstr) + "</span>⟪022732⟫<br>"));
+        R.modify(R.slot($,"log"),".",event("mixNoMatch",{parts:'<span class="yellow">'+R.str($.itmstr)+'</span>'})+"<br>");
         $.mode = "itemmix";
         $.itemcmd = "itemmix";
       } else if (R.bool((R.cmp(c.f.count($.mix_res), 1) > 0))) {
@@ -176,7 +180,7 @@ export default function run(c, $) {
         c.tick();
         $.val = R.copy(_loop8Source[_loop8Key]);
         if (R.bool(!R.bool(R.at($.data, (R.str("itm") + R.str($.val)))))) {
-          R.modify(R.slot($, "log"), ".", (R.str((R.str("⟪022736⟫") + R.str($.val))) + R.str("⟪022737⟫")));
+          R.modify(R.slot($,"log"),".",event("mixNoItem",{slot:$.val}));
           $.mode = "itemmix";
           $.itemcmd = "itemmix";
           return false;
@@ -421,7 +425,7 @@ export default function run(c, $) {
   });
   c.declare("itemmix_name_proc", function rule_itemmix_name_proc(..._args) {
     const $ = R.bindArgs(R.scope(), _args, ["n"]);
-    return c.objects.material($.n);
+    return currentProduct(c,c.objects.material($.n));
     return null;
   });
   c.declare("itemmix_proc", function rule_itemmix_proc(..._args) {
@@ -476,7 +480,7 @@ export default function run(c, $) {
       }
       $.main = "";
       $.tpstr = R.copy((R.bool(R.eq(R.at($.mix_type, R.at($.uip, "mixtp")), "⟦v00004⟧")) ? "" : R.at($.mix_type, R.at($.uip, "mixtp"))));
-      R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">" + R.str($.itmstr) + "</span>" + R.str($.tpstr) + "⟪007490⟫<span class=\"yellow\">" + R.str($.itm0) + "</span>⟪025703⟫<br>"));
+      R.modify(R.slot($,"log"),".",($.tpstr?event("mixSpecial",{type:$.tpstr,parts:'<span class="yellow">'+R.str($.itmstr)+'</span>',result:'<span class="yellow">'+R.str($.itm0)+'</span>'}):event("mixProduct",{parts:'<span class="yellow">'+R.str($.itmstr)+'</span>',result:'<span class="yellow">'+R.str($.itm0)+'</span>'}))+"<br>");
       c.f.addnews($.now, "itemmix", $.name, $.itm0, $.tpstr, $.nick);
       c.f.itemmix_events(R.slot($, "data"));
       if (R.bool(c.f.function_exists("build_on_itemmix"))) {
@@ -516,7 +520,7 @@ export default function run(c, $) {
         $.other = R.copy((R.bool(R.eq($.result, "⟦i01475⟧", true)) ? "⟦i01476⟧" : "⟦i01475⟧"));
         if (R.bool(R.eq($.id, 27))) {
           R.modify(R.child(R.slot($, "data"), "wk"), "+", 25);
-          R.modify(R.slot($, "log"), ".", ("⟪022740⟫25⟪022741⟫" + R.str($.other) + "⟪022742⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("mixThaw",{item:$.other})+"<br>");
         } else {
           $.extra = R.list([R.copy($.other), "WK", 300, 10, R.copy((R.bool(R.eq($.other, "⟦i01476⟧", true)) ? "i" : "u"))]);
         }
@@ -550,7 +554,7 @@ export default function run(c, $) {
           R.modify(R.slot($, "log"), ".", "⟪022746⟫<br>");
           return null;
         }
-        R.modify(R.slot($, "log"), ".", ("⟪022747⟫<span class=\"yellow\">" + R.str(R.at($.extra, 0)) + "</span>⟪025704⟫<br>"));
+        R.modify(R.slot($,"log"),".",event("mixExtra",{item:'<span class="yellow">'+R.str(R.at($.extra,0))+'</span>'})+"<br>");
       }
       R.child(R.child(R.slot($, "data"), "clbpara"), (R.str("tr_") + R.str($.id))).value = 1;
       return null;

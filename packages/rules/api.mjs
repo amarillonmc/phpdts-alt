@@ -1,170 +1,11 @@
+import {event} from "../engine/events.mjs"
+import {clientView} from "../engine/field-api.mjs"
 // BUFFALO · api.php · f9b507c
 import * as R from "../engine/values.mjs"
 
 export default function run(c, $) {
-  c.declare("getcorpseaction", function rule_getcorpseaction(..._args) {
-    const $ = R.bindArgs(R.scope(), _args, []);
-    $.list = R.record();
-    if (R.bool(R.eq($.club, 20))) {
-      R.child(R.slot($, "list")).value = R.dict(["key", "element_split", "title", "⟪000040⟫"]);
-      if (R.bool(!R.bool(c.f.check_skill_unlock("c20_zombie", $.pdata)))) {
-        R.child(R.slot($, "list")).value = R.dict(["key", "c20_zombie", "title", "⟪000041⟫"]);
-      }
-    } else {
-      R.child(R.slot($, "list")).value = R.dict(["key", "destory", "title", "⟪000042⟫"]);
-    }
-    if (R.bool($.cstick_flag)) {
-      R.child(R.slot($, "list")).value = R.dict(["key", "cstick", "title", "⟪000043⟫"]);
-    }
-    if (R.bool($.pickpocket_flag)) {
-      R.child(R.slot($, "list")).value = R.dict(["key", "pickpocket", "title", "⟪000044⟫"]);
-    }
-    if (R.bool($.loot_depot_flag)) {
-      R.child(R.slot($, "list")).value = R.dict(["key", "loot_depot", "title", "⟪000045⟫"]);
-    }
-    R.child(R.slot($, "list")).value = R.dict(["key", "back", "title", "⟪000046⟫"]);
-    return $.list;
-    return null;
-  });
-  c.declare("getcorpseitems", function rule_getcorpseitems(..._args) {
-    const $ = R.bindArgs(R.scope(), _args, ["tdata"]);
-    $.list = R.record();
-    if (R.bool((R.bool(R.at($.tdata, "weps")) && R.bool(R.at($.tdata, "wepe"))))) {
-      R.child(R.slot($, "list")).value = R.dict([
-        "key", "wep",
-        "type", R.copy(c.f.parse_kinfo_desc(R.at($.tdata, "wepk"), R.at($.tdata, "wepsk"))),
-        "name", R.copy(c.f.parse_nameinfo_desc(R.at($.tdata, "wep"), R.at($.tdata, "horizon"))),
-        "props", R.copy((R.bool(R.at($.tdata, "wepsk")) ? c.f.parse_skinfo_desc(R.at($.tdata, "wepsk"), R.at($.tdata, "wepk"), 1) : "")),
-        "quality", R.copy(R.at($.tdata, "wepe")),
-        "durability", R.copy(R.at($.tdata, "weps"))
-      ]);
-    }
-    if (R.bool((R.bool(R.at($.tdata, "arbs")) && R.bool(R.at($.tdata, "arbe"))))) {
-      R.child(R.slot($, "list")).value = R.dict([
-        "key", "arb",
-        "type", R.copy(c.f.parse_kinfo_desc(R.at($.tdata, "arbk"), R.at($.tdata, "arbsk"))),
-        "name", R.copy(c.f.parse_nameinfo_desc(R.at($.tdata, "arb"), R.at($.tdata, "horizon"))),
-        "props", R.copy((R.bool(R.at($.tdata, "arbsk")) ? c.f.parse_skinfo_desc(R.at($.tdata, "arbsk"), R.at($.tdata, "arbk"), 1) : "")),
-        "quality", R.copy(R.at($.tdata, "arbe")),
-        "durability", R.copy(R.at($.tdata, "arbs"))
-      ]);
-    }
-    if (R.bool(R.at($.tdata, "arhs"))) {
-      R.child(R.slot($, "list")).value = R.dict([
-        "key", "arh",
-        "type", R.copy(c.f.parse_kinfo_desc(R.at($.tdata, "arhk"), R.at($.tdata, "arhsk"))),
-        "name", R.copy(c.f.parse_nameinfo_desc(R.at($.tdata, "arh"), R.at($.tdata, "horizon"))),
-        "props", R.copy((R.bool(R.at($.tdata, "arhsk")) ? c.f.parse_skinfo_desc(R.at($.tdata, "arhsk"), R.at($.tdata, "arhk"), 1) : "")),
-        "quality", R.copy(R.at($.tdata, "arhe")),
-        "durability", R.copy(R.at($.tdata, "arhs"))
-      ]);
-    }
-    if (R.bool(R.at($.tdata, "aras"))) {
-      R.child(R.slot($, "list")).value = R.dict([
-        "key", "ara",
-        "type", R.copy(c.f.parse_kinfo_desc(R.at($.tdata, "arak"), R.at($.tdata, "arask"))),
-        "name", R.copy(c.f.parse_nameinfo_desc(R.at($.tdata, "ara"), R.at($.tdata, "horizon"))),
-        "props", R.copy((R.bool(R.at($.tdata, "arask")) ? c.f.parse_skinfo_desc(R.at($.tdata, "arask"), R.at($.tdata, "arak"), 1) : "")),
-        "quality", R.copy(R.at($.tdata, "arae")),
-        "durability", R.copy(R.at($.tdata, "aras"))
-      ]);
-    }
-    if (R.bool(R.at($.tdata, "arfs"))) {
-      R.child(R.slot($, "list")).value = R.dict([
-        "key", "arf",
-        "type", R.copy(c.f.parse_kinfo_desc(R.at($.tdata, "arfk"), R.at($.tdata, "arfsk"))),
-        "name", R.copy(c.f.parse_nameinfo_desc(R.at($.tdata, "arf"), R.at($.tdata, "horizon"))),
-        "props", R.copy((R.bool(R.at($.tdata, "arfsk")) ? c.f.parse_skinfo_desc(R.at($.tdata, "arfsk"), R.at($.tdata, "arfk"), 1) : "")),
-        "quality", R.copy(R.at($.tdata, "arfe")),
-        "durability", R.copy(R.at($.tdata, "arfs"))
-      ]);
-    }
-    if (R.bool(R.at($.tdata, "arts"))) {
-      R.child(R.slot($, "list")).value = R.dict([
-        "key", "art",
-        "type", R.copy(c.f.parse_kinfo_desc(R.at($.tdata, "artk"), R.at($.tdata, "artsk"))),
-        "name", R.copy(c.f.parse_nameinfo_desc(R.at($.tdata, "art"), R.at($.tdata, "horizon"))),
-        "props", R.copy((R.bool(R.at($.tdata, "artsk")) ? c.f.parse_skinfo_desc(R.at($.tdata, "artsk"), R.at($.tdata, "artk"), 1) : "")),
-        "quality", R.copy(R.at($.tdata, "arte")),
-        "durability", R.copy(R.at($.tdata, "arts"))
-      ]);
-    }
-    if (R.bool(R.at($.tdata, "itms0"))) {
-      R.child(R.slot($, "list")).value = R.dict([
-        "key", "itm0",
-        "type", R.copy(c.f.parse_kinfo_desc(R.at($.tdata, "itmk0"), R.at($.tdata, "itmsk0"))),
-        "name", R.copy(c.f.parse_nameinfo_desc(R.at($.tdata, "itm0"), R.at($.tdata, "horizon"))),
-        "props", R.copy((R.bool(R.at($.tdata, "artsk")) ? c.f.parse_skinfo_desc(R.at($.tdata, "itmsk0"), R.at($.tdata, "itmk0"), 1) : "")),
-        "quality", R.copy(R.at($.tdata, "itme0")),
-        "durability", R.copy(R.at($.tdata, "itms0"))
-      ]);
-    }
-    if (R.bool(R.at($.tdata, "itms1"))) {
-      R.child(R.slot($, "list")).value = R.dict([
-        "key", "itm1",
-        "type", R.copy(c.f.parse_kinfo_desc(R.at($.tdata, "itmk1"), R.at($.tdata, "itmsk1"))),
-        "name", R.copy(c.f.parse_nameinfo_desc(R.at($.tdata, "itm1"), R.at($.tdata, "horizon"))),
-        "props", R.copy((R.bool(R.at($.tdata, "artsk")) ? c.f.parse_skinfo_desc(R.at($.tdata, "itmsk1"), R.at($.tdata, "itmk1"), 1) : "")),
-        "quality", R.copy(R.at($.tdata, "itme1")),
-        "durability", R.copy(R.at($.tdata, "itms1"))
-      ]);
-    }
-    if (R.bool(R.at($.tdata, "itms2"))) {
-      R.child(R.slot($, "list")).value = R.dict([
-        "key", "itm2",
-        "type", R.copy(c.f.parse_kinfo_desc(R.at($.tdata, "itmk2"), R.at($.tdata, "itmsk2"))),
-        "name", R.copy(c.f.parse_nameinfo_desc(R.at($.tdata, "itm2"), R.at($.tdata, "horizon"))),
-        "props", R.copy((R.bool(R.at($.tdata, "artsk")) ? c.f.parse_skinfo_desc(R.at($.tdata, "itmsk2"), R.at($.tdata, "itmk2"), 1) : "")),
-        "quality", R.copy(R.at($.tdata, "itme2")),
-        "durability", R.copy(R.at($.tdata, "itms2"))
-      ]);
-    }
-    if (R.bool(R.at($.tdata, "itms3"))) {
-      R.child(R.slot($, "list")).value = R.dict([
-        "key", "itm3",
-        "type", R.copy(c.f.parse_kinfo_desc(R.at($.tdata, "itmk3"), R.at($.tdata, "itmsk3"))),
-        "name", R.copy(c.f.parse_nameinfo_desc(R.at($.tdata, "itm3"), R.at($.tdata, "horizon"))),
-        "props", R.copy((R.bool(R.at($.tdata, "artsk")) ? c.f.parse_skinfo_desc(R.at($.tdata, "itmsk3"), R.at($.tdata, "itmk3"), 1) : "")),
-        "quality", R.copy(R.at($.tdata, "itme3")),
-        "durability", R.copy(R.at($.tdata, "itms3"))
-      ]);
-    }
-    if (R.bool(R.at($.tdata, "itms4"))) {
-      R.child(R.slot($, "list")).value = R.dict([
-        "key", "itm4",
-        "type", R.copy(c.f.parse_kinfo_desc(R.at($.tdata, "itmk4"), R.at($.tdata, "itmsk4"))),
-        "name", R.copy(c.f.parse_nameinfo_desc(R.at($.tdata, "itm4"), R.at($.tdata, "horizon"))),
-        "props", R.copy((R.bool(R.at($.tdata, "artsk")) ? c.f.parse_skinfo_desc(R.at($.tdata, "itmsk4"), R.at($.tdata, "itmk4"), 1) : "")),
-        "quality", R.copy(R.at($.tdata, "itme4")),
-        "durability", R.copy(R.at($.tdata, "itms4"))
-      ]);
-    }
-    if (R.bool(R.at($.tdata, "itms5"))) {
-      R.child(R.slot($, "list")).value = R.dict([
-        "key", "itm5",
-        "type", R.copy(c.f.parse_kinfo_desc(R.at($.tdata, "itmk5"), R.at($.tdata, "itmsk5"))),
-        "name", R.copy(c.f.parse_nameinfo_desc(R.at($.tdata, "itm5"), R.at($.tdata, "horizon"))),
-        "props", R.copy((R.bool(R.at($.tdata, "artsk")) ? c.f.parse_skinfo_desc(R.at($.tdata, "itmsk5"), R.at($.tdata, "itmk5"), 1) : "")),
-        "quality", R.copy(R.at($.tdata, "itme5")),
-        "durability", R.copy(R.at($.tdata, "itms5"))
-      ]);
-    }
-    if (R.bool(R.at($.tdata, "itms6"))) {
-      R.child(R.slot($, "list")).value = R.dict([
-        "key", "itm6",
-        "type", R.copy(c.f.parse_kinfo_desc(R.at($.tdata, "itmk6"), R.at($.tdata, "itmsk6"))),
-        "name", R.copy(c.f.parse_nameinfo_desc(R.at($.tdata, "itm6"), R.at($.tdata, "horizon"))),
-        "props", R.copy((R.bool(R.at($.tdata, "artsk")) ? c.f.parse_skinfo_desc(R.at($.tdata, "itmsk6"), R.at($.tdata, "itmk6"), 1) : "")),
-        "quality", R.copy(R.at($.tdata, "itme6")),
-        "durability", R.copy(R.at($.tdata, "itms6"))
-      ]);
-    }
-    if (R.bool(R.at($.tdata, "money"))) {
-      R.child(R.slot($, "list")).value = R.dict(["key", "money", "name", (R.str(R.at($.tdata, "money")) + R.str("⟪000047⟫"))]);
-    }
-    return $.list;
-    return null;
-  });
+  c.declare("getcorpseaction",()=>R.list(c.corpseMenu?.actions??[]));
+  c.declare("getcorpseitems",()=>R.list(c.corpseMenu?.items??[]));
   c.declare("getbattleskills", function rule_getbattleskills(..._args) {
     const $ = R.bindArgs(R.scope(), _args, ["battle_skills"]);
     try {
@@ -457,7 +298,7 @@ export default function run(c, $) {
   c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/game/itemplace.func.php")), $, true, false);
   c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/game/depot.func.php")), $, true, false);
   c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/game/elementmix.func.php")), $, true, false);
-  c.emit(c.f.json_encode(R.dict([
+  c.emit(c.f.json_encode(clientView(c,$,R.dict([
     "page", "game",
     "assist", R.dict([
       "power", R.copy((R.bool(c.f.wheelchair_has($.pdata, "wc_appraise")) ? c.f.wheelchair_power($.pdata) : null)),
@@ -673,7 +514,7 @@ export default function run(c, $) {
         "level", R.copy(R.at($.tdata, "lvl")),
         "name", R.copy(R.at($.tdata, "name")),
         "type", R.copy(R.at($.tdata, "typeinfo")),
-        "title", (R.str(R.at($.sexinfo, R.at($.tdata, "gd"))) + R.str(R.at($.tdata, "sNo")) + "⟪000055⟫"),
+        "title", event("arenaNumber",{sex:R.str(R.at($.sexinfo,$.tdata.gd)),n:R.str($.tdata.sNo)}),
         "avatar", R.copy((R.bool(R.at($.tdata, "iconImgB")) ? R.at($.tdata, "iconImgB") : R.at($.tdata, "iconImg"))),
         "hasBigAvatar", R.copy((R.bool(R.at($.tdata, "iconImgB")) ? true : false)),
         "rage", R.copy(R.at($.tdata, "ragestate")),
@@ -696,7 +537,7 @@ export default function run(c, $) {
         "level", R.copy($.w_lvl),
         "name", R.copy($.w_name),
         "type", R.copy(R.at($.typeinfo, $.w_type)),
-        "title", (R.str(R.at($.sexinfo, $.w_gd)) + R.str($.w_sNo) + "⟪000055⟫"),
+        "title", event("arenaNumber",{sex:R.str(R.at($.sexinfo,$.w_gd)),n:R.str($.w_sNo)}),
         "avatar", R.copy($.w_iconImg),
         "rage", R.copy($.w_ragestate),
         "mp", R.copy($.w_spstate),
@@ -710,6 +551,6 @@ export default function run(c, $) {
       ]) : null))
     ]),
     "actionLog", R.copy($.log)
-  ])));
+  ]))));
   return 1;
 }

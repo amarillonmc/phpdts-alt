@@ -5,7 +5,7 @@ export default function run(c, $) {
   if (R.bool(!R.bool(c.f.defined("IN_GAME")))) {
     c.exit("Access Denied");
   }
-  c.emit("<input type=\"hidden\" name=\"mode\" value=\"command\" />\n<input type=\"hidden\" name=\"command\" value=\"special\" />\n<input type=\"hidden\" name=\"sp_cmd\" value=\"sp_add_trait_selected\" />\n<input type=\"hidden\" id=\"choice\" name=\"choice\" value=\"menu\" />\n<input type=\"hidden\" id=\"choice2\" name=\"choice\" value=\"menu\" />\n\n<span class=\"glitchb\">／＊</span><br>\n<span class=\"blueseed\">\n    ⟪016981⟫<br>\n    ⟪016982⟫<br>\n    <br>\n    ⟪016983⟫<br>\n    ⟪016984⟫~”<br>\n    <br>\n    ⟪016985⟫<br>\n    ⟪016986⟫<br>\n    <br>\n    ⟪016987⟫<br>\n    ⟪016988⟫50⟪016989⟫NPC⟪016990⟫<br>\n    <br>\n    ⟪016991⟫<br>\n    ⟪016992⟫<br>\n    <br>\n    ⟪016993⟫\n    <br> \n</span>\n<span class=\"glitchb\">＊／</span><br>\n⟪016994⟫<br>⟪016980⟫<br>\n\n<div style=\"padding: 5px;\">\n    <select name=\"choice\" onclick=sl('choice'); href=\"javascript:void(0);\">\n    <option value=\"0\">⟪015436⟫<br />\n    \n");
+  c.emit("<input type=\"hidden\" name=\"mode\" value=\"command\" />\n<input type=\"hidden\" name=\"command\" value=\"special\" />\n<input type=\"hidden\" name=\"sp_cmd\" value=\"sp_add_trait_selected\" />\n\n<span class=\"glitchb\">／＊</span><br>\n<span class=\"blueseed\">\n    ⟪016981⟫<br>\n    ⟪016982⟫<br>\n    <br>\n    ⟪016983⟫<br>\n    ⟪016984⟫~”<br>\n    <br>\n    ⟪016985⟫<br>\n    ⟪016986⟫<br>\n    <br>\n    ⟪016987⟫<br>\n    ⟪016988⟫50⟪016989⟫NPC⟪016990⟫<br>\n    <br>\n    ⟪016991⟫<br>\n    ⟪016992⟫<br>\n    <br>\n    ⟪016993⟫\n    <br> \n</span>\n<span class=\"glitchb\">＊／</span><br>\n⟪016994⟫<br>⟪016980⟫<br>\n\n<div style=\"padding: 5px;\">\n    <select data-code-slot data-power=\"⟪007408⟫\" data-uses=\"⟪007659⟫\" id=\"choice\" name=\"choice\" aria-label=\"⟪015436⟫\">\n    <option value=\"0\">⟪015436⟫<br />\n    \n");
   if (R.bool(R.eq(c.f.strpos($.itmk1, "🥚"), 0, true))) {
     c.emit("<option value=\"1\">");
     c.emit($.itm1);
@@ -65,7 +65,7 @@ export default function run(c, $) {
     c.emit($.itms6);
     c.emit("<br />\n");
   }
-  c.emit("    </select>\n    <br><br>\n    <select name=\"choice2\" onclick=sl('choice2'); href=\"javascript:void(0);\">\n        <option value=\"0\">⟪015438⟫<br />\n        \n");
+  c.emit("    </select>\n    <br><br>\n    <select data-code-slot data-power=\"⟪007408⟫\" data-uses=\"⟪007659⟫\" id=\"choice2\" name=\"choice2\" aria-label=\"⟪015438⟫\">\n        <option value=\"0\">⟪015438⟫<br />\n        \n");
   if (R.bool((R.bool((R.bool(R.eq(c.f.strpos($.itmk1, "D"), 0, true)) || R.bool(R.eq(c.f.strpos($.itmk1, "W"), 0, true)))) || R.bool(R.eq(c.f.strpos($.itmk1, "🥚"), 0, true))))) {
     c.emit("<option value=\"1\">");
     c.emit($.itm1);
@@ -126,5 +126,6 @@ export default function run(c, $) {
     c.emit("<br />\n");
   }
   c.emit("        </select>\n</div>\n\n<input type=\"button\" class=\"cmdbutton\" id=\"zz\" name=\"submit\" value=\"[Z]⟪011508⟫\" onclick=\"postCmd('gamecmd','command.php');this.disabled=true;\">");
+  c.emit(" <input type=\"button\" class=\"cmdbutton\" data-fragment-return value=\"⟪016656⟫\" onclick=\"this.form.elements.command.value='menu';postCmd('gamecmd','command.php');this.disabled=true;\">");
   return 1;
 }

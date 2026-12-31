@@ -1,3 +1,5 @@
+import {event} from "../engine/events.mjs"
+import {readSupport,recipient,supportUpdate} from "../engine/survivors.mjs"
 // BUFFALO · alive.php · f9b507c
 import * as R from "../engine/values.mjs"
 
@@ -90,7 +92,7 @@ export default function run(c, $) {
         $.apdata = R.copy(c.f.array_merge($.urdata, $.apdata));
         R.remove($, "uresult");
         R.remove($, "urdata");
-        R.child(R.slot($, "apdata"), "iconImg").value = (R.str(R.at($.apdata, "gd")) + "_" + R.str(R.at($.apdata, "icon")) + ".gif");
+        R.put($.apdata,"iconImg",c.f.avatar_image_path($.apdata.gd,$.apdata.icon));
         R.child(R.slot($, "apdata"), "winrate").value = R.copy((R.bool(R.at($.apdata, "wingames")) ? (R.str(c.f.round((R.num(R.arithmetic(R.at($.apdata, "wingames"), "/", R.at($.apdata, "validgames"))) * R.num(100)))) + R.str("%")) : "0%"));
         if (R.bool((R.cmp((R.num(R.at($.apdata, "endtime")) - R.num(R.at($.apdata, "validtime"))), 0) > 0))) {
           R.child(R.slot($, "apdata"), "apm").value = R.arithmetic(c.f.round((R.num((R.num(R.arithmetic(R.at($.apdata, "cmdnum"), "/", (R.num(R.at($.apdata, "endtime")) - R.num(R.at($.apdata, "validtime"))))) * R.num(60))) * R.num(1000))), "/", 1000);
@@ -236,8 +238,8 @@ export default function run(c, $) {
                     $.cost_credits2 = R.copy(c.f.round(R.arithmetic((R.num(R.at($.iteminfo, "price")) * R.num($.bnum)), "/", $.credits2_values)));
                     R.modify(R.slot($, "credits2"), "-", $.cost_credits2);
                     $.db.query(("UPDATE " + R.str($.gtablepre) + "users SET credits2='" + R.str($.credits2) + "' WHERE uid='" + R.str($.uid) + "'"));
-                    R.modify(R.slot($, "gbinfo"), ".", ("⟪000024⟫" + R.str($.cost_credits2) + "⟪000025⟫" + R.str($.bnum) + "⟪000026⟫" + R.str(R.at($.iteminfo, "item")) + "。<br>"));
-                    c.f.addnews($.now, "gpost", (R.str((R.str($.sponsor_title) + R.str(" "))) + R.str(R.at($.udata, "username"))), R.at($.iteminfo, "item"), (R.str((R.str(R.at($.bdata, "nick")) + R.str(" "))) + R.str(R.at($.bdata, "name"))), R.at($.bdata, "pls"), $.bnum);
+                    R.modify(R.slot($,"gbinfo"),".",event("supportOrder",{cost:$.cost_credits2,count:$.bnum,item:$.iteminfo.item})+"<br>");
+                    c.f.addnews($.now,"gpost",$.sponsor_title+" "+$.udata.username,$.iteminfo.item,recipient(c,$.bdata),$.bdata.pls,$.bnum);
                     $.gnpcdata = R.record();
                     R.child(R.slot($, "gnpcdata"), "pls").value = R.copy(R.at($.bdata, "pls"));
                     R.child(R.slot($, "gnpcdata"), "clbpara").value = R.dict(["sponsor", R.copy($.uid), "post", R.copy($.bet), "postid", 6]);
@@ -247,7 +249,7 @@ export default function run(c, $) {
                     R.child(R.slot($, "gnpcdata"), "itms6").value = (R.num(R.at($.iteminfo, "itms")) * R.num($.bnum));
                     R.child(R.slot($, "gnpcdata"), "itmsk6").value = R.copy(R.at($.iteminfo, "itmsk"));
                     $.nid = R.copy(R.at(c.f.addnpc($.gnpctype, $.gnpcsub, 1, $.now, $.gnpcdata), 0));
-                    R.modify(R.slot($, "gbinfo"), ".", ("⟪000027⟫" + R.str(R.at($.bdata, "name")) + "⟪000028⟫~<br>"));
+                    R.modify(R.slot($,"gbinfo"),".",event("supportRoute",{name:$.bdata.name})+"<br>");
                     if (R.bool((R.bool($.gbnum) && R.bool((R.lookup($.gbeddata, R.at($.udata, "uid")) != null))))) {
                       $.db.query(("UPDATE " + R.str($.tablepre) + "gambling SET bnid='" + R.str($.nid) + "' WHERE uid='" + R.str($.uid) + "'"));
                     } else {
@@ -272,10 +274,10 @@ export default function run(c, $) {
                         } else {
                           $.bwager = R.add(R.at($.gbudata, "wager"), $.wager);
                           $.odds = R.arithmetic(R.add((R.num(R.at($.gbudata, "wager")) * R.num(R.at($.gbudata, "odds"))), (R.num($.nowodds) * R.num($.wager))), "/", $.bwager);
-                          $.db.query(("UPDATE " + R.str($.tablepre) + "gambling SET bid='" + R.str($.bet) + "',bname='" + R.str($.bname) + "',wager='" + R.str($.bwager) + "',odds='" + R.str($.odds) + "' WHERE uid='" + R.str($.uid) + "'"));
+                          $.db.query(("UPDATE " + R.str($.tablepre) + "gambling SET bid='" + R.str($.bet) + "',bname='" + R.str($.bname) + "',wager='" + R.str($.bwager) + "',odds='" + R.str(R.round($.odds,4)) + "' WHERE uid='" + R.str($.uid) + "'"));
                           if (R.bool(R.eq($.db.affected_rows(), 1))) {
                             R.modify(R.child(R.child(R.slot($, "gbeddata"), R.at($.udata, "uid")), "wager"), "+", $.wager);
-                            R.modify(R.slot($, "gbinfo"), ".", (R.str((R.str("⟪000032⟫") + R.str($.bname))) + R.str("⟪000033⟫")));
+                            R.modify(R.slot($,"gbinfo"),".",event(R.int($.gbudata.wager)>0?"betMore":"betFirst",{name:$.bname}));
                             R.modify(R.slot($, "credits2"), "-", $.wager);
                             if (R.bool((R.lookup($.alivedata, $.bet) != null))) {
                               R.modify(R.child(R.child(R.slot($, "alivedata"), $.bet), "gbsum"), "+", $.wager);
@@ -286,11 +288,11 @@ export default function run(c, $) {
                           }
                         }
                       } else {
-                        $.db.query(("INSERT INTO " + R.str($.tablepre) + "gambling (uid,uname,bid,bname,wager,odds) VALUES ('" + R.str($.uid) + "','" + R.str($.uname) + "','" + R.str($.bet) + "','" + R.str($.bname) + "','" + R.str($.wager) + "','" + R.str($.nowodds) + "')"));
+                        $.db.query(("INSERT INTO " + R.str($.tablepre) + "gambling (uid,uname,bid,bname,wager,odds) VALUES ('" + R.str($.uid) + "','" + R.str($.uname) + "','" + R.str($.bet) + "','" + R.str($.bname) + "','" + R.str($.wager) + "','" + R.str(R.round($.nowodds,4)) + "')"));
                         if (R.bool(R.eq($.db.affected_rows(), 1))) {
                           R.child(R.child(R.slot($, "gbeddata"), R.at($.udata, "uid")), "wager").value = R.copy($.wager);
                           R.child(R.child(R.slot($, "gbeddata"), R.at($.udata, "uid")), "bname").value = R.copy($.bname);
-                          R.modify(R.slot($, "gbinfo"), ".", (R.str((R.str("⟪000032⟫") + R.str($.bname))) + R.str("⟪000035⟫")));
+                          R.modify(R.slot($,"gbinfo"),".",event("betFirst",{name:$.bname}));
                           R.modify(R.slot($, "credits2"), "-", $.wager);
                           R.increment(R.slot($, "gbnum"), 1, true);
                           if (R.bool((R.lookup($.alivedata, $.bet) != null))) {
@@ -307,11 +309,12 @@ export default function run(c, $) {
                 }
               }
               if (_jump === "gb_result") _jump = null;
+              if (!_jump) readSupport($);
               if (!_jump) {
                 if (R.bool((R.bool($.gbnum) && R.bool((R.lookup($.gbeddata, R.at($.udata, "uid")) != null))))) {
                   $.gbudata = R.copy(R.at($.gbeddata, R.at($.udata, "uid")));
                   if (R.bool((R.cmp(R.at($.gbudata, "wager"), 0) > 0))) {
-                    R.modify(R.slot($, "gbinfo"), ".", (R.str((R.str((R.str((R.str("<span class='yellow'>⟪000036⟫") + R.str(R.at($.gbudata, "bname")))) + R.str("⟪000037⟫"))) + R.str(R.at($.gbudata, "wager")))) + R.str("；</span><br>")));
+                    R.modify(R.slot($,"gbinfo"),".",'<span class="yellow">'+event("betState",{name:$.gbudata.bname,total:$.gbudata.wager})+"</span><br>");
                   }
                   if (R.bool((R.cmp(R.at($.gbudata, "bnid"), 0) > 0))) {
                     R.modify(R.slot($, "gbinfo"), ".", "<span class='yellow'>⟪000038⟫</span><br>");
@@ -348,6 +351,7 @@ export default function run(c, $) {
           R.child(R.child(R.slot($, "adata"), "innerHTML"), "error").value = R.copy($.error);
         }
         c.f.ob_clean();
+        supportUpdate(c,$);
         $.jgamedata = R.copy(c.f.compatible_json_encode($.adata));
         c.emit($.jgamedata);
         c.f.ob_end_flush();

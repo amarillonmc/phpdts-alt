@@ -103,7 +103,60 @@ export function flashFixture({log=()=>{},inspect=()=>{}}={}){
     const pd=fighter(16,owner?[...skills,'npc_mecstasy']:skills,{hp,def})
     assert.equal(f['revattr\\get_fix_damage'](pa,pd,true),value)
   }
-  const report={notes:permits.length,revivals:dead.size,endings:endings.size,extras:extras.length,
+  // Record the quest IDs emitted by the real death and report routines,
+  // independent of what a cause or an enemy is called in the UI.
+  const reports=[]
+  const trace=new RuleContext({modules,strict:true,seed:42,constants:{GAME_ROOT:'/',IN_GAME:true,CURSCRIPT:'command'},
+    overrides:{quest_init_state:()=>{},quest_complete:(qid,person,reason)=>reports.push([qid,reason]),flash_snapshot:()=>R.record()}})
+  for(const name of ['content','state','combat','world'])trace.run(root+'include/flash.'+name+'.php')
+  const h=trace.f,world=trace.globals
+  world.flash_config=g.flash_config
+  world.gamevars=R.from({flash:{start:1770000000,order:[1,2,3,4,5,6,7,8,9]}})
+  world.now=1770000005
+  // Common discovery passes a database row while the dedicated FLASH
+  // interface passes a decoded character. They must filter the same NPCs.
+  let roles=0
+  for(const [role,pastFirst,gate,hp,allowed] of [
+    ['jojo',false,false,100,false],['friend',true,true,100,false],
+    ['final',true,false,100,false],['final',true,true,0,false],['final',true,true,1,true],
+    ['hazard',false,false,1,true],['hazard',true,false,1,false],
+    ['soldier',true,false,13,true],['',false,false,0,true]
+  ]){
+    const player=R.from({type:0,clbpara:{flash:{deaths:Number(pastFirst),gate_opened:gate}}})
+    const meta={flash_npc:{role}}
+    for(const clbpara of [meta,JSON.stringify(meta)]){
+      const enemy=R.from({type:'95',hp,name:role==='soldier'?'Jojo':'Stranger',clbpara})
+      assert.equal(h.ruleset_encounter_allowed_hook(player,enemy),allowed,role+' '+typeof clbpara)
+      roles++
+    }
+  }
+  const cases=[
+    ['trap',27],['poison',26],['event',13],['hack',14],['injured',10],['area',11],
+    ['button',30,'button'],['sdestruct',29,'horou'],
+    ['enemy',20,'horou','⟦n00015⟧'],['enemy',20,'orihime','⟦n00016⟧'],
+    ['enemy',20,'saya','⟦n00017⟧'],['enemy',20,'final','⟦n00195⟧'],
+    ['enemy',20,null,'FP-T0KI 「HOROU」'],['enemy',20,null,'SAYA'],
+    ['enemy',20,null,'Faceless Figure in Black'],['enemy',20,null,'无面黑袍剪影'],
+    ['enemy',20,null,'Strange Button'],['enemy',20,null,'奇怪的按钮']
+  ]
+  for(const [cause,state,key,enemy] of cases){
+    world.log=''
+    world.areanum=0
+    reports.length=0
+    const hero=R.temp(R.from({type:0,pls:3,hp:19,clbpara:{flash:h.flash_state()}}))
+    if(enemy)h.flash_die(hero,enemy,R.from({pid:14,type:16,name:enemy}),state)
+    else assert.equal(h.ruleset_natural_death_hook(hero,cause),true)
+    assert.equal(hero.value.hp,0)
+    assert.equal(hero.value.state,state)
+    assert.ok(hero.value.clbpara.flash.pending)
+    assert.equal(hero.value.clbpara.flash.deaths,1)
+    assert.equal(h.ruleset_natural_death_hook(hero,'button'),true)
+    assert.equal(hero.value.clbpara.flash.deaths,1)
+    assert.deepEqual(reports.map(([id])=>id),key?['FL_report_first','FL_report_'+key]:['FL_report_first'],enemy??cause)
+    if(key)assert.equal(reports[1][1],h.flash_report_text(key))
+    if(!enemy)check('death.'+cause,world.log)
+  }
+  const report={roles,deathCases:cases.length,notes:permits.length,revivals:dead.size,endings:endings.size,extras:extras.length,
     reflection:reflected.length,ecstasy:boundaries.length*2}
   log(report)
   return report

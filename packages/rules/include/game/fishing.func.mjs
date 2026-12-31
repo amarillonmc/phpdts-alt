@@ -555,7 +555,7 @@ export default function run(c, $) {
           $.dmg = R.copy(c.f.max(0, c.f.min(c.f.max(0, (R.num(R.int($.hp)) - R.num(1))), $.raw_dmg)));
           $.hp = R.copy(c.f.max(1, (R.num(R.int($.hp)) - R.num($.raw_dmg))));
           R.modify(R.slot($, "log"), ".", "⟪020118⟫<br>");
-          R.modify(R.slot($, "log"), ".", (R.str((R.str("⟪020119⟫ <span class=\"red\">") + R.str($.dmg))) + R.str("</span> ⟪020120⟫<br>")));
+          R.modify(R.slot($,"log"),".",event("fishMine",{damage:'<span class="red">'+R.str($.dmg)+'</span>'})+"<br>");
         }
         return null;
       }
@@ -566,13 +566,13 @@ export default function run(c, $) {
         $.wound_msg = "";
         if (R.bool((R.bool((R.cmp(c.f.mt_rand(1, 100), 15) <= 0)) && R.bool(R.eq(c.f.strpos(R.str($.inf), "a"), false, true))))) {
           R.modify(R.slot($, "inf"), ".", "a");
-          $.wound_msg = "⟪020121⟫";
+          $.wound_msg=true;
         }
         $.prizes = R.list([R.list(["⟦i02020⟧", "Y", 1, 1, "Z"]), R.list(["⟦i02021⟧", "Y", 1, 1, "Z"]), R.list(["⟦i02017⟧", "Y", 60, 1, ""]), R.list(["⟦i00792⟧", "Ca", 1, 1, ""])]);
         $.p = R.copy(R.at($.prizes, c.f.array_rand($.prizes)));
         R.child(R.child(R.child(R.slot($, "clbpara"), "fishing"), "caught_items")).value = R.dict(["name", R.copy(R.at($.p, 0)), "type", R.copy(R.at($.p, 1)), "effect", R.copy(R.at($.p, 2)), "quantity", R.copy(R.at($.p, 3)), "attribute", R.copy(R.at($.p, 4))]);
-        R.modify(R.slot($, "log"), ".", (R.str((R.str("⟪020122⟫ <span class=\"red\">") + R.str($.dmg))) + R.str("</span> ⟪020123⟫<br>")));
-        R.modify(R.slot($, "log"), ".", (R.str((R.str((R.str((R.str("⟪020124⟫") + R.str($.wound_msg))) + R.str("⟪020125⟫ <span class=\"yellow\">"))) + R.str(R.at($.p, 0)))) + R.str("</span>⟪025704⟫<br>")));
+        R.modify(R.slot($,"log"),".",event("fishBite",{damage:'<span class="red">'+R.str($.dmg)+'</span>'})+"<br>");
+        R.modify(R.slot($,"log"),".",event($.wound_msg?"fishWounded":"fishEscape",{item:'<span class="yellow">'+R.str(R.at($.p,0))+'</span>'})+"<br>");
         return null;
       }
       if (R.bool(R.eq($.ev, "visitor", true))) {
@@ -592,12 +592,12 @@ export default function run(c, $) {
           if (R.bool(R.eq(c.f.mt_rand(0, 1), 0, true))) {
             $.gain = R.copy(c.f.mt_rand(180, 450));
             R.modify(R.slot($, "money"), "+", $.gain);
-            R.modify(R.slot($, "log"), ".", (R.str((R.str("⟪020127⟫ <span class=\"yellow\">") + R.str($.gain))) + R.str("</span> ⟪020128⟫<br>")));
+            R.modify(R.slot($,"log"),".",event("fishChange",{cash:'<span class="yellow">'+R.str($.gain)+'</span>'})+"<br>");
           } else {
             $.drops = R.list([R.list(["⟦i00600⟧", "BE", 2, 1, ""]), R.list(["⟦i00580⟧", "Y", 5, 5, ""]), R.list(["⟦i02016⟧", "Y", 60, 1, ""])]);
             $.d = R.copy(R.at($.drops, c.f.array_rand($.drops)));
             R.child(R.child(R.child(R.slot($, "clbpara"), "fishing"), "caught_items")).value = R.dict(["name", R.copy(R.at($.d, 0)), "type", R.copy(R.at($.d, 1)), "effect", R.copy(R.at($.d, 2)), "quantity", R.copy(R.at($.d, 3)), "attribute", R.copy(R.at($.d, 4))]);
-            R.modify(R.slot($, "log"), ".", (R.str((R.str("⟪020129⟫ <span class=\"yellow\">") + R.str(R.at($.d, 0)))) + R.str("</span>⟪020130⟫<br>")));
+            R.modify(R.slot($,"log"),".",event("fishFur",{item:'<span class="yellow">'+R.str(R.at($.d,0))+'</span>'})+"<br>");
           }
         }
         return null;
@@ -610,7 +610,7 @@ export default function run(c, $) {
         $.jp = R.copy(R.at($.jackpots, c.f.array_rand($.jackpots)));
         R.child(R.child(R.child(R.slot($, "clbpara"), "fishing"), "caught_items")).value = R.dict(["name", R.copy(R.at($.jp, 0)), "type", R.copy(R.at($.jp, 1)), "effect", R.copy(R.at($.jp, 2)), "quantity", R.copy(R.at($.jp, 3)), "attribute", R.copy(R.at($.jp, 4))]);
         R.modify(R.slot($, "log"), ".", "⟪020131⟫<br>");
-        R.modify(R.slot($, "log"), ".", (R.str((R.str("⟪020132⟫ <span class=\"yellow b\">") + R.str(R.at($.jp, 0)))) + R.str("</span> ⟪020133⟫<br>")));
+        R.modify(R.slot($,"log"),".",event("fishJackpot",{item:'<span class="yellow b">'+R.str(R.at($.jp,0))+'</span>'})+"<br>");
         R.modify(R.slot($, "log"), ".", "<span class=\"lime\">⟪020134⟫</span><br>");
       } else {
         R.child(R.child(R.child(R.slot($, "clbpara"), "fishing"), "caught_items")).value = R.dict(["name", "⟦i02018⟧", "type", "p", "effect", 1, "quantity", 1, "attribute", ""]);
@@ -744,7 +744,7 @@ export default function run(c, $) {
               "attribute", R.copy(R.at($.caught, "attribute"))
             ]);
             if (R.bool(!R.bool(!R.bool(R.lookup($.caught, "is_spirit"))))) {
-              R.modify(R.slot($, "log"), ".", (R.str((R.str("⟪020144⟫ <span class=\"lime\">") + R.str(R.at($.caught, "name")))) + R.str("</span>⟪025704⟫<br>")));
+              R.modify(R.slot($,"log"),".",event("fishHorizon",{item:'<span class="lime">'+R.str(R.at($.caught,"name"))+'</span>'})+"<br>");
             } else if (R.bool(R.at($.rod, "has_rod"))) {
               R.modify(R.slot($,"log"),".",event("fishCaught",{rod:$.rod.name,item:'<span class="yellow">'+R.str($.caught.name)+'</span>'})+"<br>");
             } else {

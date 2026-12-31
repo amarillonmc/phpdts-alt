@@ -1,4 +1,5 @@
-import {asActor,duelOpening,target,defeated} from "../../../engine/combat-text.mjs"
+import {npcCaption} from "../../../engine/combat-text.mjs"
+import {asActor,duelOpening,target,defeated,duelDamage,possessive} from "../../../engine/combat-text.mjs"
 import {event} from "../../../engine/events.mjs"
 // BUFFALO · include/game/revcombat.func.php · f9b507c
 import * as R from "../../../engine/values.mjs"
@@ -61,8 +62,8 @@ export default function run(c, $) {
           R.child(R.slot($, "pa"), "bskill").value = R.copy($.bskill);
           $.wep_kind = "";
         }
-        R.child(R.slot($, "pa"), "nm").value = R.copy((R.bool((R.bool(!R.bool(R.at($.pa, "type"))) && R.bool($.active))) ? "⟦v00003⟧" : R.at($.pa, "name")));
-        R.child(R.slot($, "pd"), "nm").value = R.copy((R.bool((R.bool((R.bool(!R.bool(R.at($.pd, "type"))) && R.bool(!R.bool($.active)))) && R.bool(!R.eq(R.at($.pa, "nm"), "⟦v00003⟧", true)))) ? "⟦v00003⟧" : R.at($.pd, "name")));
+        R.child(R.slot($, "pa"), "nm").value = R.copy((R.bool((R.bool(!R.bool(R.at($.pa, "type"))) && R.bool($.active))) ? "⟦v00003⟧" : npcCaption($.pa)));
+        R.child(R.slot($, "pd"), "nm").value = R.copy((R.bool((R.bool((R.bool(!R.bool(R.at($.pd, "type"))) && R.bool(!R.bool($.active)))) && R.bool(!R.eq(R.at($.pa, "nm"), "⟦v00003⟧", true)))) ? "⟦v00003⟧" : npcCaption($.pd)));
         c.f.erc_prepare(R.slot($, "pa"), R.slot($, "pd"));
         if (R.bool(c.f.function_exists("race_action"))) {
           c.f.race_action(R.slot($, "pa"), "combat");
@@ -161,7 +162,7 @@ export default function run(c, $) {
                 R.list(["⟦i01146⟧", "WP", 120, 80, "cw", "⟪023348⟫"]),
                 R.list(["⟦i01145⟧", "WD", 120, 80, "cwd", "⟪023349⟫"])
               ]);
-              R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">⟪005450⟫" + R.str(R.at($.pa, "name")) + "⟪023350⟫</span><br>"));
+              R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("reportStart",{name:npcCaption($.pa)}))+'</span>'+"<br>");
               $.report_damage = 0;
               if (R.bool(!R.bool(R.at($.pd, "type")))) {
                 R.child(R.slot($, "pd"), "logsave").value = (R.str((R.str((R.lookup($.pd, "logsave", true) ?? "")) + R.str(c.f.implode("", c.f.array_column($.report, 5))))) + R.str("⟪023351⟫<br>"));
@@ -255,7 +256,7 @@ export default function run(c, $) {
                     R.child(R.slot($, "pd"), "cannot_counter").value = 1;
                   }
                 }
-                R.child(R.slot($, "pd"), "cannot_counter_log").value = R.copy((R.bool(!R.bool(!R.bool(R.lookup($.pd, "cannot_counter_log")))) ? R.at($.pd, "cannot_counter_log") : ("<span class=\"red\">" + R.str(R.at($.pd, "nm")) + "⟪023352⟫</span><br>")));
+                R.child(R.slot($, "pd"), "cannot_counter_log").value = R.copy((R.bool(!R.bool(!R.bool(R.lookup($.pd, "cannot_counter_log")))) ? R.at($.pd, "cannot_counter_log") : ('<span class="red">'+R.str(asActor("battleEscape",R.at($.pd,"nm"),{}))+'</span>'+"<br>")));
                 R.modify(R.slot($, "log"), ".", (R.str((R.str("<span class=\"red\">") + R.str(R.at($.pd, "cannot_counter_log")))) + R.str("</span><br>")));
               }
             }
@@ -314,7 +315,7 @@ export default function run(c, $) {
               $.att_dmg = R.copy($.report_damage);
             }
             if (R.bool((R.bool($.active) && R.bool(!R.bool(R.at($.pd, "type")))))) {
-              $.w_log = event("ambushLog",{weapon:'<span class="red">'+R.str(R.at($.pa,"wep_name"))+'</span>',enemy:'<span class="yellow">'+R.str(R.at($.pa,"name"))+'</span>'})+"<br>";
+              $.w_log = event("ambushLog",{weapon:'<span class="red">'+R.str(R.at($.pa,"wep_name"))+'</span>',enemy:'<span class="yellow">'+R.str(npcCaption($.pa))+'</span>'})+"<br>";
               if (R.bool((R.lookup($.pd, "logsave") != null))) {
                 R.modify(R.slot($, "w_log"), ".", R.at($.pd, "logsave"));
               }
@@ -324,7 +325,7 @@ export default function run(c, $) {
               R.modify(R.slot($,"w_log"),".",event("counterLog",{taken:'<span class="yellow">'+R.str($.att_dmg)+'</span>',dealt:'<span class="yellow">'+R.str($.def_dmg)+'</span>'})+"<br>");
               c.f.logsave(R.at($.pd, "pid"), $.now, $.w_log, "c");
             } else if (R.bool((R.bool(!R.bool($.active)) && R.bool(!R.bool(R.at($.pa, "type")))))) {
-              $.w_log = event("initiativeLog",{weapon:'<span class="red">'+R.str(R.at($.pd,"wep_name"))+'</span>',enemy:'<span class="yellow">'+R.str(R.at($.pd,"name"))+'</span>'})+"<br>";
+              $.w_log = event("initiativeLog",{weapon:'<span class="red">'+R.str(R.at($.pd,"wep_name"))+'</span>',enemy:'<span class="yellow">'+R.str(npcCaption($.pd))+'</span>'})+"<br>";
               if (R.bool((R.lookup($.pa, "logsave") != null))) {
                 R.modify(R.slot($, "w_log"), ".", R.at($.pa, "logsave"));
               }
@@ -418,6 +419,11 @@ export default function run(c, $) {
                 R.child(R.slot($, "pa"), "bid").value = R.copy(R.at($.pd, "pid"));
                 R.child(R.child(R.slot($, "pa"), "clbpara"), "coveratk").value = R.copy(R.at($.pa, "coveratk_flag"));
               }
+            }
+            if (!R.bool($.active) && !R.bool($.pd.type) && R.num($.pa.hp)>0 && R.num($.pd.hp)>0 && R.bool($.pd.coveratk_flag)) {
+              R.put($.pd,"action","cover");
+              R.put($.pd,"bid",$.pa.pid);
+              R.put($.pd.clbpara,"coveratk",$.pd.coveratk_flag);
             }
             if (R.bool(c.f.function_exists("ruleset_battle_finish_hook"))) {
               c.f.ruleset_battle_finish_hook(R.slot($, "pa"), R.slot($, "pd"));
@@ -590,7 +596,7 @@ export default function run(c, $) {
               return $.flag;
             }
             if (R.bool((R.bool(c.f.club23_is_memory($.pa)) && R.bool(!R.bool(R.lookup($.pa, "binglai_roll")))))) {
-              $.damage = R.copy(c.f.club23_memory_attack(R.slot($, "pa"), R.slot($, "pd"), $.active));
+              $.damage = R.copy(c.f.club23_memory_attack(R.slot($, "pa"), R.slot($, "pd"), $.active)); const reportedDamage = $.damage;
               $.damage = R.copy(c.f.fcg_defend_damage(R.slot($, "pa"), R.slot($, "pd"), $.damage));
               $.damage = R.copy(c.f.erc_damage(R.slot($, "pa"), R.slot($, "pd"), $.damage));
               if (R.bool((R.bool((R.bool(!R.bool(R.lookup($.pa, "type"))) && R.bool(!R.bool(R.lookup($.pd, "type"))))) && R.bool(!R.bool(!R.bool(R.lookup(R.lookup(R.lookup(c.globals, "gamevars", true), "sunisshining", true), R.at($.pa, "pls")))))))) {
@@ -598,7 +604,7 @@ export default function run(c, $) {
                 R.modify(R.slot($, "log"), ".", "<span class=\"lime\">⟪023355⟫</span><br>");
               }
               R.child(R.slot($, "pa"), "final_damage").value = R.copy($.damage);
-              c.f.erc_hit(R.slot($, "pa"), R.slot($, "pd"), $.damage);
+              c.f.erc_hit(R.slot($, "pa"), R.slot($, "pd"), $.damage); if (!R.eq(reportedDamage,$.damage)) R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("impactFinal",{amount:'<span class="red">'+R.str($.damage)+'</span>'}))+'</span>'+"<br>");
               return $.damage;
             }
             R.child(R.slot($, "pa"), "hitrate").value = R.copy(c.f["revattr\\get_hitrate_rev"](R.slot($, "pa"), R.slot($, "pd"), $.active));
@@ -629,20 +635,20 @@ export default function run(c, $) {
                   R.child(R.slot($, "pa"), "hitrate_times").value = 0;
                   c.f["revattr\\attack_finish_events"](R.slot($, "pa"), R.slot($, "pa"), $.active);
                   R.child(R.slot($, "pa"), "c24_self_damage").value = R.copy(c.f["revattr\\get_final_dmg_fix"](R.slot($, "pa"), R.slot($, "pa"), $.active, $.c24_damage, true));
-                  R.modify(R.slot($, "log"), ".", ("⟪021621⟫<span class=\"red\">" + R.str(R.at($.pa, "c24_self_damage")) + "</span>⟪023356⟫<br>"));
+                  R.modify(R.slot($,"log"),".",event("costPureDamage",{amount:'<span class="red">'+R.str(R.at($.pa,"c24_self_damage"))+'</span>'})+"<br>");
                   R.child(R.slot($, "pa"), "final_damage").value = 0;
                   $.damage = 0;
                   _jump = "attack_settlement"; continue _flow;
                 }
                 $.damage = R.copy(c.f["revattr\\get_final_dmg_fix"](R.slot($, "pa"), R.slot($, "pd"), $.active, $.c24_damage, true));
-                R.modify(R.slot($,"log"),".",event("duelTrue",{number:'<span class="red">'+R.str($.damage)+'</span>'})+"<br>");
+                R.modify(R.slot($,"log"),".",duelDamage("duelTrue",R.at($.pa,"nm"),R.at($.pd,"nm"),'<span class="red">'+R.str($.damage)+'</span>')+"<br>");
               } else if (R.bool(($.fix_dmg != null))) {
                 $.damage = R.copy($.fix_dmg);
                 if (R.bool(!R.bool(!R.bool(R.lookup($.pa, "binglai_roll"))))) {
                   $.damage = R.copy(c.f.round((R.num($.damage) * R.num(R.at(R.at($.pa, "binglai_roll"), "mult")))));
                 }
                 R.child(R.slot($, "pa"), "final_damage").value = R.copy($.damage);
-                R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("duelTotal",{number:'<span class="red">'+R.str($.damage)+'</span>'}))+'</span>'+"<br>");
+                R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(duelDamage("duelTotal",R.at($.pa,"nm"),R.at($.pd,"nm"),'<span class="red">'+R.str($.damage)+'</span>'))+'</span>'+"<br>");
               } else {
                 R.child(R.slot($, "pa"), "base_att").value = R.copy(c.f["revattr\\get_base_att"](R.slot($, "pa"), R.slot($, "pd"), $.active));
                 R.child(R.slot($, "pd"), "base_def").value = R.copy(c.f["revattr\\get_base_def"](R.slot($, "pa"), R.slot($, "pd"), $.active));
@@ -676,7 +682,7 @@ export default function run(c, $) {
                   }
                 }
                 $.damage = R.copy((R.bool((R.cmp($.damage, 1) > 0)) ? c.f.round($.damage) : R.at($.pa, "hitrate_times")));
-                R.modify(R.slot($,"log"),".",event("duelPhysical",{number:$.physicalText+'<span class="red">'+R.str($.damage)+'</span>'})+"<br>");
+                R.modify(R.slot($,"log"),".",duelDamage("duelPhysical",R.at($.pa,"nm"),R.at($.pd,"nm"),$.physicalText+'<span class="red">'+R.str($.damage)+'</span>')+"<br>");
                 $.pdamage = R.copy($.damage);
                 R.child(R.slot($, "pa"), "phy_damage").value = R.copy($.pdamage);
                 c.f["revattr\\get_hurt_prepare_events"](R.slot($, "pa"), R.slot($, "pd"), $.active);
@@ -724,7 +730,7 @@ export default function run(c, $) {
                     }
                     $.ex_damage = R.copy(c.f.round($.ex_damage));
                     if (R.bool(($.elog != null))) {
-                      R.modify(R.slot($,"log"),".",event("duelElements",{number:R.str($.elog)+"＝"+'<span class="red">'+R.str($.ex_damage)+'</span>'})+"<br>");
+                      R.modify(R.slot($,"log"),".",duelDamage("duelElements",R.at($.pa,"nm"),R.at($.pd,"nm"),R.str($.elog)+"＝"+'<span class="red">'+R.str($.ex_damage)+'</span>')+"<br>");
                     }
                   }
                   R.child(R.slot($, "pa"), "ex_damage").value = R.copy($.ex_damage);
@@ -749,10 +755,10 @@ export default function run(c, $) {
                 if (R.bool(!R.eq($.pdamage, $.damage))) {
                   const prefix = $.fd_log==null ? "" : R.str($.fd_log)+"＝";
                   const change = $.o_damage!=null && !R.eq($.o_damage,$.damage) ? "⟪026052⟫"+R.str($.o_damage)+"⟪026051⟫" : "";
-                  R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("duelTotal",{number:prefix+'<span class="red">'+R.str(R.str($.damage)+change)+'</span>'}))+'</span>'+"<br>");
+                  R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(duelDamage("duelTotal",R.at($.pa,"nm"),R.at($.pd,"nm"),prefix+'<span class="red">'+R.str(R.str($.damage)+change)+'</span>'))+'</span>'+"<br>");
                 }
               }
-              if (R.bool(c.f.function_exists("ruleset_attack_damage_hook"))) {
+              const reportedDamage = $.damage; if (R.bool(c.f.function_exists("ruleset_attack_damage_hook"))) {
                 $.damage = R.copy(c.f.ruleset_attack_damage_hook(R.slot($, "pa"), R.slot($, "pd"), $.active, $.damage));
               }
               $.c23_damage = R.copy((R.bool(($.c24_damage != null)) ? $.damage : c.f.club23_adjust_damage($.pa, $.pd, $.damage)));
@@ -769,7 +775,7 @@ export default function run(c, $) {
               }
               $.cat_damage = R.copy(c.f.club25_weapon_damage($.pa, $.damage));
               if (R.bool(!R.eq($.cat_damage, $.damage))) {
-                R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">⟪023361⟫" + R.str($.cat_damage) + "⟪007189⟫</span><br>"));
+                R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("catFrontal",{damage:$.cat_damage}))+'</span>'+"<br>");
               }
               $.damage = R.copy($.cat_damage);
               if (R.bool((R.bool((R.bool(!R.bool(R.lookup($.pa, "type"))) && R.bool(!R.bool(R.lookup($.pd, "type"))))) && R.bool(!R.bool(!R.bool(R.lookup(R.lookup(R.lookup(c.globals, "gamevars", true), "sunisshining", true), R.at($.pa, "pls")))))))) {
@@ -786,7 +792,7 @@ export default function run(c, $) {
                 $.damage = R.copy(c.f.binglai_splash(R.slot($, "pa"), R.slot($, "pd"), $.damage));
                 R.child(R.slot($, "pa"), "final_damage").value = R.copy($.damage);
               }
-              c.f["revattr\\get_hurt_events"](R.slot($, "pa"), R.slot($, "pd"), $.active);
+              if (!R.eq(reportedDamage,$.damage)) R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("impactFinal",{amount:'<span class="red">'+R.str($.damage)+'</span>'}))+'</span>'+"<br>"); c.f["revattr\\get_hurt_events"](R.slot($, "pa"), R.slot($, "pd"), $.active);
             } else {
               R.child(R.slot($, "pa"), "final_damage").value = R.copy(($.damage = 0));
               if (R.bool(!R.bool((R.lookup($.pa, "bskill_set_card") != null)))) {
@@ -890,7 +896,7 @@ export default function run(c, $) {
             R.modify(R.slot($, "log"), ".", c.f.npc_chat_rev(R.slot($, "pd"), R.slot($, "pa"), "death"));
             c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/system.func.php")), $, true, false);
             $.npcdata = R.copy(c.f.evonpc(R.at($.pd, "type"), R.at($.pd, "name"), $.pd));
-            R.modify(R.slot($, "log"), ".", (R.str((R.str("<span class=\"yellow\">") + R.str(R.at($.pd, "name")))) + R.str("⟪019501⟫</span><br>")));
+            R.modify(R.slot($,"log"),".",event("foeTransforms",{name:'<span class="yellow">'+R.str(npcCaption($.pd))+'</span>'})+"<br>");
             if (R.bool(R.eq(R.at($.pd, "name"), "⟦n00035⟧"))) {
               R.modify(R.child(R.child(R.slot($, "pd"), "clbpara"), "lifedestroyed"), "+", 1);
             }

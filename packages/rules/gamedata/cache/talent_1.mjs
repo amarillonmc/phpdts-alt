@@ -1,3 +1,4 @@
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · gamedata/cache/talent_1.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -21,12 +22,7 @@ export default function run(c, $) {
         "cost", 1,
         "kind", "bonus",
         "value", R.copy(R.at($.talent_tree, "bonus")),
-        "desc", (R.str((R.str("⟪005538⟫") + R.str(c.f.implode("、", c.f.array_map(function rule_closure_gamedata_cache_talent_1_php_30(..._args) {
-          const $ = R.bindArgs(R.scope(), _args, ["key","value"]);
-          $.names = c.table("BUFFALO/talent_1","names");
-          return (R.str((R.str(R.at($.names, $.key)) + R.str(" +"))) + R.str($.value));
-          return null;
-        }, c.f.array_keys(R.at($.talent_tree, "bonus")), c.f.array_values(R.at($.talent_tree, "bonus"))))))) + R.str("。"))
+        "desc", event("talentStats",{bonus:R.keys($.talent_tree.bonus).map(key=>c.table("BUFFALO/talent_1","names")[key]+" +"+$.talent_tree.bonus[key]).join(event("list"))})
       ]),
       R.dict([
         "name", R.copy(R.at(R.at($.talent_tree, "skillnames"), 0)),
@@ -40,12 +36,10 @@ export default function run(c, $) {
         "cost", 1,
         "kind", "bonus",
         "value", R.copy(R.at($.talent_tree, "benefit")),
-        "desc", (R.str((R.str("⟪005538⟫") + R.str(c.f.implode("；", c.f.array_map(function rule_closure_gamedata_cache_talent_1_php_32(..._args) {
-          const $ = R.bindArgs(R.scope(), _args, ["key","value"]);
-          $.descs = c.table("BUFFALO/talent_1","descs");
-          return c.f.sprintf(R.at($.descs, $.key), $.value);
-          return null;
-        }, c.f.array_keys(R.at($.talent_tree, "benefit")), c.f.array_values(R.at($.talent_tree, "benefit"))))))) + R.str("。"))
+        "desc", event("talentCurrent",{bonus:R.keys($.talent_tree.benefit).map(key=>{
+          const message=c.table("BUFFALO/talent_1","descs")[key];
+          return event(message,{amount:$.talent_tree.benefit[key]});
+        }).reduce((first,next)=>first?event("talentBenefits",{first,next}):next,"")})
       ]),
       R.copy((R.bool((R.lookup($.talent_tree, "race") != null)) ? R.dict(["name", "⟪005563⟫", "cost", 2, "kind", "race", "value", R.copy(R.at($.talent_tree, "race")), "desc", "⟪005564⟫"]) : R.dict(["name", "⟪005565⟫", "cost", 2, "kind", "bonus", "value", R.copy(R.at($.talent_tree, "bonus")), "desc", "⟪005566⟫"]))),
       R.dict([

@@ -1,3 +1,4 @@
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · include/game/ending_routes.func.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -59,7 +60,7 @@ export default function run(c, $) {
       R.child(R.slot($, "item"), "pls").value = R.int(R.at($.data, "pls"));
       R.child(R.slot($, "item"), "itmpara").value = R.copy((R.bool(c.f.is_array(R.at($.item, "itmpara"))) ? c.f.json_encode(R.at($.item, "itmpara"), c.constant("JSON_UNESCAPED_UNICODE")) : R.at($.item, "itmpara")));
       $.db.array_insert((R.str($.tablepre) + R.str("mapitem")), $.item);
-      R.modify(R.slot($, "log"), ".", (R.str((R.str("⟪020015⟫<span class=\"yellow\">") + R.str(R.at($.item, "itm")))) + R.str("</span>⟪020016⟫<br>")));
+      R.modify(R.slot($,"log"),".",event("platformDropped",{item:'<span class="yellow">'+R.str(R.at($.item,"itm"))+'</span>'})+"<br>");
       return 0;
       return null;
     } finally { R.release($); }
@@ -140,7 +141,7 @@ export default function run(c, $) {
           c.f.addnpc(7, $.i, 1);
         }
         c.f.addnews($.now, "secphase", R.at($.data, "name"), R.at($.data, "nick"));
-        R.modify(R.slot($, "log"), ".", "HOROU、ORIHIME ⟪001951⟫ SAYA ⟪020019⟫ID⟪020020⟫<br>");
+        R.modify(R.slot($,"log"),".",event("ibisArrival")+"<br>");
       }
       c.f.destory_single_item(R.slot($, "data"), $.itmn, 1);
       c.f.save_gameinfo();

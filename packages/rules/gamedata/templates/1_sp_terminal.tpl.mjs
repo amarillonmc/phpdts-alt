@@ -5,7 +5,7 @@ export default function run(c, $) {
   if (R.bool(!R.bool(c.f.defined("IN_GAME")))) {
     c.exit("Access Denied");
   }
-  c.emit("<dialog id=\"terminal\" style=\"max-width: 90%;max-height: 80%;\">\n<style>\n    #terminal button[data-bgm] { background: transparent; padding: 2px; min-width: 0; border: 0; box-shadow: none; cursor: pointer; }\n    #terminal button[data-bgm]:disabled { opacity: .4; cursor: default; }\n</style>\n<!-- ⟪017162⟫476+2px ⟪017163⟫118+2px ⟪017164⟫10px-->\n<div style=\"text-align: center; width: 608px;\">\n    <!-- ⟪017165⟫ -->\n    <div>\n        \n");
+  c.emit("<dialog id=\"terminal\" style=\"max-width: 90%;max-height: 80%;\">\n<style>\n    #terminal button[data-bgm] { background: transparent; padding: 2px; min-width: 0; border: 0; box-shadow: none; cursor: pointer; }\n    #terminal button[data-bgm]:disabled { opacity: .4; cursor: default; }\n</style>\n<!-- ⟪017162⟫476+2px ⟪017163⟫118+2px ⟪017164⟫10px-->\n<div class=\"terminal-layout\">\n    <!-- ⟪017165⟫ -->\n    <div>\n        \n");
   if (R.bool(!R.bool(($.bgmname != null)))) {
     c.emit("            \n");
     $.nowbgmid = R.copy((R.bool((R.lookup(c.globals._COOKIE, "nowbgmid") != null)) ? c.f.filter_var(R.at(c.globals._COOKIE, "nowbgmid"), c.constant("FILTER_VALIDATE_INT")) : 0));
@@ -16,15 +16,15 @@ export default function run(c, $) {
   c.emit($.bgmname);
   c.emit("</span> ～</span>\n    </div>\n    <!-- ⟪013171⟫ -->\n    <!-- ⟪017167⟫? -->\n    \n");
   if (R.bool(!R.bool($.horizon))) {
-    c.emit("    <div style=\"width: 476px; float: left; margin-right: 5px;border-radius: 3px; border:2px solid rgba(225, 124, 226, 0.2);\">\n    \n");
+    c.emit("    <div class=\"terminal-chart\" tabindex=\"0\" style=\"border-radius: 3px; border:2px solid rgba(225, 124, 226, 0.2);\">\n    \n");
   } else {
-    c.emit("    <div style=\"width: 476px; float: left; margin-right: 5px;border-radius: 3px; border:2px solid rgba(82, 64, 139, 0.2);\">\n    \n");
+    c.emit("    <div class=\"terminal-chart\" tabindex=\"0\" style=\"border-radius: 3px; border:2px solid rgba(82, 64, 139, 0.2);\">\n    \n");
   }
   c.emit("        \n");
   $.mapdata = R.copy(c.f.init_mapdata());
   c.emit("        ");
   c.emit($.mapdata);
-  c.emit(" \n    </div>\n    <!-- ⟪017163⟫ -->\n    <div style=\"width: 118px; float: right; margin-left: 5px;\">\n        <!-- ⟪017168⟫ -->\n        \n");
+  c.emit(" \n    </div>\n    <!-- ⟪017163⟫ -->\n    <div class=\"terminal-options\">\n        <!-- ⟪017168⟫ -->\n        \n");
   if (R.bool(!R.bool($.horizon))) {
     c.emit("        <table cellspacing=\"0\" cellpadding=\"0\" style=\"position:relative;border-radius: 3px; border:2px solid rgba(225, 124, 226, 0.2);\">\n        \n");
   } else {
@@ -78,6 +78,6 @@ export default function run(c, $) {
     }
     c.emit("                </td>\n            </tr>\n        </table>\n        <!--</div>\n        <div class=\"skill_unacquired_hint\">\n            <table class=\"skilltable\">\n                <tr width=\"84\" height=\"318\" rowspan=\"7\" class=\"lockmap\">\n                    <td colspan=\"2\" width=\"72\" height=\"300\" class=\"blurtext\"></td>\n                </tr>\n            </table>\n        </div>\n        </div>-->\n        \n");
   }
-  c.emit("    </div>\n</div>\n<img class=\"dialog-background\" src=\"img/profile.gif\" onclick=\"closeDialog($('terminal'))\">\n</dialog>\n\n");
+  c.emit("    </div>\n</div>\n<button type=\"button\" class=\"terminal-close\" onclick=\"closeDialog(this.closest('dialog'))\">⟪011868⟫</button><img class=\"dialog-background\" src=\"img/profile.gif\" onclick=\"closeDialog($('terminal'))\">\n</dialog>\n\n");
   return 1;
 }

@@ -1,3 +1,4 @@
+import {event} from "../engine/events.mjs"
 // BUFFALO · messages.php · f9b507c
 import * as R from "../engine/values.mjs"
 
@@ -83,7 +84,7 @@ export default function run(c, $) {
           R.child(R.slot($, "info")).value = "⟪024783⟫";
         } else {
           R.modify(R.child(R.slot($, "udata"), "credits2"), "-", $.cost);
-          R.child(R.slot($, "info")).value = (R.str((R.str("⟪024784⟫") + R.str($.cost))) + R.str("⟪008732⟫"));
+          R.child(R.slot($, "info")).value = event("mailSpent",{amount:$.cost});
           $.db.array_update((R.str($.gtablepre) + "users"), R.dict(["credits2", R.copy(R.at($.udata, "credits2"))]), (R.str((R.str("username='") + R.str(R.at($.udata, "username")))) + R.str("'")));
           $.editflag = 1;
         }
@@ -93,7 +94,7 @@ export default function run(c, $) {
       if (R.bool(!R.bool(!R.bool($.checklist)))) {
         $.checked_count = R.copy(c.f.message_check($.checklist, $.messages));
         if (R.bool($.checked_count)) {
-          R.child(R.slot($, "info")).value = (R.str((R.str("⟪024785⟫") + R.str($.checked_count))) + R.str("⟪024786⟫"));
+          R.child(R.slot($, "info")).value = R.int($.checked_count)===1?event("mailCollectOne"):event("mailCollected",{count:$.checked_count});
         }
       }
       if (R.bool(!R.bool(!R.bool($.dellist)))) {
@@ -116,11 +117,11 @@ export default function run(c, $) {
         if (R.bool(R.eq("del", $.mode))) {
           $.db.query(("DELETE FROM " + R.str($.gtablepre) + "messages WHERE mid IN (" + R.str($.delc) + ") AND receiver='" + R.str($.username) + "'"));
           $.dnum = R.copy($.db.affected_rows());
-          R.child(R.slot($, "info")).value = (R.str((R.str("⟪024787⟫") + R.str($.dnum))) + R.str("⟪024786⟫"));
+          R.child(R.slot($, "info")).value = event("mailDeleted",{count:$.dnum});
         } else if (R.bool(R.eq("del2", $.mode))) {
           $.db.query(("DELETE FROM " + R.str($.gtablepre) + "del_messages WHERE mid IN (" + R.str($.delc) + ") AND receiver='" + R.str($.username) + "'"));
           $.dnum = R.copy($.db.affected_rows());
-          R.child(R.slot($, "info")).value = (R.str((R.str("⟪024788⟫") + R.str($.dnum))) + R.str("⟪024786⟫"));
+          R.child(R.slot($, "info")).value = event("mailPurged",{count:$.dnum});
         }
       }
       if (R.bool(!R.bool(!R.bool($.reclist)))) {
@@ -140,7 +141,7 @@ export default function run(c, $) {
         $.recc = R.copy(c.f.implode(",", $.reclist));
         $.db.query(("DELETE FROM " + R.str($.gtablepre) + "del_messages WHERE mid IN (" + R.str($.recc) + ") AND receiver='" + R.str($.username) + "'"));
         $.rnum = R.copy($.db.affected_rows());
-        R.child(R.slot($, "info")).value = (R.str((R.str("⟪024789⟫") + R.str($.rnum))) + R.str("⟪024786⟫"));
+        R.child(R.slot($, "info")).value = event("mailRestored",{count:$.rnum});
       }
       if (R.bool((R.bool(R.eq("recover", $.mode)) || R.bool(R.eq("del2", $.mode))))) {
         $.mode = "showdel";

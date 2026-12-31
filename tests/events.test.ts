@@ -6,14 +6,30 @@ import {clipReplayText,packFrame,scene} from '../apps/server/replay.ts'
 import type {Request} from '../apps/server/contracts.ts'
 import type {Context} from '../packages/engine/game.mjs'
 import type {ReplayFrame} from '../packages/protocol/replay.ts'
+import {clipReview} from '../packages/engine/excerpt.mjs'
 import {event,events,term,termId} from '../packages/engine/events.mjs'
-import {asActor,duelOpening,defeated} from '../packages/engine/combat-text.mjs'
+import {asActor,duelOpening,defeated,heard,duelDamage,possessive,target} from '../packages/engine/combat-text.mjs'
 import {languages} from '../apps/server/contracts.ts'
 const table=JSON.parse(fs.readFileSync('resources/ui/events.json','utf8'))
 const catalog=new Catalog('.')
 const packet=event('move',{bird:'⟦n00200⟧',from:'Helix 3',to:'Tailwind'})
 const unicode=(s:string)=>s.replace(/[⟦⟧⟪⟫]/gu,t=>'\\u'+t.charCodeAt(0).toString(16))
 describe('localizable event fields',()=>{
+  it('spaces adjacent English event sentences without changing player text, fields or non-English logs',()=>{
+    const first=event('xmodPower',{weapon:'A.B!C',gain:70,total:170})
+    const after=event('xmodBonus',{bonus:'12%'})
+    const wire=first+after
+    const english='A.B!C gains 70 Power, bringing it to 170! Your final damage bonus rises to 12%!'
+    for(const input of [wire,unicode(wire)])expect(catalog.render(input,'en')).toBe(english)
+    expect(catalog.render(encodeURIComponent(wire),'en')).toBe(encodeURIComponent(english))
+    for(const lang of ['zh-Hans','zh-Hant'] as const){
+      expect(catalog.render(wire,lang)).toBe(catalog.render(first,lang)+catalog.render(after,lang))
+    }
+    const host=event('xmodWire',{weapon:wire})
+    expect(catalog.render(host,'en')).toContain(english)
+    expect(catalog.render(first+'.B!C'+after,'en')).toContain('170!.B!CYour final')
+    expect(catalog.render(first+'<br>'+after,'en')).toContain('170!<br>Your final')
+  })
   it('keeps the two Central Protocol redirects distinct even after editing the glossary',()=>{
     const pack=JSON.parse(fs.readFileSync('resources/ui/terms.json','utf8'))
     const gate=(code:string)=>event('protocolRedirect',{route:term(code)})
@@ -44,6 +60,53 @@ describe('localizable event fields',()=>{
     expect(en(defeated('Bravo',me))).toBe('You killed Bravo!')
     expect(en(defeated(me,'Alpha'))).toBe('Alpha killed you!')
     expect(en(defeated('Delta','Alpha'))).toBe('Alpha killed Delta!')
+  })
+  it('keeps combat attribution, pronouns and multipliers intact in a localized log',()=>{
+    const me='⟦v00003⟧',en=(s:string)=>catalog.render(s,'en')
+    const outcome=event('strikeBoost',{skill:'⟪001438⟫',whose:possessive(me),percent:35})
+    expect(en(outcome)).toBe('Aim boosts your physical damage by 35%!')
+    expect(catalog.render(outcome,'zh-Hans')).toBe('「瞄准」使你的物理伤害提高了35%！')
+    expect(catalog.render(outcome,'zh-Hant')).toBe('「瞄準」使你的物理傷害提高了35%！')
+    expect(en(event('weaponScale',{whose:possessive(me,true),factor:1.5}))).toBe('Your weapon multiplies damage by 1.5!')
+    expect(en(event('weaponFlat',{whose:possessive('You',true),number:50}))).toBe('You’s weapon adds 50 damage!')
+    expect(en(duelDamage('duelPhysical',me,'Birch',42))).toBe('You deal 42 damage!')
+    expect(en(duelDamage('duelTrue','Birch',me,45))).toBe('You take 45 True Damage!')
+    expect(en(duelDamage('duelElements','Birch','You',49))).toBe('Dealt 49 elemental damage!')
+    expect(en(duelDamage('duelTotal','Birch',me,51))).toBe('Total damage taken — 51.')
+    expect(en(asActor('duelTell','Birch',{target:target(me),words:'Encore!'}))).toBe('Birch tells you, “Encore!”')
+    expect(en(asActor('duelTell',me,{target:'Birch',words:'Encore!'}))).toBe('You tell Birch, “Encore!”')
+  })
+  it('resolves all 25 song IDs even with a shorter local sound table',()=>{
+    const modes=JSON.parse(fs.readFileSync('resources/rules.json','utf8')) as {id:string,keys:string[]}[]
+    const ids=modes.filter(({keys})=>keys.includes('noiseinfo')).map(({id})=>id)
+    const songs=Object.keys(JSON.parse(fs.readFileSync('resources/names/en/songs.json','utf8')))
+    expect(songs).toHaveLength(25)
+    expect(ids).toContain('RAIDCAGEDBIRD/resources_1')
+    for(const id of ids){
+      const {noiseinfo}=JSON.parse(fs.readFileSync('resources/rules/'+id+'.json','utf8'))
+      const base={noiseinfo,noisepls:1,plsinfo:{1:'A'}}
+      for(const key of songs){
+        const code='⟦'+key+'⟧'
+        const sound=noiseinfo[code]||code
+        for(const [unit,time] of [['Minutes',1],['Seconds',59]] as const){
+          const out=heard({...base,noisemode:code},unit,time)
+          for(const lang of languages){
+            const title=catalog.render(sound,lang)
+            const phrase=catalog.render(out,lang)
+            expect(title.length).toBeGreaterThan(0)
+            expect(phrase).toContain(title)
+            expect(phrase).toContain(String(time))
+            expect(phrase).not.toMatch(/[⟦⟧⟪⟫]/)
+          }
+        }
+      }
+      const gun=heard({...base,noisemode:'G'},'Seconds',1)
+      expect(catalog.render(gun,'en')).toBe('Gunfire at A (1s ago).')
+      expect(catalog.render(gun,'zh-Hans')).toBe('1秒前，A传来了枪声。')
+    }
+    const mine=asActor('counterRange','⟦v00003⟧')
+    expect(catalog.render(mine,'en')).toBe('You’re out of range for a counterattack and flee!')
+    expect(catalog.render(asActor('counterRange','Lyn'),'en')).toBe('Lyn is out of range for a counterattack and flees!')
   })
   it('lets each language choose the natural order and keeps substitutions literal',()=>{
     const template=structuredClone(table)
@@ -117,6 +180,19 @@ describe('bounded, independently readable replay frames',()=>{
       expect(line).toContain('Caged Bird Unbound moved from')
     }
   })
+  it('bounds wheelchair reviews in Unicode code points and keeps every language readable after truncation',()=>{
+    expect(clipReview('🪽'.repeat(241))).toBe('🪽'.repeat(240))
+    const row='⟦i00405⟧⟬r917⟭'+event('moveTo',{bird:'Finch',to:event('elFloor',{level:'-14'})})+'⟪007136⟫~20261111153407~'
+    for(let i=0;i<row.length;i++){
+      const excerpt=clipReview('甲'.repeat(240-i)+row)
+      expect(Array.from(excerpt).length).toBeLessThanOrEqual(240)
+      for(const lang of languages){
+        const text=catalog.render(event('reviewStep',{time:'23:01:05',changes:'SP+7',excerpt})+packet,lang)
+        expect(text).toContain('23:01:05 SP+7')
+        expect(text).not.toMatch(/[⟦⟧⟪⟫⟬⟭~]/)
+      }
+    }
+  })
   it('keeps infinite quantities and nested, multi-colour messages in independently readable runs',()=>{
     const markup='<b>'+event('slotSwap',{item:'<span class="yellow">⟦i00405⟧</span>',other:'<span class="green">Satellite</span>'})+'</b>'
     const ctx={output:JSON.stringify({innerHTML:{log:markup}}),globals:{}} as Context
@@ -129,6 +205,11 @@ describe('bounded, independently readable replay frames',()=>{
     expect(JSON.parse(catalog.render(frame,'en')).log).toEqual([{t:'Satellite replaces Lock Release Key.'}])
     const truncated=logFrame('x'.repeat(23987)+markup)
     expect(catalog.render(truncated.log[0]!.t,'en')).toMatch(/x…$/)
+  })
+  it('distinguishes empty slots from partial metadata and custom names',()=>{
+    const ctx={output:JSON.stringify({innerHTML:{log:'ready'}}),globals:{}} as Context
+    const f=scene(ctx,action,{wep:'None',weps:'∞',arh:'Leftover',arhs:0,itm0:'Held',itms0:'1',itm1:'Unknown'},1)!
+    expect(f.gear.map(v=>[v.slot,v.name])).toEqual([['wep','None'],['itm0','Held'],['itm1','Unknown']])
   })
   it('keeps the next frame readable if a very long log reaches the limit inside an event',()=>{
     const frames=[logFrame('x'.repeat(23978)+packet),logFrame(packet)]

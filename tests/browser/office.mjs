@@ -54,6 +54,19 @@ export async function inspectOffice({base,executablePath,password,username='Oper
       await nav.nth(i).click()
       await ready()
       const name=new URL(page.url()).hash.slice(1)
+      if(name==='overview'&&editFixtures){
+        const control=page.locator('[data-bots] button')
+        await control.waitFor()
+        const previous=await control.innerText()
+        for(let i=0;i<2;i++){
+          const response=page.waitForResponse(r=>r.request().method()==='POST'&&r.url().endsWith('/v1/admin/round'))
+          page.once('dialog',d=>d.accept())
+          await control.click()
+          assert.equal((await response).status(),200)
+          await ready()
+          assert.equal((await control.innerText())===previous,i===1)
+        }
+      }
       if(name==='actors'){
         await page.locator('.pane form select').selectOption('npc')
         await ready()

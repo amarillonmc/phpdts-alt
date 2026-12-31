@@ -1,3 +1,5 @@
+import {event} from "../../../engine/events.mjs"
+import {validBatches} from "../../../engine/elements.mjs"
 // BUFFALO · include/game/elementmix.func.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -15,7 +17,7 @@ export default function run(c, $) {
       R.alias(R.slot($, "itemspkinfo"), R.slot(c.globals, "itemspkinfo"));
       c.include(c.f.config("elementmix", $.gamecfg), $, false, false);
       R.extract($, $.data, c.constant("EXTR_REFS"));
-      $.tagdesc = R.copy((R.bool(R.eq($.etype, "dom")) ? "[⟪019826⟫]" : "[⟪000574⟫]"));
+
       if (R.bool(!R.bool(!R.bool(R.lookup(R.lookup(R.lookup(R.lookup(R.lookup($.clbpara, "elements", true), "tags", true), $.eid, true), $.etype, true), $.ekey))))) {
         $.tagid = R.copy(R.at(R.at(R.at($.temp_etags, $.eid), $.etype), $.ekey));
         $.tagcolor = R.copy((R.bool(R.eq($.etype, "dom")) ? "" : ""));
@@ -30,7 +32,7 @@ export default function run(c, $) {
         if (R.bool(R.eq($.tagskdesc, "⟦k00003⟧"))) {
           $.tagskdesc = "⟪007007⟫";
         }
-        $.tag = ("<span class=\"" + R.str($.tagcolor) + "\">" + R.str($.tagdesc) + R.str($.tagskdesc) + "</span>");
+        $.tag=event($.etype==="dom"?"elementPrimary":"elementSecondary",{trait:R.str($.tagskdesc)});
       } else {
         $.tag = "<span class=\"grey\">？</span>";
       }
@@ -67,7 +69,7 @@ export default function run(c, $) {
               if (R.bool(!R.eq($.skey, 0))) {
                 R.modify(R.slot($, "smhint"), ".", " + ");
               }
-              R.modify(R.slot($, "smhint"), ".", ("<span class=''>" + R.str(R.at($.slist, 1)) + "⟪000026⟫</span>" + R.str(R.at($.r_elements_info, R.at($.slist, 0)))));
+              R.modify(R.slot($,"smhint"),".",event("elementBatch",{amount:R.at($.slist,1),element:R.str(R.at($.r_elements_info,R.at($.slist,0)))}));
             }
             R.modify(R.slot($, "smhint"), ".", (R.str((R.str(" →  <span class=''>") + R.str(c.f.parse_itemmix_resultshow(R.at($.list, "result"))))) + R.str("</span>")));
             R.modify(R.slot($, "smhint"), ".", "</span></li>");
@@ -93,7 +95,7 @@ export default function run(c, $) {
                 R.modify(R.slot($, "smhint"), ".", " + ");
               }
               if (R.bool(!R.bool(!R.bool(R.lookup(R.lookup(R.lookup(R.lookup(R.lookup($.clbpara, "elements", true), "info", true), "hd", true), (R.str("h") + R.str($.key)), true), (R.str("s") + R.str($.skey))))))) {
-                R.modify(R.slot($, "smhint"), ".", ("<span class=''>" + R.str(R.at($.slist, 1)) + "⟪000026⟫ </span>" + R.str(R.at($.r_elements_info, R.at($.slist, 0)))));
+                R.modify(R.slot($,"smhint"),".",event("elementBatch",{amount:R.at($.slist,1),element:R.str(R.at($.r_elements_info,R.at($.slist,0)))}));
               } else {
                 R.modify(R.slot($, "smhint"), ".", "<span class='grey'>？？</span>");
               }
@@ -121,7 +123,7 @@ export default function run(c, $) {
               if (R.bool(!R.eq($.skey, 0))) {
                 R.modify(R.slot($, "smhint"), ".", " + ");
               }
-              R.modify(R.slot($, "smhint"), ".", (R.str((R.str("<span class='grey'>[⟪019826⟫]</span>") + R.str(c.f.parse_kinfo_desc($.slist)))) + R.str("")));
+              R.modify(R.slot($,"smhint"),".",event("elementPrimary",{trait:R.str(c.f.parse_kinfo_desc($.slist))}));
             }
             $.smobbs = R.copy((R.bool(!R.bool(!R.bool(R.lookup($.list, "obbs")))) ? (R.str((R.str("(") + R.str(R.at($.list, "obbs")))) + R.str("%)")) : ""));
             R.modify(R.slot($, "smhint"), ".", (R.str((R.str((" →  <span class='grey'>" + R.str($.smobbs) + "</span>")) + R.str(c.f.parse_kinfo_desc(R.at($.list, "result"))))) + R.str("")));
@@ -148,7 +150,7 @@ export default function run(c, $) {
               if (R.bool(!R.eq($.skey, 0))) {
                 R.modify(R.slot($, "smhint"), ".", " + ");
               }
-              R.modify(R.slot($, "smhint"), ".", (R.str((R.str("<span class='grey'>[⟪000574⟫]</span>") + R.str(c.f.parse_skinfo_desc($.slist)))) + R.str("")));
+              R.modify(R.slot($,"smhint"),".",event("elementSecondary",{trait:R.str(c.f.parse_skinfo_desc($.slist))}));
             }
             $.smobbs = R.copy((R.bool(!R.bool(!R.bool(R.lookup($.list, "obbs")))) ? (R.str((R.str("(") + R.str(R.at($.list, "obbs")))) + R.str("%)")) : ""));
             R.modify(R.slot($, "smhint"), ".", (R.str((R.str((" →  <span class='grey'>" + R.str($.smobbs) + "</span>")) + R.str(c.f.parse_skinfo_desc(R.at($.list, "result"))))) + R.str("")));
@@ -245,7 +247,7 @@ export default function run(c, $) {
       }
       if (R.bool((R.bool((R.bool(R.eq($.emode, "element_split")) && R.bool(c.f.in_array(R.at($.edata, "type"), $.no_type_to_e_list)))) || R.bool((R.bool(R.eq($.emode, "c20_zombie")) && R.bool(c.f.in_array(R.at($.edata, "type"), c.f.get_skillvars($.emode, "notype")))))))) {
         $.desc = R.copy((R.bool(R.eq($.emode, "element_split")) ? "⟪019832⟫" : "⟪019833⟫"));
-        R.modify(R.slot($, "log"), ".", ("⟪019834⟫" + R.str(R.at($.edata, "name")) + R.str($.desc) + "⟪019835⟫<br>"));
+        R.modify(R.slot($,"log"),".",event("elementDenied",{name:R.str(R.at($.edata,"name")),action:$.desc})+"<br>");
         $.mode = "command";
         return null;
       }
@@ -256,9 +258,9 @@ export default function run(c, $) {
       }
       $.ev_arr = R.record();
       if (R.bool(R.eq($.emode, "element_split"))) {
-        R.modify(R.slot($, "log"), ".", ("<span class='grey'>" + R.str(R.at($.edata, "name")) + "⟪019837⟫</span><br>"));
+        R.modify(R.slot($,"log"),".",'<span class="grey">'+R.str(event("elementBreak",{source:R.str(R.at($.edata,"name"))}))+'</span>'+"<br>");
       } else {
-        R.modify(R.slot($, "log"), ".", ("<span class='grey'>" + R.str(R.at($.edata, "name")) + "⟪019838⟫</span><br>"));
+        R.modify(R.slot($,"log"),".",'<span class="grey">'+R.str(event("elementSmoke",{name:R.str(R.at($.edata,"name"))}))+'</span>'+"<br>");
       }
       if (R.bool((R.bool(R.eq($.emode, "element_split")) && R.bool(!R.bool(!R.bool(R.lookup($.split_spcorpse_fix, R.at($.edata, "type")))))))) {
         c.f.esplit_vip_things($.ev_arr, $.edata, R.slot($, "data"));
@@ -281,7 +283,7 @@ export default function run(c, $) {
           $.add_ev = R.copy(c.f.get_clbskill_emgain_r($.add_ev, R.slot($, "data")));
           R.modify(R.slot($, R.str((R.str("element") + R.str($.e_key)))), "+", $.add_ev);
           R.modify(R.slot($, "total_addev"), "+", $.add_ev);
-          R.modify(R.slot($, "log"), ".", ("⟪007645⟫" + R.str($.add_ev) + "⟪000026⟫" + R.str($.e_info) + "⟪025704⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("elementGain",{amount:$.add_ev,element:$.e_info})+"<br>");
         } else {
           $.add_ev = R.copy(c.f.ceil((R.num($.add_ev) * R.num(c.f.sqrt(R.at($.edata, "lvl"))))));
           if (R.bool((R.cmp($[R.str((R.str("element") + R.str($.e_key)))], $.add_ev) < 0))) {
@@ -290,7 +292,7 @@ export default function run(c, $) {
             return null;
           }
           R.modify(R.slot($, R.str((R.str("element") + R.str($.e_key)))), "-", $.add_ev);
-          R.modify(R.slot($, "log"), ".", ("<span class='grey'>⟪001284⟫" + R.str($.add_ev) + "⟪000026⟫" + R.str($.e_info) + "...</span><br>"));
+          R.modify(R.slot($,"log"),".",'<span class="grey">'+R.str(event("elementSpent",{amount:$.add_ev,element:$.e_info}))+'</span>'+"<br>");
         }
       }
       if (R.bool(R.eq($.emode, "c20_zombie"))) {
@@ -316,11 +318,11 @@ export default function run(c, $) {
         }
         R.remove($, "gdata");
       }
-      if (R.bool(R.eq($.mode, "element_split"))) {
+      if (R.bool(R.eq($.emode, "element_split"))) {
         c.f.addnews($.now, "cesplit", $.name, R.at($.edata, "name"));
       }
       if (R.bool((R.bool((R.bool(R.eq($.emode, "element_split")) && R.bool(!R.bool(!R.bool(R.lookup($.ev_arr, "spitm")))))) && R.bool((R.cmp(c.f.count(R.at($.ev_arr, "spitm")), 3) > 0))))) {
-        R.modify(R.slot($, "log"), ".", ("⟪019841⟫<span class='yellow'>" + R.str(R.at(R.at($.ev_arr, "result"), 0)) + "</span>⟪025704⟫<br>⟪019842⟫<br>"));
+        R.modify(R.slot($,"log"),".",event("elementSurprise",{item:'<span class="yellow">'+R.str(R.at(R.at($.ev_arr,"result"),0))+'</span>'})+"<br>");R.modify(R.slot($,"log"),".","⟪019842⟫"+"<br>");
         $.itm0 = R.copy(R.at(R.at($.ev_arr, "result"), 0));
         $.itmk0 = R.copy(R.at(R.at($.ev_arr, "result"), 1));
         $.itmsk0 = R.copy(R.at(R.at($.ev_arr, "result"), 4));
@@ -388,7 +390,7 @@ export default function run(c, $) {
           c.f.itemfind();
           return null;
         }
-        R.modify(R.slot($, "log"), ".", (R.str((R.str("<span class='grey'>") + R.str($[R.str((R.str("itm") + R.str($.iid)))]))) + R.str("⟪019837⟫</span><br>")));
+        R.modify(R.slot($,"log"),".",'<span class="grey">'+R.str(event("elementBreak",{source:R.str($["itm"+$.iid])}))+'</span>'+"<br>");
         $.ev_arr = R.copy(c.f.esplit_get_values_by_iarr($.i_arr, $.ev_arr, R.slot($, "data")));
         $[R.str((R.str("itm") + R.str($.iid)))] = R.copy(($[R.str((R.str("itmk") + R.str($.iid)))] = R.copy(($[R.str((R.str("itmsk") + R.str($.iid)))] = ""))));
         $[R.str((R.str("itme") + R.str($.iid)))] = R.copy(($[R.str((R.str("itms") + R.str($.iid)))] = 0));
@@ -400,7 +402,7 @@ export default function run(c, $) {
           $.ev = R.copy(_loop13Source[_loop13Key]);
           if (R.bool(!R.bool(!R.bool($.ev)))) {
             if (R.bool((R.bool(c.f.is_array($.ev)) && R.bool((R.cmp(c.f.count($.ev), 3) > 0))))) {
-              R.modify(R.slot($, "log"), ".", ("⟪019841⟫<span class='yellow'>" + R.str(R.at($.ev, 0)) + "</span>⟪025704⟫<br>⟪019847⟫<br>"));
+              R.modify(R.slot($,"log"),".",event("elementSurprise",{item:'<span class="yellow">'+R.str(R.at($.ev,0))+'</span>'})+"<br>");R.modify(R.slot($,"log"),".","⟪019847⟫"+"<br>");
               $.itm0 = R.copy(R.at($.ev, 0));
               $.itmk0 = R.copy(R.at($.ev, 1));
               $.itmsk0 = R.copy(R.at($.ev, 4));
@@ -413,7 +415,7 @@ export default function run(c, $) {
               $.ev = R.copy(c.f.ceil($.ev));
               R.modify(R.slot($, R.str((R.str("element") + R.str($.e_key)))), "+", $.ev);
               R.modify(R.slot($, "total_addev"), "+", $.ev);
-              R.modify(R.slot($, "log"), ".", ("⟪007645⟫" + R.str($.ev) + "⟪000026⟫" + R.str(R.at($.elements_info, $.e_key)) + "⟪025704⟫<br>"));
+              R.modify(R.slot($,"log"),".",event("elementGain",{amount:$.ev,element:R.str(R.at($.elements_info,$.e_key))})+"<br>");
             }
           }
         }
@@ -461,6 +463,7 @@ export default function run(c, $) {
       if (R.bool((R.bool((R.cmp($.itmer, 98) > 0)) || R.bool((R.cmp($.itmer, 1) < 0))))) {
         $.itmer = 55;
       }
+      if(!validBatches($.list,$.nums)) { R.modify(R.slot($,"log"),".",event("elementInvalid")+"<br>"); return null; }
       $.emixarr = R.record();
       $.emixnums = R.record();
       $.farr = R.record();
@@ -478,7 +481,7 @@ export default function run(c, $) {
           }
           R.modify(R.child(R.slot($, "farr"), R.at($.emixarr, $.i)), "+", R.at($.emixnums, $.i));
           if (R.bool((R.cmp(R.at($.farr, R.at($.emixarr, $.i)), $[R.str((R.str("element") + R.str(R.at($.emixarr, $.i))))]) > 0))) {
-            R.modify(R.slot($, "log"), ".", (R.str(R.at($.elements_info, R.at($.emixarr, $.i))) + "⟪019851⟫<br>"));
+            R.modify(R.slot($,"log"),".",event("elementLow",{element:R.str(R.at($.elements_info,R.at($.emixarr,$.i)))})+"<br>");
             return null;
           }
           if (R.bool((R.bool(!R.bool(c.f.in_array($.i, $.domkey))) && R.bool((R.cmp(R.at($.emixnums, $.i), (R.num($.domnum) - R.num(10))) >= 0))))) {
@@ -528,7 +531,7 @@ export default function run(c, $) {
           if (R.bool(!R.bool(R.lookup(R.lookup($.clbpara, "achvars", true), "immix")))) {
             R.child(R.child(R.slot($, "clbpara"), "achvars"), "immix").value = 1;
           }
-          R.modify(R.slot($, "log"), ".", "⟪019852⟫<br>");
+
           $.dom_log = R.record();
           $.total_enum = 0;
           const _loop15Source = $.emlist;
@@ -537,14 +540,14 @@ export default function run(c, $) {
             $.ekey = _loop15Key;
             $.eid = R.copy(_loop15Source[_loop15Key]);
             $.enum = R.copy(R.at($.emnums, $.ekey));
-            R.child(R.slot($, "dom_log")).value = (R.str($.enum) + "⟪000026⟫" + R.str(R.at($.elements_info, $.eid)));
+            R.child(R.slot($,"dom_log")).value=event("elementBatch",{amount:$.enum,element:R.str(R.at($.elements_info,$.eid))});
             R.modify(R.slot($, "total_enum"), "+", $.enum);
             R.modify(R.slot($, R.str((R.str("element") + R.str($.eid)))), "-", $.enum);
           }
           if (R.bool(!R.bool(!R.bool($.dom_log)))) {
-            R.modify(R.slot($, "log"), ".", c.f.implode("、", $.dom_log));
+            R.modify(R.slot($,"log"),".",event("elementTaken",{batches:c.f.implode(event("list"),$.dom_log)})+"<br>");
           }
-          R.modify(R.slot($, "log"), ".", "⟪025703⟫<br>⟪019853⟫<br>⟪019854⟫<br>");
+          R.modify(R.slot($, "log"), ".", "⟪019853⟫<br>⟪019854⟫<br>");
           $.flag = R.copy(c.f.emix_check_fix_result($.emlist, $.emnums, R.slot($, "data")));
           if (R.bool($.flag)) {
             if (R.bool(c.f.function_exists("daily_bingo_event"))) {
@@ -552,22 +555,22 @@ export default function run(c, $) {
             }
             return null;
           }
-          R.modify(R.slot($, "log"), ".", ("<span class='grey'>⟪019855⟫" + R.str(R.at($.emix_tips_arr, c.f.array_rand($.emix_tips_arr))) + "…</span><br>"));
+          R.modify(R.slot($,"log"),".",'<span class="grey">'+R.str(event("elementFirst",{ingredient:R.str(R.at($.emix_tips_arr,c.f.array_rand($.emix_tips_arr)))}))+'</span>'+"<br>");
           $.emix_flag = R.copy(c.f.emix_check_mix_luck());
-          R.modify(R.slot($, "log"), ".", ("<span class='grey'>⟪019856⟫" + R.str(R.at($.emix_luck_info, $.emix_flag)) + "</span><br>"));
+          R.modify(R.slot($,"log"),".",'<span class="grey">'+R.str(event("elementFortune",{outlook:R.str(R.at($.emix_luck_info,$.emix_flag))}))+'</span>'+"<br>");
           $.emix_itmk = "";
           $.emix_itmk_tags = R.copy(c.f.emix_get_domtags($.emlist, $.emnums, $.domkey, R.slot($, "data")));
           $.emix_itmk = R.copy(c.f.emix_spawn_itmk($.emix_itmk_tags, $.emix_flag));
-          R.modify(R.slot($, "log"), ".", ("<span class='clan'>⟪019857⟫<span class='yellow'>" + R.str(R.at($.iteminfo, $.emix_itmk)) + "</span>⟪025703⟫</span><br>"));
-          R.modify(R.slot($, "log"), ".", ("<span class='grey'>⟪019858⟫" + R.str(R.at($.emix_tips_arr, c.f.array_rand($.emix_tips_arr))) + "…</span><br>"));
+          R.modify(R.slot($,"log"),".",'<span class="clan">'+R.str(event("elementShape",{kind:'<span class="yellow">'+R.str(R.at($.iteminfo,$.emix_itmk))+'</span>'}))+'</span>'+"<br>");
+          R.modify(R.slot($,"log"),".",'<span class="grey">'+R.str(event("elementMore",{ingredient:R.str(R.at($.emix_tips_arr,c.f.array_rand($.emix_tips_arr)))}))+'</span>'+"<br>");
           $.esarr = R.copy(c.f.emix_spawn_itmes(R.slot($, "emlist"), R.slot($, "emnums"), $.domkey, $.eitmemax, $.eitmesr, R.slot($, "total_enum"), $.emix_itmk, R.slot($, "data"), $.emix_flag));
           if (R.bool(!R.bool($.esarr))) {
             _jump = "emix_failed_flag"; continue _flow;
           }
           $.emix_itme = R.copy(R.at($.esarr, 0));
           $.emix_itms = R.copy(R.at($.esarr, 1));
-          R.modify(R.slot($, "log"), ".", (R.str((R.str("<span class='clan'>⟪019859⟫<span class='yellow'>") + R.str(R.add($.emix_itme, $.emix_itms)))) + R.str(("</span>⟪000026⟫</span>" + R.str(R.at($.elements_info, R.at($.emlist, R.at($.domkey, 0)))) + "<span class='clan'>⟪019860⟫</span><br>"))));
-          R.modify(R.slot($, "log"), ".", ("<span class='grey'>⟪019861⟫" + R.str(R.at($.emix_tips_arr, c.f.array_rand($.emix_tips_arr))) + "…</span><br>"));
+          R.modify(R.slot($,"log"),".",'<span class="clan">'+R.str(event("elementWhisper",{amount:'<span class="yellow">'+R.str(R.add($.emix_itme,$.emix_itms))+'</span>',element:R.str(R.at($.elements_info,R.at($.emlist,R.at($.domkey,0))))}))+'</span>'+"<br>");
+          R.modify(R.slot($,"log"),".",'<span class="grey">'+R.str(event("elementOops",{ingredient:R.str(R.at($.emix_tips_arr,c.f.array_rand($.emix_tips_arr)))}))+'</span>'+"<br>");
           $.emix_itmsk = R.record();
           if (R.bool((R.bool($.no_emix_circulation) || R.bool(R.eq($.emix_flag, (-R.num(2))))))) {
             R.child(R.slot($, "emix_itmsk")).value = "v";
@@ -580,11 +583,11 @@ export default function run(c, $) {
             if (R.bool(!R.bool(!R.bool($.subtags)))) {
               $.tmp_emix_itmsk = R.copy(c.f.emix_spawn_itmsk($.subtags, $.emix_itmk, R.slot($, "data"), $.emix_flag));
               $.emix_itmsk = R.copy(c.f.array_merge($.emix_itmsk, $.tmp_emix_itmsk));
-              R.modify(R.slot($, "log"), ".", (R.str((R.str(("<span class='clan'>⟪019862⟫</span>" + R.str(R.at($.elements_info, R.at($.emlist, c.f.array_rand($.emlist)))) + "<span class='clan'>⟪001951⟫</span><span class='yellow'>")) + R.str(c.f.count($.subtags)))) + R.str("⟪019864⟫</span><span class='clan'>⟪019863⟫</span><br>")));
+              R.modify(R.slot($,"log"),".",'<span class="clan">'+R.str(event("elementSmell",{element:R.str(R.at($.elements_info,R.at($.emlist,c.f.array_rand($.emlist)))),amount:'<span class="yellow">'+R.str(c.f.count($.subtags))+'</span>'}))+'</span>'+"<br>");
             }
           }
           $.emix_itmsk = R.copy(c.f.get_itmsk_strlen($.emix_itmsk));
-          R.modify(R.slot($, "log"), ".", ("<span class='grey'>⟪019865⟫" + R.str(R.at($.emix_tips_arr, c.f.array_rand($.emix_tips_arr))) + "…</span><br><br>"));
+          R.modify(R.slot($,"log"),".",'<span class="grey">'+R.str(event("elementFinal",{ingredient:R.str(R.at($.emix_tips_arr,c.f.array_rand($.emix_tips_arr)))}))+'</span>'+"<br>");R.modify(R.slot($,"log"),".","<br>");
           R.modify(R.slot($, "log"), ".", "⟪019866⟫<br><br>");
           $.emix_itm = R.copy(c.f.emix_spawn_itmname($.emlist, $.emnums, $.domkey, $.emix_itmk, $.emix_itme, $.emix_itms, $.emix_itmsk, R.slot($, "data"), $.emix_flag));
         }

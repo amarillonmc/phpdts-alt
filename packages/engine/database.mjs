@@ -16,7 +16,9 @@ function normalize(value,col){
   if(value==null&&col[1]===null)return null
   if(col[0]==='text')return R.isArray(value)?JSON.stringify(R.plain(value)):R.str(value)
   if(value==null||value==='')return 0
-  return col[0]==='integer'?R.int(value):R.num(value)
+  // The original array writers convert values to strings before storage.
+  // Let the projection apply the column's signed range and rounding once.
+  return Number.isSafeInteger(value)?value:R.str(value)
 }
 function asRecord(row){
   if(!row)return false
@@ -41,6 +43,7 @@ function parsed(source){
   })
   if(sql.includes("'")||sql.includes(';')||sql.includes('\0'))throw Error('Malformed rule query')
   sql=sql.replace(/\bINSERT IGNORE INTO\b/gi,'INSERT OR IGNORE INTO')
+    .replaceAll('&&',' AND ').replaceAll('||',' OR ')
     .replace(/\bBINARY\s+(?=\w)/gi,'').replace(/\s+FOR UPDATE\s*$/i,'')
     .replace(/\bNOW\(\)/gi,'unix_timestamp()')
     .replace(/\bLIMIT\s+(\d+)\s*,\s*(\d+)/gi,'LIMIT $2 OFFSET $1')
@@ -75,6 +78,20 @@ export class RuleDatabase {
   insert_id(){return this.inserted}
   errno(){return this.lastError?1:0}
   error(){return this.lastError?'Rule query failed':''}
+  // Restrict the two PvE scans before expanding SQL rows into game records.
+  // Read uncommitted changes too. Identical scores use the first map row.
+  mapMaterial(prefix,material){
+    const table=R.str(prefix)+'mapitem'
+    const name=R.str(material.itm)
+    const kind=R.bool(material.itmk)?R.str(material.itmk):null
+    const sql='SELECT * FROM '+ident(table)+" WHERE itms<>'0' AND itm=?"+(kind===null?'':' AND itmk=?')+' ORDER BY iid'
+    const params=kind===null?[name]:[name,kind]
+    this.count++
+    this.lastError=null
+    this.aff=0
+    this.options.trace?.(sql,params)
+    return new Rows(this.view.read(sql,...params))
+  }
   fetch_array(result,type=1){
     const row=result?.rows?.[result.at++]
     if(!row)return false
@@ -108,6 +125,18 @@ export class RuleDatabase {
     }
     return true
   }
+  // A list of contracts is only a hint. Test a successful candidate
+  // against the current room without reloading equipment or timed skills.
+  mercenaryPosition(prefix,id){
+    if(!/^bra_(s[1-9]\d{0,6}_)?$/.test(prefix))throw Error('Invalid mercenary scope')
+    const table=prefix+'players'
+    this.#table(table)
+    const sql='SELECT hp,pls,pgroup,horizon FROM '+ident(table)+' WHERE pid=? AND type=25'
+    const pid=R.int(id)
+    this.count++
+    this.options.trace?.(sql,[pid])
+    return this.view.read(sql,pid)[0]
+  }
   locate(prefix,bucket,input,actorType=0){
     if(!['players','mapitem','maptrap'].includes(bucket)||!/^bra_(s[1-9]\d{0,6}_)?$/.test(prefix))throw Error('Invalid console scope')
     const table=prefix+bucket
@@ -136,7 +165,9 @@ export class RuleDatabase {
       this.options.trace?.(sql,params)
       if(!sql)return false
       let m
-      if(/^UPDATE bra_users(?:,| u JOIN )/i.test(sql)){
+      const ledger=/^UPDATE (bra_(?:s[1-9]\d{0,6}_)?players) AS corpse INNER JOIN /.exec(sql)
+      if(ledger)this.#table(ledger[1])
+      if(ledger||/^UPDATE bra_users(?:,| u JOIN )/i.test(sql)){
         this.aff=settlement(this.view,sql,params)?2:0
         return true
       }
@@ -239,12 +270,14 @@ export class RuleDatabase {
     return last
   }
   array_update(bucket,data,where,old=null){
+    return this.#update(bucket,data,parsed(R.str(where)),old)
+  }
+  #update(bucket,data,filter,old=null){
     const t=this.#table(bucket)
     const cols=R.keys(data).filter(k=>!old||R.at(old,k)==null||!R.eq(old[k],data[k],true))
     if(!cols.length){this.aff=0;return ''}
     for(const k of cols)if(!Object.hasOwn(t.columns,k))throw Error('Unknown field '+bucket+'.'+k)
     const values=cols.map(k=>normalize(data[k],t.columns[k]))
-    const filter=parsed(R.str(where))
     const sql='UPDATE '+ident(bucket)+' SET '+cols.map(k=>ident(k)+'=?').join(',')+' WHERE '+filter.sql
     const result=this.view.write(sql,...values,...filter.params)
     this.count++
@@ -253,9 +286,15 @@ export class RuleDatabase {
   }
   multi_update(bucket,rows,by,extra=''){
     if(extra)throw Error('Unsupported compound update')
+    // The filter is already native SQL. Never send a quoted column
+    // through the legacy literal reader, where "username" is a value.
+    const table=this.#table(bucket)
+    if(!Object.hasOwn(table.columns,by))throw Error('Unknown batch key '+bucket+'.'+by)
+    const filter=ident(by)+'=?'
     let changes=0,sql=''
     for(const row of R.vals(rows)){
-      sql=this.array_update(bucket,row,ident(by)+"='"+addslashes(row[by])+"'")
+      if(!Object.hasOwn(row,by))throw Error('Missing batch key '+bucket+'.'+by)
+      sql=this.#update(bucket,row,{sql:filter,params:[normalize(row[by],table.columns[by])]})
       changes+=this.aff
     }
     this.aff=changes

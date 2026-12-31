@@ -74,6 +74,32 @@ export async function testDuels(database,{log=()=>{},inspect=()=>{}}={}){
       logRows.push({id:reply.lid,neutral:reply.log})
     }
     assert.ok(returned>0)
+    // Supply different multipliers. In BUFFALO the defense message names
+    // the attacker even though only the defender's skill is used.
+    const release=(who,level)=>JSON.stringify({...JSON.parse(who.clbpara),
+      skill:['npc_wrelease'],skillpara:{npc_wrelease:{active:1,level}}})
+    for(const reverse of [false,true]){
+      const [x,y]=reverse?[rival,initial]:[initial,rival]
+      let ctx
+      for(let attempt=0;attempt<8;attempt++){
+        advance(15000)
+        await update(x,{action:'enemy',bid:y.pid,clbpara:release(x,3)})
+        await update(y,{clbpara:release(y,2)})
+        ctx=await cmd({mode:'revcombat',command:'K'},{...reverse?second:{},seed:821+337*attempt})
+        // Weather may cause a miss. Never skip a hit with missing copy.
+        if((await (reverse?player():other())).hp!==base.hp)break
+      }
+      assert.ok((await (reverse?player():other())).hp<base.hp,'Wild Release needs a landed blow')
+      const en=plain(ctx.globals.log)
+      const zh=plain(ctx.globals.log,'zh-Hans')
+      const hant=plain(ctx.globals.log,'zh-Hant')
+      log('wild release',x.name,en.slice(0,320))
+      assert.ok(en.includes('You trigger Wild Release. Your base Attack is multiplied by 3!'),en)
+      assert.ok(en.includes(y.name+' triggers Wild Release. Base Defense is multiplied by 2!'),en)
+      assert.ok(zh.includes(y.name+'进行了野生解放，基础防御力变为原来的2倍！'))
+      assert.ok(hant.includes(y.name+'進行了野生解放'))
+      assert.doesNotMatch(en,/You triggers|You’s/)
+    }
     await t.restart()
     for(const entry of logRows){
       const after=await row("SELECT toid,log FROM bra_log WHERE lid=?",entry.id)
@@ -81,6 +107,6 @@ export async function testDuels(database,{log=()=>{},inspect=()=>{}}={}){
       assert.equal(after?.log,entry.neutral)
       assert.ok(plain(after.log,'zh-Hant').includes('水果刀'))
     }
-    return {fights:variants.length,counters:returned,restored:logRows.length}
+    return {fights:variants.length,wildRelease:2,counters:returned,restored:logRows.length}
   },{name:'Alpha'})
 }

@@ -73,12 +73,36 @@ export function renderFixture(log=()=>{}){
       avatars.push({hair:100+n,face:303+n,top:117+n,bottom:400+n,shoe:50+n,hat:60+n,coat:92+n,accef:n,accen:n,acceh:n,back:n,motion:n})
     }
     const swatches=Object.fromEntries(['hair_palettes','eye_colors','cloth_palettes'].map(k=>[k,plain(arena.library.table('BUFFALO/build/selfy',k))]))
-    const input=JSON.stringify({cities,avatars})
+    // The historic fixture always replaces the last two characters by AA.
+    // AA is already the actual end of some valid outfits, so prove that case
+    // using unmodified PHP, the game codec and the browser-side studio codec.
+    const sharing=Array.from({length:1024},(_,i)=>{
+      const items={hair:1001+i,face:2010,top:3123,bottom:4005,shoe:5521,hat:60,back:581}
+      const code=encodeLook(items)
+      const broken=code.slice(0,-2)+(code.endsWith('AA')?'QA':'AA')
+      return {items,code,broken}
+    })
+    const input=JSON.stringify({cities,avatars,sharing})
     const t=performance.now()
     const php=spawnSync(process.env.DTS_PHP||process.env.PHP||'php',['-d','short_open_tag=1','-d','allow_url_fopen=0','tests/reference/build.php'],{input,encoding:'utf8',maxBuffer:48*1024*1024})
     assert.equal(php.status,0,php.error?.message||php.stderr.slice(0,400))
     const ref=JSON.parse(php.stdout)
     const dtPhp=performance.now()-t
+    let unchanged=0
+    for(const [i,{items,code,broken}] of sharing.entries()){
+      assert.equal(ref.sharing[i].code,code)
+      assert.deepEqual(ref.sharing[i].items,items)
+      assert.equal(ref.sharing[i].rejected,true)
+      assert.equal(c.f.build_selfy_encode(from(items)),code)
+      assert.deepEqual({...plain(c.f.build_selfy_decode(code))},items)
+      assert.deepEqual(decodeLook(code),items)
+      assert.notEqual(code,broken)
+      assert.throws(()=>c.f.build_selfy_decode(broken),error=>error.name==='InvalidArgumentException')
+      assert.throws(()=>decodeLook(broken))
+      if(code.endsWith('AA'))unchanged++
+    }
+    assert.ok(unchanged>0)
+    log({codes:sharing.length,unchangedWithOriginalFixture:unchanged,invalidRejected:sharing.length})
     let x=0
     const renderStart=performance.now()
     for(const [i,state] of cities.entries()){
@@ -116,6 +140,6 @@ export function renderFixture(log=()=>{}){
     const bad=arena.request(view,{page:'build_avatar',get:{code:'bad'}})
     assert.equal(bad.status,400)
     log({avatars:avatars.length,invalid:bad.status})
-    return {cities:cities.length,pixels:x,avatars:avatars.length}
+    return {cities:cities.length,pixels:x,avatars:avatars.length,sharing:sharing.length,unchanged}
   }finally{view.finish(false);view.close()}
 }

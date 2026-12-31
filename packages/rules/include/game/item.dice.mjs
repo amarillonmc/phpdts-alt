@@ -1,3 +1,4 @@
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · include/game/item.dice.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -68,6 +69,7 @@ export default function run(c, $) {
         $.randomprop = c.table("BUFFALO/game/item.dice","randomprop");
         $.rtype = R.copy(c.f.array_rand($.randomtype));
         $.itm0 = "⟦i02648⟧";
+        $.itmpara0 = "";
         $.itmk0 = R.copy(R.at($.randomtype, $.rtype));
         _loop3: for (($.i = 0); R.bool(((R.cmp($.i, 5) < 0))); R.increment(R.slot($, "i"), 1, true)) {
           c.tick();
@@ -98,6 +100,7 @@ export default function run(c, $) {
         $.randomprop = c.table("BUFFALO/game/item.dice","randomprop__2");
         $.rtype = R.copy(c.f.array_rand($.randomtype));
         $.itm0 = "⟦i02649⟧";
+        $.itmpara0 = "";
         $.itmk0 = R.copy(R.at($.randomtype, $.rtype));
         _loop4: for (($.i = 0); R.bool(((R.cmp($.i, 10) < 0))); R.increment(R.slot($, "i"), 1, true)) {
           c.tick();
@@ -143,9 +146,10 @@ export default function run(c, $) {
           $.itme1 = R.copy(R.at($.mi, "itme"));
           $.itms1 = R.copy(R.at($.mi, "itms"));
           $.itmsk1 = R.copy(R.at($.mi, "itmsk"));
+          $.itmpara1 = R.copy(R.at($.mi,"itmpara") ?? "");
           $.iid = R.copy(R.at($.mi, "iid"));
           $.db.query(("DELETE FROM " + R.str($.tablepre) + "mapitem WHERE iid='" + R.str($.iid) + "'"));
-          R.modify(R.slot($, "log"), ".", ("⟪021555⟫<span class=\"yellow\">" + R.str($.itm1) + "</span>⟪025704⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("actionGain",{item:'<span class="yellow">'+R.str($.itm1)+'</span>'})+"<br>");
           $.itemno = R.copy(c.f.rand(0, (R.num($.itemnum) - R.num(1))));
           $.db.data_seek($.result, $.itemno);
           $.mi = R.copy($.db.fetch_array($.result));
@@ -154,9 +158,10 @@ export default function run(c, $) {
           $.itme2 = R.copy(R.at($.mi, "itme"));
           $.itms2 = R.copy(R.at($.mi, "itms"));
           $.itmsk2 = R.copy(R.at($.mi, "itmsk"));
+          $.itmpara2 = R.copy(R.at($.mi,"itmpara") ?? "");
           $.iid = R.copy(R.at($.mi, "iid"));
           $.db.query(("DELETE FROM " + R.str($.tablepre) + "mapitem WHERE iid='" + R.str($.iid) + "'"));
-          R.modify(R.slot($, "log"), ".", ("⟪021555⟫<span class=\"yellow\">" + R.str($.itm2) + "</span>⟪025704⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("actionGain",{item:'<span class="yellow">'+R.str($.itm2)+'</span>'})+"<br>");
           $.itemno = R.copy(c.f.rand(0, (R.num($.itemnum) - R.num(1))));
           $.db.data_seek($.result, $.itemno);
           $.mi = R.copy($.db.fetch_array($.result));
@@ -165,9 +170,10 @@ export default function run(c, $) {
           $.itme3 = R.copy(R.at($.mi, "itme"));
           $.itms3 = R.copy(R.at($.mi, "itms"));
           $.itmsk3 = R.copy(R.at($.mi, "itmsk"));
+          $.itmpara3 = R.copy(R.at($.mi,"itmpara") ?? "");
           $.iid = R.copy(R.at($.mi, "iid"));
           $.db.query(("DELETE FROM " + R.str($.tablepre) + "mapitem WHERE iid='" + R.str($.iid) + "'"));
-          R.modify(R.slot($, "log"), ".", ("⟪021555⟫<span class=\"yellow\">" + R.str($.itm3) + "</span>⟪025704⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("actionGain",{item:'<span class="yellow">'+R.str($.itm3)+'</span>'})+"<br>");
           $.itemno = R.copy(c.f.rand(0, (R.num($.itemnum) - R.num(1))));
           $.db.data_seek($.result, $.itemno);
           $.mi = R.copy($.db.fetch_array($.result));
@@ -176,9 +182,10 @@ export default function run(c, $) {
           $.itme4 = R.copy(R.at($.mi, "itme"));
           $.itms4 = R.copy(R.at($.mi, "itms"));
           $.itmsk4 = R.copy(R.at($.mi, "itmsk"));
+          $.itmpara4 = R.copy(R.at($.mi,"itmpara") ?? "");
           $.iid = R.copy(R.at($.mi, "iid"));
           $.db.query(("DELETE FROM " + R.str($.tablepre) + "mapitem WHERE iid='" + R.str($.iid) + "'"));
-          R.modify(R.slot($, "log"), ".", ("⟪021555⟫<span class=\"yellow\">" + R.str($.itm4) + "</span>⟪025704⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("actionGain",{item:'<span class="yellow">'+R.str($.itm4)+'</span>'})+"<br>");
           $.itemno = R.copy(c.f.rand(0, (R.num($.itemnum) - R.num(1))));
           $.db.data_seek($.result, $.itemno);
           $.mi = R.copy($.db.fetch_array($.result));
@@ -187,9 +194,10 @@ export default function run(c, $) {
           $.itme5 = R.copy(R.at($.mi, "itme"));
           $.itms5 = R.copy(R.at($.mi, "itms"));
           $.itmsk5 = R.copy(R.at($.mi, "itmsk"));
+          $.itmpara5 = R.copy(R.at($.mi,"itmpara") ?? "");
           $.iid = R.copy(R.at($.mi, "iid"));
           $.db.query(("DELETE FROM " + R.str($.tablepre) + "mapitem WHERE iid='" + R.str($.iid) + "'"));
-          R.modify(R.slot($, "log"), ".", ("⟪021555⟫<span class=\"yellow\">" + R.str($.itm5) + "</span>⟪025704⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("actionGain",{item:'<span class="yellow">'+R.str($.itm5)+'</span>'})+"<br>");
           $.itemno = R.copy(c.f.rand(0, (R.num($.itemnum) - R.num(1))));
           $.db.data_seek($.result, $.itemno);
           $.mi = R.copy($.db.fetch_array($.result));
@@ -198,14 +206,16 @@ export default function run(c, $) {
           $.itme6 = R.copy(R.at($.mi, "itme"));
           $.itms6 = R.copy(R.at($.mi, "itms"));
           $.itmsk6 = R.copy(R.at($.mi, "itmsk"));
+          $.itmpara6 = R.copy(R.at($.mi,"itmpara") ?? "");
           $.iid = R.copy(R.at($.mi, "iid"));
           $.db.query(("DELETE FROM " + R.str($.tablepre) + "mapitem WHERE iid='" + R.str($.iid) + "'"));
-          R.modify(R.slot($, "log"), ".", ("⟪021555⟫<span class=\"yellow\">" + R.str($.itm6) + "</span>⟪025704⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("actionGain",{item:'<span class="yellow">'+R.str($.itm6)+'</span>'})+"<br>");
         }
         $.dicebreak = R.copy(c.f.diceroll(R.at($.clbpara, "randver1")));
         if (R.bool((R.cmp($.dicebreak, R.arithmetic(R.at($.clbpara, "randver1"), "/", 3)) > 0))) {
           R.modify(R.slot($, "log"), ".", "⟪021546⟫<br>");
           $.itm0 = "⟦i02650⟧";
+          $.itmpara0 = "";
           $.itmk0 = "🎲";
           $.itme0 = R.copy(($.itms0 = 1));
           $.itmsk0 = "";
@@ -233,9 +243,10 @@ export default function run(c, $) {
           $.itme1 = R.copy(R.at($.mi, "itme"));
           $.itms1 = R.copy(R.at($.mi, "itms"));
           $.itmsk1 = R.copy(R.at($.mi, "itmsk"));
+          $.itmpara1 = R.copy(R.at($.mi,"itmpara") ?? "");
           $.iid = R.copy(R.at($.mi, "iid"));
           $.db.query(("DELETE FROM " + R.str($.tablepre) + "mapitem WHERE iid='" + R.str($.iid) + "'"));
-          R.modify(R.slot($, "log"), ".", ("⟪021555⟫<span class=\"yellow\">" + R.str($.itm1) + "</span>⟪025704⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("actionGain",{item:'<span class="yellow">'+R.str($.itm1)+'</span>'})+"<br>");
           $.itemno = R.copy(c.f.rand(0, (R.num($.itemnum) - R.num(1))));
           $.db.data_seek($.result, $.itemno);
           $.mi = R.copy($.db.fetch_array($.result));
@@ -244,9 +255,10 @@ export default function run(c, $) {
           $.itme2 = R.copy(R.at($.mi, "itme"));
           $.itms2 = R.copy(R.at($.mi, "itms"));
           $.itmsk2 = R.copy(R.at($.mi, "itmsk"));
+          $.itmpara2 = R.copy(R.at($.mi,"itmpara") ?? "");
           $.iid = R.copy(R.at($.mi, "iid"));
           $.db.query(("DELETE FROM " + R.str($.tablepre) + "mapitem WHERE iid='" + R.str($.iid) + "'"));
-          R.modify(R.slot($, "log"), ".", ("⟪021555⟫<span class=\"yellow\">" + R.str($.itm2) + "</span>⟪025704⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("actionGain",{item:'<span class="yellow">'+R.str($.itm2)+'</span>'})+"<br>");
           $.itemno = R.copy(c.f.rand(0, (R.num($.itemnum) - R.num(1))));
           $.db.data_seek($.result, $.itemno);
           $.mi = R.copy($.db.fetch_array($.result));
@@ -255,9 +267,10 @@ export default function run(c, $) {
           $.itme3 = R.copy(R.at($.mi, "itme"));
           $.itms3 = R.copy(R.at($.mi, "itms"));
           $.itmsk3 = R.copy(R.at($.mi, "itmsk"));
+          $.itmpara3 = R.copy(R.at($.mi,"itmpara") ?? "");
           $.iid = R.copy(R.at($.mi, "iid"));
           $.db.query(("DELETE FROM " + R.str($.tablepre) + "mapitem WHERE iid='" + R.str($.iid) + "'"));
-          R.modify(R.slot($, "log"), ".", ("⟪021555⟫<span class=\"yellow\">" + R.str($.itm3) + "</span>⟪025704⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("actionGain",{item:'<span class="yellow">'+R.str($.itm3)+'</span>'})+"<br>");
           $.itemno = R.copy(c.f.rand(0, (R.num($.itemnum) - R.num(1))));
           $.db.data_seek($.result, $.itemno);
           $.mi = R.copy($.db.fetch_array($.result));
@@ -266,9 +279,10 @@ export default function run(c, $) {
           $.itme4 = R.copy(R.at($.mi, "itme"));
           $.itms4 = R.copy(R.at($.mi, "itms"));
           $.itmsk4 = R.copy(R.at($.mi, "itmsk"));
+          $.itmpara4 = R.copy(R.at($.mi,"itmpara") ?? "");
           $.iid = R.copy(R.at($.mi, "iid"));
           $.db.query(("DELETE FROM " + R.str($.tablepre) + "mapitem WHERE iid='" + R.str($.iid) + "'"));
-          R.modify(R.slot($, "log"), ".", ("⟪021555⟫<span class=\"yellow\">" + R.str($.itm4) + "</span>⟪025704⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("actionGain",{item:'<span class="yellow">'+R.str($.itm4)+'</span>'})+"<br>");
           $.itemno = R.copy(c.f.rand(0, (R.num($.itemnum) - R.num(1))));
           $.db.data_seek($.result, $.itemno);
           $.mi = R.copy($.db.fetch_array($.result));
@@ -277,9 +291,10 @@ export default function run(c, $) {
           $.itme5 = R.copy(R.at($.mi, "itme"));
           $.itms5 = R.copy(R.at($.mi, "itms"));
           $.itmsk5 = R.copy(R.at($.mi, "itmsk"));
+          $.itmpara5 = R.copy(R.at($.mi,"itmpara") ?? "");
           $.iid = R.copy(R.at($.mi, "iid"));
           $.db.query(("DELETE FROM " + R.str($.tablepre) + "mapitem WHERE iid='" + R.str($.iid) + "'"));
-          R.modify(R.slot($, "log"), ".", ("⟪021555⟫<span class=\"yellow\">" + R.str($.itm5) + "</span>⟪025704⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("actionGain",{item:'<span class="yellow">'+R.str($.itm5)+'</span>'})+"<br>");
           $.itemno = R.copy(c.f.rand(0, (R.num($.itemnum) - R.num(1))));
           $.db.data_seek($.result, $.itemno);
           $.mi = R.copy($.db.fetch_array($.result));
@@ -288,14 +303,16 @@ export default function run(c, $) {
           $.itme6 = R.copy(R.at($.mi, "itme"));
           $.itms6 = R.copy(R.at($.mi, "itms"));
           $.itmsk6 = R.copy(R.at($.mi, "itmsk"));
+          $.itmpara6 = R.copy(R.at($.mi,"itmpara") ?? "");
           $.iid = R.copy(R.at($.mi, "iid"));
           $.db.query(("DELETE FROM " + R.str($.tablepre) + "mapitem WHERE iid='" + R.str($.iid) + "'"));
-          R.modify(R.slot($, "log"), ".", ("⟪021555⟫<span class=\"yellow\">" + R.str($.itm6) + "</span>⟪025704⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("actionGain",{item:'<span class="yellow">'+R.str($.itm6)+'</span>'})+"<br>");
         }
         $.dicebreak = R.copy(c.f.diceroll(R.at($.clbpara, "randver1")));
         if (R.bool((R.cmp($.dicebreak, R.arithmetic(R.at($.clbpara, "randver1"), "/", 4)) > 0))) {
           R.modify(R.slot($, "log"), ".", "⟪021546⟫<br>");
           $.itm0 = "⟦i00154⟧";
+          $.itmpara0 = "";
           $.itmk0 = "🎲";
           $.itme0 = R.copy(($.itms0 = 1));
           $.itmsk0 = "";
@@ -410,9 +427,10 @@ export default function run(c, $) {
             $.itme1 = R.copy(R.at($.mi, "itme"));
             $.itms1 = R.copy(R.at($.mi, "itms"));
             $.itmsk1 = R.copy(R.at($.mi, "itmsk"));
+            $.itmpara1 = R.copy(R.at($.mi,"itmpara") ?? "");
             $.iid = R.copy(R.at($.mi, "iid"));
             $.db.query(("DELETE FROM " + R.str($.tablepre) + "mapitem WHERE iid='" + R.str($.iid) + "'"));
-            R.modify(R.slot($, "log"), ".", ("⟪021555⟫<span class=\"yellow\">" + R.str($.itm1) + "</span>⟪025704⟫<br>"));
+            R.modify(R.slot($,"log"),".",event("actionGain",{item:'<span class="yellow">'+R.str($.itm1)+'</span>'})+"<br>");
             $.itemno = R.copy(c.f.rand(0, (R.num($.itemnum) - R.num(1))));
             $.db.data_seek($.result, $.itemno);
             $.mi = R.copy($.db.fetch_array($.result));
@@ -421,9 +439,10 @@ export default function run(c, $) {
             $.itme2 = R.copy(R.at($.mi, "itme"));
             $.itms2 = R.copy(R.at($.mi, "itms"));
             $.itmsk2 = R.copy(R.at($.mi, "itmsk"));
+            $.itmpara2 = R.copy(R.at($.mi,"itmpara") ?? "");
             $.iid = R.copy(R.at($.mi, "iid"));
             $.db.query(("DELETE FROM " + R.str($.tablepre) + "mapitem WHERE iid='" + R.str($.iid) + "'"));
-            R.modify(R.slot($, "log"), ".", ("⟪021555⟫<span class=\"yellow\">" + R.str($.itm2) + "</span>⟪025704⟫<br>"));
+            R.modify(R.slot($,"log"),".",event("actionGain",{item:'<span class="yellow">'+R.str($.itm2)+'</span>'})+"<br>");
             $.itemno = R.copy(c.f.rand(0, (R.num($.itemnum) - R.num(1))));
             $.db.data_seek($.result, $.itemno);
             $.mi = R.copy($.db.fetch_array($.result));
@@ -432,9 +451,10 @@ export default function run(c, $) {
             $.itme3 = R.copy(R.at($.mi, "itme"));
             $.itms3 = R.copy(R.at($.mi, "itms"));
             $.itmsk3 = R.copy(R.at($.mi, "itmsk"));
+            $.itmpara3 = R.copy(R.at($.mi,"itmpara") ?? "");
             $.iid = R.copy(R.at($.mi, "iid"));
             $.db.query(("DELETE FROM " + R.str($.tablepre) + "mapitem WHERE iid='" + R.str($.iid) + "'"));
-            R.modify(R.slot($, "log"), ".", ("⟪021555⟫<span class=\"yellow\">" + R.str($.itm3) + "</span>⟪025704⟫<br>"));
+            R.modify(R.slot($,"log"),".",event("actionGain",{item:'<span class="yellow">'+R.str($.itm3)+'</span>'})+"<br>");
             $.itemno = R.copy(c.f.rand(0, (R.num($.itemnum) - R.num(1))));
             $.db.data_seek($.result, $.itemno);
             $.mi = R.copy($.db.fetch_array($.result));
@@ -443,9 +463,10 @@ export default function run(c, $) {
             $.itme4 = R.copy(R.at($.mi, "itme"));
             $.itms4 = R.copy(R.at($.mi, "itms"));
             $.itmsk4 = R.copy(R.at($.mi, "itmsk"));
+            $.itmpara4 = R.copy(R.at($.mi,"itmpara") ?? "");
             $.iid = R.copy(R.at($.mi, "iid"));
             $.db.query(("DELETE FROM " + R.str($.tablepre) + "mapitem WHERE iid='" + R.str($.iid) + "'"));
-            R.modify(R.slot($, "log"), ".", ("⟪021555⟫<span class=\"yellow\">" + R.str($.itm4) + "</span>⟪025704⟫<br>"));
+            R.modify(R.slot($,"log"),".",event("actionGain",{item:'<span class="yellow">'+R.str($.itm4)+'</span>'})+"<br>");
             $.itemno = R.copy(c.f.rand(0, (R.num($.itemnum) - R.num(1))));
             $.db.data_seek($.result, $.itemno);
             $.mi = R.copy($.db.fetch_array($.result));
@@ -454,9 +475,10 @@ export default function run(c, $) {
             $.itme5 = R.copy(R.at($.mi, "itme"));
             $.itms5 = R.copy(R.at($.mi, "itms"));
             $.itmsk5 = R.copy(R.at($.mi, "itmsk"));
+            $.itmpara5 = R.copy(R.at($.mi,"itmpara") ?? "");
             $.iid = R.copy(R.at($.mi, "iid"));
             $.db.query(("DELETE FROM " + R.str($.tablepre) + "mapitem WHERE iid='" + R.str($.iid) + "'"));
-            R.modify(R.slot($, "log"), ".", ("⟪021555⟫<span class=\"yellow\">" + R.str($.itm5) + "</span>⟪025704⟫<br>"));
+            R.modify(R.slot($,"log"),".",event("actionGain",{item:'<span class="yellow">'+R.str($.itm5)+'</span>'})+"<br>");
             $.itemno = R.copy(c.f.rand(0, (R.num($.itemnum) - R.num(1))));
             $.db.data_seek($.result, $.itemno);
             $.mi = R.copy($.db.fetch_array($.result));
@@ -465,9 +487,10 @@ export default function run(c, $) {
             $.itme6 = R.copy(R.at($.mi, "itme"));
             $.itms6 = R.copy(R.at($.mi, "itms"));
             $.itmsk6 = R.copy(R.at($.mi, "itmsk"));
+            $.itmpara6 = R.copy(R.at($.mi,"itmpara") ?? "");
             $.iid = R.copy(R.at($.mi, "iid"));
             $.db.query(("DELETE FROM " + R.str($.tablepre) + "mapitem WHERE iid='" + R.str($.iid) + "'"));
-            R.modify(R.slot($, "log"), ".", ("⟪021555⟫<span class=\"yellow\">" + R.str($.itm6) + "</span>⟪025704⟫<br>"));
+            R.modify(R.slot($,"log"),".",event("actionGain",{item:'<span class="yellow">'+R.str($.itm6)+'</span>'})+"<br>");
           }
         } else {
           R.modify(R.slot($, "log"), ".", "⟪021564⟫<br>");

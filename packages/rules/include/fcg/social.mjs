@@ -1,3 +1,5 @@
+import {event} from "../../../engine/events.mjs"
+import {cardLine} from "../../../engine/cards.mjs"
 // BUFFALO · include/fcg/social.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -58,7 +60,7 @@ export default function run(c, $) {
   });
   c.declare("fcg_room_key", function rule_fcg_room_key(..._args) {
     const $ = R.bindArgs(R.scope(), _args, ["room"]);
-    return (R.str((R.str((R.str((R.str(R.at($.room, "groomid")) + R.str(":"))) + R.str(R.at($.room, "gamenum")))) + R.str(":"))) + R.str(R.at($.room, "starttime")));
+    return (R.str((R.str((R.str((R.str(R.at($.room, "groomid")) + R.str(":"))) + R.str(R.at($.room, "gamenum")))) + R.str(":"))) + R.str(R.at($.room, "starttime"))) + ($.room?.roominstance?":"+$.room.roominstance:"");
     return null;
   });
   c.declare("fcg_collection", function rule_fcg_collection(..._args) {
@@ -209,7 +211,7 @@ export default function run(c, $) {
     try {
       R.alias(R.slot($, "db"), R.slot(c.globals, "db"));
       R.alias(R.slot($, "gtablepre"), R.slot(c.globals, "gtablepre"));
-      $.result = R.copy($.db.query((R.str((R.str(("SELECT m.data,g.groomid,g.gamenum,g.starttime,g.gruleset FROM " + R.str($.gtablepre) + "fcg_mirrors m JOIN " + R.str($.gtablepre) + "users u ON u.uid=m.uid LEFT JOIN " + R.str($.gtablepre) + "game g ON g.groomid=u.roomid WHERE m.uid>0 AND m.uid<>")) + R.str(R.int($.uid)))) + R.str(" AND u.groupid>0 ORDER BY m.updated DESC LIMIT 20"))));
+      $.result = R.copy($.db.query((R.str((R.str(("SELECT m.data,g.groomid,g.gamenum,g.starttime,g.gruleset,g.roominstance FROM " + R.str($.gtablepre) + "fcg_mirrors m JOIN " + R.str($.gtablepre) + "users u ON u.uid=m.uid LEFT JOIN " + R.str($.gtablepre) + "game g ON g.groomid=u.roomid WHERE m.uid>0 AND m.uid<>")) + R.str(R.int($.uid)))) + R.str(" AND u.groupid>0 ORDER BY m.updated DESC LIMIT 20"))));
       $.out = R.record();
       _loop10: while (R.bool(($.row = R.copy($.db.fetch_array($.result))))) {
         c.tick();
@@ -546,12 +548,12 @@ export default function run(c, $) {
         }
       } else if (R.bool(R.eq($.action, "destroy", true))) {
         R.child(R.slot($, "s"), "monster").value = null;
-        c.f.fcg_log(R.slot($, "m"), (R.str(c.f.fcg_side_name($.m, $.side)) + R.str("⟪018951⟫")));
+        c.f.fcg_log(R.slot($,"m"),cardLine(c,$.m,$.side,"fcgDismiss"));
       } else if (R.bool(R.eq($.action, "end_turn", true))) {
         c.f.fcg_end_turn(R.slot($, "m"), $.side, $.now);
       } else if (R.bool(R.eq($.action, "surrender", true))) {
         R.child(R.slot($, "m"), "result").value = R.copy((R.bool(R.eq($.side, 0, true)) ? "loss" : "win"));
-        c.f.fcg_log(R.slot($, "m"), (R.str(c.f.fcg_side_name($.m, $.side)) + R.str("⟪018952⟫")));
+        c.f.fcg_log(R.slot($,"m"),cardLine(c,$.m,$.side,"fcgSurrender"));
         if (R.bool((R.bool(!R.bool(R.lookup($.m, "pvp"))) && R.bool((R.lookup($.m, "opponent") != null))))) {
           $.opp = R.copy((R.lookup(c.f.fcg_opponents(), R.at($.m, "opponent"), true) ?? null));
           if (R.bool((R.bool($.opp) && R.bool(!R.bool(!R.bool(R.lookup($.opp, "on_player_loss"))))))) {
@@ -597,7 +599,7 @@ export default function run(c, $) {
       R.child(R.slot($, "streak"), "wins").value = R.copy((R.bool($.win) ? R.add(R.at($.streak, "wins"), 1) : 0));
       R.child(R.slot($, "data"), "pvp_streak").value = R.copy($.streak);
       if (R.bool((R.cmp(R.at($.streak, "wins"), 3) >= 0))) {
-        R.child(R.child(R.child(R.slot($, "social"), "vars"), "fcg_reports")).value = R.dict(["at", R.copy($.now), "text", (R.str((R.str((R.str(R.at($.user, "username")) + R.str(" ⟪018955⟫ "))) + R.str(R.at($.streak, "wins")))) + R.str(" ⟪018956⟫"))]);
+        R.child(R.child(R.child(R.slot($,"social"),"vars"),"fcg_reports")).value=R.dict(["at",$.now,"text",event("fcgStreak",{actor:$.user.username,wins:$.streak.wins})]);
         R.child(R.child(R.slot($, "social"), "vars"), "fcg_reports").value = R.copy(c.f.array_slice(R.at(R.at($.social, "vars"), "fcg_reports"), (-R.num(5))));
       }
       R.child(R.slot($, "online"), "busy").value = false;

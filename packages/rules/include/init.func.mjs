@@ -1,3 +1,5 @@
+import {npcCaption} from "../../engine/combat-text.mjs"
+import {event} from "../../engine/events.mjs"
 // BUFFALO · include/init.func.php · f9b507c
 import * as R from "../../engine/values.mjs"
 
@@ -58,14 +60,14 @@ export default function run(c, $) {
         $.ismeet = 1;
       }
       if (R.bool((R.bool($.fog) && R.bool(!R.bool($.ismeet))))) {
-        R.child(R.slot($, "pa"), "typeinfo").value = "？？？";
+        R.child(R.slot($, "pa"), "typeinfo").value = event("obscured");
         R.child(R.slot($, "pa"), "sNoinfo").value = "";
         $.question = R.copy((R.bool(!R.bool(!R.bool(R.lookup(R.lookup(R.lookup($.current_ruleset_config, "avatar_config", true), "special_avatars", true), "question")))) ? c.f.get_configured_avatar_path($.current_ruleset_config, "special", "question") : ""));
         R.child(R.slot($, "pa"), "iconImg").value = R.copy((R.bool((R.bool($.question) && R.bool(c.f.is_file((R.str(c.constant("GAME_ROOT")) + R.str($.question)))))) ? $.question : "img/question.gif"));
         R.child(R.slot($, "pa"), "iconImgB").value = "";
         return null;
       }
-      R.child(R.slot($, "pa"), "sNoinfo").value = (R.str((R.str((R.str("(") + R.str(R.at($.sexinfo, R.at($.pa, "gd"))))) + R.str(R.at($.pa, "sNo")))) + R.str("⟪024325⟫"));
+      R.child(R.slot($, "pa"), "sNoinfo").value = "("+event("arenaNumber",{sex:R.str(R.at($.sexinfo,$.pa.gd)),n:R.str($.pa.sNo)})+")";
       R.child(R.slot($, "pa"), "typeinfo").value = R.copy(R.at($.typeinfo, R.at($.pa, "type")));
       R.child(R.slot($, "pa"), "iconImg").value = R.copy(c.f.avatar_image_path(R.at($.pa, "gd"), R.at($.pa, "icon"), R.at($.pa, "type")));
       R.child(R.slot($, "pa"), "iconImgB").value = R.copy(c.f.large_avatar_path(R.at($.pa, "iconImg")));
@@ -109,9 +111,9 @@ export default function run(c, $) {
         return null;
       }
       if (R.bool((R.bool($.fog) && R.bool(!R.bool($.ismeet))))) {
-        R.child(R.slot($, "pa"), "hpstate").value = "？？？";
-        R.child(R.slot($, "pa"), "spstate").value = "？？？";
-        R.child(R.slot($, "pa"), "ragestate").value = "？？？";
+        R.child(R.slot($, "pa"), "hpstate").value = event("obscured");
+        R.child(R.slot($, "pa"), "spstate").value = event("obscured");
+        R.child(R.slot($, "pa"), "ragestate").value = event("obscured");
         return null;
       }
       if (R.bool((R.cmp(R.at($.pa, "hp"), 0) <= 0))) {
@@ -151,9 +153,9 @@ export default function run(c, $) {
         return null;
       }
       if (R.bool((R.bool($.fog) && R.bool(!R.bool($.ismeet))))) {
-        R.child(R.slot($, "pa"), "wepestate").value = "？？？";
-        R.child(R.slot($, "pa"), "wep_words").value = "？？？";
-        R.child(R.slot($, "pa"), "wepk_words").value = "？？？";
+        R.child(R.slot($, "pa"), "wepestate").value = event("obscured");
+        R.child(R.slot($, "pa"), "wep_words").value = event("obscured");
+        R.child(R.slot($, "pa"), "wepk_words").value = event("obscured");
         return null;
       }
       if (R.bool((R.cmp(R.at($.pa, "wepe"), 400) >= 0))) {
@@ -184,14 +186,14 @@ export default function run(c, $) {
         $.ismeet = 1;
       }
       if (R.bool((R.bool($.fog) && R.bool(!R.bool($.ismeet))))) {
-        R.child(R.slot($, "pa"), "nameinfo").value = "？？？";
-        R.child(R.slot($, "pa"), "lvlinfo").value = "？？？";
-        R.child(R.slot($, "pa"), "poseinfo").value = "？？？";
-        R.child(R.slot($, "pa"), "tacinfo").value = "？？？";
-        R.child(R.slot($, "pa"), "infdata").value = "？？？";
+        R.child(R.slot($, "pa"), "nameinfo").value = event("obscured");
+        R.child(R.slot($, "pa"), "lvlinfo").value = event("obscured");
+        R.child(R.slot($, "pa"), "poseinfo").value = event("obscured");
+        R.child(R.slot($, "pa"), "tacinfo").value = event("obscured");
+        R.child(R.slot($, "pa"), "infdata").value = event("obscured");
         return null;
       }
-      R.child(R.slot($, "pa"), "nameinfo").value = R.copy(R.at($.pa, "name"));
+      R.child(R.slot($, "pa"), "nameinfo").value = R.copy(npcCaption($.pa));
       if (R.bool(c.f.in_array(R.int((R.lookup($.pa, "nick", true) ?? 0)), R.list([9111, 9112, 9113, 9344, 9384, 9385, 9403, 9407, 9408]), true))) {
         R.child(R.slot($, "pa"), "nameinfo").value = (R.str((R.str((R.str((R.str("<span class=\"fcg-title fcg-title-") + R.str(R.int(R.at($.pa, "nick"))))) + R.str("\">"))) + R.str(c.f.htmlspecialchars(R.at($.pa, "name"), c.constant("ENT_QUOTES"), "UTF-8")))) + R.str("</span>"));
       }

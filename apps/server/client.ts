@@ -23,7 +23,7 @@ export class WorkerClient implements Gateway {
       {workerData:settings,name:'buffalo-arena'})
     this.worker.on('message',(msg:Answer)=>{
       if('ready' in msg){
-        this.ready=true
+        this.ready=!this.#closing
         this.#start.resolve()
       }else if('result' in msg){
         const job=this.#jobs.get(msg.id)
@@ -50,7 +50,7 @@ export class WorkerClient implements Gateway {
     return this
   }
   async handle(request:Request){
-    if(!this.ready||this.#jobs.size>=this.limit)throw new Notice('busy',503)
+    if(this.#closing||!this.ready||this.#jobs.size>=this.limit)throw new Notice('busy',503)
     const p=Promise.withResolvers<Response>()
     const id=++this.#id
     this.#jobs.set(id,p)

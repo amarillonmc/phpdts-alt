@@ -1,3 +1,4 @@
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · include/game/item.trap.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -24,7 +25,7 @@ export default function run(c, $) {
       R.alias(R.slot($, "itmsk"), R.slot($, R.str((R.str("itmsk") + R.str($.itmn)))));
       R.alias(R.slot($, "itmpara"), R.slot($, R.str((R.str("itmpara") + R.str($.itmn)))));
       if (R.bool(!R.bool(c.f.check_skill_unlock("c13_master", $.data)))) {
-        R.modify(R.slot($, "log"), ".", ("⟪022167⟫<br>⟪022166⟫<span class='yellow'>" + R.str($.itm) + "</span>⟪022168⟫<br>"));
+        R.modify(R.slot($,"log"),".","⟪022167⟫<br>"+event("bladeEat",{item:'<span class="yellow">'+R.str($.itm)+'</span>'})+"<br>");
         $.itms = 0;
         c.f.destory_single_item(R.slot($, "data"), $.itmn, 1);
         $.mode = "command";
@@ -33,7 +34,7 @@ export default function run(c, $) {
       $.trapk = R.copy(c.f.str_replace("TN", "TO", $.itmk));
       if (R.bool(R.eq(R.at($.clbpara, "BGMBrand"), "rixolamal"))) {
         $.trapk = R.copy(c.f.str_replace("TO", "TOr", $.itmk));
-        R.modify(R.slot($, "log"), ".", ("⟪022169⟫<span class=\"red\">" + R.str($.itm) + "</span>⟪022170⟫<br>"));
+        R.modify(R.slot($,"log"),".",event("rngMine",{item:'<span class="red">'+R.str($.itm)+'</span>'})+"<br>");
       }
       $.trappara = R.copy(c.f.get_itmpara(R.at($.data, (R.str("itmpara") + R.str($.itmn)))));
       $.trap_power = R.copy($.itme);
@@ -64,7 +65,7 @@ export default function run(c, $) {
         c.f.daily_bingo_event(R.slot($, "data"), 711);
       }
       c.f.ai93_trigger(3, $.data);
-      R.modify(R.slot($, "log"), ".", ("⟪022171⟫<span class=\"red\">" + R.str($.itm) + "</span>⟪025703⟫<br>⟪022172⟫<br>"));
+      R.modify(R.slot($,"log"),".",event("trapPlaced",{item:'<span class="red">'+R.str($.itm)+'</span>'})+"<br>⟪022172⟫"+"<br>");
       if (R.bool(R.eq($.club, 5))) {
         R.modify(R.slot($, "exp"), "+", 2);
         R.modify(R.slot($, "wd"), "+", 2);
@@ -79,7 +80,7 @@ export default function run(c, $) {
       if (R.bool(!R.eq($.itms, $.nosta))) {
         R.increment(R.slot($, "itms"), -1, true);
         if (R.bool((R.cmp($.itms, 0) <= 0))) {
-          R.modify(R.slot($, "log"), ".", ("<span class=\"red\">" + R.str($.itm) + "</span>⟪021479⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("itemSpent",{item:'<span class="red">'+R.str($.itm)+'</span>'})+"<br>");
           $.itm = R.copy(($.itmk = R.copy(($.itmsk = R.copy(($.itmpara = ""))))));
           $.itme = R.copy(($.itms = 0));
         }
@@ -102,11 +103,12 @@ export default function run(c, $) {
       R.alias(R.slot($, "itmsk"), R.slot($, R.str((R.str("itmsk") + R.str($.itmn)))));
       R.alias(R.slot($, "itmpara"), R.slot($, R.str((R.str("itmpara") + R.str($.itmn)))));
       $.trapresult = R.copy($.db.query(("SELECT * FROM " + R.str($.tablepre) + "maptrap WHERE pls = '" + R.str($.pls) + "' AND itme>='" + R.str($.itme) + "'")));
+      $.detector = R.str($.itm);
       $.trpnum = R.copy($.db.num_rows($.trapresult));
       if (R.bool(!R.eq($.itms, $.nosta))) {
         R.increment(R.slot($, "itms"), -1, true);
         if (R.bool((R.cmp($.itms, 0) <= 0))) {
-          R.modify(R.slot($, "log"), ".", ("<span class=\"red\">" + R.str($.itm) + "</span>⟪021479⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("itemSpent",{item:'<span class="red">'+R.str($.itm)+'</span>'})+"<br>");
           $.itm = R.copy(($.itmk = R.copy(($.itmsk = R.copy(($.itmpara = ""))))));
           $.itme = R.copy(($.itms = 0));
         }
@@ -118,9 +120,9 @@ export default function run(c, $) {
         $.deld = R.copy(R.at($.mi, "itm"));
         $.delp = R.copy(R.at($.mi, "tid"));
         $.db.query(("DELETE FROM " + R.str($.tablepre) + "maptrap WHERE tid='" + R.str($.delp) + "'"));
-        R.modify(R.slot($, "log"), ".", ("⟪022173⟫<span class=\"yellow\">" + R.str($.itm) + "</span>⟪022174⟫<span class=\"yellow\">" + R.str($.deld) + "</span>⟪025703⟫<br><span class=\"red\">⟪022175⟫</span><br>"));
+        R.modify(R.slot($,"log"),".",event("trapClear",{tool:'<span class="yellow">'+R.str($.detector)+'</span>',mine:'<span class="yellow">'+R.str($.deld)+'</span>'})+"<br>"+'<span class="red">'+R.str("⟪022175⟫")+'</span>'+"<br>");
       } else {
-        R.modify(R.slot($, "log"), ".", ("⟪021727⟫<span class=\"yellow\">" + R.str($.itm) + "</span>⟪022176⟫<br>"));
+        R.modify(R.slot($,"log"),".",event("trapMiss",{tool:'<span class="yellow">'+R.str($.detector)+'</span>'})+"<br>");
       }
       return null;
     } finally { R.release($); }

@@ -61,7 +61,7 @@ export default function run(c, $) {
   }
   c.emit("【<span class=\"red\">⟪013156⟫<span id=\"anum\">");
   c.emit($.alivenum);
-  c.emit("</span>⟪008716⟫</span>】\n</div>\n</td>\n</tr>\n<tr>\n<td valign=\"top\" class=\"b3\" height=\"540\" style=\"text-align: left;overflow:visible;overflow-x:visible;\">\n<div id=\"log\">");
+  c.emit("</span></span>】\n</div>\n</td>\n</tr>\n<tr>\n<td valign=\"top\" class=\"b3\" height=\"540\" style=\"text-align: left;overflow:visible;overflow-x:visible;\">\n<div id=\"log\">");
   c.emit($.log);
   c.emit("</div>\n<div>\n<form method=\"post\" id=\"gamecmd\" name=\"gamecmd\" style=\"margin: 0px\" >\n<div id=\"cmd\">\n");
   c.emit($.wheelchair_panel);

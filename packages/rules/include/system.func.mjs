@@ -710,6 +710,7 @@ export default function run(c, $) {
       $.result = R.copy($.db.query(("SELECT gid FROM " + R.str($.gtablepre) + "winners ORDER BY gid DESC LIMIT 1")));
       if (R.bool((R.bool($.db.num_rows($.result)) && R.bool((R.cmp($.gamenum, $.db.result($.result, 0)) <= 0))))) {
         $.gamenum = R.add($.db.result($.result, 0), 1);
+        R.child(R.slot(c.globals, "gamevars"), "replayOrigin").value = $.rec_gamenum;
       }
       if (R.bool(R.eq($.winmode, 4))) {
         $.getime = R.copy($.time);

@@ -29,6 +29,14 @@ function caption(s,file,group,parent,ctx,n,txt){
     return card
   }
   if(group==='cskills'&&ctx==='name')return s
+  if(file.endsWith('/vanity_skills.func.php')&&group==='char_lines'&&parent?.key===n){
+    // Confessions used the callsign for the three prototypes, while their
+    // spawn records include the model. Bind each to its actual actor once.
+    const models={HOROU:'FP-T0KI 「HOROU」',ORIHIME:'FP-TOK1 「ORIHIME」',SAYA:'FP-TO2I 「SAYA」'}
+    const actor=ref('n',Object.hasOwn(models,s)?models[s]:s)
+    if(!actor)throw Error('Missing confession actor '+s)
+    return actor
+  }
   if(parent?.kind==='assign'&&/^\$titles_list\[\d+\]$/.test(txt(parent.left))&&banks.t.has(s))return ref('t',s)
   if(file.endsWith('dissociation.func.php')&&group==='names'&&parent?.value===n){
     const value=item('旧红杀·'+s)
@@ -60,7 +68,7 @@ function caption(s,file,group,parent,ctx,n,txt){
     if(s==='■'&&!file.endsWith('item2.func.php'))return ref('n',s)
     return ref('m',s)
   }
-  if(banks.s.has(s)&&!(s==='当'&&!(file.includes('song')||group==='song'||/account_rewards|item\.nachster|item\.nouveau|achievement|song/.test(file))))return ref('s',s)
+  if(banks.s.has(s)&&!(s==='当'&&!(file.includes('song')||group==='song'||group==='noiseinfo'||/account_rewards|item\.nachster|item\.nouveau|achievement|song/.test(file))))return ref('s',s)
   if(banks.v.has(s)){
     if(s==='吉祥物')return s
     return ref('v',s)
@@ -237,6 +245,14 @@ export function identify(ast,file,t){
       if(file.endsWith('elementmix.calc.php')&&from.includes('$no_itm'))n.port=e=>'c.objects.has('+e.expr(a[1])+', $.no_itm)'
       if(file.endsWith('elevator.loot.php')&&from.includes("['theme']"))n.port=e=>'c.objects.has('+e.expr(a[1])+', $.cfg.theme)'
       if(file.endsWith('elevator.quests.php')&&from.includes("['names']"))n.port=e=>'c.objects.has('+e.expr(a[1])+', $.match.names)'
+    }
+    if(file.endsWith('vnworld/vnmix.func.php')){
+      // No submitted text can mint an affix. Preserve descriptive words
+      // while retaining the original delimiter and control restrictions.
+      if(name==='preg_replace'&&typeof first==='string'&&first.includes('锋利的')){
+        n.port=()=>String.raw`R.str($.itm).replace(/[,\x23;\p{Cc}<>\x22]/gu,"")`
+      }
+      if(name==='mb_strlen'&&from==='$itm')n.port=()=>'c.objects.width($.itm)'
     }
     if(name==='str_replace'&&first==='棍棒'&&second==='钉棍棒')n.port=e=>'c.objects.spike('+e.expr(a[2])+')'
     if(name==='mb_strlen'&&/^(?:\$o_itm|\$itmc2|\$itmn_result|\$prefix\s*\.|(?:\(string\))?\$name_str)/.test(from))n.port=e=>'c.objects.width('+e.expr(a[0])+')'

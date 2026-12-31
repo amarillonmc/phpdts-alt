@@ -252,7 +252,7 @@ export default function run(c, $) {
     if (_args.length <= 1) $.stext = "";
     if (_args.length <= 2) $.sstyle = "";
     $.tt = R.copy(c.f.get_item_place($.itemindex));
-    return (R.str((R.str((R.str((R.str(("<span tooltip2=\"" + R.str($.tt) + "\"><a ")) + R.str((R.bool($.sstyle) ? ("class=\"" + R.str($.sstyle) + "\" ") : "")))) + R.str(("onclick=\"$('itemindex').value='" + recipeLink($.itemindex) + "';postCmd('maincmd','command.php');\">")))) + R.str((R.bool($.stext) ? $.stext : $.itemindex)))) + R.str("</a></span>"));
+    return (R.str((R.str((R.str((R.str(("<span tooltip2=\"" + R.str($.tt) + "\"><a href=\"#itemmix_tips\" ")) + R.str((R.bool($.sstyle) ? ("class=\"" + R.str($.sstyle) + "\" ") : "")))) + R.str(("onclick=\"$('itemindex').value='" + recipeLink($.itemindex) + "';postCmd('maincmd','command.php');return false;\">")))) + R.str((R.bool($.stext) ? $.stext : $.itemindex)))) + R.str("</a></span>"));
     return null;
   });
   c.declare("parse_itemmix_resultshow", function rule_parse_itemmix_resultshow(..._args) {

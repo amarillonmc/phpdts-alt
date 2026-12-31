@@ -2,6 +2,13 @@ import type {Projection,Row} from '../storage/projection.ts'
 export const routes:Set<string>
 export interface Context {
   globals:Record<string,unknown>
+  roomInstance?:string
+  liftCursor?:string
+  liftChoice?:{step:number;letter:string}|{depth:number;choice:number;text:string}
+  replayEnding?:string
+  replayEndingItem?:string
+  replayMatch?:{match:string;board:import('../protocol/replay.ts').CardBoard;lines:string[];command:string}
+  replayView?:{pid:number;subject?:string;place?:string;weather?:string;stats:Record<string,number>}
   output:string
   status:number
   headers:Map<string,string>
@@ -27,6 +34,7 @@ export interface GameRequest {
   session?:Record<string,unknown>
   raw?:string
   constants?:Record<string,unknown>
+  typedName?:string
   cachedGuide?:boolean
   strict?:boolean
   seed?:number

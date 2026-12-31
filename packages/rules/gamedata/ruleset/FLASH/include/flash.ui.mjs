@@ -1,3 +1,5 @@
+import {event} from "../../../../../engine/events.mjs"
+import {flashView} from "../../../../../engine/replay-view.mjs"
 // BUFFALO · gamedata/ruleset/FLASH/include/flash.ui.php · f9b507c
 import * as R from "../../../../../engine/values.mjs"
 
@@ -100,7 +102,7 @@ export default function run(c, $) {
     $.disabled = !R.bool(c.f.flash_ready($.p));
     $.route = R.copy((R.lookup(R.lookup(R.lookup(c.globals, "gamevars", true), "flash", true), "route", true) ?? ""));
     $.route_label = R.copy((R.bool(R.eq($.route, "hard", true)) ? "⟪010107⟫" : (R.bool(R.eq($.route, "normal", true)) ? "⟪010108⟫" : "⟪010109⟫")));
-    $.html = (R.str((R.str((R.str((R.str("<p>⟪010110⟫<span class=\"yellow\">") + R.str(c.f.flash_html($.route_label)))) + R.str("</span><br>⟪010111⟫"))) + R.str(c.f.flash_tier($.p)))) + R.str(" ⟪010112⟫ 3 ⟪010113⟫</p>"));
+    $.html='<p>⟪010110⟫<span class="yellow">'+c.f.flash_html($.route_label)+'</span><br>'+event("flashSupplies",{tier:c.f.flash_tier($.p)})+'</p>';
     if (R.bool(!R.bool(!R.bool(R.lookup($.s, "parcel"))))) {
       R.modify(R.slot($, "html"), ".", "<div class=\"progress-item\"><div class=\"progress-label\">⟪010114⟫</div>");
       const _loop5Source = R.at($.s, "parcel");
@@ -122,8 +124,8 @@ export default function run(c, $) {
         continue _loop6;
       }
       $.has_recover = true;
-      R.modify(R.slot($, "html"), ".", (R.str((R.str("<div class=\"progress-item\"><div class=\"progress-label\">⟪010116⟫ · ⟪007132⟫ ") + R.str(R.int(R.at($.q, "death"))))) + R.str(" ⟪010117⟫</div>")));
-      R.modify(R.slot($, "html"), ".", (R.str((R.str((R.str((R.str("<div class=\"quest-item\">⟪002734⟫ / ⟪010118⟫ ") + R.str(R.int(R.at($.q, "progress"))))) + R.str(" / "))) + R.str(R.int((R.lookup($.q, "need", true) ?? 1))))) + R.str("⟪010119⟫ 100% ⟪010120⟫</div>")));
+      $.html+='<div class="progress-item"><div class="progress-label">'+event("flashRecover",{number:R.int($.q.death)})+'</div>';
+      $.html+='<div class="quest-item">'+event("flashRecoveredAll",{count:R.int($.q.progress),total:R.int($.q.need??1)})+'</div>';
       R.modify(R.slot($, "html"), ".", (R.str(c.f.flash_button("⟪010121⟫", "claim", $.qid, "", (R.bool($.disabled) || R.bool((R.cmp((R.lookup($.q, "progress", true) ?? 0), (R.lookup($.q, "need", true) ?? 1)) < 0))))) + R.str("</div>")));
     }
     if (R.bool(!R.bool($.has_recover))) {
@@ -132,7 +134,7 @@ export default function run(c, $) {
     if (R.bool((R.lookup(R.lookup(R.lookup(R.lookup($.p, "clbpara", true), "quest", true), "active", true), "FL_disarm") != null))) {
       $.q = R.copy(R.at(R.at(R.at(R.at($.p, "clbpara"), "quest"), "active"), "FL_disarm"));
       R.modify(R.slot($, "html"), ".", "<div class=\"progress-item\"><div class=\"progress-label\">⟪010123⟫</div>");
-      R.modify(R.slot($, "html"), ".", (R.str((R.str((R.str((R.str("<p>⟪010124⟫ ") + R.str(R.int(R.at($.q, "progress"))))) + R.str(" / "))) + R.str(R.int(R.at($.q, "need"))))) + R.str("⟪010125⟫ 1500 ⟪010126⟫</p>")));
+      $.html+="<p>"+event("flashClear",{count:R.int($.q.progress),total:R.int($.q.need),cash:1500})+"</p>";
       $.places = R.copy(c.f.array_unique(c.f.array_column(c.f.flash_mines(), "pls")));
       const _loop7Source = $.places;
       _loop7: for (const _loop7Key of R.keys(_loop7Source)) {
@@ -164,7 +166,7 @@ export default function run(c, $) {
       c.tick();
       $.n = _loop9Key;
       $.entry = R.copy(_loop9Source[_loop9Key]);
-      R.modify(R.slot($, "html"), ".", (R.str((R.str((R.str((R.str((R.str((R.str((R.str((R.str("<details><summary>⟪007132⟫ ") + R.str($.n))) + R.str(" ⟪010130⟫ "))) + R.str(c.f.flash_html((R.lookup(R.lookup(c.globals, "plsinfo", true), R.at($.entry, "place"), true) ?? ""))))) + R.str(" · "))) + R.str(c.f.flash_html(R.at($.entry, "reason"))))) + R.str("</summary><p>"))) + R.str(c.f.flash_html(R.at($.entry, "text"))))) + R.str("</p></details>")));
+      $.html+="<details><summary>"+event("flashRewound",{number:$.n,place:c.f.flash_html(c.globals.plsinfo?.[$.entry.place]??""),cause:c.f.flash_html($.entry.reason)})+"</summary><p>"+c.f.flash_html($.entry.text)+"</p></details>";
     }
     const _loop10Source = (R.lookup(R.lookup(R.lookup($.p, "clbpara", true), "quest", true), "completed", true) ?? R.record());
     _loop10: for (const _loop10Key of R.keys(_loop10Source)) {
@@ -197,11 +199,12 @@ export default function run(c, $) {
     R.modify(R.slot($, "html"), ".", (R.str((R.str("<input type=\"hidden\" name=\"flash_csrf\" value=\"") + R.str(c.f.flash_html(R.at($.s, "csrf"))))) + R.str("\">")));
     R.modify(R.slot($, "html"), ".", (R.str((R.str("<input type=\"hidden\" name=\"flash_rev\" value=\"") + R.str(R.int(R.at($.s, "revision"))))) + R.str("\">")));
     R.modify(R.slot($, "html"), ".", (R.str((R.str("<input type=\"hidden\" id=\"moveto\" name=\"moveto\" value=\"") + R.str(R.int(R.at($.p, "pls"))))) + R.str("\">")));
-    R.modify(R.slot($, "html"), ".", (R.str((R.str((R.str((R.str("<p>FLASH · ⟪001845⟫ ") + R.str(c.f.min(11, R.int(R.at($.s, "deaths")))))) + R.str(" / 11 · ⟪010132⟫ "))) + R.str($.tier))) + R.str(" ⟪010133⟫")));
+    $.html+="<p>FLASH · "+event("flashStats",{used:Math.min(c.f.flash_cfg("revivals"),R.int($.s.deaths)),limit:c.f.flash_cfg("revivals"),tier:$.tier});
     if (R.bool(!R.bool(R.at($.s, "result")))) {
       $.rem = R.copy(c.f.max(0, (R.num(R.add(R.at(R.at(R.at(c.globals, "gamevars"), "flash"), "start"), c.f.flash_cfg("seconds"))) - R.num(R.at(c.globals, "now")))));
       R.modify(R.slot($, "html"), ".", (R.str((R.str(" · ⟪008660⟫ <span id=\"flash-clock\" data-remaining=\"") + R.str($.rem))) + R.str("\"></span>")));
     }
+    flashView(c, $);
     R.modify(R.slot($, "html"), ".", (R.str((R.str("</p><template id=\"flash-quest-source\">") + R.str(c.f.flash_quests_panel($.p)))) + R.str("</template>")));
     if (R.bool(R.at($.s, "result"))) {
       return (R.str($.html) + R.str("<input type=\"hidden\" id=\"mode\" name=\"mode\" value=\"command\"><input type=\"hidden\" id=\"command\" name=\"command\" value=\"menu\"><p><a href=\"end.php\">⟪010134⟫</a> · <a href=\"index.php\">⟪010135⟫</a></p></div>"));
@@ -236,13 +239,13 @@ export default function run(c, $) {
       return (R.str((R.str($.html) + R.str($.body))) + R.str("</div>"));
     }
     R.modify(R.slot($, "html"), ".", "<input type=\"hidden\" id=\"mode\" name=\"mode\" value=\"command\"><input type=\"hidden\" id=\"command\" name=\"command\" value=\"menu\">");
-    $.parcel_badge = R.copy((R.bool(!R.bool(!R.bool(R.lookup($.s, "parcel")))) ? (R.str((R.str("（") + R.str(c.f.count(R.at($.s, "parcel"))))) + R.str("）")) : ""));
-    R.modify(R.slot($, "html"), ".", (R.str((R.str("<button type=\"button\" class=\"cmdbutton\" data-flash-quest-open>⟪010145⟫ / ⟪010146⟫") + R.str($.parcel_badge))) + R.str("</button> ")));
+    $.parcel_badge=R.bool($.s.parcel)?event("flashStored",{count:c.f.count($.s.parcel)}):event("flashStorage");
+        R.modify(R.slot($, "html"), ".", (R.str((R.str("<button type=\"button\" class=\"cmdbutton\" data-flash-quest-open>") + R.str($.parcel_badge))) + R.str("</button> ")));
     R.modify(R.slot($, "html"), ".", (R.str((R.str(c.f.flash_button("⟪010147⟫", "journal")) + R.str(c.f.flash_button("⟪010148⟫", "recall")))) + R.str("<hr>")));
     R.modify(R.slot($, "html"), ".", c.f.flash_button("[Z]⟪002734⟫ · 15 SP", "explore", "1"));
     R.modify(R.slot($, "html"), ".", c.f.flash_button("⟪010149⟫", "explore", "5"));
     R.modify(R.slot($, "html"), ".", (R.str(c.f.flash_button("⟪010150⟫", "explore", "10")) + R.str("<br>")));
-    R.modify(R.slot($, "html"), ".", c.f.flash_button("⟪010151⟫ · 30 SP/⟪008716⟫", "sweep"));
+    R.modify(R.slot($, "html"), ".", c.f.flash_button(event("flashSweep"), "sweep"));
     R.modify(R.slot($, "html"), ".", c.f.flash_button((R.str((R.str("⟪010152⟫ ") + R.str(c.f.flash_cfg("scout_sp")))) + R.str(" SP")), "scout"));
     if (R.bool((R.cmp(R.at($.s, "deaths"), 0) > 0))) {
       R.modify(R.slot($, "html"), ".", c.f.flash_button((R.str((R.str("⟪010153⟫ ") + R.str(c.f.flash_cfg("return_sp")))) + R.str(" SP")), "return"));
@@ -311,7 +314,7 @@ export default function run(c, $) {
         $.flabel = R.copy(_loop16Source[_loop16Key]);
         $.fn = R.copy(c.f.flash_npc((R.str("friend_") + R.str($.fkey))));
         if (R.bool((R.bool((R.bool($.fn) && R.bool((R.cmp(R.at($.fn, "hp"), 0) > 0)))) && R.bool(R.eq(R.int(R.at($.fn, "pls")), 0, true))))) {
-          R.modify(R.slot($, "local_btns"), ".", c.f.flash_button((R.str((R.str("⟪001951⟫") + R.str($.flabel))) + R.str("⟪010164⟫")), "talk", $.fkey));
+          R.modify(R.slot($, "local_btns"), ".", c.f.flash_button(event("flashTalk",{person:$.flabel}), "talk", $.fkey));
         }
       }
       if (R.bool(!R.eq($.local_btns, "", true))) {

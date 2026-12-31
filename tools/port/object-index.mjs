@@ -45,13 +45,17 @@ for(const {file,t,csv} of files()){
     }
     continue
   }
-  dataTables(file,ast,registry)
+  dataTables(file,ast,registry,{localized:false})
   const src=n=>t.slice(n.loc.start.offset,n.loc.end.offset)
   walk(ast,n=>{
     if(n.kind==='assign'){
       if(n.right.kind==='string'&&/^\$titles_list\[\d+\]$/.test(src(n.left)))add('t',n.right.value)
       if(n.right.kind==='array'){
         const name=n.left.name
+        // Some object kills use a fallback drop rather than an item from
+        // the elevator catalog. The error log still has its own sale value.
+        if(file.endsWith('ELEVATOR/include/ruleset.func.php')&&name==='drops')
+          for(const row of n.right.items)items(row.value.value)
         if(file.endsWith('ELEVATOR/include/randnpc.func.php')&&name==='weapons')
           for(const row of n.right.items)items(row.value.value)
         if(file.endsWith('FLASH/include/ruleset.func.php')&&name==='wep_names')
@@ -62,6 +66,7 @@ for(const {file,t,csv} of files()){
     }
     if(n.kind==='array'){
       const [a,b,d]=n.items
+      if(file==='include/game/song.inc.php'&&a?.key?.value==='n'&&b?.key?.value==='k'&&d?.key?.value==='e'&&a.value.kind==='string')items(a.value.value)
       if(file.endsWith('/fishing.func.php')&&a?.key?.value==='name'&&b?.key?.value==='type'&&d?.key?.value==='effect'&&a.value.kind==='string')items(a.value.value)
       if(file.endsWith('/aievent_minion.func.php')&&a?.key?.value==='art'&&b?.key?.value==='maid'&&d?.key?.value==='idol'){
         for(const group of n.items)for(const obj of group.value.items)items(obj.value.value)
@@ -170,6 +175,10 @@ for(const s of ['妖精羽翼·','炎','霜','雷','鸣','毒','宇宙公理之�
 for(const s of '车象马兵王后炮士')items(s+'之令牌')
 // Conditional grants and the initial passenger kit use a ternary or a
 // computed table access. They are whole items, not free-form labels.
+// ACBRA 2009 assigns the starting armour through a gender ternary.
+for(const s of ['军服','道服'])items(s)
+// This test device was recognized by a substring and has no ordinary drop.
+for(const [,device] of read('include/game/item.test.php').matchAll(/strpos\(\$itm,'(RP回复设备)'\)/g))items(device)
 for(const s of ['白磷高热雷','卸下的箭','微光护符','旧日防护具','阁楼馈赠','钻探拾遗'])items(s)
 for(const s of ['撬棍','短刀','飞镖','手枪','爆破包','音叉'])items('乘客制式'+s)
 for(const s of ['裂甲拳套','斩钢长刀','旧式突击步枪','巡风飞刃','破城炸药','共鸣法杖'])items('旧红杀·'+s)

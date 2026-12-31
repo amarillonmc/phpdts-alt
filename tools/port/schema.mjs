@@ -46,7 +46,8 @@ for(const [file,scoped] of [
       if(/primary key/i.test(rest))table.pk=[id]
       const dataType=numeric?type.endsWith('int')?'integer':'real':'text'
       const value=nullable&&(!def||def==='NULL')?null:numeric?Number(def||0):def??''
-      table.columns[id]=[dataType,value,type+args]
+      const unsigned=numeric&&/\bunsigned\b/i.test(rest)
+      table.columns[id]=[dataType,value,type+args+(unsigned?' unsigned':'')]
     }
     for(const ks of [table.pk,...table.unique,...table.indices])if(!ks.length||ks.some(k=>!Object.hasOwn(table.columns,k)))throw Error('Missing key for '+name+' '+ks)
   }
@@ -54,10 +55,17 @@ for(const [file,scoped] of [
 // Empty translations inherit the original, versioned label from the rules.
 tables.shop_items.columns.locales=['text','{}','text']
 tables.game.columns.gruleset=['text','','varchar(50)']
+// Room numbers and start seconds can be reused after a disband.
+tables.game.columns.roominstance=['text','','varchar(32)']
+// The public last words and their combat result share an ID within a room.
+// Zero means that there is no public clue for that news entry.
+tables.newsinfo.columns.deathcid=['integer',0,'int unsigned']
 for(const name of ['talentdata','fcgdata'])tables.users.columns[name]=['text',null,'mediumtext']
-for(const t of Object.values(tables))if(t.columns.pls)t.columns.pls[2]='int'
+// ELEVATOR starts location IDs at 10,000. Archive the same value as in
+// the live room even where an old winner field was only a tinyint.
+for(const t of Object.values(tables))if(t.columns.pls)t.columns.pls[2]='int unsigned'
 for(const [name,columns] of Object.entries({
-  players:[['pls','pgroup','hp'],['type','hp'],['name','type']],mapitem:[['pls']],maptrap:[['pls']],
+  players:[['pls','pgroup','hp'],['type','hp'],['name','type']],mapitem:[['pls'],['itm']],maptrap:[['pls']],
   log:[['toid','prcsd']],newsinfo:[['time']],chat:[['time']],users:[['roomid','uid']]
 })){
   const t=tables[name]

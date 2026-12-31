@@ -1,3 +1,4 @@
+import {arenaDate} from "../../../engine/time.mjs"
 // BUFFALO · gamedata/templates/1_news.tpl.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -7,15 +8,7 @@ export default function run(c, $) {
   }
   c.include(c.f.template("header"), $, false, false);
   c.emit("<div id=\"notice\"></div>\n<div class=\"subtitle\" >⟪011873⟫</div>\n\n<div align=\"left\">\n<div class=\"clearfix\">\n<span style=\"float:left;\" ><img border=\"0\" src=\"img/Crimzonnews.gif\"></span>\n<span><span class=\"evergreen\">⟪015910⟫<br />⟪015911⟫<br />⟪015912⟫<br />⟪015913⟫</span></span>\n</div>\n<br>\n<span class=\"evergreen\">⟪015914⟫");
-  c.emit($.month);
-  c.emit("⟪000368⟫");
-  c.emit($.day);
-  c.emit("⟪003246⟫ ⟪014491⟫");
-  c.emit(R.at($.week, (R.str($.wday))));
-  c.emit(" ");
-  c.emit($.hour);
-  c.emit(":");
-  c.emit($.min);
+  c.emit(arenaDate($));
   c.emit("</span><br />\n<span class=\"evergreen\">⟪015915⟫");
   c.emit(R.at($.wthinfo, $.weather));
   c.emit("</span><br />\n");

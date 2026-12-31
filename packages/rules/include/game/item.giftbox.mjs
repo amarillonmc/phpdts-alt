@@ -156,7 +156,7 @@ export default function run(c, $) {
       $.itmk0 = R.copy($.ik);
       $.itme0 = R.copy($.ie);
       $.itms0 = R.copy($.is);
-      $.itmsk0 = R.copy($.isk);
+      $.itmsk0 = R.copy($.isk); $.itmpara0 = "";
       c.f.addnews($.now, "present", $.name, $.oitm, $.in, $.nick);
       c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/game/itemmain.func.php")), $, true, false);
       c.f.itemget(R.slot($, "data"));
@@ -199,7 +199,7 @@ export default function run(c, $) {
       $.itmk0 = R.copy($.ik);
       $.itme0 = R.copy($.ie);
       $.itms0 = R.copy($.is);
-      $.itmsk0 = R.copy($.isk);
+      $.itmsk0 = R.copy($.isk); $.itmpara0 = "";
       c.f.addnews($.now, "present", $.name, $.oitm, $.in, $.nick);
       c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/game/itemmain.func.php")), $, true, false);
       c.f.itemget(R.slot($, "data"));
@@ -245,7 +245,7 @@ export default function run(c, $) {
       $.itmk0 = R.copy($.ik);
       $.itme0 = R.copy($.ie);
       $.itms0 = R.copy($.is);
-      $.itmsk0 = R.copy($.isk);
+      $.itmsk0 = R.copy($.isk); $.itmpara0 = "";
       c.f.addnews($.now, "present", $.name, $.oitm, $.in, $.nick);
       c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/game/itemmain.func.php")), $, true, false);
       c.f.itemget(R.slot($, "data"));
@@ -284,7 +284,7 @@ export default function run(c, $) {
         $.isk = R.copy(R.at(_items7, 4));
         $.ipara = R.copy(R.at(_items7, 5));
         return _items7;
-      })(R.copy(c.f.explode(",", R.at($.plist1, $.rand1))));
+      })(R.copy(c.f.explode(",", R.str(R.at($.plist1,$.rand1)).replace(/,\s*$/,""),6)));
       $.itm0 = R.copy($.in);
       $.itmk0 = R.copy($.ik);
       $.itme0 = R.copy($.ie);

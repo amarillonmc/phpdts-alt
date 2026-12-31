@@ -137,18 +137,36 @@
 		return placedMatch;
 	}
 
-	function api(payload, onSuccess) {
+	var pendingCity = null;
+  async function submitCity(payload){
+    const body=JSON.stringify(payload)
+    const headers={'Content-Type':'application/json'}
+    if(payload.action!=='status'){
+      if(!pendingCity||pendingCity.body!==body){
+        const bytes=crypto.getRandomValues(new Uint8Array(16))
+        pendingCity={body,key:Array.from(bytes,n=>n.toString(16).padStart(2,'0')).join('')}
+      }
+      headers['X-DTS-Request']=pendingCity.key
+    }
+    for(let i=0;i<2;i++){
+      try{
+        const res=await fetch('build.php',{method:'POST',credentials:'same-origin',headers,body,signal:AbortSignal.timeout(25000)})
+        const result=await res.json()
+        if(pendingCity?.body===body)pendingCity=null
+        return result
+      }catch(error){
+        if(i||payload.action==='status')throw error
+        await new Promise(resolve=>setTimeout(resolve,300))
+      }
+    }
+  }
+
+  function api(payload, onSuccess) {
 		if (busy) return;
 		busy = true;
 		payload.csrf = csrf;
-		fetch('build.php', {
-			method: 'POST',
-			headers: { 'Content-Type': 'application/json' },
-			credentials: 'same-origin',
-			body: JSON.stringify(payload)
-		})
-			.then(function (r) { return r.json(); })
-			.then(function (res) {
+		submitCity(payload)
+      .then(function (res) {
 				busy = false;
 				if (res.error) {
 					showNotice(res.error, true);

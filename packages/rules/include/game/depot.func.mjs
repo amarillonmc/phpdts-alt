@@ -181,7 +181,7 @@ export default function run(c, $) {
       $.iid = R.copy(R.at(R.at($.idpt, $.i), "iid"));
       c.f.addnews($.now, "depot_load", $.name, $.itm0);
       R.modify(R.slot($,"log"),".",event("lockerGet",{item:'<span class="yellow">'+R.str($.itm0)+'</span>'})+"<br>");
-      R.modify(R.slot($, "log"), ".", (R.bool($.cost) ? ("⟪019772⟫<span class='yellow'>" + R.str($.cost) + "</span>⟪017027⟫<br>") : "<span class=\"lime\">⟪019773⟫</span><br>"));
+      R.modify(R.slot($,"log"),".",($.cost?event("lockerCollect",{amount:'<span class="yellow">'+R.str($.cost)+'</span>'}):'<span class="lime">'+R.str("⟪019773⟫")+'</span>')+"<br>");
       R.modify(R.slot($, "money"), "-", $.cost);
       $.db.query(("DELETE FROM " + R.str($.tablepre) + "itemdepot WHERE iid='" + R.str($.iid) + "'"));
       c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/game/itemmain.func.php")), $, true, false);

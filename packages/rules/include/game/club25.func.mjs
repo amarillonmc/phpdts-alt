@@ -1,3 +1,4 @@
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · include/game/club25.func.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -509,8 +510,8 @@ export default function run(c, $) {
         c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/state.func.php")), $, true, false);
         c.f.lvlup_rev(R.slot($, "owner_data"), R.slot($, "victim"), 0);
       }
-      $.notice = (R.str((R.str((R.str(c.f.htmlspecialchars(R.at($.victim, "name"), c.constant("ENT_QUOTES"), "UTF-8")) + R.str("⟪019440⟫"))) + R.str(c.f.htmlspecialchars($.source_item, c.constant("ENT_QUOTES"), "UTF-8")))) + R.str("，"));
-      R.modify(R.slot($, "notice"), ".", (R.bool((R.cmp($.damage, 0) > 0)) ? (R.str((R.str("⟪019441⟫") + R.str($.damage))) + R.str("⟪007189⟫")) : "⟪019442⟫"));
+      $.notice = R.cmp($.damage,0)>0?event("effectHurt",{victim:c.f.htmlspecialchars(R.at($.victim,"name"),c.constant("ENT_QUOTES"),"UTF-8"),item:c.f.htmlspecialchars($.source_item,c.constant("ENT_QUOTES"),"UTF-8"),damage:$.damage}):event("effectInfected",{victim:c.f.htmlspecialchars(R.at($.victim,"name"),c.constant("ENT_QUOTES"),"UTF-8"),item:c.f.htmlspecialchars($.source_item,c.constant("ENT_QUOTES"),"UTF-8")});
+
       c.f.logsave(R.int($.owner), $.now, (R.str($.notice) + R.str("<br>")), "b");
       if (R.bool($.save)) {
         c.f.player_save($.owner_data);

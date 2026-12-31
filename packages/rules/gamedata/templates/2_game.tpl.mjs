@@ -44,7 +44,15 @@ export default function run(c, $) {
     c.emit("        \n");
   } else {
     c.emit("        \n");
-    c.include(c.f.template("profile"), $, false, false);
+    if (R.bool(R.eq($.main, "battle_rev"))) {
+      c.include(c.f.template("battle_rev"), $, false, false);
+    } else if (R.bool(R.eq($.main, "battle"))) {
+      c.include(c.f.template("battle"), $, false, false);
+    } else if (R.bool(R.eq($.main, "itemmix_tips"))) {
+      c.include(c.f.template("itemmix_tips"), $, false, false);
+    } else {
+      c.include(c.f.template("profile"), $, false, false);
+    }
     c.emit("        \n");
   }
   c.emit("    </div>\n\n    \n");
@@ -65,6 +73,7 @@ export default function run(c, $) {
   c.emit("</em></span>\n                    <span>⟪017557⟫<em id=\"anum\">");
   c.emit($.alivenum);
   c.emit("</em></span>\n                </div>\n                <div id=\"nv-map-overview\" aria-hidden=\"true\" hidden></div>\n            </div>\n            <div class=\"nv-map-legend\">\n                <strong id=\"nv-map-group\"></strong>\n                <span class=\"nv-map-legend__item is-current\">⟪007770⟫</span>\n                <span class=\"nv-map-legend__item is-warn\">⟪017558⟫</span>\n                <span class=\"nv-map-legend__item is-danger\">⟪013419⟫</span>\n            </div>\n            <div class=\"nv-map-grid\" id=\"nv-map-grid\" role=\"group\" aria-labelledby=\"nv-map-group\"></div>\n            <div class=\"nv-map-legend__hint\" id=\"nv-map-hint\"></div>\n        </div>\n    </section>\n\n    <section class=\"nv-window\" id=\"nv-action\" data-window-id=\"nv-action\" data-window-title=\"⟪017560⟫\" data-window-resizable=\"true\">\n        <div class=\"nv-window__bar\" data-window-drag-handle=\"true\">\n            <span class=\"nv-window__title\">⟪017559⟫</span>\n            <span class=\"nv-window__controls\">\n                <button type=\"button\" class=\"nv-window__btn\" data-window-minimize=\"nv-action\" title=\"⟪017556⟫\">-</button>\n            </span>\n        </div>\n        <div class=\"nv-window__body\">\n            <form method=\"post\" id=\"gamecmd\" name=\"gamecmd\" style=\"margin: 0px\" >\n                <div id=\"cmd\">\n                    \n");
+  c.emit($.wheelchair_panel);
   if (R.bool((R.cmp($.hp, 0) <= 0))) {
     c.emit("                    \n");
     c.include(c.f.template("death"), $, false, false);

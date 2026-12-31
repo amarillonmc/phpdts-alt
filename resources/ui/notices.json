@@ -34,6 +34,11 @@
     "暫停接受註冊。",
     "Registration is closed."
   ],
+  "address_blocked": [
+    "此 IP 地址已被禁止登录和注册。",
+    "此 IP 位址已被禁止登入及註冊。",
+    "Sign-in and registration are blocked from this IP address."
+  ],
   "suspended": [
     "账号已停用。",
     "帳號已停用。",
@@ -118,5 +123,15 @@
     "大厅",
     "大廳",
     "Lobby"
+  ],
+  "recipe_unknown": [
+    "未找到这个投稿编号。请从候选列表重新选择材料，切糕没有扣除。",
+    "未找到這個投稿編號。請從候選列表重新選擇材料，切糕沒有扣除。",
+    "That submission is no longer available. Choose an ingredient from the list. No Qiegao was spent."
+  ],
+  "recipe_ambiguous": [
+    "有多份投稿使用这个名字，请从候选列表选择对应的 @r 编号。切糕没有扣除。",
+    "有多份投稿使用這個名字，請從候選列表選擇對應的 @r 編號。切糕沒有扣除。",
+    "Several submissions have this name. Select the matching @r number from the list. No Qiegao was spent."
   ]
 }

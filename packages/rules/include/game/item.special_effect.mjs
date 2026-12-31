@@ -1,3 +1,4 @@
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · include/game/item.special_effect.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -50,7 +51,7 @@ export default function run(c, $) {
           if (R.bool($.flag)) {
             R.modify(R.slot($, "log"), ".", "⟪021992⟫<br>");
           }
-          R.modify(R.slot($, "log"), ".", ("<br>⟪021993⟫<span class='sparkle'>" + R.str($.sparkle) + "⟪011938⟫" + R.str($.sparkle) + "</span>⟪021994⟫<br><br>"));
+          R.modify(R.slot($,"log"),".","<br>"+event("pocketFlies",{pocket:'<span class="sparkle">'+R.str(R.str($.sparkle)+"⟪011938⟫"+R.str($.sparkle))+'</span>'})+"<br>"+"<br>");
           $.clbstatusa = 1;
           if (R.bool((R.bool((R.bool($.tflag) && R.bool($.hflag))) && R.bool(R.eq($.flag, true))))) {
             $.itm0 = "⟦i01714⟧";
@@ -156,7 +157,7 @@ export default function run(c, $) {
           R.modify(R.slot($, "rp"), "+", 500);
           $.mhp = (R.num($.mhp) - R.num($.hpdown));
           $.msp = (R.num($.msp) - R.num($.spdown));
-          R.modify(R.slot($, "log"), ".", (R.str((R.str((R.str((R.str((R.str((R.str("⟪022002⟫<span class=\"yellow\">") + R.str($.hpdown))) + R.str("</span>⟪022003⟫<span class=\"yellow\">"))) + R.str($.spdown))) + R.str("</span>⟪022004⟫<span class=\"yellow\">"))) + R.str($.up))) + R.str("</span>⟪010352⟫<br>")));
+          R.modify(R.slot($,"log"),".",event("tradeSkills",{hp:'<span class="yellow">'+R.str($.hpdown)+'</span>',sp:'<span class="yellow">'+R.str($.spdown)+'</span>',up:'<span class="yellow">'+R.str($.up)+'</span>'})+"<br>");
         } else if (R.bool(R.eq($.itm, "⟦i01937⟧"))) {
           R.modify(R.slot($, "log"), ".", "⟪022005⟫<br><span class=\"yellow\">⟪022000⟫</span><br>");
           if (R.bool((R.cmp($.msp, 573) > 0))) {
@@ -170,7 +171,7 @@ export default function run(c, $) {
           R.modify(R.slot($, "rp"), "+", 200);
           $.msp = (R.num($.msp) - R.num($.down));
           $.att = (R.num($.att) - R.num($.down));
-          R.modify(R.slot($, "log"), ".", (R.str((R.str((R.str((R.str("⟪022006⟫<span class=\"yellow\">") + R.str($.down))) + R.str("</span>⟪022007⟫<span class=\"yellow\">"))) + R.str($.up))) + R.str("</span>⟪010352⟫<br>")));
+          R.modify(R.slot($,"log"),".",event("tradeDefense",{down:'<span class="yellow">'+R.str($.down)+'</span>',up:'<span class="yellow">'+R.str($.up)+'</span>'})+"<br>");
         } else if (R.bool(R.eq($.itm, "⟦i01938⟧"))) {
           R.modify(R.slot($, "log"), ".", "⟪022008⟫<br><span class=\"yellow\">⟪022000⟫</span><br>");
           if (R.bool((R.cmp($.mhp, 573) > 0))) {
@@ -184,7 +185,7 @@ export default function run(c, $) {
           R.modify(R.slot($, "rp"), "+", 200);
           $.mhp = (R.num($.mhp) - R.num($.down));
           $.def = (R.num($.def) - R.num($.down));
-          R.modify(R.slot($, "log"), ".", (R.str((R.str((R.str((R.str("⟪022009⟫<span class=\"yellow\">") + R.str($.down))) + R.str("</span>⟪022010⟫<span class=\"yellow\">"))) + R.str($.up))) + R.str("</span>⟪010352⟫<br>")));
+          R.modify(R.slot($,"log"),".",event("tradeAttack",{down:'<span class="yellow">'+R.str($.down)+'</span>',up:'<span class="yellow">'+R.str($.up)+'</span>'})+"<br>");
         } else if (R.bool(R.eq($.itm, "⟦i01939⟧"))) {
           R.modify(R.slot($, "log"), ".", "⟪021997⟫<br>⟪022011⟫<br>⟪022012⟫<br>");
           $.lvl = R.copy(($.exp = 0));
@@ -224,7 +225,7 @@ export default function run(c, $) {
         R.increment(R.slot($, "itms"), -1, true);
         if (R.bool((R.cmp($.itms, 0) <= 0))) {
           if (R.bool((R.cmp($.hp, 0) > 0))) {
-            R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">" + R.str($.itm) + "⟪022016⟫</span><br>"));
+            R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("actionFinished",{item:$.itm}))+'</span>'+"<br>");
           }
           $.itm = R.copy(($.itmk = R.copy(($.itmsk = ""))));
           $.itme = R.copy(($.itms = 0));
@@ -232,11 +233,11 @@ export default function run(c, $) {
       } else if (R.bool((R.bool(R.eq($.itm, "⟦i02172⟧")) || R.bool(R.eq($.itm, "⟦i02173⟧"))))) {
         $.rp_down = R.copy(c.f.rand(120, 240));
         $.rp = R.copy(c.f.max(0, (R.num($.rp) - R.num($.rp_down))));
-        R.modify(R.slot($, "log"), ".", ("⟪022017⟫<span class=\"yellow\">" + R.str($.itm) + "</span>⟪022018⟫<span class=\"lime\">" + R.str($.rp_down) + "</span>⟪001771⟫<br>"));
+        R.modify(R.slot($,"log"),".",event("studyKarma",{item:'<span class="yellow">'+R.str($.itm)+'</span>',amount:'<span class="lime">'+R.str($.rp_down)+'</span>'})+"<br>");
         if (R.bool(!R.eq($.itms, $.nosta))) {
           R.increment(R.slot($, "itms"), -1, true);
           if (R.bool((R.cmp($.itms, 0) <= 0))) {
-            R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">" + R.str($.itm) + "⟪022016⟫</span><br>"));
+            R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("actionFinished",{item:$.itm}))+'</span>'+"<br>");
             $.itm = R.copy(($.itmk = R.copy(($.itmsk = ""))));
             $.itme = R.copy(($.itms = 0));
           }

@@ -1,3 +1,4 @@
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · include/game/itembag.func.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -103,9 +104,9 @@ export default function run(c, $) {
       _loop3: for (const _loop3Key of R.keys(_loop3Source)) {
         c.tick();
         $.item = R.copy(_loop3Source[_loop3Key]);
-        R.modify(R.slot($, "log"), ".", ("<span class='yellow'>" + R.str(R.at($.item, "itm")) + "</span>/" + R.str(R.at($.item, "itme")) + "/" + R.str(R.at($.item, "itms")) + "/" + R.str(R.at($.itemspkinfo, R.at($.item, "itmsk"))) + "<br>"));
+        R.modify(R.slot($, "log"), ".", ("<span class='yellow'>" + R.str(R.at($.item, "itm")) + "</span>/" + R.str(R.at($.item, "itme")) + "/" + R.str(R.at($.item, "itms")) + "/" + R.str(c.f.parse_skinfo_desc($.item.itmsk,$.item.itmk)) + "<br>"));
       }
-      R.modify(R.slot($, "log"), ".", ("<br>⟪022606⟫ <span class='lime'>" + R.str($.itmnum) + "/" + R.str($.itmnumlimit) + "</span><br>"));
+      R.modify(R.slot($,"log"),".","<br>"+event("bagUsed",{used:'<span class="lime">'+R.str($.itmnum)+'</span>',limit:'<span class="lime">'+R.str($.itmnumlimit)+'</span>'})+"<br>");
       $.mode = "command";
       return null;
     } finally { R.release($); }
@@ -195,12 +196,12 @@ export default function run(c, $) {
                 $.add_git = (R.num(R.at($.itmstkinfo, $.gitk)) - R.num(R.at(R.at($.item_list, $.i), "itms")));
                 R.modify(R.child(R.child(R.slot($, "item_list"), $.i), "itms"), "+", $.add_git);
                 R.modify(R.child(R.child(R.slot($, "git_list"), $.gid), "itms"), "-", $.add_git);
-                R.modify(R.slot($, "log"), ".", ("⟪022610⟫<span class=\"yellow\">" + R.str($.git) + "</span>⟪022611⟫<br>"));
+                R.modify(R.slot($,"log"),".",event("bagPart",{item:'<span class="yellow">'+R.str($.git)+'</span>'})+"<br>");
               } else {
                 R.modify(R.slot($, "weight"), "+", (R.num(R.at($.itmwtinfo, $.git)) * R.num(R.at(R.at($.git_list, $.gid), "itms"))));
                 R.modify(R.child(R.child(R.slot($, "item_list"), $.i), "itms"), "+", R.at(R.at($.git_list, $.gid), "itms"));
                 R.child(R.child(R.slot($, "git_list"), $.gid), "itms").value = 0;
-                R.modify(R.slot($, "log"), ".", ("⟪022610⟫<span class=\"yellow\">" + R.str($.git) + "</span>⟪025703⟫<br>"));
+                R.modify(R.slot($,"log"),".",event("bagMerged",{item:'<span class="yellow">'+R.str($.git)+'</span>'})+"<br>");
                 $.full_stk = true;
               }
               $.gits = R.copy(R.at(R.at($.git_list, $.gid), "itms"));
@@ -218,7 +219,7 @@ export default function run(c, $) {
               R.modify(R.slot($, "weight"), "+", (R.num(R.at($.itmwtinfo, $.git)) * R.num($.gits)));
               $.gitarr = R.dict(["itm", R.copy($.git), "itmk", R.copy($.gitk), "itme", R.copy($.gite), "itms", R.copy($.gits), "itmsk", R.copy($.gitsk), "itmpara", R.copy($.gitpara)]);
               c.f.array_push(R.slot($, "item_list"), $.gitarr);
-              R.modify(R.slot($, "log"), ".", ("⟪022612⟫<span class=\"yellow\">" + R.str($.git) + "</span>⟪025703⟫<br>"));
+              R.modify(R.slot($,"log"),".",event("bagStored",{item:'<span class="yellow">'+R.str($.git)+'</span>'})+"<br>");
             }
             R.remove($.git_list, $.gid);
             $.getitem = R.copy(c.f.json_encode_comp($.git_list));
@@ -289,13 +290,13 @@ export default function run(c, $) {
     } finally { R.release($); }
   });
   c.declare("drop_itembag", function rule_drop_itembag(..._args) {
-    const $ = R.bindArgs(R.scope(), _args, []);
+    const $ = R.bindArgs(R.scope(), _args, ["owner"], [0]);
     try {
-      R.alias(R.slot($, "itembag"), R.slot(c.globals, "itembag"));
+      R.alias(R.slot($, "itembag"), R.slot($.owner ?? c.globals, "itembag"));
       R.alias(R.slot($, "log"), R.slot(c.globals, "log"));
-      R.alias(R.slot($, "itmnum"), R.slot(c.globals, "itmnum"));
-      R.alias(R.slot($, "itmnumlimit"), R.slot(c.globals, "itmnumlimit"));
-      R.alias(R.slot($, "pls"), R.slot(c.globals, "pls"));
+      R.alias(R.slot($, "itmnum"), R.slot($.owner ?? c.globals, "itmnum"));
+      R.alias(R.slot($, "itmnumlimit"), R.slot($.owner ?? c.globals, "itmnumlimit"));
+      R.alias(R.slot($, "pls"), R.slot($.owner ?? c.globals, "pls"));
       R.alias(R.slot($, "db"), R.slot(c.globals, "db"));
       R.alias(R.slot($, "tablepre"), R.slot(c.globals, "tablepre"));
       $.item_list = R.copy(c.f.decode_item($.itembag));
@@ -309,7 +310,8 @@ export default function run(c, $) {
         $.itms = R.copy(R.at(R.at($.item_list, $.iid), "itms"));
         $.itmsk = R.copy(R.at(R.at($.item_list, $.iid), "itmsk"));
         $.itmpara = R.copy(R.at(R.at($.item_list, $.iid), "itmpara"));
-        $.db.query(("INSERT INTO " + R.str($.tablepre) + "mapitem (itm, itmk, itme, itms, itmsk ,itmpara, pls) VALUES ('" + R.str($.itm) + "', '" + R.str($.itmk) + "', '" + R.str($.itme) + "', '" + R.str($.itms) + "', '" + R.str($.itmsk) + "', '" + R.str($.itmpara) + "', '" + R.str($.pls) + "')"));
+        const meta = R.isArray($.itmpara) ? c.f.json_encode($.itmpara,c.constant("JSON_UNESCAPED_UNICODE")) : R.str($.itmpara);
+        $.db.array_insert(R.str($.tablepre)+"mapitem",R.dict(["itm",$.itm,"itmk",$.itmk,"itme",$.itme,"itms",$.itms,"itmsk",$.itmsk,"itmpara",meta,"pls",$.pls]));
       }
       R.modify(R.slot($, "log"), ".", "⟪022614⟫<br>");
       $.itmnum = R.copy(($.itmnumlimit = 0));

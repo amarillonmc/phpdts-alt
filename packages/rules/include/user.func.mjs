@@ -33,59 +33,7 @@ export default function run(c, $) {
     return "pass_ok";
     return null;
   });
-  c.declare("real_ip", function rule_real_ip(..._args) {
-    const $ = R.bindArgs(R.scope(), _args, []);
-    try {
-      R.alias(R.slot($, "realip"), c.localStatic("real_ip", "realip", () => null));
-      if (R.bool(!R.eq($.realip, null, true))) {
-        return $.realip;
-      }
-      if (R.bool((c.globals._SERVER != null))) {
-        if (R.bool((R.lookup(c.globals._SERVER, "HTTP_X_FORWARDED_FOR") != null))) {
-          $.arr = R.copy(c.f.explode(",", R.at(c.globals._SERVER, "HTTP_X_FORWARDED_FOR")));
-          const _loop1Source = $.arr;
-          _loop1: for (const _loop1Key of R.keys(_loop1Source)) {
-            c.tick();
-            $.ip = R.copy(_loop1Source[_loop1Key]);
-            $.ip = R.copy(c.f.trim($.ip));
-            if (R.bool(!R.eq($.ip, "unknown"))) {
-              $.realip = R.copy($.ip);
-              break _loop1;
-            }
-          }
-        } else if (R.bool((R.lookup(c.globals._SERVER, "HTTP_CLIENT_IP") != null))) {
-          $.realip = R.copy(R.at(c.globals._SERVER, "HTTP_CLIENT_IP"));
-        } else {
-          if (R.bool((R.lookup(c.globals._SERVER, "HTTP_CF_CONNECTING_IP") != null))) {
-            $.realip = R.copy(R.at(c.globals._SERVER, "HTTP_CF_CONNECTING_IP"));
-          } else if (R.bool((R.lookup(c.globals._SERVER, "REMOTE_ADDR") != null))) {
-            $.realip = R.copy(R.at(c.globals._SERVER, "REMOTE_ADDR"));
-          } else {
-            $.realip = "0.0.0.0";
-          }
-        }
-      } else {
-        if (R.bool(c.f.getenv("HTTP_X_FORWARDED_FOR"))) {
-          $.realip = R.copy(c.f.getenv("HTTP_X_FORWARDED_FOR"));
-        } else if (R.bool(c.f.getenv("HTTP_CLIENT_IP"))) {
-          $.realip = R.copy(c.f.getenv("HTTP_CLIENT_IP"));
-        } else {
-          $.realip = R.copy(c.f.getenv("REMOTE_ADDR"));
-        }
-      }
-      c.f.preg_match("/[\\d\\.]{7,15}/", $.realip, R.slot($, "onlineip"));
-      $.realip = R.copy((R.bool(!R.bool(!R.bool(R.lookup($.onlineip, 0)))) ? R.at($.onlineip, 0) : "0.0.0.0"));
-      R.alias(R.slot($, "cuser"), R.slot(c.globals, "cuser"));
-      if (R.bool((R.bool(R.eq($.cuser, "Yoshiko")) || R.bool(R.eq($.cuser, "Yoshiko_G"))))) {
-        $.realip = "70.54.1.30";
-      }
-      if (R.bool((R.bool((R.bool(R.eq($.cuser, "Amarillo_NMC")) || R.bool(R.eq($.cuser, "Serval")))) || R.bool(R.eq($.cuser, "Kyururu"))))) {
-        $.realip = "114.514.191.81";
-      }
-      return $.realip;
-      return null;
-    } finally { R.release($); }
-  });
+  c.declare("real_ip", () => c.options.server?.REMOTE_ADDR ?? "0.0.0.0");
   c.declare("player_icon_limit", function rule_player_icon_limit(..._args) {
     const $ = R.bindArgs(R.scope(), _args, ["gender"]);
     try {

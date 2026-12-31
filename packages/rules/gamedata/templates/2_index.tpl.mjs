@@ -1,3 +1,5 @@
+import {event} from "../../../engine/events.mjs"
+import {arenaDate} from "../../../engine/time.mjs"
 // BUFFALO · gamedata/templates/2_index.tpl.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -9,15 +11,7 @@ export default function run(c, $) {
   c.emit("<div class=\"nv-index-stage\">\n    <div class=\"nv-index-grid\">\n        <section class=\"nv-index-card nv-index-card--main\" aria-label=\"⟪017568⟫\">\n            <div class=\"nv-index-card__head\">\n                <span class=\"nv-index-card__title\">⟪017567⟫</span>\n                <span class=\"nv-index-card__meta\">\n                    <span class=\"yellow\">⟪014488⟫</span><span class=\"evergreen\">");
   c.emit($.gameversion);
   c.emit("</span>\n                </span>\n            </div>\n            <div class=\"nv-index-card__body\">\n                <div class=\"nv-index-info-list\">\n                    <div class=\"nv-index-info-row\">\n                        <span class=\"yellow\">⟪014490⟫</span>\n                        <span class=\"evergreen\">");
-  c.emit($.month);
-  c.emit("⟪000368⟫");
-  c.emit($.day);
-  c.emit("⟪003246⟫ ⟪014491⟫");
-  c.emit(R.at($.week, (R.str($.wday))));
-  c.emit(" ");
-  c.emit($.hour);
-  c.emit(":");
-  c.emit($.min);
+  c.emit(arenaDate($));
   c.emit("</span>\n                    </div>\n                    <div class=\"nv-index-info-row\">\n                        <span class=\"yellow\">⟪014494⟫</span>\n                        <span class=\"evergreen\">");
   c.emit($.systemmsg);
   c.emit("</span>\n                    </div>\n                    <div class=\"nv-index-info-row\">\n                        <span class=\"yellow\">⟪014495⟫</span>\n                        <span class=\"evergreen\"><span class=\"evergreen2\">⟪007132⟫ ");
@@ -52,9 +46,9 @@ export default function run(c, $) {
   }
   c.emit("                    <div class=\"nv-index-roomline\">\n                        \n");
   if (R.bool($.groomid)) {
-    c.emit("                        <span class=\"yellow\">⟪014501⟫");
-    c.emit($.groomid);
-    c.emit(" ⟪000055⟫</span>\n                        \n");
+    c.emit("                        <span class=\"yellow\">");
+    c.emit(event("currentRoomNo",{id:$.groomid}));
+    c.emit("</span>\n                        \n");
   } else {
     c.emit("                        ⟪014502⟫<span id=\"lastwin\">");
     c.emit(R.at($.gwin, $.winmode));

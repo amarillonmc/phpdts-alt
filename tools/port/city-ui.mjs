@@ -46,3 +46,38 @@ export const cityUi=[
   ["指派白色「⚪器物」或蓝色「🔵秘仪」小种火入驻商业街区（或落成「下层」地下商业街），即可随时间累计衣橱研发进度，集齐 12 件湾城限定服饰！","' + cityLine('wardrobe',{n:Object.keys(pdPool).length}) + '"],
   ["+ '算力)","+ ' 算力)"]
 ]
+
+// An accepted POST can lose its response. A retry of that POST refers to
+// the same account-scoped receipt, including a ten-pull or a fusion.
+export function cityTransport(script){
+  const first=script.indexOf("fetch('build.php', {")
+  const stop=script.indexOf('.then(function (res) {',first)
+  const api=script.indexOf('function api(payload, onSuccess) {')
+  if(api<0||first<api||stop<first||!script.slice(first,stop).includes('return r.json()'))throw Error('Missing city submission')
+  const client=String.raw`var pendingCity = null;
+  async function submitCity(payload){
+    const body=JSON.stringify(payload)
+    const headers={'Content-Type':'application/json'}
+    if(payload.action!=='status'){
+      if(!pendingCity||pendingCity.body!==body){
+        const bytes=crypto.getRandomValues(new Uint8Array(16))
+        pendingCity={body,key:Array.from(bytes,n=>n.toString(16).padStart(2,'0')).join('')}
+      }
+      headers['X-DTS-Request']=pendingCity.key
+    }
+    for(let i=0;i<2;i++){
+      try{
+        const res=await fetch('build.php',{method:'POST',credentials:'same-origin',headers,body,signal:AbortSignal.timeout(25000)})
+        const result=await res.json()
+        if(pendingCity?.body===body)pendingCity=null
+        return result
+      }catch(error){
+        if(i||payload.action==='status')throw error
+        await new Promise(resolve=>setTimeout(resolve,300))
+      }
+    }
+  }
+
+  `
+  return script.slice(0,api)+client+script.slice(api,first)+'submitCity(payload)\n      '+script.slice(stop)
+}

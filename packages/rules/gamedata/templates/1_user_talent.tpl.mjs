@@ -1,3 +1,4 @@
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · gamedata/templates/1_user_talent.tpl.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -9,31 +10,25 @@ export default function run(c, $) {
   c.emit($.talent_notice);
   c.emit("</div>\n");
   if (R.bool($.talent_available)) {
-    c.emit("<div class=\"ut-summary-bar\">\n<div class=\"ut-points\">\n⟪017366⟫ <b>");
-    c.emit(R.at($.talent_data, "earned_points"));
-    c.emit("</b> ⟪017367⟫ <b>");
-    c.emit(R.at($.talent_data, "bought_points"));
-    c.emit("</b> ⟪017368⟫ <b>");
-    c.emit($.talent_used);
-    c.emit(" / ");
-    c.emit($.talent_limit);
-    c.emit("</b>⟪017369⟫ <b>");
-    c.emit($.talent_free);
-    c.emit("</b> ⟪017370⟫ <b>");
-    c.emit(R.at($.talent_user, "credits2"));
-    c.emit("</b>\n</div>\n<div class=\"ut-actions\">\n<form method=\"post\" action=\"user.php#talent-panel\" style=\"display:inline\">\n<input type=\"hidden\" name=\"mode\" value=\"talent\"><input type=\"hidden\" name=\"talent_csrf\" value=\"");
+    c.emit("<div class=\"ut-summary-bar\">\n<div class=\"ut-points\">\n");
+    const bold=value=>"<b>"+R.int(value)+"</b>";
+    c.emit(event("talentSummary",{
+      earned:bold($.talent_data.earned_points),purchased:bold($.talent_data.bought_points),
+      allocated:bold($.talent_used)+" / "+bold($.talent_limit),free:bold($.talent_free),balance:bold($.talent_user.credits2)
+    }));
+    c.emit("\n</div>\n<div class=\"ut-actions\">\n<form method=\"post\" action=\"user.php#talent-panel\" style=\"display:inline\">\n<input type=\"hidden\" name=\"mode\" value=\"talent\"><input type=\"hidden\" name=\"talent_csrf\" value=\"");
     c.emit($.talent_csrf);
     c.emit("\"><input type=\"hidden\" name=\"base\" value=\"");
     c.emit($.talent_base);
-    c.emit("\"><input type=\"hidden\" name=\"talent_action\" value=\"buy\">\n<button type=\"submit\" class=\"ut-btn\">⟪007735⟫ 1 ⟪017371⟫");
-    c.emit($.talent_buy_price);
-    c.emit(" ⟪017372⟫</button>\n</form>\n<form method=\"post\" action=\"user.php#talent-panel\" style=\"display:inline\" onsubmit=\"return confirm('⟪017373⟫');\">\n<input type=\"hidden\" name=\"mode\" value=\"talent\"><input type=\"hidden\" name=\"talent_csrf\" value=\"");
+    c.emit("\"><input type=\"hidden\" name=\"talent_action\" value=\"buy\">\n<button type=\"submit\" class=\"ut-btn\">");
+    c.emit(event("talentBuy",{price:$.talent_buy_price}));
+    c.emit("</button>\n</form>\n<form method=\"post\" action=\"user.php#talent-panel\" style=\"display:inline\" onsubmit=\"return confirm('⟪017373⟫');\">\n<input type=\"hidden\" name=\"mode\" value=\"talent\"><input type=\"hidden\" name=\"talent_csrf\" value=\"");
     c.emit($.talent_csrf);
     c.emit("\"><input type=\"hidden\" name=\"base\" value=\"");
     c.emit($.talent_base);
-    c.emit("\"><input type=\"hidden\" name=\"talent_action\" value=\"reset\">\n<button type=\"submit\" class=\"ut-btn\">⟪017374⟫");
-    c.emit($.talent_reset_price);
-    c.emit(" ⟪017372⟫</button>\n</form>\n</div>\n</div>\n<p class=\"ut-rules\">⟪017375⟫</p>\n<div class=\"ut-filters\" role=\"group\" aria-label=\"⟪017379⟫\">\n<button type=\"button\" class=\"ut-filter\" data-ut-filter=\"all\" aria-pressed=\"true\">⟪017358⟫</button>\n<button type=\"button\" class=\"ut-filter\" data-ut-filter=\"g0\" aria-pressed=\"false\">⟪017376⟫</button>\n<button type=\"button\" class=\"ut-filter\" data-ut-filter=\"g1\" aria-pressed=\"false\">⟪004778⟫</button>\n<button type=\"button\" class=\"ut-filter\" data-ut-filter=\"g2\" aria-pressed=\"false\">⟪017377⟫</button>\n<button type=\"button\" class=\"ut-filter\" data-ut-filter=\"lit\" aria-pressed=\"false\">⟪017378⟫</button>\n</div>\n<div class=\"ut-grid\">\n");
+    c.emit("\"><input type=\"hidden\" name=\"talent_action\" value=\"reset\">\n<button type=\"submit\" class=\"ut-btn\">");
+    c.emit(event("talentReset",{price:$.talent_reset_price}));
+    c.emit("</button>\n</form>\n</div>\n</div>\n<p class=\"ut-rules\">⟪017375⟫</p>\n<div class=\"ut-filters\" role=\"group\" aria-label=\"⟪017379⟫\">\n<button type=\"button\" class=\"ut-filter\" data-ut-filter=\"all\" aria-pressed=\"true\">⟪017358⟫</button>\n<button type=\"button\" class=\"ut-filter\" data-ut-filter=\"g0\" aria-pressed=\"false\">⟪017376⟫</button>\n<button type=\"button\" class=\"ut-filter\" data-ut-filter=\"g1\" aria-pressed=\"false\">⟪004778⟫</button>\n<button type=\"button\" class=\"ut-filter\" data-ut-filter=\"g2\" aria-pressed=\"false\">⟪017377⟫</button>\n<button type=\"button\" class=\"ut-filter\" data-ut-filter=\"lit\" aria-pressed=\"false\">⟪017378⟫</button>\n</div>\n<div class=\"ut-grid\">\n");
     if (R.bool(c.f.is_array($.talent_trees))) {
       const _loop1Source = $.talent_trees;
       _loop1: for (const _loop1Key of R.keys(_loop1Source)) {
@@ -104,13 +99,13 @@ export default function run(c, $) {
             c.emit("\">\n<div class=\"ut-node-top\">\n<span class=\"ut-node-name\">");
             c.emit(R.at($.node, "name"));
             c.emit("</span>\n<span class=\"ut-node-cost\">");
-            c.emit(R.at($.node, "cost"));
-            c.emit(" ⟪000340⟫</span>\n</div>\n<div class=\"ut-node-desc\">");
+            c.emit(event(R.int($.node.cost)===1?"talentOne":"talentMany",{count:$.node.cost}));
+            c.emit("</span>\n</div>\n<div class=\"ut-node-desc\">");
             c.emit(R.at($.node, "desc"));
             c.emit("</div>\n");
             if (R.bool(R.eq(R.at($.node, "kind"), "race"))) {
-              c.emit("<div class=\"ut-node-race\">⟪017381⟫");
-              c.emit(R.at($.raceinfo, R.at($.node, "value")));
+              c.emit("<div class=\"ut-node-race\">");
+              c.emit(event("talentRace",{race:$.raceinfo[$.node.value]}));
               c.emit("</div>\n");
             }
             c.emit("<button type=\"submit\" class=\"ut-btn ut-node-btn\" \n");

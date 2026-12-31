@@ -1,3 +1,4 @@
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · include/game/club22.func.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -68,7 +69,7 @@ export default function run(c, $) {
       $.db.query(("UPDATE " + R.str($.tablepre) + "players SET clbpara='" + R.str($.encoded_npc_clbpara) + "' WHERE pid='" + R.str(R.at($.npc, "pid")) + "'"));
       $.encoded_player_clbpara = R.copy(c.f.json_encode($.clbpara, c.constant("JSON_UNESCAPED_UNICODE")));
       $.db.array_update((R.str($.tablepre) + R.str("players")), R.dict(["clbpara", R.copy($.encoded_player_clbpara)]), ("pid='" + R.str($.pid) + "'"));
-      R.modify(R.slot($, "log"), ".", ("<span class='lime'>⟪019272⟫" + R.str(R.at($.npc, "name")) + "」⟪025704⟫</span><br>"));
+      R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str(event("seedRecruited",{seed:R.at($.npc,"name")}))+'</span>'+"<br>");
       c.f.addnews($.now, "fireseed_recruit", $.name, R.at($.npc, "name"));
       return true;
       return null;
@@ -120,9 +121,9 @@ export default function run(c, $) {
       $.pose_name = R.copy(R.at($.poseinfo, $.fs_pose));
       $.fireseed_data = R.copy(c.f.getfireseedrealtimedata($.fireseed_id));
       $.fireseed_name = R.copy((R.bool($.fireseed_data) ? R.at($.fireseed_data, "name") : "⟪016917⟫"));
-      R.modify(R.slot($, "log"), ".", ("<span class='lime'>⟪019277⟫" + R.str($.fireseed_name) + "⟪019278⟫" + R.str($.mode_name) + "」⟪026052⟫" + R.str($.pose_name) + "⟪026051⟫"));
-      R.modify(R.slot($, "log"), ".", ("⟪019279⟫" + R.str($.location) + "」"));
-      R.modify(R.slot($, "log"), ".", "⟪025703⟫</span><br>");
+      R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str(event("seedDeployed",{seed:$.fireseed_name,mode:$.mode_name,stance:$.pose_name,place:$.location}))+'</span>'+"<br>");
+
+
       return true;
       return null;
     } finally { R.release($); }
@@ -219,7 +220,7 @@ export default function run(c, $) {
         $.db.query(("DELETE FROM " + R.str($.tablepre) + "mapitem WHERE iid='" + R.str(R.at($.item_data, "iid")) + "'"));
         $.finder_data = R.copy(c.f.getfireseedrealtimedata($.finder_id));
         $.finder_name = R.copy((R.bool($.finder_data) ? R.at($.finder_data, "name") : "⟪016917⟫"));
-        R.modify(R.slot($, "log"), ".", ("<span class='lime'>⟪019280⟫" + R.str($.finder_name) + "⟪019281⟫" + R.str(R.at($.plsinfo, $.location)) + "⟪019282⟫" + R.str(R.at($.item_data, "itm")) + "」⟪025704⟫</span><br>"));
+        R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str(event("seedFound",{seed:$.finder_name,place:R.at($.plsinfo,$.location),item:R.at($.item_data,"itm")}))+'</span>'+"<br>");
       }
       if (R.bool(($.finder_id != null))) {
         $.encoded_clbpara = R.copy(c.f.json_encode($.clbpara, c.constant("JSON_UNESCAPED_UNICODE")));
@@ -326,7 +327,7 @@ export default function run(c, $) {
           $.db.query(("UPDATE " + R.str($.tablepre) + "players SET hp='" + R.str($.new_hp) + "' WHERE pid='" + R.str(R.at($.npc, "pid")) + "'"));
           $.drainer_data = R.copy(c.f.getfireseedrealtimedata($.drainer_id));
           $.drainer_name = R.copy((R.bool($.drainer_data) ? R.at($.drainer_data, "name") : "⟪016917⟫"));
-          R.modify(R.slot($, "log"), ".", ("<span class='lime'>⟪019280⟫" + R.str($.drainer_name) + "⟪019281⟫" + R.str(R.at($.plsinfo, $.location)) + "⟪019283⟫" + R.str(R.at($.npc, "name")) + "⟪019284⟫" + R.str($.drain_amount) + "⟪006864⟫</span><br>"));
+          R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str(event("seedDrain",{seed:$.drainer_name,place:R.at($.plsinfo,$.location),who:R.at($.npc,"name"),damage:$.drain_amount}))+'</span>'+"<br>");
         }
       }
       return null;
@@ -394,7 +395,7 @@ export default function run(c, $) {
         $.old_level = 1;
       }
       if (R.bool((R.cmp($.multiplier, $.old_level) <= 0))) {
-        R.modify(R.slot($, "log"), ".", ("<span class='yellow'>⟪019288⟫" + R.str(R.at($.fireseed_data, "name")) + "⟪019289⟫" + R.str($.old_level) + "⟪019290⟫" + R.str($.item_name) + "」⟪026052⟫" + R.str($.multiplier) + "⟪019291⟫</span><br>"));
+        R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("seedNoBoost",{seed:R.at($.fireseed_data,"name"),old:$.old_level,item:$.item_name,multiplier:$.multiplier}))+'</span>'+"<br>");
         return false;
       }
       R.child(R.child(R.child(R.slot($, "clbpara"), "fireseed"), $.fireseed_id), "level").value = R.copy($.multiplier);
@@ -412,8 +413,8 @@ export default function run(c, $) {
         c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/game/itemmain.func.php")), $, true, false);
         c.f.destory_single_item(R.slot($, "data"), $.item_index);
       }
-      R.modify(R.slot($, "log"), ".", ("<span class='lime'>⟪019292⟫" + R.str($.item_name) + "⟪019293⟫" + R.str(R.at($.fireseed_data, "name")) + "」⟪025704⟫</span><br>"));
-      R.modify(R.slot($, "log"), ".", ("<span class='yellow'>⟪019294⟫" + R.str($.multiplier) + "⟪019295⟫</span><br>"));
+      R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str(event("seedBoost",{seed:R.at($.fireseed_data,"name"),item:$.item_name}))+'</span>'+"<br>");
+      R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("seedBoostValue",{multiplier:$.multiplier}))+'</span>'+"<br>");
       $.encoded_clbpara = R.copy(c.f.json_encode($.clbpara, c.constant("JSON_UNESCAPED_UNICODE")));
       $.db.array_update((R.str($.tablepre) + R.str("players")), R.dict(["clbpara", R.copy($.encoded_clbpara)]), ("pid='" + R.str($.pid) + "'"));
       return true;
@@ -477,7 +478,7 @@ export default function run(c, $) {
       if (R.bool((R.cmp($.moved_count, 0) > 0))) {
         $.encoded_clbpara = R.copy(c.f.json_encode($.clbpara, c.constant("JSON_UNESCAPED_UNICODE")));
         $.db.array_update((R.str($.tablepre) + R.str("players")), R.dict(["clbpara", R.copy($.encoded_clbpara)]), ("pid='" + R.str($.pid) + "'"));
-        R.modify(R.slot($, "log"), ".", ("<span class='lime'>" + R.str($.moved_count) + "⟪019296⟫" + R.str(R.at($.plsinfo, $.target_pls)) + "」⟪025703⟫</span><br>"));
+        R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str(event("seedFollow",{count:$.moved_count,place:R.at($.plsinfo,$.target_pls)}))+'</span>'+"<br>");
       }
       return null;
     } finally { R.release($); }
@@ -582,7 +583,7 @@ export default function run(c, $) {
       }
       $.need_lvl = R.int(R.at(R.at($.cfg, "slots"), $.slot));
       if (R.bool((R.cmp(R.int(R.at($.data, "lvl")), $.need_lvl) < 0))) {
-        R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">⟪007132⟫" + R.str($.slot) + "⟪019299⟫" + R.str($.need_lvl) + "⟪019300⟫</span><br>"));
+        R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("emberLocked",{slot:$.slot,level:$.need_lvl}))+'</span>'+"<br>");
         return 0;
       }
       $.cur = R.copy((R.bool((R.lookup(R.lookup(R.lookup(R.lookup(R.lookup($.data, "clbpara", true), "skillpara", true), "c22_ember", true), "slots", true), $.slot) != null)) ? R.at(R.at(R.at(R.at(R.at($.data, "clbpara"), "skillpara"), "c22_ember"), "slots"), $.slot) : null));
@@ -598,25 +599,25 @@ export default function run(c, $) {
         $.seed_cfg = R.copy(R.at(R.at($.cfg, "types"), $.seed_key));
         $.cost = R.int(R.at($.seed_cfg, "cost"));
         if (R.bool((R.cmp(R.int(R.at($.data, "skillpoint")), $.cost) < 0))) {
-          R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">⟪019303⟫" + R.str(R.at($.seed_cfg, "name")) + "⟪019304⟫" + R.str($.cost) + "⟪019305⟫</span><br>"));
+          R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("emberShort",{seed:R.at($.seed_cfg,"name"),cost:$.cost}))+'</span>'+"<br>");
           return 0;
         }
         R.modify(R.child(R.slot($, "data"), "skillpoint"), "-", $.cost);
         R.child(R.child(R.child(R.child(R.child(R.slot($, "data"), "clbpara"), "skillpara"), "c22_ember"), "slots"), $.slot).value = R.dict(["type", R.copy($.seed_key), "rem", R.int(R.at($.seed_cfg, "levels"))]);
         $.ember_glows = R.dict(["refrain", "⟪019306⟫", "love", "⟪019307⟫", "compassion", "⟪019308⟫", "obsession", "⟪019309⟫", "hope", "⟪019310⟫"]);
         $.glow = R.copy((R.bool((R.lookup($.ember_glows, $.seed_key) != null)) ? R.at($.ember_glows, $.seed_key) : ""));
-        R.modify(R.slot($, "log"), ".", ("<span class=\"lime\">⟪001284⟫" + R.str($.cost) + "⟪019311⟫" + R.str($.glow) + "⟪019312⟫" + R.str($.slot) + "⟪019313⟫" + R.str(R.at($.seed_cfg, "name")) + "⟪019314⟫" + R.str(R.at($.seed_cfg, "levels")) + "⟪019315⟫</span><br>"));
+        R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str(event("emberPlant",{cost:$.cost,glow:$.glow,slot:$.slot,seed:R.at($.seed_cfg,"name"),levels:R.at($.seed_cfg,"levels")}))+'</span>'+"<br>");
         return 1;
       }
       $.rem = R.copy((R.bool((R.lookup($.cur, "rem") != null)) ? R.int(R.at($.cur, "rem")) : 0));
       $.cur_type = R.copy(R.at($.cur, "type"));
       $.cur_name = R.copy((R.bool((R.lookup(R.lookup(R.lookup($.cfg, "types", true), $.cur_type, true), "name") != null)) ? R.at(R.at(R.at($.cfg, "types"), $.cur_type), "name") : "⟪019316⟫"));
       if (R.bool((R.cmp($.rem, 0) > 0))) {
-        R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">⟪007132⟫" + R.str($.slot) + "⟪019317⟫" + R.str($.cur_name) + "⟪019318⟫" + R.str($.rem) + "⟪019319⟫</span><br>"));
+        R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("emberWaiting",{slot:$.slot,seed:$.cur_name,levels:$.rem}))+'</span>'+"<br>");
         return 0;
       }
       if (R.bool(!R.eq($.act, "harvest", true))) {
-        R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">⟪007132⟫" + R.str($.slot) + "⟪019317⟫" + R.str($.cur_name) + "⟪019320⟫</span><br>"));
+        R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("emberPending",{slot:$.slot,seed:$.cur_name}))+'</span>'+"<br>");
         return 0;
       }
       if (R.bool(!R.bool((R.lookup(R.lookup($.cfg, "types", true), $.cur_type) != null)))) {
@@ -683,8 +684,8 @@ export default function run(c, $) {
       R.remove(R.at(R.at(R.at(R.at($.data, "clbpara"), "skillpara"), "c22_ember"), "slots"), $.slot);
       $.harvest_glows = R.dict(["refrain", "⟪019324⟫", "love", "⟪019325⟫", "compassion", "⟪019326⟫", "obsession", "⟪019327⟫", "hope", "⟪019328⟫"]);
       $.hglow = R.copy((R.bool((R.lookup($.harvest_glows, $.cur_type) != null)) ? R.at($.harvest_glows, $.cur_type) : ""));
-      $.gain_str = R.copy((R.bool(!R.bool(!R.bool($.gain_logs))) ? (R.str(c.f.implode("，", $.gain_logs)) + R.str("⟪015430⟫")) : ""));
-      R.modify(R.slot($, "log"), ".", ("<span class=\"lime\">" + R.str($.hglow) + "⟪019329⟫" + R.str($.slot) + "⟪019330⟫" + R.str(R.at($.seed_cfg, "name")) + "」⟪025705⟫" + R.str($.gain_str) + "⟪000058⟫<span class=\"yellow\">" + R.str(R.at($.item, "itm")) + "</span>⟪019331⟫</span><br>"));
+      $.gain_str=R.bool($.gain_logs)?event("emberGain",{gains:c.f.implode(event("emberSeparator"),$.gain_logs)}):"";
+      R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str(event("emberHarvest",{glow:$.hglow,slot:$.slot,seed:R.at($.seed_cfg,"name"),gains:$.gain_str,item:'<span class="yellow">'+R.str(R.at($.item,"itm"))+'</span>'}))+'</span>'+"<br>");
       return 1;
       return null;
     } finally { R.release($); }
@@ -719,7 +720,7 @@ export default function run(c, $) {
           $.changed = true;
           if (R.bool(R.eq($.new_rem, 0, true))) {
             $.sname = R.copy((R.bool((R.lookup(R.lookup(R.lookup($.cfg, "types", true), R.at($.sdata, "type"), true), "name") != null)) ? R.at(R.at(R.at($.cfg, "types"), R.at($.sdata, "type")), "name") : "⟪016681⟫"));
-            R.child(R.slot($, "matured")).value = ("⟪007132⟫" + R.str($.slot) + "⟪019332⟫" + R.str($.sname) + "」");
+            R.child(R.slot($,"matured")).value=event("emberPage",{slot:$.slot,seed:$.sname});
           }
         }
       }
@@ -728,7 +729,7 @@ export default function run(c, $) {
         R.child(R.slot($, "pa"), "clbpara").value = R.copy((R.bool($.was_json) ? c.f.json_encode($.clbpara, c.constant("JSON_UNESCAPED_UNICODE")) : $.clbpara));
       }
       if (R.bool(!R.bool(!R.bool($.matured)))) {
-        R.modify(R.slot($, "lvlup_log"), ".", (R.str((R.str("<span class=\"lime\">⟪019333⟫") + R.str(c.f.implode("、", $.matured)))) + R.str("⟪019334⟫</span><br>")));
+        R.modify(R.slot($,"lvlup_log"),".",'<span class="lime">'+R.str(event("emberReady",{pages:c.f.implode(event("list"),$.matured)}))+'</span>'+"<br>");
       }
       return null;
     } finally { R.release($); }

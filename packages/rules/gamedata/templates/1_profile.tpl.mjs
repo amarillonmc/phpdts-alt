@@ -1,3 +1,5 @@
+import {event} from "../../../engine/events.mjs"
+import {arenaDate} from "../../../engine/time.mjs"
 // BUFFALO · gamedata/templates/1_profile.tpl.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -25,20 +27,11 @@ export default function run(c, $) {
     c.emit("）\n");
   }
   c.emit("</span></td>\n<td width=\"100\" colspan=\"1\" class=\"b1\"><span>");
-  c.emit(R.at($.sexinfo, $.gd));
-  c.emit($.sNo);
-  c.emit("⟪000055⟫</span></td>\n<td width=\"95\" colspan=\"2\" class=\"b1\"><span>⟪013201⟫:<span id=\"weather-name\">");
+  c.emit(event("arenaNumber",{sex:R.str(R.at($.sexinfo,$.gd)),n:R.str($.sNo)}));
+  c.emit("</span></td>\n<td width=\"95\" colspan=\"2\" class=\"b1\"><span>⟪013201⟫:<span id=\"weather-name\">");
   c.emit(R.at($.wthinfo, $.weather));
   c.emit("</span></span></td>\n<td width=\"215\" colspan=\"1\" class=\"b1\"><span>");
-  c.emit($.month);
-  c.emit("⟪000368⟫");
-  c.emit($.day);
-  c.emit("⟪003246⟫ ⟪014491⟫");
-  c.emit(R.at($.week, (R.str($.wday))));
-  c.emit(" ");
-  c.emit($.hour);
-  c.emit(":");
-  c.emit($.min);
+  c.emit(arenaDate($));
   if (R.bool(R.eq($.gamestate, 40))) {
     c.emit("<span class=\"yellow\">⟪016545⟫</span>\n");
   }

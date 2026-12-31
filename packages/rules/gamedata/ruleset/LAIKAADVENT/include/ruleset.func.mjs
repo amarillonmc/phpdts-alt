@@ -1,3 +1,5 @@
+import {event} from "../../../../../engine/events.mjs"
+import {recordDeathChanges,restoreDeathChanges,priorStacks,recordStacks,undoPickup} from "../../../../../engine/levy.mjs"
 // BUFFALO · gamedata/ruleset/LAIKAADVENT/include/ruleset.func.php · f9b507c
 import * as R from "../../../../../engine/values.mjs"
 
@@ -502,7 +504,10 @@ export default function run(c, $) {
           R.child(R.slot($, "demand_lines")).value = (R.str((R.str((R.str("⟪010317⟫ ") + R.str($.label_no))) + R.str("】"))) + R.str(c.f.laika_html(R.at($.demand, "description"))));
           R.child(R.slot($, "branches")).value = R.copy((R.bool((R.lookup($.demand, "button") != null)) ? c.f.laika_html(R.at($.demand, "button")) : (R.str((R.str((R.str("⟪010318⟫ ") + R.str($.label_no))) + R.str("："))) + R.str(c.f.laika_html(R.at($.demand, "description"))))));
         }
-        R.child(R.slot($, "branches")).value = "⟪010319⟫";
+        const undo=$.pending.rollback;
+        R.child(R.slot($,"branches")).value = undo?.kind==="threshold" && undo.stat
+          ? event("starUndoStat",{stat:c.f.laika_get_config("tax").stat_labels[undo.stat],amount:undo.threshold})
+          : undo?.kind==="npc" ? event("starUndoKill") : undo?.kind==="item" ? event("starUndoItem") : "⟪010319⟫";
         R.child(R.slot($, "dialogues"), "laika_tax").value = R.list([
           (R.str("<span class=\"yellow b\">⟪010320⟫</span><br><br>") + R.str($.intro)),
           (R.str((R.str("⟪010321⟫<br><br><span class=\"lime\">") + R.str(c.f.laika_html(R.at($.pending, "description"))))) + R.str("</span>")),
@@ -879,7 +884,7 @@ export default function run(c, $) {
             $.slot = R.copy(R.at($.equip_targets, c.f.array_rand($.equip_targets)));
             $.boost = R.copy(c.f.rand(10, 18));
             R.child(R.slot($, "data"), (R.str($.slot) + R.str("e"))).value = R.add(c.f.intval(R.at($.data, (R.str($.slot) + R.str("e")))), $.boost);
-            R.modify(R.slot($, "log"), ".", (R.str((R.str((R.str((R.str("<span class=\"lime\">⟪010350⟫ ") + R.str(c.f.laika_html(R.at($.data, $.slot))))) + R.str(" ⟪010351⟫ "))) + R.str($.boost))) + R.str(" ⟪010352⟫</span><br>")));
+            R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str(event("starDust",{item:c.f.laika_html($.data[$.slot]),power:$.boost}))+'</span>'+"<br>");
           } else {
             $.gain = R.copy(c.f.rand(250, 500));
             R.child(R.slot($, "data"), "money").value = R.add(c.f.intval(R.at($.data, "money")), $.gain);
@@ -948,7 +953,7 @@ export default function run(c, $) {
     if (_args.length <= 5) $.d = "";
     if (_args.length <= 6) $.e = "";
     if (R.bool(R.eq($.news, "laika_star_mark", true))) {
-      return (R.str((R.str((R.str((R.str((R.str((R.str((R.str("<li>") + R.str(c.f.date("⟪007136⟫", c.f.intval($.time))))) + R.str("，<span class=\"clan\">⟪010359⟫ "))) + R.str(c.f.laika_html($.a)))) + R.str(" ⟪010360⟫ "))) + R.str(c.f.laika_html($.b)))) + R.str(" ⟪010361⟫</span><br>"))) + R.str("\n"));
+      return '<li>'+event("newsClock",{hour:c.f.date("H",R.int($.time)),minute:c.f.date("i",R.int($.time)),second:c.f.date("s",R.int($.time))})+'<span class="clan">'+event("starTrace",{actor:c.f.laika_html($.a),place:c.f.laika_html($.b)})+'</span><br>\n';
     }
     return null;
     return null;
@@ -1013,6 +1018,7 @@ export default function run(c, $) {
       R.child(R.child(R.child(R.child(R.slot($, "data"), "clbpara"), "laika"), "item_candidates")).value = R.dict([
         "name", R.copy($.item_name),
         "before_count", R.copy(c.f.laika_count_inventory_item($.data, $.item_name)),
+        "prior", priorStacks($.data,$.item_name),
         "amount", R.copy((R.bool((R.bool((R.lookup($.data, "itms0") != null)) && R.bool(c.f.is_numeric(R.at($.data, "itms0"))))) ? c.f.max(1, c.f.intval(R.at($.data, "itms0"))) : 1))
       ]);
       return null;
@@ -1066,7 +1072,7 @@ export default function run(c, $) {
           R.child(R.slot($, "upgraded")).value = (R.str(c.f.laika_html(R.at($.pa, "arb"))) + R.str("+12"));
         }
         if (R.bool(!R.bool(!R.bool($.upgraded)))) {
-          R.modify(R.slot($, "log"), ".", (R.str((R.str("<span class=\"lime\">⟪010364⟫") + R.str(c.f.implode("、", $.upgraded)))) + R.str("⟪026051⟫⟪025704⟫</span><br>")));
+          R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str(event("starFlame",{items:c.f.implode(event("list"),$.upgraded)}))+'</span>'+"<br>");
         }
       }
       if (R.bool(c.f.laika_has_active_debuff($.pa, "coordinate_broadcast"))) {
@@ -1121,7 +1127,7 @@ export default function run(c, $) {
         "npc_tax_points_before", R.copy($.points_before),
         "progress_snapshot", R.copy(R.at(R.at(R.at($.pa, "clbpara"), "laika"), "progress_snapshot"))
       ]);
-      $.description = (R.str((R.str((R.str((R.str((R.str((R.str("⟪010367⟫ ") + R.str(R.at($.pd, "name")))) + R.str("⟪010368⟫ "))) + R.str($.new_points))) + R.str(" / "))) + R.str($.threshold))) + R.str("）。"));
+      $.description=event("starKillToll",{enemy:$.pd.name,points:$.new_points,limit:$.threshold});
       if (R.bool(c.f.laika_schedule_tax(R.slot($, "pa"), "ordinary_npc", $.description, $.rollback, "ordinary"))) {
         R.modify(R.slot($, "log"), ".", "<span class=\"yellow\">⟪010369⟫</span><br>");
       }
@@ -1292,6 +1298,7 @@ export default function run(c, $) {
       R.increment(R.child(R.slot($, "state"), "actions"), 1, true);
       R.child(R.slot($, "state"), "action_in_progress").value = 1;
       R.child(R.slot($, "state"), "important_items_before").value = R.copy(c.f.laika_collect_important_item_counts($.data));
+      recordStacks($.data,$.state.important_items_before);
       R.child(R.slot($, "state"), "_pre_action").value = R.copy(c.f.laika_capture_pre_action_snapshot($.data, $.command));
       if (R.bool((R.bool((R.bool(c.f.in_array((R.bool(($.mode != null)) ? $.mode : ""), R.list(["combat", "revcombat"]), true)) && R.bool(!R.eq($.command, "back", true)))) || R.bool(c.f.in_array($.command, R.list(["chase", "pchase", "dfight", "cover"]), true))))) {
         R.child(R.slot($, "state"), "_initiated_attack").value = 1;
@@ -1377,7 +1384,7 @@ export default function run(c, $) {
           }
         }
         if (R.bool(!R.bool(!R.bool($.restored_names)))) {
-          R.modify(R.slot($, "log"), ".", (R.str((R.str("<span class=\"lime\">⟪010374⟫") + R.str(c.f.implode("、", c.f.array_unique($.restored_names))))) + R.str("⟪010375⟫</span><br>")));
+          R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str(event("starShield",{items:c.f.implode(event("list"),c.f.array_unique($.restored_names))}))+'</span>'+"<br>");
         }
       }
       if (R.bool((R.bool((R.bool(c.f.laika_has_active_debuff($.data, "half_supply")) && R.bool(!R.eq(R.at($.pre, "used_itmk"), "", true)))) && R.bool(R.eq(c.f.strpos(R.at($.pre, "used_itmk"), "H"), 0, true))))) {
@@ -1399,7 +1406,7 @@ export default function run(c, $) {
           }
         }
         if (R.bool(!R.bool(!R.bool($.cut_parts)))) {
-          R.modify(R.slot($, "log"), ".", (R.str((R.str("<span class=\"red\">⟪010377⟫ ") + R.str(c.f.implode("、", $.cut_parts)))) + R.str("⟪026051⟫⟪025703⟫</span><br>")));
+                    R.modify(R.slot($, "log"), ".", (R.str((R.str("<span class=\"red\">⟪010377⟫ ") + R.str(c.f.implode(event("list"), $.cut_parts)))) + R.str("⟪026051⟫⟪025703⟫</span><br>")));
         }
       }
       if (R.bool(c.f.laika_has_active_blessing($.data, "nebula_plenty"))) {
@@ -1458,7 +1465,7 @@ export default function run(c, $) {
           if (R.bool((R.cmp($.sk_bonus, 0) > 0))) {
             R.child(R.slot($, "ga_parts")).value = (R.str("⟪010381⟫") + R.str($.sk_bonus));
           }
-          R.modify(R.slot($, "log"), ".", (R.str((R.str("<span class=\"lime\">⟪010382⟫ ") + R.str(c.f.implode("、", $.ga_parts)))) + R.str("⟪025704⟫</span><br>")));
+                    R.modify(R.slot($, "log"), ".", (R.str((R.str("<span class=\"lime\">⟪010382⟫ ") + R.str(c.f.implode(event("list"), $.ga_parts)))) + R.str("⟪025704⟫</span><br>")));
         }
       }
       if (R.bool(c.f.laika_has_active_blessing($.data, "lagrange_point"))) {
@@ -1505,7 +1512,7 @@ export default function run(c, $) {
         R.remove($.state, "blessing");
         R.remove($.state, "_break_peace_pact");
         R.child(R.slot($, "data"), "sp").value = R.copy(c.f.intval(c.f.floor((R.num(c.f.max(0, c.f.intval(R.at($.data, "sp")))) * R.num(0.5)))));
-        R.modify(R.slot($, "log"), ".", (R.str((R.str("<span class=\"red\">⟪010386⟫") + R.str(c.f.laika_html($.bname)))) + R.str("⟪010387⟫</span><br>")));
+        R.modify(R.slot($,"log"),".",'<span class="red">'+R.str(event("starPactBreak",{blessing:c.f.laika_html($.bname)}))+'</span>'+"<br>");
       }
       R.remove($.state, "_break_peace_pact");
       return null;
@@ -1523,6 +1530,7 @@ export default function run(c, $) {
       } else if (R.bool(c.f.laika_parse_dialogue_choice($.command, "laika_blessing", R.slot($, "choice")))) {
         c.f.laika_resolve_blessing(R.slot($, "data"), $.choice);
       }
+      recordDeathChanges(c,$.state);
       $.did_action = !R.bool(!R.bool(R.lookup($.state, "action_in_progress")));
       $.pre_action = R.copy((R.bool((R.lookup($.state, "_pre_action") != null)) ? R.at($.state, "_pre_action") : null));
       R.remove($.state, "action_in_progress");
@@ -1569,6 +1577,10 @@ export default function run(c, $) {
     const $ = R.bindArgs(R.scope(), _args, ["data"], [0]);
     try {
       if (R.bool(!R.bool(c.f.laika_has_pending_event($.data)))) {
+        const meta=$.data?.clbpara;
+        if (R.bool(meta?.laika?.cog?.active) && ["laika_cog_start","thiphase"].includes(meta.dialogue)) {
+          c.f.laika_install_dynamic_dialogue(R.slot($,"data"));
+        }
         return false;
       }
       $.changed = R.copy(c.f.laika_install_dynamic_dialogue(R.slot($, "data")));
@@ -1654,7 +1666,7 @@ export default function run(c, $) {
         }
       }
       c.f.laika_set_dialogue(R.slot($, "data"), "laika_cog_start", true);
-      R.modify(R.slot($, "log"), ".", (R.str((R.str((R.str((R.str("<span class=\"red b\">⟪010391⟫") + R.str(c.f.laika_html(R.at($.trigger, "name"))))) + R.str("⟪010392⟫"))) + R.str(R.at(R.at($.state, "cog"), "budget")))) + R.str("⟪026051⟫⟪025703⟫</span><br>")));
+      R.modify(R.slot($,"log"),".",'<span class="red b">'+R.str(event("gearStart",{route:c.f.laika_html($.trigger.name),budget:$.state.cog.budget}))+'</span>'+"<br>");
       if (R.bool(!R.bool(!R.bool(R.lookup(R.lookup($.cfg, "route_verdicts", true), R.at($.trigger, "route")))))) {
         R.modify(R.slot($, "log"), ".", (R.str((R.str("<span class=\"clan\">⟪010393⟫") + R.str(c.f.laika_html(R.at(R.at($.cfg, "route_verdicts"), R.at($.trigger, "route")))))) + R.str("</span><br>")));
       }
@@ -1832,7 +1844,7 @@ export default function run(c, $) {
         }
       }
       if (R.bool(!R.eq($.reason_text, "", true))) {
-        R.modify(R.slot($, "log"), ".", (R.str((R.str((R.str((R.str((R.str((R.str("<span class=\"lime\">⟪010394⟫") + R.str(c.f.laika_html($.reason_text)))) + R.str("⟪010395⟫ "))) + R.str($.new_progress))) + R.str(" / "))) + R.str($.budget))) + R.str("⟪025703⟫</span><br>")));
+        R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str(event("gearRefund",{reason:c.f.laika_html($.reason_text),value:$.new_progress,budget:$.budget}))+'</span>'+"<br>");
       }
       return true;
       return null;
@@ -1849,7 +1861,7 @@ export default function run(c, $) {
       if (R.bool(!R.eq($.route, $.expected_route, true))) {
         return false;
       }
-      $.ok = R.copy(c.f.laika_rebate_cog_progress(R.slot($, "data"), $.rebate, (R.str((R.str((R.str($.label) + R.str("⟪010396⟫"))) + R.str(c.f.intval($.rebate)))) + R.str("）")), $.checkpoint_key));
+      $.ok=c.f.laika_rebate_cog_progress(R.slot($,"data"),$.rebate,event("gearRebate",{label:$.label,amount:R.int($.rebate)}),$.checkpoint_key);
       if (R.bool($.ok)) {
         $.cog_cfg = R.copy(c.f.laika_get_config("cog"));
         if (R.bool(!R.bool(!R.bool(R.lookup(R.lookup($.cog_cfg, "anneal_verdicts", true), $.expected_route))))) {
@@ -1907,10 +1919,10 @@ export default function run(c, $) {
         if (R.bool((R.bool((R.cmp($.stage, $.old_stage) > 0)) && R.bool((R.lookup(R.lookup($.cfg, "stage_text", true), $.stage) != null))))) {
           R.modify(R.slot($, "log"), ".", (R.str((R.str("<span class=\"red\">") + R.str(c.f.laika_html(R.at(R.at($.cfg, "stage_text"), $.stage))))) + R.str("</span><br>")));
         } else if (R.bool(R.eq(R.arithmetic($.step, "%", 10), 0))) {
-          R.modify(R.slot($, "log"), ".", (R.str((R.str((R.str((R.str("<span class=\"grey\">⟪010397⟫") + R.str($.step))) + R.str(" / "))) + R.str($.budget))) + R.str("⟪025703⟫</span><br>")));
+          R.modify(R.slot($,"log"),".",'<span class="grey">'+R.str(event("gearTick",{value:$.step,budget:$.budget}))+'</span>'+"<br>");
         }
         if (R.bool((R.bool((R.cmp($.stage, 2) >= 0)) && R.bool(!R.bool(!R.bool($.eroded)))))) {
-          R.modify(R.slot($, "log"), ".", (R.str((R.str((R.str((R.str("<span class=\"red\">⟪010398⟫·⟪010399⟫ ") + R.str($.stage))) + R.str("⟪010400⟫"))) + R.str(c.f.implode("、", $.eroded)))) + R.str("⟪026051⟫⟪025703⟫</span><br>")));
+          R.modify(R.slot($,"log"),".",'<span class="red">'+R.str(event("gearErosion",{stage:$.stage,lost:c.f.implode(event("list"),$.eroded)}))+'</span>'+"<br>");
         }
       }
       return $.step;
@@ -1947,7 +1959,7 @@ export default function run(c, $) {
       if (R.bool((R.bool((R.cmp(c.f.intval(R.at($.cog, "stage")), $.old_stage) > 0)) && R.bool((R.lookup(R.lookup($.cfg, "stage_text", true), R.at($.cog, "stage")) != null))))) {
         R.modify(R.slot($, "log"), ".", (R.str((R.str("<span class=\"red\">") + R.str(c.f.laika_html(R.at(R.at($.cfg, "stage_text"), R.at($.cog, "stage")))))) + R.str("</span><br>")));
       } else if (R.bool(R.eq(R.arithmetic($.to, "%", 10), 0))) {
-        R.modify(R.slot($, "log"), ".", (R.str((R.str((R.str((R.str("<span class=\"grey\">⟪010397⟫") + R.str($.to))) + R.str(" / "))) + R.str($.budget))) + R.str("⟪025703⟫</span><br>")));
+        R.modify(R.slot($,"log"),".",'<span class="grey">'+R.str(event("gearTick",{value:$.to,budget:$.budget}))+'</span>'+"<br>");
       }
       return $.last_step;
       return null;
@@ -1970,14 +1982,14 @@ export default function run(c, $) {
         $.old_att = R.copy(c.f.intval(R.at($.data, "att")));
         R.child(R.slot($, "data"), "att").value = R.copy(c.f.max(1, (R.num($.old_att) - R.num(c.f.max(1, c.f.intval(c.f.ceil(R.arithmetic((R.num(c.f.max(1, $.old_att)) * R.num(R.at($.effect, "att_decay_percent"))), "/", 100))))))));
         if (R.bool((R.cmp($.old_att, R.at($.data, "att")) > 0))) {
-          R.child(R.slot($, "eroded")).value = (R.str("⟪010401⟫") + R.str((R.num($.old_att) - R.num(R.at($.data, "att")))));
+          R.child(R.slot($,"eroded")).value=event("gearLossAttack",{amount:$.old_att-R.num($.data.att)});
         }
       }
       if (R.bool(!R.bool(!R.bool(R.lookup($.effect, "def_decay_percent"))))) {
         $.old_def = R.copy(c.f.intval(R.at($.data, "def")));
         R.child(R.slot($, "data"), "def").value = R.copy(c.f.max(1, (R.num($.old_def) - R.num(c.f.max(1, c.f.intval(c.f.ceil(R.arithmetic((R.num(c.f.max(1, $.old_def)) * R.num(R.at($.effect, "def_decay_percent"))), "/", 100))))))));
         if (R.bool((R.cmp($.old_def, R.at($.data, "def")) > 0))) {
-          R.child(R.slot($, "eroded")).value = (R.str("⟪010402⟫") + R.str((R.num($.old_def) - R.num(R.at($.data, "def")))));
+          R.child(R.slot($,"eroded")).value=event("gearLossDefense",{amount:$.old_def-R.num($.data.def)});
         }
       }
       if (R.bool(!R.bool(!R.bool(R.lookup($.effect, "max_decay_percent"))))) {
@@ -1986,10 +1998,10 @@ export default function run(c, $) {
         R.child(R.slot($, "data"), "mhp").value = R.copy(c.f.max(1, (R.num($.old_mhp) - R.num(c.f.max(1, c.f.intval(c.f.ceil(R.arithmetic((R.num(c.f.max(1, $.old_mhp)) * R.num(R.at($.effect, "max_decay_percent"))), "/", 100))))))));
         R.child(R.slot($, "data"), "msp").value = R.copy(c.f.max(1, (R.num($.old_msp) - R.num(c.f.max(1, c.f.intval(c.f.ceil(R.arithmetic((R.num(c.f.max(1, $.old_msp)) * R.num(R.at($.effect, "max_decay_percent"))), "/", 100))))))));
         if (R.bool((R.cmp($.old_mhp, R.at($.data, "mhp")) > 0))) {
-          R.child(R.slot($, "eroded")).value = (R.str("⟪010403⟫") + R.str((R.num($.old_mhp) - R.num(R.at($.data, "mhp")))));
+          R.child(R.slot($,"eroded")).value=event("gearLossHealth",{amount:$.old_mhp-R.num($.data.mhp)});
         }
         if (R.bool((R.cmp($.old_msp, R.at($.data, "msp")) > 0))) {
-          R.child(R.slot($, "eroded")).value = (R.str("⟪010404⟫") + R.str((R.num($.old_msp) - R.num(R.at($.data, "msp")))));
+          R.child(R.slot($,"eroded")).value=event("gearLossStamina",{amount:$.old_msp-R.num($.data.msp)});
         }
         R.child(R.slot($, "data"), "hp").value = R.copy(c.f.min(c.f.intval(R.at($.data, "hp")), c.f.intval(R.at($.data, "mhp"))));
         R.child(R.slot($, "data"), "sp").value = R.copy(c.f.min(c.f.intval(R.at($.data, "sp")), c.f.intval(R.at($.data, "msp"))));
@@ -2015,11 +2027,11 @@ export default function run(c, $) {
         return false;
       }
       if (R.bool(c.f.laika_has_active_blessing($.data, "axiom_eclipse"))) {
-        R.modify(R.slot($, "log"), ".", (R.str((R.str("<span class=\"lime\">⟪010405⟫") + R.str(c.f.laika_html(R.at($.candidate, "name"))))) + R.str("⟪010406⟫</span><br>")));
+        R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str(event("starKeep",{item:c.f.laika_html($.candidate.name)}))+'</span>'+"<br>");
         return false;
       }
-      $.rollback = R.dict(["kind", "item", "item_name", R.copy(R.at($.candidate, "name")), "amount", R.copy(c.f.max(1, $.gained))]);
-      return c.f.laika_schedule_tax(R.slot($, "data"), "important_item", (R.str((R.str("⟪010407⟫") + R.str(R.at($.candidate, "name")))) + R.str("”。")), $.rollback, "important");
+      $.rollback = R.dict(["kind", "item", "item_name", R.copy(R.at($.candidate, "name")), "prior", R.copy($.candidate.prior ?? null), "amount", R.copy(c.f.max(1, $.gained))]);
+      return c.f.laika_schedule_tax(R.slot($,"data"),"important_item",event("starItem",{item:$.candidate.name}),$.rollback,"important");
       return null;
     } finally { R.release($); }
   });
@@ -2069,7 +2081,7 @@ export default function run(c, $) {
             $.ck = R.copy(_loop38Source[_loop38Key]);
             R.child(R.child(R.slot($, "state"), "thresholds"), $.ck).value = 1;
           }
-          R.modify(R.slot($, "log"), ".", (R.str((R.str((R.str((R.str("<span class=\"lime\">⟪010408⟫") + R.str(R.at(R.at($.cfg, "stat_labels"), $.stat)))) + R.str("⟪010409⟫ "))) + R.str($.highest_crossed))) + R.str("⟪025703⟫</span><br>")));
+          R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str(event("starFree",{stat:$.cfg.stat_labels[$.stat],threshold:$.highest_crossed}))+'</span>'+"<br>");
           continue _loop36;
         }
         $.rollback = R.dict([
@@ -2080,7 +2092,7 @@ export default function run(c, $) {
           "field", R.copy(R.at($.stat_info, "field")),
           "threshold", R.copy(c.f.intval($.lowest_crossed))
         ]);
-        return c.f.laika_schedule_tax(R.slot($, "data"), "stat_threshold", (R.str((R.str((R.str((R.str("⟪001792⟫") + R.str(R.at(R.at($.cfg, "stat_labels"), $.stat)))) + R.str("⟪010410⟫ "))) + R.str($.highest_crossed))) + R.str("。")), $.rollback, "threshold");
+        return c.f.laika_schedule_tax(R.slot($,"data"),"stat_threshold",event("starThreshold",{stat:$.cfg.stat_labels[$.stat],threshold:$.highest_crossed}),$.rollback,"threshold");
       }
       return false;
       return null;
@@ -2114,7 +2126,7 @@ export default function run(c, $) {
       $.demands = R.copy(c.f.laika_generate_tax_demands($.data, $.severity));
       R.child(R.child(R.child(R.slot($, "data"), "clbpara"), "laika"), "pending").value = R.dict(["type", "tax", "source", R.copy($.source), "description", R.copy($.description), "rollback", R.copy($.rollback), "demands", R.copy($.demands), "demand", R.copy(R.at($.demands, 0))]);
       c.f.laika_set_dialogue(R.slot($, "data"), "laika_tax", true);
-      R.modify(R.slot($, "log"), ".", "<span class=\"yellow b\">⟪010411⟫</span><br>");
+      R.modify(R.slot($,"log"),".",'<span class="yellow b">'+R.str(event("starTithe"))+'</span>'+"<br>");
       c.f.laika_install_dynamic_dialogue(R.slot($, "data"));
       return true;
       return null;
@@ -2153,16 +2165,16 @@ export default function run(c, $) {
     $.condition = R.copy(R.at(R.at($.cfg, "conditions"), $.condition_key));
     $.loss_desc = R.record();
     if (R.bool(!R.bool(!R.bool(R.lookup($.condition, "hp_loss_percent"))))) {
-      R.child(R.slot($, "loss_desc")).value = (R.str((R.str("⟪010416⟫") + R.str(R.at($.condition, "hp_loss_percent")))) + R.str("⟪026090⟫"));
+      R.child(R.slot($,"loss_desc")).value=event("starBlood",{amount:$.condition.hp_loss_percent});
     }
     if (R.bool(!R.bool(!R.bool(R.lookup($.condition, "sp_loss_percent"))))) {
-      R.child(R.slot($, "loss_desc")).value = (R.str((R.str("⟪010416⟫") + R.str(R.at($.condition, "sp_loss_percent")))) + R.str("⟪026091⟫"));
+      R.child(R.slot($,"loss_desc")).value=event("starStamina",{amount:$.condition.sp_loss_percent});
     }
     R.child(R.slot($, "demands")).value = R.dict([
       "type", "condition",
       "condition_key", R.copy($.condition_key),
       "condition", R.copy($.condition),
-      "description", (R.str((R.str((R.str((R.str((R.str((R.str("⟪010418⟫") + R.str(R.at($.condition, "name")))) + R.str("⟪010419⟫"))) + R.str(c.f.intval(R.at($.condition, "actions"))))) + R.str("⟪010420⟫"))) + R.str(c.f.implode("⟪025707⟫", $.loss_desc)))) + R.str("⟪025703⟫")),
+      "description",event("starTerms",{name:$.condition.name,turns:R.int($.condition.actions),loss:c.f.implode(event("list"),$.loss_desc)}),
       "button", (R.str((R.str((R.str((R.str("⟪010421⟫") + R.str(R.at($.condition, "name")))) + R.str(" · "))) + R.str(c.f.intval(R.at($.condition, "actions"))))) + R.str("⟪010422⟫"))
     ]);
     return $.demands;
@@ -2251,6 +2263,7 @@ export default function run(c, $) {
       $.pending = R.copy(R.at(R.at(R.at($.data, "clbpara"), "laika"), "pending"));
       $.demands = R.copy(c.f.laika_get_pending_tax_demands($.pending));
       $.refuse_idx = R.copy(c.f.count($.demands));
+      if (!Number.isSafeInteger($.choice)||$.choice<0||$.choice>$.refuse_idx) return false;
       $.paid = false;
       if (R.bool((R.bool((R.bool((R.cmp($.choice, 0) >= 0)) && R.bool((R.cmp($.choice, $.refuse_idx) < 0)))) && R.bool((R.lookup($.demands, $.choice) != null))))) {
         $.paid = R.copy(c.f.laika_apply_tax_demand(R.slot($, "data"), R.at($.demands, $.choice)));
@@ -2268,16 +2281,16 @@ export default function run(c, $) {
           $.chosen_demand = R.copy(R.at($.demands, $.choice));
           if (R.bool(R.eq(R.at($.chosen_demand, "type"), "stat", true))) {
             if (R.bool(c.f.in_array(R.at($.chosen_demand, "field"), R.list(["mhp", "msp"]), true))) {
-              R.modify(R.slot($, "log"), ".", (R.str((R.str((R.str((R.str("<span class=\"lime\">⟪010423⟫ ") + R.str(c.f.intval(R.at($.chosen_demand, "amount"))))) + R.str(" ⟪000340⟫"))) + R.str(c.f.laika_html(R.at($.chosen_demand, "name"))))) + R.str("⟪010424⟫</span><br>")));
+              R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str(event("starSacrifice",{amount:R.int($.chosen_demand.amount),stat:c.f.laika_html($.chosen_demand.name)}))+'</span>'+"<br>");
             } else {
-              R.modify(R.slot($, "log"), ".", (R.str((R.str((R.str((R.str("<span class=\"lime\">⟪010425⟫ ") + R.str(c.f.intval(R.at($.chosen_demand, "amount"))))) + R.str(" ⟪000340⟫"))) + R.str(c.f.laika_html(R.at($.chosen_demand, "name"))))) + R.str("⟪010426⟫</span><br>")));
+              R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str(event("starGiveStat",{amount:R.int($.chosen_demand.amount),stat:c.f.laika_html($.chosen_demand.name)}))+'</span>'+"<br>");
             }
           } else if (R.bool(R.eq(R.at($.chosen_demand, "type"), "item", true))) {
-            R.modify(R.slot($, "log"), ".", (R.str((R.str("<span class=\"lime\">⟪010427⟫") + R.str(c.f.laika_html(R.at($.chosen_demand, "name"))))) + R.str("⟪010428⟫</span><br>")));
+            R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str(event("starGiveItem",{item:c.f.laika_html($.chosen_demand.name)}))+'</span>'+"<br>");
           } else if (R.bool(R.eq(R.at($.chosen_demand, "type"), "condition", true))) {
             $.cname = R.copy((R.bool((R.lookup(R.lookup($.chosen_demand, "condition", true), "name") != null)) ? R.at(R.at($.chosen_demand, "condition"), "name") : "⟪010429⟫"));
             $.cacts = R.copy((R.bool((R.lookup(R.lookup($.chosen_demand, "condition", true), "actions") != null)) ? c.f.intval(R.at(R.at($.chosen_demand, "condition"), "actions")) : 0));
-            R.modify(R.slot($, "log"), ".", (R.str((R.str((R.str((R.str("<span class=\"lime\">⟪010430⟫") + R.str(c.f.laika_html($.cname)))) + R.str("⟪010431⟫ "))) + R.str($.cacts))) + R.str(" ⟪010432⟫</span><br>")));
+            R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str(event("starAccept",{name:c.f.laika_html($.cname),turns:$.cacts}))+'</span>'+"<br>");
           } else {
             R.modify(R.slot($, "log"), ".", "<span class=\"lime\">⟪010433⟫</span><br>");
           }
@@ -2285,6 +2298,7 @@ export default function run(c, $) {
           R.modify(R.slot($, "log"), ".", "<span class=\"red\">⟪010434⟫</span><br>");
         }
       }
+      if ($.paid && $.pending.rollback?.kind==="npc" && !$.data.action && $.pending.rollback.after_death) R.modify(R.slot($,"log"),".",'<span class="grey">'+R.str(event("starAfterKill"))+'</span>'+"<br>");
       if (R.bool(!R.bool($.paid))) {
         c.f.laika_rollback_progress(R.slot($, "data"), R.at($.pending, "rollback"));
         R.child(R.child(R.child(R.child(R.slot($, "data"), "clbpara"), "laika"), "stats"), "tax_refused").value = R.add(c.f.intval(R.at(R.at(R.at(R.at($.data, "clbpara"), "laika"), "stats"), "tax_refused")), 1);
@@ -2390,9 +2404,9 @@ export default function run(c, $) {
             "clbpara", R.copy(c.f.json_encode(R.at($.rollback, "npc_clbpara"), c.constant("JSON_UNESCAPED_UNICODE")))
           ]);
           if (R.bool((R.bool(!R.bool(!R.bool(R.lookup($.rollback, "npc_inventory")))) && R.bool(c.f.is_array(R.at($.rollback, "npc_inventory")))))) {
-            $.npc_update = R.copy(c.f.array_merge($.npc_update, R.at($.rollback, "npc_inventory")));
+            $.npc_update = restoreDeathChanges(c,$.rollback,$.npc_update);
           }
-          $.db.array_update((R.str($.tablepre) + "players"), $.npc_update, (R.str((R.str("pid='") + R.str(c.f.intval(R.at($.rollback, "npc_pid"))))) + R.str("' AND type<>'0'")));
+          if ($.npc_update) $.db.array_update((R.str($.tablepre) + "players"), $.npc_update, (R.str((R.str("pid='") + R.str(c.f.intval(R.at($.rollback, "npc_pid"))))) + R.str("' AND type<>'0'")));
         }
         if (R.bool(R.eq(c.f.intval(R.at($.rollback, "npc_type")), 15))) {
           if (R.bool(!R.bool(!R.bool(R.lookup($.rollback, "sanmadead_existed"))))) {
@@ -2417,7 +2431,7 @@ export default function run(c, $) {
         return null;
       }
       if (R.bool(R.eq(R.at($.rollback, "kind"), "item"))) {
-        c.f.laika_remove_inventory_item(R.slot($, "data"), R.at($.rollback, "item_name"), c.f.intval(R.at($.rollback, "amount")));
+        undoPickup(c,R.slot($,"data"),$.rollback);
         return null;
       }
       if (R.bool(R.eq(R.at($.rollback, "kind"), "threshold"))) {
@@ -2481,10 +2495,10 @@ export default function run(c, $) {
         if (R.bool((R.cmp($.total_sp_loss, 0) > 0))) {
           R.child(R.slot($, "parts")).value = (R.str($.total_sp_loss) + R.str(" ⟪007017⟫"));
         }
-        R.modify(R.slot($, "log"), ".", (R.str((R.str("<span class=\"grey\">⟪010436⟫ ") + R.str(c.f.implode("、", $.parts)))) + R.str("⟪025703⟫</span><br>")));
+        R.modify(R.slot($,"log"),".",'<span class="grey">'+R.str(event("starDrain",{loss:c.f.implode(event("list"),$.parts)}))+'</span>'+"<br>");
       }
       if (R.bool((R.bool(!R.bool(!R.bool($.expired_names))) && R.bool((R.cmp(c.f.intval(R.at($.data, "hp")), 0) > 0))))) {
-        R.modify(R.slot($, "log"), ".", (R.str((R.str("<span class=\"lime\">⟪010437⟫") + R.str(c.f.laika_html(c.f.implode("】、【", c.f.array_unique($.expired_names)))))) + R.str("⟪010438⟫</span><br>")));
+        R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str(event("starExpired",{names:c.f.laika_html(c.f.implode(event("list"),c.f.array_unique($.expired_names)))}))+'</span>'+"<br>");
       }
       if (R.bool((R.cmp(c.f.intval(R.at($.data, "hp")), 0) <= 0))) {
         R.child(R.child(R.child(R.slot($, "data"), "clbpara"), "laika"), "tax_condition_death").value = 1;
@@ -2724,7 +2738,7 @@ export default function run(c, $) {
         if (R.bool((R.cmp($.already_queued, $.gained) >= 0))) {
           continue _loop52;
         }
-        R.child(R.child(R.child(R.child(R.slot($, "data"), "clbpara"), "laika"), "item_candidates")).value = R.dict(["name", R.copy($.item_name), "before_count", R.add($.before, $.already_queued), "amount", (R.num($.gained) - R.num($.already_queued))]);
+        R.child(R.child(R.child(R.child(R.slot($, "data"), "clbpara"), "laika"), "item_candidates")).value = R.dict(["name", R.copy($.item_name), "before_count", R.add($.before, $.already_queued), "prior", R.copy($.before_counts?._stacks?.[$.item_name] ?? null), "amount", (R.num($.gained) - R.num($.already_queued))]);
       }
       return null;
     } finally { R.release($); }

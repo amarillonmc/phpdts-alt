@@ -64,7 +64,44 @@ export function* files(tests=false) {
    if(start<=0||t.slice(start).includes('<?')||!t.slice(start).endsWith('</script>\n'))throw Error('Missing static panel boundary')
    t=t.slice(0,start)+'<link rel="stylesheet" href="/shell/panel.css"><script defer src="/shell/panel.js"></script>\n'
  }
- if(file.endsWith('_sp_console_search.tpl.php'))t=t.replace('list="vsnamelist" maxlength="20"','list="vsnamelist" maxlength="256"')
+ if(file==='gamedata/templates/2_game.tpl.php'){
+   // On a fresh render we have the same ongoing encounter as the action
+   // endpoint. A profile instead of the opponent loses access to skills.
+   const profile="<?php include template('profile'); ?>"
+   if(t.split(profile).length!==2)throw Error('Missing Nouveau main view')
+   t=t.replace(profile,"<?php if($main=='battle_rev'){ include template('battle_rev'); } elseif($main=='battle'){ include template('battle'); } elseif($main=='itemmix_tips'){ include template('itemmix_tips'); } else { include template('profile'); } ?>")
+ }
+ if(file==='gamedata/templates/1_command.tpl.php'){
+   // An unlocked terminal installs a long datalist. A second player's
+   // unlock should not append it to every other player's command pane.
+   t=t.replace("if(isset($gamevars['apis']))", "if(isset($gamevars['apis']) && isset($clbpara['console']))")
+ }
+ if(file==='gamedata/templates/1_itemmix_tips.tpl.php'){
+   t=t.replace('<div style="width:720px">','<div class="mix-notebook" data-mb-main-kind="notebook">')
+     .replace('<div style="width:720px max-width:740px">','<div class="mix-notebook element-notes" data-mb-main-kind="notebook">')
+     .replaceAll('<div style="min-width: 500px;', '<div class="mix-pages" style="')
+     .replace('<div id="tipsinfo">', '<button autofocus type="button" class="notebook-close" onclick="closeDialog(this.closest(\'dialog\'))">关闭</button><div id="tipsinfo">')
+   if(t.split('class="mix-pages"').length!==3||!t.includes('notebook-close'))throw Error('Missing recipe notebook')
+ }
+ if(file==='gamedata/templates/1_sp_terminal.tpl.php'){
+   t=t.replace('<div style="text-align: center; width: 608px;">','<div class="terminal-layout">')
+     .replaceAll('<div style="width: 476px; float: left; margin-right: 5px;', '<div class="terminal-chart" tabindex="0" style="')
+     .replace('<div style="width: 118px; float: right; margin-left: 5px;">','<div class="terminal-options">')
+     .replace('<img class="dialog-background"', '<button type="button" class="terminal-close" onclick="closeDialog(this.closest(\'dialog\'))">关闭</button><img class="dialog-background"')
+   if(!['terminal-chart','terminal-layout','terminal-options'].every(cls=>t.includes(cls)))throw Error('Missing terminal layout')
+ }
+ if(file==='gamedata/templates/1_radar.tpl.php'){
+   t=t.replace('<?php echo $radarscreen?>','<section class="field-radar"><div class="mb-table-scroll radar-grid" role="region" aria-label="生命探测" tabindex="0"><?php echo $radarscreen?></div></section>')
+ }
+ if(file.endsWith('_sp_console_search.tpl.php')){
+   const start=t.indexOf("<?php include_once config('itmlist',")
+   const end=t.indexOf('</datalist>',start)
+   if(start<0||end<=start)throw Error('Missing terminal suggestions')
+   t=(t.slice(0,start)+t.slice(end+'</datalist>'.length))
+     .replace('list="vsnamelist" maxlength="20"','list="terminal-suggestions" maxlength="256" autocomplete="off"')
+     .replace('style="display;"','')
+     .replace(/id="csearch([012])"/g,(_,n)=>'id="csearch'+n+'" onchange="this.form.elements.cstype.style.display='+(n==='2'?"''":"'none'")+'"')
+ }
  if(file.endsWith('_vn_postitem.tpl.php')){
    let ingredients=0
    t=t.replace(/(<input type="text" name="vsname[0-4]"[^]*?maxlength=")30"/g,(_,head)=>{ingredients++;return head+'256"'})

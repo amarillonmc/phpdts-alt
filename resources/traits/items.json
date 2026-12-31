@@ -3282,5 +3282,16 @@
   "i03281": {"width":10},
   "i03282": {"width":8},
   "i03283": {"width":8,"traits":["medicine"]},
-  "i03284": {"width":8}
+  "i03284": {"width":8},
+  "i03285": {"width":6,"traits":["snack"]},
+  "i03286": {"width":7,"traits":["snack"]},
+  "i03287": {"width":8,"traits":["snack"]},
+  "i03288": {"width":7,"traits":["snack"]},
+  "i03289": {"width":5,"traits":["snack"]},
+  "i03290": {"width":2,"starts":["elevatorPool4"]},
+  "i03291": {"width":2},
+  "i03292": {"width":4,"traits":["elevatorPool2","elevatorPool8","elevatorPool9","elevatorPool12","elevatorPool14"],"starts":["elevatorPool4"]},
+  "i03293": {"width":4,"traits":["protectedDrop","elevatorPool8","elevatorPool14"],"starts":["elevatorPool6"]},
+  "i03294": {"width":16,"traits":["dbError"]},
+  "i03295": {"width":6,"starts":["rpRestorer"]}
 }

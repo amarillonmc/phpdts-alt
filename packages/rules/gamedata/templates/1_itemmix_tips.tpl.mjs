@@ -1,3 +1,4 @@
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · gamedata/templates/1_itemmix_tips.tpl.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -6,7 +7,7 @@ export default function run(c, $) {
     c.exit("Access Denied");
   }
   if (R.bool(R.eq($.itemcmd, "itemmix"))) {
-    c.emit("<div style=\"width:720px\">\n<div class=\"b1\" style=\"height:20px\"><span>⟪015454⟫</span></div>\n<div class=\"b3\" style=\"min-height:380px;display: flex;position:relative;justify-content: center;\">\n<div style=\"min-width: 500px;max-width:700px;max-height:400px;text-align:left;word-break:break-all;overflow:auto;\">\n");
+    c.emit("<div class=\"mix-notebook\" data-mb-main-kind=\"notebook\">\n<div class=\"b1\" style=\"height:20px\"><span>⟪015454⟫</span></div>\n<div class=\"b3\" style=\"min-height:380px;display: flex;position:relative;justify-content: center;\">\n<div class=\"mix-pages\" style=\"max-width:700px;max-height:400px;text-align:left;word-break:break-all;overflow:auto;\">\n");
     c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/game/itemplace.func.php")), $, true, false);
     $.mixhint = R.copy(c.f.init_itemmix_tips());
     c.emit("<form method=\"post\" id=\"maincmd\" name=\"maincmd\">\n<input type=\"hidden\" name=\"itemindex\" id=\"itemindex\" value=\"\">\n");
@@ -15,12 +16,12 @@ export default function run(c, $) {
     if (R.bool(!R.bool(!R.bool($.itemindex)))) {
       c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/game/itemplace.func.php")), $, true, false);
       $.mixhint2 = R.copy(c.f.init_itemmix_tips($.itemindex));
-      c.emit("<dialog id=\"itemmix_tips\" style=\"min-width: fit-content; min-height: fit-content;max-width: 400px;max-height: 600px;\">\n<div id=\"tipsinfo\">\n<div class=\"b3\" style=\"mdisplay: flex;position:relative;justify-content: center;\">\n<div style=\"text-align:left;word-break:break-all;overflow:auto;\">\n");
+      c.emit("<dialog id=\"itemmix_tips\" style=\"min-width: fit-content; min-height: fit-content;max-width: 400px;max-height: 600px;\">\n<button autofocus type=\"button\" class=\"notebook-close\" onclick=\"closeDialog(this.closest('dialog'))\">⟪011868⟫</button><div id=\"tipsinfo\">\n<div class=\"b3\" style=\"mdisplay: flex;position:relative;justify-content: center;\">\n<div style=\"text-align:left;word-break:break-all;overflow:auto;\">\n");
       c.emit($.mixhint2);
       c.emit("</div>\n</div>\n</div>\n<img class=\"dialog-background\" src=\"img/profile.gif\" onclick=\"closeDialog($('itemmix_tips'));this.disabled=true;\">\n</dialog>\n");
     }
   } else if (R.bool(R.eq($.itemcmd, "elementmix"))) {
-    c.emit("<style>\ntable.infotable {\nfloat: left;\nmargin-top: 10px;\nposition:relative;\ntext-align: center;\nborder-radius: 3px; \nborder:2px solid rgba(225, 124, 226, 0.25);\n}\ntable.infotable th {\nwidth: 55px;\ntext-align: center;\nborder:1px solid rgba(225, 124, 226, 0.4);\n}\n</style>\n<div style=\"width:720px max-width:740px\">\n<div class=\"b1\" style=\"height:20px\"><span>⟪015455⟫</span></div>\n<div class=\"b3\" style=\"min-height:380px;display: flex;position:relative;justify-content: center;\">\n<div style=\"min-width: 500px;max-width:720px;max-height:400px;text-align:left;word-break:break-all;overflow:auto;\">\n");
+    c.emit("<style>\ntable.infotable {\nfloat: left;\nmargin-top: 10px;\nposition:relative;\ntext-align: center;\nborder-radius: 3px; \nborder:2px solid rgba(225, 124, 226, 0.25);\n}\ntable.infotable th {\nwidth: 55px;\ntext-align: center;\nborder:1px solid rgba(225, 124, 226, 0.4);\n}\n</style>\n<div class=\"mix-notebook element-notes\" data-mb-main-kind=\"notebook\">\n<div class=\"b1\" style=\"height:20px\"><span>⟪015455⟫</span></div>\n<div class=\"b3\" style=\"min-height:380px;display: flex;position:relative;justify-content: center;\">\n<div class=\"mix-pages\" style=\"max-width:720px;max-height:400px;text-align:left;word-break:break-all;overflow:auto;\">\n");
     c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/game/elementmix.func.php")), $, true, false);
     $.smhint = R.copy(c.f.emix_init_elements_info($.pdata));
     if (R.bool(c.f.is_array(R.list(["element0", "element1", "element2", "element3", "element4", "element5"])))) {
@@ -32,8 +33,8 @@ export default function run(c, $) {
         c.emit("<table cellspacing=\"0\" cellpadding=\"0\" class=\"infotable\">\n<tr>\n<TD colspan=\"2\" class=\"b1\" style=\"width: 110px; height: 24px;\">");
         c.emit(R.at($.elements_info, $.ekey));
         c.emit("</TD>\n</tr>\n<tr class=\"map\" height=\"28\">\n<td colspan=\"2\">\n<span class=\"\">");
-        c.emit(R.at($.pdata, $.enum));
-        c.emit("</span> ⟪000026⟫\n</td>\n</tr>\n<tr class=\"map\" height=\"24\">\n<td colspan=\"2\">\n");
+        c.emit(event("elementStored",{amount:R.int(R.at($.pdata,$.enum))}));
+        c.emit("</span>\n</td>\n</tr>\n<tr class=\"map\" height=\"24\">\n<td colspan=\"2\">\n");
         $.domdesc_0 = R.copy(c.f.emix_init_elements_tags($.ekey, "dom", 0, $.pdata));
         c.emit($.domdesc_0);
         c.emit("</td>\n</tr>\n<tr class=\"map\" height=\"24\">\n<td colspan=\"2\">\n");

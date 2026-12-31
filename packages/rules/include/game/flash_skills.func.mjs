@@ -1,4 +1,5 @@
 import {event} from "../../../engine/events.mjs"
+import {possessive} from "../../../engine/combat-text.mjs"
 // BUFFALO · include/game/flash_skills.func.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -250,7 +251,7 @@ export default function run(c, $) {
           R.child(R.child(R.child(R.slot($, "ally"), "clbpara"), "flash_jojo"), "tickle_armed").value = 0;
           R.child(R.slot($, "foe"), "flash_tickled").value = 1;
           $.foe_nm = R.copy(c.f.htmlspecialchars((R.lookup($.foe, "nm", true) ?? (R.lookup($.foe, "name", true) ?? "⟪011587⟫")), c.constant("ENT_QUOTES"), "UTF-8"));
-          c.f.flash_skill_log($.ally, (R.str((R.str("⟪020194⟫") + R.str($.foe_nm))) + R.str("⟪020195⟫")));
+          c.f.flash_skill_log($.ally,event("battleJojo",{whose:possessive($.foe_nm)}));
         }
       }
       return null;

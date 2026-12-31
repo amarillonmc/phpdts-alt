@@ -13,6 +13,7 @@ import {failure} from './notices.ts'
 import {Streams} from './streams.ts'
 import {Shells} from './shell.ts'
 import {Catalog} from './catalog.ts'
+import {LocalAudio} from '../../packages/engine/audio.mjs'
 import {BrowserAssets} from './browser-assets.ts'
 import {renderPage} from './render.ts'
 
@@ -109,6 +110,7 @@ export async function server(settings:Settings,client:Gateway){
   let web=new BrowserAssets(settings.root,catalog)
   const base=path.join(settings.root,'public')
   const assets=new Set<string>(JSON.parse(fs.readFileSync(path.join(settings.root,'resources/static.json'),'utf8')))
+  for(const name of new LocalAudio(settings.root).files)assets.add(name)
   await fast.register(cookie)
   await fast.register(serving,{root:base,serve:false,dotfiles:'deny',maxAge:'7d',index:false,redirect:false})
   fast.removeContentTypeParser('application/json')
@@ -136,7 +138,7 @@ export async function server(settings:Settings,client:Gateway){
     if(r.method!=='POST'&&target==='gamedata/paperdoll/catalog.json'){
       return reply.header('Cache-Control','private, no-store').type('application/json; charset=utf-8').send(catalog.appearance[language(r)])
     }
-    if(r.method!=='POST'&&(assets.has(target)||/^shell\/[\w./-]+\.(?:js|css|svg|webp|woff2|png)$/.test(target)||/^audio\/[A-Z0-9_]+-\d+\.mp3$/.test(target))){
+    if(r.method!=='POST'&&(assets.has(target)||/^shell\/[\w./-]+\.(?:js|css|svg|webp|woff2|png)$/.test(target))){
       if(/\.(?:css|js)$/.test(target))return web.send(target,language(r),r,reply)
       return reply.sendFile(target)
     }

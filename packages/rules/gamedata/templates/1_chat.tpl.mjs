@@ -1,3 +1,4 @@
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · gamedata/templates/1_chat.tpl.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -44,7 +45,10 @@ export default function run(c, $) {
       c.emit($.em);
     }
   }
-  c.emit("</div>\n</form>\n<script type=\"text/javascript\">chat('ref', ");
+  c.emit("</div>");
+  c.emit("<span class=\"red\" hidden role=\"status\" id=\"chat-send-issue\">",event("chatSendIssue"),"</span>");
+  c.emit("<span class=\"red\" hidden role=\"status\" id=\"chat-read-issue\">",event("chatReadIssue"),"</span>");
+  c.emit("\n</form>\n<script type=\"text/javascript\">chat('ref', ");
   c.emit($.chatrefresh);
   c.emit(");</script>\n</div>\n</td>\n</tr>\n</table>\n\n<!-- JavaScript ⟪011875⟫ -->\n<script>\nfunction insertEm(em) {\ndocument.getElementById('chatmsg').value += \"[\" + em + \"]\";\n}\n\ndocument.getElementById('embtn').addEventListener('click', function () {\nvar panel = document.getElementById('empanel');\npanel.style.display = (panel.style.display == 'none') ? 'block' : 'none';\n});\n</script>");
   return 1;

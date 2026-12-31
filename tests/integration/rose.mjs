@@ -35,6 +35,7 @@ export function testRose(database,log=()=>{}){
     for(const seed of [176,1337]){
       await arrange({...packet(parts),action:'',bid:0})
       const made=await combine('15',seed)
+      assert.ok(t.text(made).includes('You crafted '+render(rose,'en')+' from '))
       const savedRow=await saved()
       assert.equal(savedRow.class,'hidden')
       const solution=savedRow.stuff[2]
@@ -99,7 +100,8 @@ export function testRose(database,log=()=>{}){
     const mask=String([i,j,pos].reduce((n,k)=>n|(1<<(k-1)),0))
     const before=selected(await player())
     assert.ok(!(await lookup('')).includes("class=\"yellow\" onclick=\"$('itemindex').value='@i01485'"),'False positive for a wrong ingredient')
-    await combine(mask,152)
+    const refused=await combine(mask,152)
+    assert.match(t.text(refused),/You can’t combine/)
     assert.deepEqual(selected(await player()),before,'Wrong red material consumed ingredients')
     await arrange({['itm'+j]:answer})
     const ready=await lookup('')

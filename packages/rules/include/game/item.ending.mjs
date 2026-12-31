@@ -13,6 +13,7 @@ export default function run(c, $) {
       R.alias(R.slot($, "gamevars"), R.slot(c.globals, "gamevars"));
       R.extract($, $.data, c.constant("EXTR_REFS"));
       R.alias(R.slot($, "itm"), R.slot($, R.str((R.str("itm") + R.str($.itmn)))));
+      c.replayEndingItem = R.str($.itm);
       R.alias(R.slot($, "itmk"), R.slot($, R.str((R.str("itmk") + R.str($.itmn)))));
       R.alias(R.slot($, "itme"), R.slot($, R.str((R.str("itme") + R.str($.itmn)))));
       R.alias(R.slot($, "itms"), R.slot($, R.str((R.str("itms") + R.str($.itmn)))));
@@ -78,7 +79,7 @@ export default function run(c, $) {
       } else if (R.bool(R.eq($.itm, "⟦i00710⟧"))) {
         $.button_dice = R.copy(c.f.rand(1, 10));
         if (R.bool((R.cmp($.button_dice, 5) < 0))) {
-          R.modify(R.slot($, "log"), ".", ("⟪021569⟫<span class=\"yellow\">" + R.str($.itm) + "</span>⟪021570⟫"));
+          R.modify(R.slot($,"log"),".",event("buttonInert",{button:'<span class="yellow">'+R.str($.itm)+'</span>'}));
           $.itm = R.copy(($.itmk = R.copy(($.itmsk = ""))));
           $.itme = R.copy(($.itms = 0));
         } else if (R.bool((R.cmp($.button_dice, 8) < 0))) {
@@ -87,7 +88,7 @@ export default function run(c, $) {
           c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/system.func.php")), $, true, false);
           c.f.gameover($.now, "end5", $.name);
         } else {
-          R.modify(R.slot($, "log"), ".", "⟪021571⟫<br>⟪021572⟫\"⟪010223⟫\"……⟪025708⟫<br>");
+          R.modify(R.slot($,"log"),".","⟪021571⟫<br>"+event("buttonLabel",{warning:"⟪010223⟫"})+"<br>");
           c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/state.func.php")), $, true, false);
           R.modify(R.slot($, "log"), ".", "⟪019748⟫<br>");
           c.f.death("button", "", 0, $.itm);

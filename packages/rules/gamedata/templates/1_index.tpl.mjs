@@ -1,3 +1,5 @@
+import {event} from "../../../engine/events.mjs"
+import {arenaDate} from "../../../engine/time.mjs"
 // BUFFALO · gamedata/templates/1_index.tpl.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -9,15 +11,7 @@ export default function run(c, $) {
   c.emit("<table align=\"center\" style=\"text-align:center;border:0;padding:0;\">\n<tr>\n<td><span class=\"yellow\">⟪014488⟫</span></td>\n<td style=\"text-align:left;\"><span class=\"evergreen\">");
   c.emit($.gameversion);
   c.emit("</span></td>\n<td style=\"text-align:center;padding:0 0 0 25px;\"><span class=\"yellow\">⟪014489⟫</span></td>\n</tr>\n<tr>\n<td><span class=\"yellow\">⟪014490⟫</span></td>\n<td style=\"text-align:left;\"><span class=\"evergreen\">");
-  c.emit($.month);
-  c.emit("⟪000368⟫");
-  c.emit($.day);
-  c.emit("⟪003246⟫ ⟪014491⟫");
-  c.emit(R.at($.week, (R.str($.wday))));
-  c.emit(" ");
-  c.emit($.hour);
-  c.emit(":");
-  c.emit($.min);
+  c.emit(arenaDate($));
   c.emit("</span></td>\n<td rowspan=\"4\" style=\"width:400px;vertical-align:top;text-align:left;padding:0 0 0 25px;\">\n<span class=\"evergreen\">\n");
   c.emit($.adminmsg);
   c.emit("</span>\n<br>\n<span class=\"evergreen\">⟪014492⟫\n<input type=\"button\" value=\"⟪014493⟫\" onclick=\"showModalDialog($('roomlist'));\">\n<div style=\"height:5px;\">&nbsp;</div>\n");
@@ -58,9 +52,9 @@ export default function run(c, $) {
   }
   c.emit("</div>\n<div>\n");
   if (R.bool($.groomid)) {
-    c.emit("<span class=\"yellow\">⟪014501⟫");
-    c.emit($.groomid);
-    c.emit(" ⟪000055⟫</span> \n");
+    c.emit("<span class=\"yellow\">");
+    c.emit(event("currentRoomNo",{id:$.groomid}));
+    c.emit("</span> \n");
   } else {
     c.emit("⟪014502⟫<span id=\"lastwin\">");
     c.emit(R.at($.gwin, $.winmode));

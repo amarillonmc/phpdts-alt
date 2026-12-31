@@ -1,3 +1,4 @@
+import {event} from "../../../../../engine/events.mjs"
 // BUFFALO · gamedata/ruleset/ANOTHER/include/another.actions.php · f9b507c
 import * as R from "../../../../../engine/values.mjs"
 
@@ -31,7 +32,7 @@ export default function run(c, $) {
       R.child(R.slot($, "an"), "ground_place").value = R.int(R.at($.actor, "pls"));
       if (R.bool((R.bool(c.f.another_talent($.actor, "L1")) && R.bool((R.cmp(c.f.mt_rand(1, 10000), (R.num(c.f.another_talent_value($.actor, "L1")) * R.num(100))) <= 0))))) {
         R.modify(R.child(R.slot($, "actor"), "money"), "+", R.at(R.at($.config, "economy"), "fortune_money"));
-        R.child(R.slot($, "messages")).value = (R.str((R.str("⟪007137⟫") + R.str(R.at(R.at($.config, "economy"), "fortune_money")))) + R.str("⟪007138⟫"));
+        R.child(R.slot($,"messages")).value=event("anWindfall",{cash:$.config.economy.fortune_money});
       }
       $.candidates = R.record();
       const _loop1Source = $.players;
@@ -54,15 +55,15 @@ export default function run(c, $) {
         if (R.bool((R.cmp(c.f.mt_rand(1, 10000), (R.num(c.f.another_discovery_chance($.actor, $.base, $.kind, $.target)) * R.num(100))) <= 0))) {
           c.f.another_discover_player(R.slot($, "actor"), $.target, $.now);
           if (R.bool((R.cmp(R.at($.target, "hp"), 0) <= 0))) {
-            R.child(R.slot($, "messages")).value = (R.str((R.str("⟪007139⟫") + R.str(c.f.another_name($.target)))) + R.str("⟪007140⟫"));
+            R.child(R.slot($,"messages")).value=event("anSpottedEquipment",{target:c.f.another_name($.target)});
           } else {
             $.trole = R.copy((R.bool(!R.bool(!R.bool(R.lookup($.target, "type")))) ? (R.lookup(R.lookup(R.lookup($.target, "clbpara", true), "another", true), "npc_role", true) ?? "") : ""));
             if (R.bool(R.eq($.trole, "elite", true))) {
-              R.child(R.slot($, "messages")).value = (R.str((R.str("⟪007139⟫") + R.str(c.f.another_name($.target)))) + R.str("⟪007141⟫"));
+              R.child(R.slot($,"messages")).value=event("anSpottedElite",{target:c.f.another_name($.target)});
             } else if (R.bool(R.eq($.trole, "mirror", true))) {
-              R.child(R.slot($, "messages")).value = (R.str((R.str("⟪007139⟫") + R.str(c.f.another_name($.target)))) + R.str("⟪007142⟫"));
+              R.child(R.slot($,"messages")).value=event("anSpottedEcho",{target:c.f.another_name($.target)});
             } else {
-              R.child(R.slot($, "messages")).value = (R.str((R.str("⟪007139⟫") + R.str(c.f.another_name($.target)))) + R.str("。"));
+              R.child(R.slot($,"messages")).value=event("anSpotted",{target:c.f.another_name($.target)});
             }
           }
           c.f.another_gain_exp(R.slot($, "actor"), 1, R.slot($, "messages"));
@@ -138,7 +139,7 @@ export default function run(c, $) {
         R.child(R.slot($, "actor"), "pls").value = R.copy($.to);
         R.remove($.an, "ground_place");
         R.child(R.slot($, "an"), "known_players").value = R.record();
-        R.child(R.slot($, "messages")).value = (R.str((R.str("⟪007149⟫") + R.str(R.at(R.at(R.at($.config, "maps"), $.to), "name")))) + R.str("。"));
+        R.child(R.slot($,"messages")).value=event("anArrive",{place:$.config.maps[$.to].name});
         c.f.another_items_search(R.slot($, "actor"), R.slot($, "room"), R.slot($, "players"), $.now, R.slot($, "messages"));
         $.success = true;
       } else if (R.bool(R.eq($.action, "search", true))) {
@@ -192,10 +193,10 @@ export default function run(c, $) {
         if (R.bool((R.cmp(c.f.mt_rand(1, 100), c.f.another_talent_value($.actor, "LU")) <= 0))) {
           R.child(R.slot($, "room"), "result").value = R.dict(["kind", "escape", "winners", R.copy(c.f.another_team_members($.players, $.actor)), "time", R.copy($.now)]);
           R.child(R.slot($, "messages")).value = "⟪007156⟫";
-          c.f.another_notice(R.slot($, "room"), (R.str((R.str("⟪007157⟫") + R.str($.place))) + R.str("⟪007158⟫")), $.now);
+          c.f.another_notice(R.slot($,"room"),event("anSignalBreach",{place:$.place}),$.now);
         } else {
           R.child(R.slot($, "messages")).value = "⟪007159⟫";
-          c.f.another_notice(R.slot($, "room"), (R.str((R.str("⟪007160⟫") + R.str($.place))) + R.str("⟪007161⟫")), $.now);
+          c.f.another_notice(R.slot($,"room"),event("anSignalFailed",{place:$.place}),$.now);
         }
       } else if (R.bool(R.eq($.action, "loot", true))) {
         if (R.bool((R.cmp(R.at($.target, "hp"), 0) > 0))) {
@@ -231,7 +232,7 @@ export default function run(c, $) {
           return false;
         }
         R.child(R.child(R.child(R.child(R.child(R.slot($, "players"), $.target_id), "clbpara"), "another"), "invites"), $.pid).value = R.copy($.now);
-        c.f.another_personal_notice(R.child(R.slot($, "players"), $.target_id), (R.str(c.f.another_name($.actor)) + R.str("⟪007168⟫")), $.now);
+        c.f.another_personal_notice(R.child(R.slot($,"players"),$.target_id),event("anInvite",{actor:c.f.another_name($.actor)}),$.now);
         $.success = true;
       } else if (R.bool(R.eq($.action, "accept_team", true))) {
         if (R.bool((R.bool((R.bool((R.bool(!R.bool($.target)) || R.bool(!R.bool(R.lookup(R.lookup($.an, "invites", true), $.target_id))))) || R.bool(R.at($.target, "type")))) || R.bool((R.cmp(R.at($.target, "hp"), 0) <= 0))))) {
@@ -312,7 +313,7 @@ export default function run(c, $) {
             R.child(R.child(R.child(R.child(R.slot($, "players"), $.target_id), "clbpara"), "another"), "rep").value = R.copy(c.f.round(R.add((R.lookup(R.lookup(R.lookup(R.lookup($.players, $.target_id, true), "clbpara", true), "another", true), "rep", true) ?? 0), $.amount), 2));
           }
         }
-        c.f.another_personal_notice(R.child(R.slot($, "players"), $.target_id), (R.str(c.f.another_name($.actor)) + R.str("⟪007176⟫")), $.now);
+        c.f.another_personal_notice(R.child(R.slot($,"players"),$.target_id),event("anSent",{actor:c.f.another_name($.actor)}),$.now);
         R.child(R.slot($, "messages")).value = "⟪007177⟫";
         $.success = true;
       } else {

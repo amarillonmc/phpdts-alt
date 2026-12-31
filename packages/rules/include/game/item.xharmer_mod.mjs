@@ -1,3 +1,4 @@
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · include/game/item.xharmer_mod.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -85,7 +86,7 @@ export default function run(c, $) {
       R.alias(R.slot($, "log"), R.slot(c.globals, "log"));
       R.modify(R.slot($, "log"), ".", "<span class=\"yellow\">⟪022190⟫</span><br>");
       R.modify(R.slot($, "log"), ".", "<span class=\"glitchb\">\n\t⟪022256⟫<br>\n\t⟪022257⟫<br>\n\t⟪022258⟫<br>\n\t⟪022259⟫<br></span><br>");
-      R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">⟪022260⟫<span class=\"tmagenta\">" + R.str($.itm) + "</span>⟪022261⟫</span><br>"));
+      R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("xmodUseless",{item:'<span class="tmagenta">'+R.str($.itm)+'</span>'}))+'</span>'+"<br>");
       return null;
     } finally { R.release($); }
   });
@@ -218,16 +219,16 @@ export default function run(c, $) {
   });
   c.declare("xmod_build_menu", function rule_xmod_build_menu(..._args) {
     const $ = R.bindArgs(R.scope(), _args, ["itmn","prompt","options"]);
-    $.html = (R.str((R.str((R.str((R.str((R.str((R.str((R.str((R.str("<input type=\"hidden\" name=\"mode\" value=\"item\">") + R.str("<input type=\"hidden\" name=\"usemode\" value=\"xharmer_mod\">"))) + R.str("<input type=\"hidden\" name=\"itmp\" value=\""))) + R.str(R.int($.itmn)))) + R.str("\">"))) + R.str($.prompt))) + R.str("<br>"))) + R.str("<input type=\"radio\" name=\"command\" id=\"menu\" value=\"menu\" checked>"))) + R.str("<a onclick=sl(\"menu\"); href=\"javascript:void(0);\">⟪000046⟫</a><br><br>"));
+    $.html="<input type=\"hidden\" name=\"mode\" value=\"item\"><input type=\"hidden\" name=\"usemode\" value=\"xharmer_mod\"><input type=\"hidden\" name=\"itmp\" value=\""+R.int($.itmn)+"\"><fieldset class=\"bf-modify\"><legend>"+R.str($.prompt)+"</legend><label><input type=\"radio\" name=\"command\" id=\"menu\" value=\"menu\" checked><span>⟪000046⟫</span></label>";
     const _loop1Source = $.options;
     _loop1: for (const _loop1Key of R.keys(_loop1Source)) {
       c.tick();
       $.val = _loop1Key;
       $.label = R.copy(_loop1Source[_loop1Key]);
       $.id = R.copy(c.f.htmlspecialchars($.val, c.constant("ENT_QUOTES"), "UTF-8"));
-      R.modify(R.slot($, "html"), ".", (R.str((R.str((R.str((R.str((R.str((R.str((R.str((R.str((R.str("<input type=\"radio\" name=\"command\" id=\"") + R.str($.id))) + R.str("\" value=\""))) + R.str($.id))) + R.str("\">"))) + R.str("<a onclick=sl(\""))) + R.str($.id))) + R.str("\"); href=\"javascript:void(0);\">"))) + R.str($.label))) + R.str("</a><br>")));
+      R.modify(R.slot($,"html"),".","<label><input type=\"radio\" name=\"command\" id=\""+$.id+"\" value=\""+$.id+"\"><span>"+R.str($.label)+"</span></label>");
     }
-    R.modify(R.slot($, "html"), ".", "<br><input type=\"button\" class=\"cmdbutton\" onclick=\"postCmd('gamecmd','command.php');\" value=\"⟪011508⟫\">");
+    R.modify(R.slot($, "html"), ".", "</fieldset><input type=\"button\" class=\"cmdbutton\" onclick=\"postCmd('gamecmd','command.php');\" value=\"⟪011508⟫\">");
     return $.html;
     return null;
   });
@@ -249,7 +250,7 @@ export default function run(c, $) {
       if (R.bool(!R.eq($.itms, $.nosta, true))) {
         R.increment(R.slot($, "itms"), -1, true);
         if (R.bool((R.cmp($.itms, 0) <= 0))) {
-          R.modify(R.slot($, "log"), ".", ("<span class=\"red\">" + R.str($.used_name) + "</span>⟪021479⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("itemSpent",{item:'<span class="red">'+R.str($.used_name)+'</span>'})+"<br>");
           $.itm = R.copy(($.itmk = R.copy(($.itmsk = R.copy(($.itmpara = ""))))));
           $.itme = R.copy(($.itms = 0));
         }
@@ -294,7 +295,7 @@ export default function run(c, $) {
         }
         $.wpara = R.copy(c.f.get_itmpara($.weppara));
         if (R.bool(!R.bool(!R.bool(R.lookup($.wpara, "x_fed"))))) {
-          R.modify(R.slot($, "log"), ".", ("⟪001792⟫<span class=\"yellow\">" + R.str($.wep) + "</span>⟪022265⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("xmodFed",{weapon:'<span class="yellow">'+R.str($.wep)+'</span>'})+"<br>");
           return true;
         }
         if (R.bool((R.bool((R.cmp($.hp, 150) < 0)) || R.bool((R.cmp($.sp, 150) < 0))))) {
@@ -306,7 +307,7 @@ export default function run(c, $) {
           c.tick();
           if (R.bool(c.f.xmod_is_valid_sacrifice($.data, $.i, $.itmn))) {
             $.s_nm = R.copy(c.f.htmlspecialchars($[R.str((R.str("itm") + R.str($.i)))], c.constant("ENT_QUOTES"), "UTF-8"));
-            R.child(R.slot($, "opts"), (R.str("xm_") + R.str($.i))).value = ("⟪022268⟫[" + R.str($.i) + "]：" + R.str($.s_nm) + "⟪013075⟫:" + R.str($[R.str((R.str("itme") + R.str($.i)))]) + " / ⟪013076⟫:" + R.str($[R.str((R.str("itms") + R.str($.i)))]) + "）");
+            R.child(R.slot($,"opts"),"xm_"+R.str($.i)).value=event("xmodFeedSlot",{slot:$.i,item:$.s_nm,power:$["itme"+R.str($.i)],durability:$["itms"+R.str($.i)]});
           }
         }
         if (R.bool(!R.bool($.opts))) {
@@ -314,7 +315,7 @@ export default function run(c, $) {
           return true;
         }
         R.modify(R.slot($, "log"), ".", (R.str("<span class=\"tmagenta\">⟪022270⟫</span><br>") + R.str("<span class=\"grey\">⟪022271⟫</span><br>")));
-        $.cmd = R.copy(c.f.xmod_build_menu($.itmn, (R.str((R.str("⟪022272⟫<span class=\"yellow\">") + R.str(c.f.htmlspecialchars($.wep, c.constant("ENT_QUOTES"), "UTF-8")))) + R.str("</span>⟪022273⟫50%⟪022274⟫")), $.opts));
+        $.cmd=R.copy(c.f.xmod_build_menu($.itmn,event("xmodFeed",{weapon:'<span class="yellow">'+R.str(c.f.htmlspecialchars($.wep,c.constant("ENT_QUOTES"),"UTF-8"))+'</span>'}),$.opts));
         return true;
       }
       if (R.bool(R.eq($.itm, "⟦i02023⟧", true))) {
@@ -339,17 +340,17 @@ export default function run(c, $) {
         $.sk_msg = "";
         if (R.bool(!R.bool(c.f.xmod_has_sk($.wepsk, "N")))) {
           c.f.xmod_add_sk(R.slot($, "wepsk"), "N");
-          $.sk_msg = ("⟪022278⟫<span class=\"yellow\">【" + R.str(R.at($.itemspkinfo, "N")) + "】</span>⟪022279⟫");
+          $.sk_msg=event("xmodPierce",{trait:'<span class="yellow">'+R.str("【"+R.str(R.at($.itemspkinfo,"N"))+"】")+'</span>'});
         } else if (R.bool(!R.bool(c.f.xmod_has_sk($.wepsk, "n")))) {
           c.f.xmod_add_sk(R.slot($, "wepsk"), "n");
-          $.sk_msg = ("⟪022280⟫<span class=\"yellow\">【" + R.str(R.at($.itemspkinfo, "n")) + "】</span>⟪022281⟫");
+          $.sk_msg=event("xmodAwaken",{trait:'<span class="yellow">'+R.str("【"+R.str(R.at($.itemspkinfo,"n"))+"】")+'</span>'});
         }
         $.cur_pct = R.copy((R.bool((R.lookup($.wpara, "AddDamagePercentage") != null)) ? R.int(R.at($.wpara, "AddDamagePercentage")) : 0));
         $.pct_msg = "";
         if (R.bool((R.cmp($.cur_pct, 24) < 0))) {
           $.add_pct = R.copy(c.f.min(8, (R.num(24) - R.num($.cur_pct))));
           R.child(R.slot($, "wpara"), "AddDamagePercentage").value = R.add($.cur_pct, $.add_pct);
-          $.pct_msg = ("⟪022282⟫<span class=\"yellow\">" + R.str(R.at($.wpara, "AddDamagePercentage")) + "%</span>⟪025704⟫");
+          $.pct_msg=event("xmodBonus",{bonus:'<span class="yellow">'+R.str(R.str(R.at($.wpara,"AddDamagePercentage"))+"%")+'</span>'});
         }
         $.old_wep = R.copy($.wep);
         c.f.xmod_mark_modified(R.slot($, "wep"), R.slot($, "wepsk"), true);
@@ -362,17 +363,17 @@ export default function run(c, $) {
           $.new_weps = R.copy(c.f.max(1, R.int(c.f.floor((R.num(R.int($.weps)) * R.num(0.85))))));
           if (R.bool((R.cmp($.new_weps, R.int($.weps)) < 0))) {
             $.weps = R.copy($.new_weps);
-            $.wear_msg = ("⟪022284⟫<span class=\"red\">" + R.str($.weps) + "</span>⟪001768⟫");
+            $.wear_msg=event("xmodWear",{durability:'<span class="red">'+R.str($.weps)+'</span>'});
           }
         }
-        R.modify(R.slot($, "log"), ".", (R.str((R.str(("⟪022285⟫<span class=\"yellow\">" + R.str($.rivets) + "</span><span class=\"tmagenta\">⟪026053⟫</span>⟪022287⟫<span class=\"yellow\">" + R.str($.old_wep) + "</span>⟪025704⟫<br>")) + R.str(("<span class=\"yellow\">" + R.str($.wep) + "</span>⟪022288⟫<span class=\"yellow\">" + R.str($.eff_gain) + "</span>⟪022289⟫<span class=\"yellow\">" + R.str($.wepe) + "</span>⟪026051⟫⟪025704⟫" + R.str($.sk_msg) + R.str($.pct_msg) + "<br>")))) + R.str((R.str($.wear_msg) + "⟪022290⟫<span class=\"red\">120</span>⟪010349⟫<br>"))));
+        R.modify(R.slot($,"log"),".",event("xmodRivet",{count:'<span class="yellow">'+R.str($.rivets)+'</span>',rivet:'<span class="tmagenta">'+R.str(event("xmodRivetName"))+'</span>',weapon:'<span class="yellow">'+R.str($.old_wep)+'</span>'})+"<br>"+event("xmodPower",{weapon:'<span class="yellow">'+R.str($.wep)+'</span>',gain:'<span class="yellow">'+R.str($.eff_gain)+'</span>',total:'<span class="yellow">'+R.str($.wepe)+'</span>'})+$.sk_msg+$.pct_msg+"<br>"+$.wear_msg+event("xmodShock",{sp:'<span class="red">'+R.str(120)+'</span>'})+"<br>");
         if (R.bool((R.cmp($.rivets, 3) >= 0))) {
           $.recoil_obbs = R.copy(c.f.min(90, (R.num(15) * R.num((R.num($.rivets) - R.num(2))))));
           if (R.bool((R.cmp(c.f.rand(1, 100), $.recoil_obbs) <= 0))) {
             $.recoil_dmg = R.copy(c.f.max(1, R.int(c.f.floor((R.num($.hp) * R.num(0.45))))));
             $.hp = R.copy(c.f.max(1, (R.num($.hp) - R.num($.recoil_dmg))));
             c.f.xmod_add_inf(R.slot($, "inf"), "b");
-            R.modify(R.slot($, "log"), ".", ("<span class=\"red\">⟪022291⟫ " + R.str($.recoil_dmg) + " ⟪022292⟫</span><br>"));
+            R.modify(R.slot($,"log"),".",'<span class="red">'+R.str(event("xmodOverload",{damage:$.recoil_dmg}))+'</span>'+"<br>");
           } else {
             R.modify(R.slot($, "log"), ".", "<span class=\"grey\">⟪022293⟫</span><br>");
           }
@@ -395,7 +396,7 @@ export default function run(c, $) {
         }
         $.wpara = R.copy(c.f.get_itmpara($.weppara));
         if (R.bool(!R.bool(!R.bool(R.lookup($.wpara, "x_arc"))))) {
-          R.modify(R.slot($, "log"), ".", ("⟪001792⟫<span class=\"yellow\">" + R.str($.wep) + "</span>⟪022295⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("xmodSparks",{weapon:'<span class="yellow">'+R.str($.wep)+'</span>'})+"<br>");
           return true;
         }
         if (R.bool((R.cmp($.sp, 280) < 0))) {
@@ -431,7 +432,7 @@ export default function run(c, $) {
         $.sp = R.copy(c.f.max(0, (R.num($.sp) - R.num(280))));
         c.f.xmod_add_inf(R.slot($, "inf"), "e");
         c.f.xmod_add_inf(R.slot($, "inf"), "u");
-        R.modify(R.slot($, "log"), ".", (R.str((R.str((R.str((R.str(("<span class=\"tmagenta\">⟪022299⟫" + R.str($.old_wep) + "⟪022300⟫</span><br>")) + R.str("<span class=\"grey\">⟪022301⟫</span><br>"))) + R.str(("<span class=\"yellow\">" + R.str($.wep) + "</span>⟪022288⟫<span class=\"yellow\">420</span>⟪022289⟫<span class=\"yellow\">" + R.str($.wepe) + "</span>⟪022302⟫<span class=\"yellow\">220</span>⟪022303⟫<span class=\"yellow\">【")))) + R.str(c.f.implode(" / ", c.f.array_unique($.extra_sk))))) + R.str("】</span>⟪022281⟫<br>")));
+        R.modify(R.slot($,"log"),".",'<span class="tmagenta">'+R.str(event("xmodWire",{weapon:$.old_wep}))+'</span>'+"<br>"+'<span class="grey">'+R.str("⟪022301⟫")+'</span>'+"<br>"+event("xmodArc",{weapon:'<span class="yellow">'+R.str($.wep)+'</span>',gain:'<span class="yellow">'+R.str(420)+'</span>',total:'<span class="yellow">'+R.str($.wepe)+'</span>',damage:'<span class="yellow">'+R.str(220)+'</span>',traits:'<span class="yellow">'+R.str("【"+c.f.implode(" / ",c.f.array_unique($.extra_sk))+"】")+'</span>'})+"<br>");
         if (R.bool($.had_silencer)) {
           R.modify(R.slot($, "log"), ".", "<span class=\"red\">⟪022304⟫</span><br>");
         }
@@ -458,15 +459,15 @@ export default function run(c, $) {
         }
         $.wpara = R.copy(c.f.get_itmpara($.weppara));
         if (R.bool(!R.bool(!R.bool(R.lookup($.wpara, "x_temper"))))) {
-          R.modify(R.slot($, "log"), ".", ("⟪001792⟫<span class=\"yellow\">" + R.str($.wep) + "</span>⟪022310⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("xmodBranded",{weapon:'<span class="yellow">'+R.str($.wep)+'</span>'})+"<br>");
           return true;
         }
         $.opts = R.dict([
-          "xm_burn", "⟪022311⟫80%⟪022312⟫12⟪022313⟫1.75⟪006226⟫+900⟪006249⟫+280⟪022314⟫≥10⟪022315⟫250⟪001280⟫/200⟪011909⟫",
-          "xm_eternal", "⟪022316⟫20%⟪022317⟫150⟪022318⟫≥300⟪006276⟫≥300⟪022319⟫1⟪022320⟫0⟪022321⟫"
+          "xm_burn",event("xmodBurnChoice"),
+          "xm_eternal",event("xmodForeverChoice")
         ]);
         R.modify(R.slot($, "log"), ".", (R.str("<span class=\"tmagenta\">⟪022322⟫</span><br>") + R.str("<span class=\"grey\">⟪006244⟫</span><br>")));
-        $.cmd = R.copy(c.f.xmod_build_menu($.itmn, (R.str((R.str("⟪022323⟫<span class=\"yellow\">") + R.str(c.f.htmlspecialchars($.wep, c.constant("ENT_QUOTES"), "UTF-8")))) + R.str(("</span>⟪013075⟫:" + R.str($.wepe) + " / ⟪013076⟫:" + R.str($.weps) + "⟪022324⟫"))), $.opts));
+        $.cmd=R.copy(c.f.xmod_build_menu($.itmn,event("xmodPact",{weapon:'<span class="yellow">'+R.str(c.f.htmlspecialchars($.wep,c.constant("ENT_QUOTES"),"UTF-8"))+'</span>',power:$.wepe,durability:$.weps}),$.opts));
         return true;
       }
       if (R.bool(R.eq($.itm, "⟦i02026⟧", true))) {
@@ -487,14 +488,14 @@ export default function run(c, $) {
             continue _loop3;
           }
           $.s_nm = R.copy(c.f.htmlspecialchars($[R.str($.slot)], c.constant("ENT_QUOTES"), "UTF-8"));
-          R.child(R.slot($, "opts"), (R.str("xm_") + R.str($.slot))).value = (R.str(c.f.xmod_slot_label($.slot)) + R.str(("：" + R.str($.s_nm) + "⟪013075⟫:" + R.str($[R.str((R.str($.slot) + R.str("e")))]) + " / ⟪013076⟫:" + R.str($[R.str((R.str($.slot) + R.str("s")))]) + "）")));
+          R.child(R.slot($,"opts"),"xm_"+R.str($.slot)).value=event("xmodArmorChoice",{slot:c.f.xmod_slot_label($.slot),item:$.s_nm,power:$[$.slot+"e"],durability:$[$.slot+"s"]});
         }
         if (R.bool(!R.bool($.opts))) {
           R.modify(R.slot($, "log"), ".", "⟪022327⟫<br>");
           return true;
         }
         R.modify(R.slot($, "log"), ".", (R.str("<span class=\"tmagenta\">⟪022328⟫</span><br>") + R.str("<span class=\"grey\">⟪022329⟫</span><br>")));
-        $.cmd = R.copy(c.f.xmod_build_menu($.itmn, "⟪022330⟫+550⟪022331⟫/+150⟪013076⟫/⟪022332⟫18%/⟪001649⟫1⟪022333⟫200⟪022334⟫", $.opts));
+        $.cmd=R.copy(c.f.xmod_build_menu($.itmn,event("xmodLine"),$.opts));
         return true;
       }
       if (R.bool(R.eq($.itm, "⟦i02027⟧", true))) {
@@ -516,7 +517,7 @@ export default function run(c, $) {
           }
           $.s_nm = R.copy(c.f.htmlspecialchars($[R.str($.slot)], c.constant("ENT_QUOTES"), "UTF-8"));
           $.extra_desc = R.copy((R.bool(R.eq($.slot, "ara", true)) ? "⟪022337⟫" : "⟪022338⟫"));
-          R.child(R.slot($, "opts"), (R.str("xm_") + R.str($.slot))).value = (R.str(c.f.xmod_slot_label($.slot)) + R.str(("：" + R.str($.s_nm) + "⟪013075⟫:" + R.str($[R.str((R.str($.slot) + R.str("e")))]) + " / ⟪013076⟫:" + R.str($[R.str((R.str($.slot) + R.str("s")))]) + " → +500⟪022331⟫/+120⟪013076⟫/⟪022339⟫200/" + R.str($.extra_desc) + "）")));
+          R.child(R.slot($,"opts"),"xm_"+R.str($.slot)).value=event("xmodLimbChoice",{slot:c.f.xmod_slot_label($.slot),item:$.s_nm,power:$[$.slot+"e"],durability:$[$.slot+"s"],bonus:$.extra_desc});
         }
         if (R.bool(!R.bool($.opts))) {
           R.modify(R.slot($, "log"), ".", "⟪022340⟫<br>");
@@ -543,7 +544,7 @@ export default function run(c, $) {
             continue _loop5;
           }
           $.s_nm = R.copy(c.f.htmlspecialchars($[R.str($.slot)], c.constant("ENT_QUOTES"), "UTF-8"));
-          R.child(R.slot($, "opts"), (R.str("xm_") + R.str($.slot))).value = (R.str(c.f.xmod_slot_label($.slot)) + R.str(("：" + R.str($.s_nm) + "⟪013075⟫:" + R.str($[R.str((R.str($.slot) + R.str("e")))]) + " / ⟪013076⟫:" + R.str($[R.str((R.str($.slot) + R.str("s")))]) + "）")));
+          R.child(R.slot($,"opts"),"xm_"+R.str($.slot)).value=event("xmodArmorChoice",{slot:c.f.xmod_slot_label($.slot),item:$.s_nm,power:$[$.slot+"e"],durability:$[$.slot+"s"]});
         }
         if (R.bool(!R.bool($.opts))) {
           R.modify(R.slot($, "log"), ".", "⟪022345⟫/⟪022346⟫<br>");
@@ -551,7 +552,7 @@ export default function run(c, $) {
         }
         $.est_loss = R.copy(c.f.max(350, R.int(c.f.ceil((R.num($.mhp) * R.num(0.30))))));
         R.modify(R.slot($, "log"), ".", (R.str("<span class=\"spitem2\">⟪022347⟫</span><br>") + R.str("<span class=\"grey\">⟪022348⟫</span><br>")));
-        $.cmd = R.copy(c.f.xmod_build_menu($.itmn, ("⟪022349⟫<br><span class=\"red\">⟪022350⟫ " + R.str($.est_loss) + " ⟪022351⟫≤35⟪022352⟫</span>"), $.opts));
+        $.cmd=R.copy(c.f.xmod_build_menu($.itmn,"⟪022349⟫<br>"+'<span class="red">'+R.str(event("xmodWingWarn",{hp:$.est_loss}))+'</span>',$.opts));
         return true;
       }
       if (R.bool(R.eq($.itm, "⟦i02029⟧", true))) {
@@ -571,7 +572,7 @@ export default function run(c, $) {
             continue _loop6;
           }
           $.s_nm = R.copy(c.f.htmlspecialchars($[R.str($.slot)], c.constant("ENT_QUOTES"), "UTF-8"));
-          R.child(R.slot($, "opts"), (R.str("xm_") + R.str($.slot))).value = (R.str(c.f.xmod_slot_label($.slot)) + R.str(("：" + R.str($.s_nm) + "⟪013075⟫:" + R.str($[R.str((R.str($.slot) + R.str("e")))]) + " / ⟪013076⟫:" + R.str($[R.str((R.str($.slot) + R.str("s")))]) + "）")));
+          R.child(R.slot($,"opts"),"xm_"+R.str($.slot)).value=event("xmodArmorChoice",{slot:c.f.xmod_slot_label($.slot),item:$.s_nm,power:$[$.slot+"e"],durability:$[$.slot+"s"]});
         }
         if (R.bool(!R.bool($.opts))) {
           R.modify(R.slot($, "log"), ".", "⟪022355⟫/⟪022346⟫<br>");
@@ -580,7 +581,7 @@ export default function run(c, $) {
         $.est_msp_loss = R.copy(c.f.max(220, R.int(c.f.ceil((R.num($.msp) * R.num(0.35))))));
         $.est_att_loss = R.copy(c.f.max(1, R.int(c.f.ceil((R.num($.att) * R.num(0.20))))));
         R.modify(R.slot($, "log"), ".", (R.str("<span class=\"spitem2\">⟪022356⟫</span><br>") + R.str("<span class=\"grey\">⟪022357⟫</span><br>")));
-        $.cmd = R.copy(c.f.xmod_build_menu($.itmn, ("⟪022358⟫<br><span class=\"red\">⟪022350⟫ " + R.str($.est_msp_loss) + " ⟪022359⟫ " + R.str($.est_att_loss) + " ⟪022360⟫≤35⟪022352⟫</span>"), $.opts));
+        $.cmd=R.copy(c.f.xmod_build_menu($.itmn,"⟪022358⟫<br>"+'<span class="red">'+R.str(event("xmodPaintWarn",{sp:$.est_msp_loss,attack:Math.max(0,Math.min($.est_att_loss,R.num($.att)-1))}))+'</span>',$.opts));
         return true;
       }
       if (R.bool(R.eq($.itm, "⟦i01543⟧", true))) {
@@ -589,7 +590,7 @@ export default function run(c, $) {
           return true;
         }
         if (R.bool((R.bool(c.f.xmod_has_sk($.arbsk, "B")) && R.bool(c.f.xmod_has_sk($.arbsk, "b"))))) {
-          R.modify(R.slot($, "log"), ".", ("⟪001792⟫<span class=\"yellow\">" + R.str($.arb) + "</span>⟪022364⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("xmodFull",{armor:'<span class="yellow">'+R.str($.arb)+'</span>'})+"<br>");
           return true;
         }
         if (R.bool((R.bool((R.cmp($.mhp, 600) < 0)) || R.bool((R.cmp($.msp, 400) < 0))))) {
@@ -597,7 +598,7 @@ export default function run(c, $) {
           return true;
         }
         $.s_nm = R.copy(c.f.htmlspecialchars($.arb, c.constant("ENT_QUOTES"), "UTF-8"));
-        $.opts = R.dict(["xm_core", ("⟪022366⟫" + R.str($.s_nm) + "⟪022367⟫+⟪022368⟫80⟪022369⟫50%⟪022370⟫50%⟪022371⟫50%⟪022372⟫1⟪022373⟫")]);
+        $.opts=R.dict(["xm_core",event("xmodHeartChoice",{item:$.s_nm})]);
         R.modify(R.slot($, "log"), ".", (R.str("<span class=\"spitem2\">⟪022374⟫</span><br>") + R.str("<span class=\"grey\">⟪022375⟫</span><br>")));
         $.cmd = R.copy(c.f.xmod_build_menu($.itmn, "⟪022376⟫", $.opts));
         return true;
@@ -717,7 +718,7 @@ export default function run(c, $) {
         if (R.bool(!R.bool(!R.bool($.elem_candidates)))) {
           $.picked_ek = R.copy(R.at($.elem_candidates, c.f.array_rand($.elem_candidates)));
           c.f.xmod_add_sk(R.slot($, "wepsk"), $.picked_ek);
-          $.inherited_msg = ("⟪022383⟫<span class=\"yellow\">【" + R.str(R.at($.itemspkinfo, $.picked_ek)) + "】</span>⟪022281⟫");
+          $.inherited_msg=event("xmodInherit",{trait:'<span class="yellow">'+R.str("【"+R.str(R.at($.itemspkinfo,$.picked_ek))+"】")+'</span>'});
         }
         R.child(R.slot($, "wpara"), "x_fed").value = 1;
         c.f.xmod_add_sk(R.slot($, "wepsk"), "v");
@@ -728,8 +729,8 @@ export default function run(c, $) {
         c.f.destory_single_item(R.slot($, "data"), $.sac_slot, 0);
         $.hp = R.copy(c.f.max(1, R.int(c.f.floor((R.num($.hp) * R.num(0.5))))));
         $.sp = R.copy(c.f.max(1, R.int(c.f.floor((R.num($.sp) * R.num(0.5))))));
-        $.dur_msg = R.copy((R.bool((R.cmp($.dur_gain, 0) > 0)) ? ("⟪022385⟫<span class=\"yellow\">" + R.str($.dur_gain) + "</span>⟪022289⟫<span class=\"yellow\">" + R.str($.weps) + "</span>⟪026051⟫") : ""));
-        R.modify(R.slot($, "log"), ".", (R.str((R.str(("<span class=\"tmagenta\">⟪022386⟫" + R.str($.sac_name) + "⟪022387⟫</span><br>")) + R.str(("<span class=\"yellow\">" + R.str($.wep) + "</span>⟪022288⟫<span class=\"yellow\">" + R.str($.eff_gain) + "</span>⟪022289⟫<span class=\"yellow\">" + R.str($.wepe) + "</span>⟪026051⟫" + R.str($.dur_msg) + "⟪022389⟫<span class=\"yellow\">⟪022388⟫</span>" + R.str($.inherited_msg) + "<br>")))) + R.str(("⟪022390⟫<span class=\"red\">" + R.str($.hp) + "</span> / ⟪001913⟫<span class=\"red\">" + R.str($.sp) + "</span>⟪026051⟫⟪025704⟫<br>"))));
+        $.dur_msg=R.cmp($.dur_gain,0)>0?event("xmodDurable",{gain:'<span class="yellow">'+R.str($.dur_gain)+'</span>',total:'<span class="yellow">'+R.str($.weps)+'</span>'}):"";
+        R.modify(R.slot($,"log"),".",'<span class="tmagenta">'+R.str(event("xmodDissolve",{item:$.sac_name}))+'</span>'+"<br>"+event("xmodAbsorb",{weapon:'<span class="yellow">'+R.str($.wep)+'</span>',gain:'<span class="yellow">'+R.str($.eff_gain)+'</span>',total:'<span class="yellow">'+R.str($.wepe)+'</span>',durability:$.dur_msg,bond:'<span class="yellow">'+R.str("⟪022388⟫")+'</span>'})+$.inherited_msg+"<br>"+event("xmodDrain",{hp:'<span class="red">'+R.str($.hp)+'</span>',sp:'<span class="red">'+R.str($.sp)+'</span>'})+"<br>");
         c.f.xmod_consume_mod_item(R.slot($, "data"), $.itmn, $.used_name, $.wep);
         c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/game/achievement.func.php")), $, true, false);
         c.f.check_item_achievement_rev($.name, $.used_name, $.orig_ie, $.orig_is, $.orig_ik, $.orig_isk);
@@ -786,7 +787,7 @@ export default function run(c, $) {
           $.weppara = R.copy($.wpara);
           $.hp = R.copy(c.f.max(1, (R.num($.hp) - R.num(250))));
           $.sp = R.copy(c.f.max(0, (R.num($.sp) - R.num(200))));
-          R.modify(R.slot($, "log"), ".", (R.str((R.str("<span class=\"tmagenta\">⟪022400⟫</span><br>") + R.str(("⟪022401⟫<span class=\"yellow\">" + R.str($.wep) + "</span>⟪022402⟫<span class=\"red\">" + R.str($.weps) + "</span>⟪022403⟫<span class=\"yellow\">" + R.str($.eff_gain) + "</span>⟪022289⟫<span class=\"yellow\">" + R.str($.wepe) + "</span>⟪022404⟫<span class=\"yellow\">280</span>⟪022405⟫<span class=\"yellow\">【" + R.str(R.at($.itemspkinfo, "c")) + "】</span>⟪025704⟫<br>")))) + R.str((R.str($.gun_lock_msg) + "⟪022406⟫<span class=\"red\">250</span>⟪010348⟫<span class=\"red\">200</span>⟪010349⟫<br>"))));
+          R.modify(R.slot($,"log"),".",'<span class="tmagenta">'+R.str("⟪022400⟫")+'</span>'+"<br>"+event("xmodBurn",{weapon:'<span class="yellow">'+R.str($.wep)+'</span>',gain:'<span class="yellow">'+R.str($.eff_gain)+'</span>',total:'<span class="yellow">'+R.str($.wepe)+'</span>',durability:'<span class="red">'+R.str($.weps)+'</span>',damage:'<span class="yellow">'+R.str(280)+'</span>',trait:'<span class="yellow">'+R.str("【"+R.str(R.at($.itemspkinfo,"c"))+"】")+'</span>'})+"<br>"+$.gun_lock_msg+event("xmodScorch",{hp:'<span class="red">'+R.str(250)+'</span>',sp:'<span class="red">'+R.str(200)+'</span>'})+"<br>");
         } else {
           if (R.bool((R.bool((R.cmp($.hp, 300) < 0)) || R.bool((R.cmp($.sp, 300) < 0))))) {
             R.modify(R.slot($, "log"), ".", "⟪022407⟫300⟪022408⟫<br>");
@@ -799,13 +800,13 @@ export default function run(c, $) {
           if (R.bool($.is_gun)) {
             $.weps = 150;
             c.f.xmod_add_sk(R.slot($, "wepsk"), "o");
-            $.dur_desc = "⟪022409⟫<span class=\"yellow\">150</span>⟪022410⟫";
+            $.dur_desc=event("xmodLoader",{rounds:'<span class="yellow">'+R.str(150)+'</span>'});
           } else if (R.bool($.is_bow)) {
             $.weps = 150;
-            $.dur_desc = "⟪022411⟫<span class=\"yellow\">150</span>⟪022412⟫";
+            $.dur_desc=event("xmodQuiver",{rounds:'<span class="yellow">'+R.str(150)+'</span>'});
           } else {
             $.weps = R.copy($.nosta);
-            $.dur_desc = "⟪022413⟫<span class=\"yellow\">∞</span>";
+            $.dur_desc=event("xmodEndless",{limit:'<span class="yellow">'+R.str("∞")+'</span>'});
           }
           R.child(R.slot($, "wpara"), "x_temper").value = "eternal";
           c.f.xmod_add_sk(R.slot($, "wepsk"), "v");
@@ -815,7 +816,7 @@ export default function run(c, $) {
           $.hp = 1;
           $.sp = 0;
           c.f.xmod_add_inf(R.slot($, "inf"), "u");
-          R.modify(R.slot($, "log"), ".", (R.str((R.str("<span class=\"tmagenta\">⟪022415⟫</span><br>") + R.str(("⟪022416⟫<span class=\"yellow\">" + R.str($.wep) + "</span>⟪022417⟫<span class=\"yellow\">" + R.str($.wepe) + "</span>⟪025707⟫" + R.str($.dur_desc) + "⟪022418⟫<span class=\"yellow\">⟪022388⟫</span>⟪025704⟫<br>")))) + R.str("<span class=\"red\">⟪022419⟫</span><br>")));
+          R.modify(R.slot($,"log"),".",'<span class="tmagenta">'+R.str("⟪022415⟫")+'</span>'+"<br>"+event("xmodForever",{weapon:'<span class="yellow">'+R.str($.wep)+'</span>',power:'<span class="yellow">'+R.str($.wepe)+'</span>',durability:$.dur_desc,bond:'<span class="yellow">'+R.str("⟪022388⟫")+'</span>'})+"<br>"+'<span class="red">'+R.str("⟪022419⟫")+'</span>'+"<br>");
         }
         c.f.xmod_consume_mod_item(R.slot($, "data"), $.itmn, $.used_name, $.wep);
         c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/game/achievement.func.php")), $, true, false);
@@ -859,7 +860,7 @@ export default function run(c, $) {
         if (R.bool(!R.bool(!R.bool($.res_pool)))) {
           $.picked_rk = R.copy(R.at($.res_pool, c.f.array_rand($.res_pool)));
           c.f.xmod_add_sk(R.slot($, R.str((R.str($.choice) + R.str("sk")))), $.picked_rk);
-          $.res_msg = ("⟪022423⟫<span class=\"yellow\">【" + R.str(R.at($.itemspkinfo, $.picked_rk)) + "】</span>⟪022424⟫");
+          $.res_msg=event("xmodResist",{trait:'<span class="yellow">'+R.str("【"+R.str(R.at($.itemspkinfo,$.picked_rk))+"】")+'</span>'});
         }
         c.f.xmod_add_sk(R.slot($, R.str((R.str($.choice) + R.str("sk")))), "V");
         c.f.xmod_mark_modified(R.slot($, R.str($.choice)), R.slot($, R.str((R.str($.choice) + R.str("sk")))), true);
@@ -867,7 +868,7 @@ export default function run(c, $) {
         $[R.str((R.str($.choice) + R.str("para")))] = R.copy($.apara);
         c.f.xmod_apply_cursed_skill(R.slot($, "data"));
         $.hp = R.copy(c.f.max(1, (R.num($.hp) - R.num(200))));
-        R.modify(R.slot($, "log"), ".", (R.str((R.str("<span class=\"tmagenta\">⟪022426⟫</span><br>") + R.str(("<span class=\"yellow\">" + R.str($[R.str($.choice)]) + "</span>⟪022427⟫<span class=\"yellow\">550</span>⟪022289⟫<span class=\"yellow\">" + R.str($[R.str((R.str($.choice) + R.str("e")))]) + "</span>⟪022428⟫<span class=\"yellow\">" + R.str($[R.str((R.str($.choice) + R.str("s")))]) + "</span>⟪022429⟫<span class=\"yellow\">" + R.str(R.at($.apara, "DecreaseDamagePercentage")) + "%</span>" + R.str($.res_msg) + "⟪025704⟫<br>")))) + R.str("<span class=\"red\">⟪022430⟫</span><br>")));
+        R.modify(R.slot($,"log"),".",'<span class="tmagenta">'+R.str("⟪022426⟫")+'</span>'+"<br>"+event("xmodLiner",{armor:'<span class="yellow">'+R.str($[$.choice])+'</span>',total:'<span class="yellow">'+R.str($[$.choice+"e"])+'</span>',durability:'<span class="yellow">'+R.str($[$.choice+"s"])+'</span>',gain:'<span class="yellow">'+R.str(550)+'</span>',percent:'<span class="yellow">'+R.str(R.str(R.at($.apara,"DecreaseDamagePercentage"))+"%")+'</span>',resistance:$.res_msg})+"<br>"+'<span class="red">'+R.str("⟪022430⟫")+'</span>'+"<br>");
         c.f.xmod_consume_mod_item(R.slot($, "data"), $.itmn, $.used_name, $[R.str($.choice)]);
         c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/game/achievement.func.php")), $, true, false);
         c.f.check_item_achievement_rev($.name, $.used_name, $.orig_ie, $.orig_is, $.orig_ik, $.orig_isk);
@@ -902,21 +903,21 @@ export default function run(c, $) {
           R.child(R.slot($, "apara"), "IgnoreUpperBreak").value = 1;
           c.f.xmod_add_inf(R.slot($, "inf"), "a");
           c.f.xmod_append_lore(R.slot($, "apara"), "⟪022434⟫");
-          $.limb_msg = ("⟪001807⟫<span class=\"yellow\">【" + R.str(R.at($.itemspkinfo, "H")) + "】</span>⟪022435⟫<span class=\"lime\">⟪022436⟫</span>⟪022437⟫");
+          $.limb_msg=event("xmodArms",{traits:'<span class="yellow">'+R.str("【"+R.str(R.at($.itemspkinfo,"H"))+"】")+'</span>',injury:'<span class="lime">'+R.str("⟪022436⟫")+'</span>'});
         } else {
           c.f.xmod_add_sk(R.slot($, "arfsk"), "m");
           c.f.xmod_add_sk(R.slot($, "arfsk"), "M");
           R.child(R.slot($, "apara"), "IgnoreLowerBreak").value = 1;
           c.f.xmod_add_inf(R.slot($, "inf"), "f");
           c.f.xmod_append_lore(R.slot($, "apara"), "⟪022438⟫");
-          $.limb_msg = ("⟪001807⟫<span class=\"yellow\">【" + R.str(R.at($.itemspkinfo, "m")) + "+" + R.str(R.at($.itemspkinfo, "M")) + "】</span>⟪022435⟫<span class=\"lime\">⟪022439⟫</span>⟪022440⟫");
+          $.limb_msg=event("xmodLegs",{traits:'<span class="yellow">'+R.str("【"+R.str(R.at($.itemspkinfo,"m"))+"+"+R.str(R.at($.itemspkinfo,"M"))+"】")+'</span>',injury:'<span class="lime">'+R.str("⟪022439⟫")+'</span>'});
         }
         c.f.xmod_add_sk(R.slot($, R.str((R.str($.choice) + R.str("sk")))), "v");
         c.f.xmod_mark_modified(R.slot($, R.str($.choice)), R.slot($, R.str((R.str($.choice) + R.str("sk")))), true);
         $[R.str((R.str($.choice) + R.str("para")))] = R.copy($.apara);
         $.hp = R.copy(c.f.max(1, (R.num($.hp) - R.num(250))));
         $.sp = R.copy(c.f.max(0, (R.num($.sp) - R.num(250))));
-        R.modify(R.slot($, "log"), ".", (R.str((R.str((R.str((R.str("<span class=\"tmagenta\">⟪022441⟫") + R.str(c.f.xmod_slot_label($.choice)))) + R.str("⟪025704⟫</span><br>"))) + R.str(("<span class=\"yellow\">" + R.str($[R.str($.choice)]) + "</span>⟪022427⟫<span class=\"yellow\">500</span>⟪022289⟫<span class=\"yellow\">" + R.str($[R.str((R.str($.choice) + R.str("e")))]) + "</span>⟪022428⟫<span class=\"yellow\">" + R.str($[R.str((R.str($.choice) + R.str("s")))]) + "</span>⟪022442⟫<span class=\"yellow\">200</span>⟪010352⟫<br>")))) + R.str((R.str($.limb_msg) + "⟪022444⟫<span class=\"red\">250</span>⟪010348⟫<span class=\"red\">250</span>⟪022443⟫<br>"))));
+        R.modify(R.slot($,"log"),".",'<span class="tmagenta">'+R.str(event("xmodSnap",{slot:c.f.xmod_slot_label($.choice)}))+'</span>'+"<br>"+event("xmodShackle",{armor:'<span class="yellow">'+R.str($[$.choice])+'</span>',total:'<span class="yellow">'+R.str($[$.choice+"e"])+'</span>',durability:'<span class="yellow">'+R.str($[$.choice+"s"])+'</span>',gain:'<span class="yellow">'+R.str(500)+'</span>',reduction:'<span class="yellow">'+R.str(200)+'</span>'})+"<br>"+$.limb_msg+event("xmodCost",{hp:'<span class="red">'+R.str(250)+'</span>',sp:'<span class="red">'+R.str(250)+'</span>'})+"<br>");
         c.f.xmod_consume_mod_item(R.slot($, "data"), $.itmn, $.used_name, $[R.str($.choice)]);
         c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/game/achievement.func.php")), $, true, false);
         c.f.check_item_achievement_rev($.name, $.used_name, $.orig_ie, $.orig_is, $.orig_ik, $.orig_isk);
@@ -959,7 +960,7 @@ export default function run(c, $) {
         $[R.str((R.str($.choice) + R.str("para")))] = R.copy($.apara);
         c.f.xmod_apply_cursed_skill(R.slot($, "data"));
         c.f.xmod_trigger_dialogue(R.slot($, "data"), "xharmer_wing_coat");
-        R.modify(R.slot($, "log"), ".", (R.str((R.str("<span class=\"spitem2\">⟪022448⟫</span><br>") + R.str(("<span class=\"yellow\">" + R.str($[R.str($.choice)]) + "</span>⟪022449⟫<span class=\"yellow\">【" + R.str(R.at($.itemspkinfo, "B")) + "】</span>⟪022450⟫<span class=\"red\">" + R.str($[R.str((R.str($.choice) + R.str("e")))]) + "</span>⟪022451⟫<span class=\"red\">" + R.str($[R.str((R.str($.choice) + R.str("s")))]) + "</span>⟪022452⟫<span class=\"red\">⟪022453⟫</span>⟪022454⟫<br>")))) + R.str(("<span class=\"red\">⟪022455⟫ " + R.str($.mhp_loss) + " ⟪022456⟫ " + R.str($.mhp) + "⟪026051⟫⟪025704⟫</span><br>"))));
+        R.modify(R.slot($,"log"),".",'<span class="spitem2">'+R.str("⟪022448⟫")+'</span>'+"<br>"+event("xmodWing",{armor:'<span class="yellow">'+R.str($[$.choice])+'</span>',trait:'<span class="yellow">'+R.str("【"+R.str(R.at($.itemspkinfo,"B"))+"】")+'</span>',defense:'<span class="red">'+R.str($[$.choice+"e"])+'</span>',durability:'<span class="red">'+R.str($[$.choice+"s"])+'</span>',curse:'<span class="red">'+R.str("⟪022453⟫")+'</span>'})+"<br>"+'<span class="red">'+R.str(event("xmodWingPrice",{loss:$.mhp_loss,hp:$.mhp}))+'</span>'+"<br>");
         c.f.xmod_consume_mod_item(R.slot($, "data"), $.itmn, $.used_name, $[R.str($.choice)]);
         c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/game/achievement.func.php")), $, true, false);
         c.f.check_item_achievement_rev($.name, $.used_name, $.orig_ie, $.orig_is, $.orig_ik, $.orig_isk);
@@ -987,7 +988,7 @@ export default function run(c, $) {
         if (R.bool((R.cmp($.sp, $.msp) > 0))) {
           $.sp = R.copy($.msp);
         }
-        $.att_loss = R.copy(c.f.max(1, R.int(c.f.ceil((R.num($.att) * R.num(0.20))))));
+        const beforePaint=R.num($.att); $.att_loss = R.copy(c.f.max(1, R.int(c.f.ceil((R.num($.att) * R.num(0.20))))));
         $.att = R.copy(c.f.max(1, (R.num($.att) - R.num($.att_loss))));
         $[R.str((R.str($.choice) + R.str("e")))] = R.copy(c.f.max(1, R.int(c.f.floor((R.num($[R.str((R.str($.choice) + R.str("e")))]) * R.num(0.5))))));
         if (R.bool(R.eq($[R.str((R.str($.choice) + R.str("s")))], $.nosta, true))) {
@@ -1004,7 +1005,7 @@ export default function run(c, $) {
         $[R.str((R.str($.choice) + R.str("para")))] = R.copy($.apara);
         c.f.xmod_apply_cursed_skill(R.slot($, "data"));
         c.f.xmod_trigger_dialogue(R.slot($, "data"), "xharmer_iris_coat");
-        R.modify(R.slot($, "log"), ".", (R.str((R.str("<span class=\"spitem2\">⟪022460⟫</span><br>") + R.str(("<span class=\"yellow\">" + R.str($[R.str($.choice)]) + "</span>⟪022449⟫<span class=\"yellow\">【" + R.str(R.at($.itemspkinfo, "b")) + "】</span>⟪022461⟫<span class=\"red\">" + R.str($[R.str((R.str($.choice) + R.str("e")))]) + "</span>⟪022451⟫<span class=\"red\">" + R.str($[R.str((R.str($.choice) + R.str("s")))]) + "</span>⟪022452⟫<span class=\"red\">⟪022453⟫</span>⟪022454⟫<br>")))) + R.str(("<span class=\"red\">⟪022462⟫ " + R.str($.msp_loss) + " ⟪022456⟫ " + R.str($.msp) + "⟪022463⟫ " + R.str($.att_loss) + " ⟪010352⟫</span><br>"))));
+        R.modify(R.slot($,"log"),".",'<span class="spitem2">'+R.str("⟪022460⟫")+'</span>'+"<br>"+event("xmodPaint",{armor:'<span class="yellow">'+R.str($[$.choice])+'</span>',trait:'<span class="yellow">'+R.str("【"+R.str(R.at($.itemspkinfo,"b"))+"】")+'</span>',defense:'<span class="red">'+R.str($[$.choice+"e"])+'</span>',durability:'<span class="red">'+R.str($[$.choice+"s"])+'</span>',curse:'<span class="red">'+R.str("⟪022453⟫")+'</span>'})+"<br>"+'<span class="red">'+R.str(event("xmodPaintPrice",{loss:$.msp_loss,sp:$.msp,attack:Math.max(0,beforePaint-R.num($.att))}))+'</span>'+"<br>");
         c.f.xmod_consume_mod_item(R.slot($, "data"), $.itmn, $.used_name, $[R.str($.choice)]);
         c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/game/achievement.func.php")), $, true, false);
         c.f.check_item_achievement_rev($.name, $.used_name, $.orig_ie, $.orig_is, $.orig_ik, $.orig_isk);
@@ -1057,7 +1058,7 @@ export default function run(c, $) {
           R.modify(R.slot($, "rp"), "+", 666);
         }
         c.f.xmod_trigger_dialogue(R.slot($, "data"), "xharmer_corebox");
-        R.modify(R.slot($, "log"), ".", (R.str((R.str("<span class=\"spitem2\">⟪022468⟫</span><br>") + R.str(("<span class=\"yellow\">" + R.str($.arb) + "</span>⟪022469⟫<span class=\"yellow\">【" + R.str(R.at($.itemspkinfo, "B")) + "+" + R.str(R.at($.itemspkinfo, "b")) + "】</span>⟪022470⟫<span class=\"yellow\">80</span>⟪010352⟫<br>")))) + R.str(("<span class=\"red\">⟪022471⟫-" + R.str($.mhp_loss) + "⟪022472⟫ " + R.str($.mhp) + "⟪022473⟫-" + R.str($.msp_loss) + "⟪022472⟫ " + R.str($.msp) + "⟪022474⟫-" + R.str($.def_loss) + "⟪022475⟫ 1 ⟪022476⟫</span><br>"))));
+        R.modify(R.slot($,"log"),".",'<span class="spitem2">'+R.str("⟪022468⟫")+'</span>'+"<br>"+event("xmodHeart",{armor:'<span class="yellow">'+R.str($.arb)+'</span>',traits:'<span class="yellow">'+R.str("【"+R.str(R.at($.itemspkinfo,"B"))+"+"+R.str(R.at($.itemspkinfo,"b"))+"】")+'</span>',durability:'<span class="yellow">'+R.str(80)+'</span>'})+"<br>"+'<span class="red">'+R.str(event("xmodHeartPrice",{hpLoss:$.mhp_loss,hp:$.mhp,spLoss:$.msp_loss,sp:$.msp,defLoss:$.def_loss}))+'</span>'+"<br>");
         c.f.xmod_consume_mod_item(R.slot($, "data"), $.itmn, $.used_name, $.arb);
         c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/game/achievement.func.php")), $, true, false);
         c.f.check_item_achievement_rev($.name, $.used_name, $.orig_ie, $.orig_is, $.orig_ik, $.orig_isk);

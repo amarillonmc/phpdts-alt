@@ -1,3 +1,4 @@
+import {event} from "../../../../../../engine/events.mjs"
 // BUFFALO · gamedata/ruleset/ACBRA_2009/include/game/event.func.php · f9b507c
 import * as R from "../../../../../../engine/values.mjs"
 
@@ -24,7 +25,7 @@ export default function run(c, $) {
             $.dice2 = (R.num($.sp) - R.num(1));
           }
           R.modify(R.slot($, "sp"), "-", $.dice2);
-          R.modify(R.slot($, "log"), ".", ("⟪006858⟫<BR>⟪006857⟫ <font color=\"red\"><b>" + R.str($.dice2) + "</b></font>  ⟪001062⟫<BR>"));
+          R.modify(R.slot($,"log"),".","⟪006858⟫<br>"+event("oldStamina",{amount:'<span class="red b">'+R.str($.dice2)+'</span>'})+"<br>");
         } else {
           R.modify(R.slot($, "log"), ".", "⟪006859⟫...⟪006860⟫...<BR>");
         }
@@ -35,7 +36,7 @@ export default function run(c, $) {
           $.inf = R.copy(c.f.str_replace("h", "", $.inf));
           $.inf = (R.str($.inf) + R.str("h"));
         } else if (R.bool(R.eq($.dice1, 3))) {
-          $.log = (R.str($.log) + R.str(("⟪006863⟫<font color=\"red\"><b>" + R.str($.dice2) + "</b></font> ⟪006864⟫<BR>")));
+          R.modify(R.slot($,"log"),".",event("oldCrows",{amount:'<span class="red b">'+R.str($.dice2)+'</span>'})+"<br>");
           R.modify(R.slot($, "hp"), "-", $.dice2);
         } else {
           $.log = (R.str($.log) + R.str("⟪006865⟫<BR>"));
@@ -56,7 +57,7 @@ export default function run(c, $) {
             $.dice2 = (R.num($.sp) - R.num(1));
           }
           R.modify(R.slot($, "sp"), "-", $.dice2);
-          $.log = (R.str($.log) + R.str(("⟪006867⟫<BR>⟪006857⟫ <font color=\"red\"><b>" + R.str($.dice2) + "</b></font> ⟪001062⟫<BR>")));
+          R.modify(R.slot($,"log"),".","⟪006867⟫<br>"+event("oldStamina",{amount:'<span class="red b">'+R.str($.dice2)+'</span>'})+"<br>");
         } else {
           $.log = (R.str($.log) + R.str("⟪006859⟫...⟪006868⟫...<BR>"));
         }
@@ -71,7 +72,7 @@ export default function run(c, $) {
           $.inf = R.copy(c.f.str_replace("f", "", $.inf));
           $.inf = (R.str($.inf) + R.str("f"));
         } else if (R.bool(R.eq($.dice1, 3))) {
-          $.log = (R.str($.log) + R.str(("⟪006871⟫<font color=\"red\"><b>" + R.str($.dice2) + "</b></font> ⟪006864⟫<BR>")));
+          R.modify(R.slot($,"log"),".",event("oldRocks",{amount:'<span class="red b">'+R.str($.dice2)+'</span>'})+"<br>");
           R.modify(R.slot($, "hp"), "-", $.dice2);
         } else {
           $.log = (R.str($.log) + R.str("⟪006859⟫...⟪006872⟫...<BR>"));
@@ -83,7 +84,7 @@ export default function run(c, $) {
           $.inf = R.copy(c.f.str_replace("f", "", $.inf));
           $.inf = (R.str($.inf) + R.str("f"));
         } else if (R.bool(R.eq($.dice1, 3))) {
-          $.log = (R.str($.log) + R.str(("⟪006875⟫<font color=\"red\"><b>" + R.str($.dice2) + "</b></font> ⟪006864⟫<BR>")));
+          R.modify(R.slot($,"log"),".",event("oldNail",{amount:'<span class="red b">'+R.str($.dice2)+'</span>'})+"<br>");
           R.modify(R.slot($, "hp"), "-", $.dice2);
         } else {
           $.log = (R.str($.log) + R.str("⟪006859⟫...⟪006872⟫...<BR>"));
@@ -95,7 +96,7 @@ export default function run(c, $) {
           $.inf = R.copy(c.f.str_replace("h", "", $.inf));
           $.inf = (R.str($.inf) + R.str("h"));
         } else if (R.bool(R.eq($.dice1, 3))) {
-          $.log = (R.str($.log) + R.str(("⟪006863⟫<font color=\"red\"><b>" + R.str($.dice2) + "</b></font> ⟪006864⟫<BR>")));
+          R.modify(R.slot($,"log"),".",event("oldCrows",{amount:'<span class="red b">'+R.str($.dice2)+'</span>'})+"<br>");
           R.modify(R.slot($, "hp"), "-", $.dice2);
         } else {
           $.log = (R.str($.log) + R.str("⟪006865⟫<BR>"));
@@ -113,7 +114,7 @@ export default function run(c, $) {
           $.inf = R.copy(c.f.str_replace("a", "", $.inf));
           $.inf = (R.str($.inf) + R.str("a"));
         } else if (R.bool(R.eq($.dice1, 3))) {
-          $.log = (R.str($.log) + R.str(("⟪006878⟫<font color=\"red\"><b>" + R.str($.dice2) + "</b></font> ⟪006864⟫<BR>")));
+          R.modify(R.slot($,"log"),".",event("oldDog",{amount:'<span class="red b">'+R.str($.dice2)+'</span>'})+"<br>");
           R.modify(R.slot($, "hp"), "-", $.dice2);
         } else {
           $.log = (R.str($.log) + R.str("⟪006859⟫...⟪006879⟫...<BR>"));
@@ -126,7 +127,7 @@ export default function run(c, $) {
             $.dice2 = (R.num($.sp) - R.num(1));
           }
           R.modify(R.slot($, "sp"), "-", $.dice2);
-          $.log = (R.str($.log) + R.str(("⟪006867⟫<BR>⟪006857⟫ <font color=\"red\"><b>" + R.str($.dice2) + "</b></font> ⟪001062⟫<BR>")));
+          R.modify(R.slot($,"log"),".","⟪006867⟫<br>"+event("oldStamina",{amount:'<span class="red b">'+R.str($.dice2)+'</span>'})+"<br>");
         } else {
           $.log = (R.str($.log) + R.str("⟪006859⟫...⟪006868⟫...<BR>"));
         }
@@ -137,7 +138,7 @@ export default function run(c, $) {
           $.inf = R.copy(c.f.str_replace("h", "", $.inf));
           $.inf = (R.str($.inf) + R.str("h"));
         } else if (R.bool(R.eq($.dice1, 3))) {
-          $.log = (R.str($.log) + R.str(("⟪006863⟫<font color=\"red\"><b>" + R.str($.dice2) + "</b></font> ⟪006864⟫<BR>")));
+          R.modify(R.slot($,"log"),".",event("oldCrows",{amount:'<span class="red b">'+R.str($.dice2)+'</span>'})+"<br>");
           R.modify(R.slot($, "hp"), "-", $.dice2);
         } else {
           $.log = (R.str($.log) + R.str("⟪006865⟫<BR>"));
@@ -154,7 +155,7 @@ export default function run(c, $) {
             $.dice2 = (R.num($.sp) - R.num(1));
           }
           R.modify(R.slot($, "sp"), "-", $.dice2);
-          R.modify(R.slot($, "log"), ".", ("⟪006858⟫<BR>⟪006857⟫ <font color=\"red\"><b>" + R.str($.dice2) + "</b></font>  ⟪001062⟫<BR>"));
+          R.modify(R.slot($,"log"),".","⟪006858⟫<br>"+event("oldStamina",{amount:'<span class="red b">'+R.str($.dice2)+'</span>'})+"<br>");
         } else {
           R.modify(R.slot($, "log"), ".", "⟪006859⟫...⟪006860⟫...<BR>");
         }

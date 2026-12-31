@@ -1,3 +1,4 @@
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · include/game/item.main.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -223,7 +224,7 @@ export default function run(c, $) {
         R.modify(R.slot($, "log"), ".", "<br>⟪021590⟫<br><br>");
         c.include(c.f.config("elementmix", $.gamecfg), $, false, false);
         R.modify(R.slot($, "log"), ".", R.at($.emix_slip, c.f.array_rand($.emix_slip)));
-        R.modify(R.slot($, "log"), ".", "<br><span class='yellow'>⟪021591⟫<br>⟪021592⟫");
+        $.slipSources="";
         if (R.bool(!R.bool(c.objects.slip($.itm)))) {
           $.submix_list = R.copy(c.f.array_merge_recursive($.submix_list, R.at($.gamevars, "rand_emixsubres")));
         }
@@ -233,10 +234,10 @@ export default function run(c, $) {
         _loop1: for (const _loop1Key of R.keys(_loop1Source)) {
           c.tick();
           $.skey = R.copy(_loop1Source[_loop1Key]);
-          R.modify(R.slot($, "log"), ".", ("【" + R.str(R.at($.itemspkinfo, $.skey)) + "】"));
+          $.slipSources+="【"+R.str(R.at($.itemspkinfo,$.skey))+"】";
         }
-        R.modify(R.slot($, "log"), ".", ("⟪021593⟫" + R.str($.s_result) + "⟪021594⟫</span><br>"));
-        R.modify(R.slot($, "log"), ".", ("<br>⟪021595⟫<br>⟪021596⟫" + R.str($.itm) + "⟪021597⟫<br>"));
+        R.modify(R.slot($,"log"),".","<br>"+'<span class="yellow">'+R.str(event("slipBonus")+"<br>"+event("slipField",{sources:$.slipSources,result:$.s_result}))+'</span>'+"<br>");
+        R.modify(R.slot($,"log"),".","<br>⟪021595⟫<br>"+event("slipEat",{item:$.itm})+"<br>");
         if (R.bool(!R.eq($.itms, $.nosta))) {
           R.increment(R.slot($, "itms"), -1, true);
         }
@@ -250,7 +251,7 @@ export default function run(c, $) {
         c.f.song_sis_use_slip_item($.itmn, R.slot($, "data"), $.slip_consumed_by_c20);
       }
       if (R.bool((R.bool((R.bool((R.cmp($.itms, 0) <= 0)) && R.bool($.itm))) && R.bool(!R.eq($.itms, $.nosta, true))))) {
-        R.modify(R.slot($, "log"), ".", ("<span class=\"red\">" + R.str($.itm) + "</span>⟪021479⟫<br>"));
+        R.modify(R.slot($,"log"),".",event("itemSpent",{item:'<span class="red">'+R.str($.itm)+'</span>'})+"<br>");
         $.itm = R.copy(($.itmk = R.copy(($.itmsk = ""))));
         $.itme = R.copy(($.itms = 0));
       }

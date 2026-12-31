@@ -37,7 +37,7 @@ export default function run(c, $) {
         }
         $.carr = R.copy(c.f.check_exists_queue_vnmix(R.at(c.globals._POST, "editid"), R.at(c.globals._POST, "editor"), $.gmflag));
         if (R.bool(!R.bool(c.f.is_array($.carr)))) {
-          c.f.gexit($.flag, "/vn_postitem.php", 36);
+          c.f.gexit($.carr, "/vn_postitem.php", 36);
         }
         if (R.bool(R.eq(R.at($.carr, "itms"), $.nosta))) {
           R.child(R.slot($, "carr"), "itms").value = 0;

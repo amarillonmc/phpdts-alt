@@ -418,7 +418,7 @@ html:lang(en) .bf-condition dl:last-child>div:has(select) dt{max-width:100%}
 .bf-entry h2 small{margin-left:auto;font-size:12px;color:var(--bf-soft)}
 .bf-entry :is(small,output){display:block;font:400 13px/1.5 var(--bf-font);color:var(--bf-soft);margin:5px 0 0}
 .bf-entry label{display:block;color:#cedcec;font:500 14px/1.5 var(--bf-font)}
-.bf-entry :is(select,input[type=text],button){
+.bf-entry :is(select,input[type=text],input[type=password],button){
   font:500 15px/1.3 var(--bf-font);background:var(--bf-inset);color:var(--bf-ink);
   height:40px;border:1px solid #425164;border-radius:6px;min-width:0;width:100%;margin:0;padding:0 10px
 }
@@ -471,7 +471,7 @@ html:lang(en) .bf-condition dl:last-child>div:has(select) dt{max-width:100%}
   .bf-entry form{grid-template-columns:minmax(0,1fr)}
   .bf-entry form section{padding:15px}
   .bf-entry h2{font-size:17px;margin-bottom:12px}
-  .bf-entry :is(select,input[type=text],button){font-size:16px;height:43px}
+  .bf-entry :is(select,input[type=text],input[type=password],button){font-size:16px;height:43px}
   .bf-entry .bf-identity{display:grid;grid-template-columns:minmax(0,39%) minmax(0,1fr);align-items:center;gap:2px 15px}
   .bf-entry .bf-identity h2,.bf-entry .bf-race,.bf-entry .bf-race+small{grid-column:1 / -1}
   .bf-entry #userIconImg{width:100%;grid-row:2 / 4}
@@ -487,4 +487,82 @@ html:lang(en) .bf-condition dl:last-child>div:has(select) dt{max-width:100%}
   .bf-entry .bf-entry-actions button{padding-inline:12px}
   .bf-entry .bf-entry-actions button[type=submit]{flex:1 1 124px;justify-content:center;gap:5px;padding-inline:7px}
   .bf-entry input[type=text]::placeholder{font-size:12px}
+}
+
+/* The FLASH introduction is also used while the lobby counts down. */
+.bf-page table.flash-sheet {
+  width:min(660px,100% - 24px);margin:clamp(16px,5vh,72px) auto;
+  border-collapse:separate;overflow:hidden;border:1px solid var(--bf-line);border-radius:10px;
+  color:var(--bf-ink);text-align:start;box-shadow:0 12px 40px #0002
+}
+.bf-page .flash-sheet :is(.b1,.b3) {padding:clamp(16px,4.4vw,36px);text-align:start}
+.bf-page .flash-sheet .b1 {
+  background:linear-gradient(112deg,#302135,#263449 70%,#1b3140);
+  font-size:clamp(21px,4vw,27px);letter-spacing:.03em;line-height:1.32
+}
+.bf-page .flash-sheet .b1::before {
+  content:"";display:inline-block;width:12px;height:.73em;vertical-align:baseline;
+  background:repeating-linear-gradient(90deg,#ffbe89 0 3px,transparent 3px 6px);
+  transform:skewX(-20deg);margin-right:.67em
+}
+.bf-page .flash-sheet .b3 {background:var(--bf-card);font-size:15px;line-height:1.58}
+.bf-page .flash-sheet p{margin:0}
+.bf-page .flash-sheet .b3>p:nth-child(2){color:var(--bf-mint);margin:8px 0;font-size:14px}
+.bf-page .flash-sheet form{
+  border-top:1px solid var(--bf-line);padding-block:20px;display:grid;grid-template-columns:minmax(0,1fr);
+  gap:17px;margin:18px 0 0
+}
+.bf-page .flash-sheet form label{display:block;text-align:start;color:var(--bf-soft)}
+.bf-page .flash-sheet form select{
+  display:block;margin:6px 0 0;width:100%;text-align:start;padding:9px 10px;
+  min-height:42px;font-size:16px;color:var(--bf-ink);background:var(--bf-inset)
+}
+.bf-page .flash-sheet form .cmdbutton{
+  width:100%;margin:5px 0 0;min-height:44px;background:var(--bf-fire);border:0;
+  color:#20140d;font-weight:700;letter-spacing:.02em
+}
+.bf-page .flash-sheet form .cmdbutton:hover{background:#ffad7f}
+.bf-page .flash-sheet .b3>p:last-child{text-align:center}
+.bf-page .flash-sheet .b3>p:last-child a{color:var(--bf-blue)}
+
+
+/* Account creation uses the same profile controls as match entry. */
+.bf-registration>header{justify-content:space-between}
+.bf-registration>header>a{
+  display:inline-flex;align-items:center;gap:8px;min-height:44px;
+  color:var(--bf-mint);font-size:14px;flex-shrink:0
+}
+.bf-registration>header>a:hover{text-decoration:underline}
+.bf-registration>header svg{width:15px;fill:none;stroke:currentColor;stroke-width:2}
+.bf-registration form{grid-template-columns:minmax(0,1fr) 264px;gap:16px}
+.bf-registration form h2{color:var(--bf-ink)}
+.bf-registration .bf-identity>small{margin-top:10px}
+.bf-registration :is(.bf-credentials,.bf-register-lines) input{margin-top:5px;height:44px}
+.bf-registration .bf-pass-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:16px}
+.bf-registration .bf-register-lines{grid-column:1/-1}
+.bf-registration .bf-register-lines>div:first-of-type{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.bf-registration :is(label,.bf-entry-actions){min-width:0}
+.bf-registration input[aria-invalid=true]{border-color:#ff977c;box-shadow:0 0 0 1px #ff977c}
+.bf-registration #notice:not(:empty){
+  margin:16px 0 0;border-left-color:#ff997d;background:#312124;color:#ffd2c3;font-size:15px;outline-offset:3px
+}
+.bf-registration .bf-entry-actions>button{min-height:44px}
+.bf-registration form[aria-busy=true] button{cursor:progress;opacity:.72}
+@media(max-width:850px){
+  .bf-registration form{grid-template-columns:minmax(0,1fr) 230px;gap:12px}
+  .bf-registration .bf-pass-pair{gap:9px}
+}
+@media(max-width:680px){
+  .bf-registration form{grid-template-columns:minmax(0,1fr)}
+  .bf-registration>header{margin-bottom:5px}
+  .bf-registration .bf-register-lines>div:first-of-type{grid-template-columns:minmax(0,1fr);gap:12px}
+  .bf-registration .bf-identity>small{grid-column:1 / -1;margin:4px 0 0}
+  .bf-registration .bf-identity h2{text-align:start;justify-content:flex-start}
+  .bf-registration .bf-gender label{min-height:44px}
+  .bf-registration .bf-portrait-number{grid-template-columns:44px minmax(0,1fr) 44px}
+  .bf-registration .bf-entry-actions {flex-wrap:wrap}
+  .bf-registration .bf-entry-actions button[type=submit]{min-width:max-content}
+}
+@media(max-width:500px){
+  .bf-registration .bf-pass-pair{grid-template-columns:minmax(0,1fr)}
 }

@@ -1,3 +1,5 @@
+import {asActor} from "../../../engine/combat-text.mjs"
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · include/game/title_rewards.func.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -81,7 +83,7 @@ export default function run(c, $) {
       R.child(R.child(R.slot($, "p"), "clbpara"), "tr_73").value = 1;
       R.child(R.slot($, "p"), "inf").value = R.copy(c.f.str_replace(R.list(["i", "e", "w"]), "", R.at($.p, "inf")));
       c.f.title_reward_mastery(R.slot($, "p"), 80);
-      R.modify(R.slot($, "log"), ".", (R.str((R.str("<span class=\"lime\">") + R.str((R.lookup($.p, "nm", true) ?? "⟦v00003⟧")))) + R.str("⟪023976⟫80⟪001062⟫</span><br>")));
+      R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str(asActor("titlePhase",R.lookup($.p,"nm",true)??"⟦v00003⟧",{value:80}))+'</span>'+"<br>");
       return null;
     } finally { R.release($); }
   });
@@ -118,7 +120,7 @@ export default function run(c, $) {
         R.child(R.child(R.slot($, "p"), "clbpara"), "tr_118").value = 1;
         R.child(R.slot($, "p"), "sp").value = R.copy(R.at($.p, "msp"));
         R.modify(R.child(R.slot($, "p"), "exp"), "+", 100);
-        R.modify(R.slot($, "log"), ".", "⟪023978⟫100⟪023979⟫<br>");
+        R.modify(R.slot($, "log"), ".", event("dailyPractice")+"<br>");
       } else if (R.bool(c.f.title_reward_has($.p, 119))) {
         $.done = R.copy((R.lookup(R.lookup($.p, "clbpara", true), "tr_119", true) ?? 0));
         $.gain = R.copy(c.f.min((R.num(3) - R.num($.done)), $.count));
@@ -128,7 +130,7 @@ export default function run(c, $) {
         R.child(R.child(R.slot($, "p"), "clbpara"), "tr_119").value = R.add($.done, $.gain);
         R.child(R.slot($, "p"), "sp").value = R.copy(R.at($.p, "msp"));
         c.f.title_reward_mastery(R.slot($, "p"), (R.num(30) * R.num($.gain)));
-        R.modify(R.slot($, "log"), ".", (R.str((R.str((R.str((R.str("⟪023980⟫") + R.str($.gain))) + R.str("⟪023981⟫"))) + R.str((R.num(30) * R.num($.gain))))) + R.str("⟪001062⟫<br>")));
+        R.modify(R.slot($, "log"), ".", (R.int($.gain)===1?event("dailyResidentOne"):event("dailyResident",{count:$.gain,bonus:30*R.int($.gain)}))+"<br>");
       }
       return null;
     } finally { R.release($); }

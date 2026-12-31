@@ -58,7 +58,8 @@ fs.writeFileSync('.work/report/conversion.json',JSON.stringify({count,resources:
 console.log({modules:count,csv:Object.keys(resources).length,issues:log.length,builtins:unknown.length,functions:symbols.names.size})
 if(log.length){console.log(log.slice(0,12));process.exitCode=1}
 else if(!filter) {
- if(!opts.includes('--check')){writeTables(library,opts.includes('--refresh-resources')||opts.find(o=>o.startsWith('--refresh-table='))?.split('=')[1]);saveMessages()}
+ if(opts.includes('--check'))writeTables(library,false,true)
+ else {writeTables(library,opts.includes('--refresh-resources')||opts.find(o=>o.startsWith('--refresh-table='))?.split('=')[1]);saveMessages()}
  const entries=Object.entries(manifest)
  let index=entries.map(([,rel],i)=>'import page'+i+' from '+JSON.stringify('./'+rel)).join('\n')
  index+='\nexport const modules = new Map([\n'+entries.map(([key],i)=>'  ['+JSON.stringify(key)+', page'+i+']').join(',\n')+'\n])\n'

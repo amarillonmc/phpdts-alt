@@ -23,7 +23,7 @@ const arenaSchema=z.object({
   ranklimit:integer.min(1).max(1000),winlimit:integer.min(1).max(1000),
   noiselimit:integer.min(0).max(86400),chatlimit:integer.min(1).max(1000),
   chatrefresh:integer.min(1000).max(3600000),chatinnews:integer.min(0).max(2000),
-  gamecfg:integer.min(1).max(99)
+  countMercenaryActions:z.boolean().optional(),botRespawnChance:integer.min(0).max(100).optional(),gamecfg:integer.min(1).max(99)
 }).strict()
 const grants=z.record(z.string().regex(/^[1-9]\d{0,14}$/),z.array(z.enum(['sandbox','memorial','memorialHard','tdg'])).max(4))
 function safeText(value:string){

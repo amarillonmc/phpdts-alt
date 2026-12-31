@@ -18,8 +18,8 @@ export async function officeFixture(database,scratch,log=()=>{}){
   await world.close()
   world=new World(settings)
   const sessions=new Map()
-  async function send(name,page,post,get={},expected=200,nonce,raw){
-    const req={page,method:post?'POST':'GET',post:post??{},get,cookies:{},nonce,raw,ip:'127.0.0.1',userAgent:'test',secure:false,skin:'universal',language:'en',session:sessions.get(name)}
+  async function send(name,page,post,get={},expected=200,nonce,raw,{ip='127.0.0.1',language='en'}={}){
+    const req={page,method:post?'POST':'GET',post:post??{},get,cookies:{},nonce,raw,ip,userAgent:'test',secure:false,skin:'universal',language,session:sessions.get(name)}
     const res=await world.handle(req)
     for(const c of res.cookies??[])if(c.name==='buffalo.sid')sessions.set(name,c.value)
     const body=String(res.data||'')
@@ -70,6 +70,37 @@ export async function officeFixture(database,scratch,log=()=>{}){
     await gm('files',{...update,revision:saved.revision},{},409)
     await gm('files',{action:'reload'})
     assert.match(await send('Guest','index'),/Changed on disk/)
+    const policyFile='registration.json'
+    const rules={namePatterns:['^Guest$'],ipRanges:['192.0.2.128/25','2001:db8:14::/48']}
+    const policy=await gm('files',null,{file:policyFile})
+    await reviewerCall('files',null,{file:policyFile},403)
+    await gm('files',{action:'save',file:policyFile,revision:policy.revision,body:JSON.stringify(rules)})
+    // The address list applies to both authentication paths. The name
+    // patterns apply only when registering and do not lock existing users.
+    const fromAddress=(ip,page,post,language='en',expected=200)=>
+      send('Visitor',page,post,{is_new:'1'},expected,undefined,undefined,{ip,language})
+    const blocked=async()=>{
+      for(const [ip,locale,pattern] of [
+        ['192.0.2.128','zh-Hans',/禁止登录/],
+        ['2001:db8:14::726','zh-Hant',/禁止登入/],
+        ['::ffff:192.0.2.254','en',/blocked from this IP/]
+      ]){
+        const rejected=await fromAddress(ip,'login',{username:'Guest',password},locale,403)
+        assert.equal(rejected.code,'address_blocked')
+        assert.match(rejected.error,pattern)
+        const closed=await fromAddress(ip,'register',{username:'Sample',npass:password,rnpass:password},locale)
+        assert.equal(closed.code,'address_blocked')
+        assert.match(closed.info,pattern)
+        assert.ok(!sessions.get('Visitor'))
+      }
+    }
+    await blocked()
+    const invalid=await fromAddress('192.0.2.127','register',{username:'guest',npass:password,rnpass:password})
+    assert.equal(invalid.code,'bad_name')
+    await fromAddress('192.0.2.127','login',{username:'Guest',password},'en',303)
+    assert.equal((await send('Visitor','v1/me')).user.uid,guest)
+    await fromAddress('192.0.2.128','login',{mode:'quit'},'en',303)
+    assert.equal((await send('Visitor','v1/me')).user,null)
     const rooms=await gm('rooms')
     assert(Array.isArray(rooms.rows))
     const info=await gm('round')
@@ -238,6 +269,11 @@ export async function officeFixture(database,scratch,log=()=>{}){
     await world.close()
     world=new World(settings)
     await world.open()
+    await blocked()
+    const restored=await gm('files',null,{file:policyFile})
+    await gm('files',{action:'save',file:policyFile,revision:restored.revision,body:policy.body})
+    await fromAddress('2001:db8:14::726','login',{username:'Guest',password},'en',303)
+    await fromAddress('2001:db8:14::726','login',{mode:'logout'},'en',303)
     assert.equal((await gm('creations')).count,0)
     assert.equal((await gm('codes')).rows[0].enabled,0)
     const inDb=(await reviewerCall('recipes',null,{source:'approved'})).rows[0]

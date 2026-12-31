@@ -1,3 +1,4 @@
+import {event} from "../../../../../engine/events.mjs"
 // BUFFALO · gamedata/ruleset/ELEVATOR/include/elevator.skills.php · f9b507c
 import * as R from "../../../../../engine/values.mjs"
 
@@ -99,7 +100,7 @@ export default function run(c, $) {
         return true;
       }
       if (R.bool(c.f.in_array($.skill, (R.lookup(R.lookup($.p, "clbpara", true), "skill", true) ?? R.record()), true))) {
-        c.f.elevator_personal(R.slot($, "p"), (R.str((R.str("⟪008416⟫") + R.str(R.at(R.at($.defs, $.id), 0)))) + R.str("⟪008417⟫")));
+        c.f.elevator_personal(R.slot($,"p"),event("elSkillKnown",{name:$.defs[$.id][0]}));
         return false;
       }
       if (R.bool(!R.bool((R.lookup($.cskills, $.skill) != null)))) {
@@ -109,7 +110,7 @@ export default function run(c, $) {
       if (R.bool((R.bool(R.eq($.id, 755, true)) || R.bool(R.eq($.id, 455, true))))) {
         R.child(R.child(R.child(R.child(R.slot($, "p"), "clbpara"), "skillpara"), $.skill), "uses").value = R.copy(c.f.elevator_skill_value($.id, "uses"));
       }
-      c.f.elevator_personal(R.slot($, "p"), (R.str((R.str((R.str("⟪008418⟫") + R.str(R.at(R.at($.defs, $.id), 0)))) + R.str("」。"))) + R.str(R.at(R.at($.defs, $.id), 1))));
+      c.f.elevator_personal(R.slot($,"p"),event("elSkillLearn",{name:$.defs[$.id][0],detail:$.defs[$.id][1]}));
       return true;
       return null;
     } finally { R.release($); }
@@ -348,7 +349,7 @@ export default function run(c, $) {
       R.child(R.slot($, "p"), "state").value = 0;
       R.child(R.slot($, "p"), "inf").value = "";
       if (R.bool(!R.bool(R.at($.p, "type")))) {
-        c.f.elevator_personal(R.slot($, "p"), (R.str((R.str("⟪008433⟫") + R.str(R.at($.s, "uses")))) + R.str("⟪008434⟫")));
+        c.f.elevator_personal(R.slot($,"p"),event("elSkillRebirth",{count:$.s.uses}));
       }
       return true;
       return null;
@@ -429,7 +430,7 @@ export default function run(c, $) {
         if (R.bool((R.bool((R.cmp(R.at($.item, "itme"), 0) > 0)) && R.bool(c.f.function_exists("daily_bingo_event"))))) {
           c.f.daily_bingo_event(R.slot($, "p"), 708);
         }
-        c.f.elevator_personal(R.slot($, "p"), (R.str((R.str("⟪008435⟫") + R.str(R.at($.item, "itme")))) + R.str("。")));
+        c.f.elevator_personal(R.slot($,"p"),event("elSkillManual",{amount:$.item.itme}));
         return true;
       }
       return false;

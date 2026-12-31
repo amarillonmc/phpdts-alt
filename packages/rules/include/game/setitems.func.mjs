@@ -1,3 +1,4 @@
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · include/game/setitems.func.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -97,13 +98,13 @@ export default function run(c, $) {
             }
             R.child(R.slot($, "missing")).value = (R.str((R.str((R.str(R.at($.slots, $.slot)) + R.str("「"))) + R.str(c.f.implode("／", $.choices)))) + R.str("」"));
           }
-          R.modify(R.slot($, "log"), ".", (R.str((R.str((R.str((R.str((R.str((R.str((R.str((R.str("<span class=\"yellow\">「") + R.str(R.at($.info, "name")))) + R.str("」"))) + R.str($.count))) + R.str("/"))) + R.str($.total))) + R.str("</span>⟪023527⟫"))) + R.str(c.f.implode("、", $.missing)))) + R.str("⟪025703⟫<br>")));
+          R.modify(R.slot($,"log"),".",event("setMissing",{progress:'<span class="yellow">'+R.str(event("setProgress",{name:R.at($.info,"name"),count:$.count,total:$.total}))+'</span>',list:c.f.implode(event("list"),$.missing)})+"<br>");
           if (R.bool((R.bool(R.eq($.count, 1)) && R.bool((R.lookup($.info, "skill") != null && R.lookup($.cskills, R.at($.info, "skill")) != null))))) {
             $.skill = R.copy(R.at($.cskills, R.at($.info, "skill")));
             if (R.bool(R.eq($.sid, "nurse", true))) {
-              R.modify(R.slot($, "log"), ".", (R.str((R.str("⟪023528⟫") + R.str(R.at(R.at($.cskills, "set_bandage"), "desc")))) + R.str("<br>")));
+              R.modify(R.slot($,"log"),".",event("setTear",{text:R.str(R.at(R.at($.cskills,"set_bandage"),"desc"))})+"<br>");
             }
-            R.modify(R.slot($, "log"), ".", (R.str((R.str((R.str((R.str("⟪023529⟫") + R.str(R.at($.skill, "name")))) + R.str("」⟪025703⟫"))) + R.str(R.at($.skill, "desc")))) + R.str("<br>")));
+            R.modify(R.slot($,"log"),".",event("setUnlock",{skill:R.at($.skill,"name"),text:R.str(R.at($.skill,"desc"))})+"<br>");
           }
         }
       }
@@ -123,7 +124,7 @@ export default function run(c, $) {
         c.f.lostclubskill($.sk, R.child(R.slot($, "pa"), "clbpara"));
         R.remove($.pa, (R.str("skill_") + R.str($.sk)));
         if (R.bool((R.bool($.notify) && R.bool((R.lookup($.cskills, $.sk) != null))))) {
-          R.modify(R.slot($, "log"), ".", (R.str((R.str("⟪023530⟫") + R.str(R.at(R.at($.cskills, $.sk), "name")))) + R.str("」⟪025703⟫<br>")));
+          R.modify(R.slot($,"log"),".",event("setFades",{skill:R.str(R.at(R.at($.cskills,$.sk),"name"))})+"<br>");
         }
       }
       const _loop6Source = $.skills;
@@ -133,7 +134,7 @@ export default function run(c, $) {
         $.sid = R.copy(_loop6Source[_loop6Key]);
         if (R.bool((R.bool(c.f.getclubskill($.sk, R.child(R.slot($, "pa"), "clbpara"))) && R.bool($.notify)))) {
           $.label = R.copy((R.bool(R.eq(R.at(R.at(R.at($.set_items_info, $.sid), "active"), 1), 1)) ? "⟪006052⟫" : "⟪023531⟫"));
-          R.modify(R.slot($, "log"), ".", (R.str((R.str((R.str((R.str((R.str((R.str("<span class=\"yellow\">「") + R.str(R.at(R.at($.set_items_info, $.sid), "name")))) + R.str("⟪023532⟫"))) + R.str($.label))) + R.str("「"))) + R.str(R.at(R.at($.cskills, $.sk), "name")))) + R.str("」⟪025704⟫</span><br>")));
+          R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("setAwarded",{set:R.at(R.at($.set_items_info,$.sid),"name"),kind:$.label,skill:R.str(R.at(R.at($.cskills,$.sk),"name"))}))+'</span>'+"<br>");
         }
       }
       return null;

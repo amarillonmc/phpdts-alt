@@ -32,9 +32,9 @@ export class EventText{
     // A structured place name can occur inside an action or a headline.
     // Keep nested translations inside their own argument. Plain strings
     // are copied once, and are never reparsed as template instructions.
-    type Open={pair:Pair,escaped:boolean,values:string[],pending:string}
+    type Open={pair:Pair,escaped:boolean,adjacent:boolean,values:string[],pending:string}
     const stack:Open[]=[]
-    let cursor=0,output=''
+    let cursor=0,output='',sentenceEnd=-1
     for(const m of input.matchAll(wire)){
       const code=Number(m[2]),offset=m.index
       const parent=stack.at(-1),text=input.slice(cursor,offset)
@@ -45,7 +45,10 @@ export class EventText{
         if(!pair)throw Error('Unknown event '+code)
         if(parent)parent.pending+=text
         else output+=text
-        stack.push({pair,escaped:m[1]!.startsWith('%'),values:[],pending:''})
+        // Only join complete translated sentences that touch in the wire
+        // format. Preserve all literal text, usernames and identifiers.
+        const adjacent=sentenceEnd===offset
+        stack.push({pair,escaped:m[1]!.startsWith('%'),adjacent,values:[],pending:''})
         continue
       }
       if(!parent)throw Error('Unmatched event boundary')
@@ -55,13 +58,14 @@ export class EventText{
       if(!code)continue
       if(values.length!==pair.fields.length)throw Error('Unexpected event arity')
       const template=pair.text[locale]!
-      let n=0,value=''
       const write=(s:string)=>parent.escaped?encodeURIComponent(s):s
+      let n=0,value=parent.adjacent&&/^[A-Z(“\[]/.test(template)?write(' '):''
       for(const token of template.matchAll(slots)){
         value+=write(template.slice(n,token.index))+values[pair.fields.indexOf(token[1]!)]
         n=token.index+token[0].length
       }
       value+=write(template.slice(n))
+      if(lang==='en'&&/[.!?…]$/.test(template))sentenceEnd=cursor
       stack.pop()
       const outer=stack.at(-1)
       if(outer)outer.pending+=value

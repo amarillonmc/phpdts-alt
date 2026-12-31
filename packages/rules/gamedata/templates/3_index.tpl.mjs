@@ -1,3 +1,5 @@
+import {event} from "../../../engine/events.mjs"
+import {arenaDate} from "../../../engine/time.mjs"
 // BUFFALO · gamedata/templates/3_index.tpl.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -7,15 +9,7 @@ export default function run(c, $) {
   }
   c.include(c.f.template("header"), $, false, false);
   c.emit("<div class=\"mb-lobby\">\n    <section class=\"mb-card mb-card--hero\" aria-label=\"⟪017568⟫\">\n        <div class=\"mb-card__head\">\n            <span class=\"mb-card__title\">⟪017659⟫</span>\n            <span class=\"mb-card__meta\">");
-  c.emit($.month);
-  c.emit("⟪000368⟫");
-  c.emit($.day);
-  c.emit("⟪003246⟫ ⟪014491⟫");
-  c.emit(R.at($.week, (R.str($.wday))));
-  c.emit(" ");
-  c.emit($.hour);
-  c.emit(":");
-  c.emit($.min);
+  c.emit(arenaDate($));
   c.emit("</span>\n        </div>\n        <div class=\"mb-card__body\">\n            <div class=\"mb-lobby-round\">\n                <div class=\"mb-lobby-round__main\">\n                    <span class=\"evergreen2\">⟪007132⟫ ");
   c.emit($.gamenum);
   c.emit(" ⟪014496⟫ </span>\n                    <span class=\"mb-status-pill\">");
@@ -44,9 +38,9 @@ export default function run(c, $) {
     c.emit($.cuser);
     c.emit("⟪025704⟫</span>\n                    \n");
     if (R.bool($.groomid)) {
-      c.emit("                    <span class=\"mb-room-pill\">⟪014501⟫");
-      c.emit($.groomid);
-      c.emit(" ⟪000055⟫</span>\n                    \n");
+      c.emit("                    <span class=\"mb-room-pill\">");
+    c.emit(event("currentRoomNo",{id:$.groomid}));
+    c.emit("</span>\n                    \n");
     }
     c.emit("                </div>\n                <div class=\"mb-lobby-cta-grid\">\n                    <form method=\"post\" name=\"togame\" action=\"game.php\" class=\"mb-block-form\">\n                        <input type=\"hidden\" name=\"mode\" value=\"main\">\n                        <input type=\"submit\" name=\"enter\" class=\"cmdbutton mb-btn-hero\" value=\"⟪010991⟫\">\n                    </form>\n                    <button type=\"button\" class=\"cmdbutton mb-btn-secondary\" onclick=\"showModalDialog($('roomlist'));\">⟪017663⟫ / ⟪017664⟫</button>\n                    <form method=\"post\" name=\"quitgame\" action=\"game.php\" class=\"mb-block-form\">\n                        <input type=\"hidden\" name=\"mode\" value=\"quit\">\n                        <input type=\"submit\" name=\"quit\" class=\"cmdbutton\" value=\"⟪014515⟫\">\n                    </form>\n                </div>\n                \n");
   } else {

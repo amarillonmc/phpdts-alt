@@ -1,3 +1,6 @@
+import {npcCaption} from "../../../engine/combat-text.mjs"
+import {event} from "../../../engine/events.mjs"
+import {canAssist} from "../../../engine/mercenaries.mjs"
 // BUFFALO · include/game/revbattle.func.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -48,7 +51,7 @@ export default function run(c, $) {
           return null;
         }
         if (R.bool((R.bool(!R.eq(R.at($.edata, "pls"), $.pls)) && R.bool(!R.bool(c.f.club24_remote_npc($.data, $.edata, true)))))) {
-          R.modify(R.slot($, "log"), ".", (R.str((R.str("<span class=\"yellow\">") + R.str(R.at($.edata, "name")))) + R.str(("</span>⟪019168⟫<span class=\"yellow\">" + R.str(R.at($.plsinfo, $.pls)) + "</span>⟪025703⟫<br>"))));
+          R.modify(R.slot($,"log"),".",event("teamDeparted",{name:'<span class="yellow">'+R.str(npcCaption($.edata))+'</span>',place:'<span class="yellow">'+R.str(R.at($.plsinfo,$.pls))+'</span>'})+"<br>");
           $.action = "";
           $.bid = 0;
           $.mode = "command";
@@ -56,7 +59,7 @@ export default function run(c, $) {
         }
         if (R.bool((R.cmp(R.at($.edata, "hp"), 0) <= 0))) {
           if (R.bool(!R.eq($.action, "focus"))) {
-            R.modify(R.slot($, "log"), ".", (R.str((R.str("<span class=\"red\">") + R.str(R.at($.edata, "name")))) + R.str("</span>⟪019471⟫<br>")));
+            R.modify(R.slot($,"log"),".",event("foeAlreadyDead",{name:'<span class="red">'+R.str(npcCaption($.edata))+'</span>'})+"<br>");
           }
           c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/game/battle.func.php")), $, true, false);
           $.action = "corpse";
@@ -131,10 +134,11 @@ export default function run(c, $) {
             return null;
           }
           $.cdata = R.copy(c.f.fetch_playerdata_by_pid($.coid));
+          if (!canAssist($.data,$.cdata)) {R.modify(R.slot($,"log"),".","⟪023188⟫<br>");$.mode="command";return null;}
           if (R.bool((R.bool(!R.bool(!R.bool(c.f.get_skillpara("c11_merc", "id", $.clbpara)))) && R.bool(c.f.in_array($.coid, c.f.get_skillpara("c11_merc", "id", $.clbpara)))))) {
             c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/game/revclubskills_extra.func.php")), $, true, false);
             $.cokey = R.copy(c.f.array_search($.coid, c.f.get_skillpara("c11_merc", "id", $.clbpara)));
-            c.f.skill_merc_paid("c11_merc", $.cokey, R.slot($, "cdata"));
+            if(c.f.skill_merc_paid("c11_merc", $.cokey, R.slot($, "cdata"))===false)return null;
           }
           R.child(R.slot($, "cdata"), "is_coveratk").value = 1;
           c.f["revcombat\\rev_combat_prepare"](R.slot($, "cdata"), R.slot($, "edata"), 1);
@@ -146,12 +150,18 @@ export default function run(c, $) {
           if (R.bool(!R.bool(!R.bool(R.lookup(R.lookup(R.lookup(R.lookup($.clbpara, "skillpara", true), $.sk, true), "cancover", true), $.mkey))))) {
             $.mid = R.copy(R.at(R.at(R.at(R.at($.clbpara, "skillpara"), $.sk), "id"), $.mkey));
             $.mdata = R.copy(c.f.fetch_playerdata_by_pid($.mid));
-            c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/game/revclubskills_extra.func.php")), $, true, false);
-            R.modify(R.child(R.child(R.child(R.child(R.slot($, "clbpara"), "skillpara"), $.sk), "mms"), $.mkey), "+", c.f.get_skillvars($.sk, "atkp"));
-            c.f.skill_merc_paid($.sk, $.mkey, R.slot($, "mdata"));
             $.mccost = (R.num(c.f.get_skillvars($.sk, "atkp")) * R.num(R.at(c.f.get_skillpara($.sk, "paid", $.clbpara), $.mkey)));
+            const away=!canAssist($.data,$.mdata);
+            if (away || R.num($.money)<$.mccost) {
+              R.modify(R.slot($,"log"),".",away?"⟪023188⟫<br>":"⟪023197⟫<br>");
+              c.f["revbattle\\findenemy_rev"]($.edata);
+              return null;
+            }
+            c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/game/revclubskills_extra.func.php")), $, true, false);
+            if(!(c.options.arena?.countMercenaryActions===true))R.modify(R.child(R.child(R.child(R.child(R.slot($, "clbpara"), "skillpara"), $.sk), "mms"), $.mkey), "+", c.f.get_skillvars($.sk, "atkp"));
+            if(c.f.skill_merc_paid($.sk, $.mkey, R.slot($, "mdata"),c.f.get_skillvars($.sk, "atkp"))===false)return null;
             R.modify(R.slot($, "money"), "-", $.mccost);
-            R.modify(R.slot($, "log"), ".", ("<span class='yellow'>⟪023189⟫" + R.str($.mccost) + "⟪023190⟫" + R.str(R.at($.mdata, "name")) + "⟪023191⟫</span><br>"));
+            R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("mercAttack",{cash:$.mccost,name:R.at($.mdata,"name")}))+'</span>'+"<br>");
             R.child(R.slot($, "mdata"), "is_merc").value = 1;
             if (R.bool((R.bool(($.message != null)) && R.bool(R.eq($.message, "noactive"))))) {
               $.message = "";
@@ -297,9 +307,10 @@ export default function run(c, $) {
                 if (R.bool($.mc)) {
                   $.mid = R.copy(R.at(c.f.get_skillpara($.sk, "id", R.at($.pdata, "clbpara")), $.mkey));
                   $.mdata = R.copy(c.f.fetch_playerdata_by_pid($.mid));
+                  if (!canAssist($.pdata,$.mdata)) continue;
                   $.mccost = (R.num(c.f.get_skillvars($.sk, "atkp")) * R.num(R.at(c.f.get_skillpara($.sk, "paid", R.at($.pdata, "clbpara")), $.mkey)));
                   $.unlock = R.copy((R.bool((R.cmp($.mccost, R.at($.pdata, "money")) > 0)) ? 1 : 0));
-                  $.sk_desc = R.copy((R.bool($.unlock) ? "⟪023197⟫" : ("⟪000024⟫<span class='yellow'>" + R.str($.mccost) + "</span>⟪023198⟫<span class='yellow'>" + R.str(R.at($.mdata, "name")) + "</span>⟪023199⟫<span class='yellow'>⟪023200⟫</span>⟪023201⟫<span class='yellow'>⟪002359⟫</span>")));
+                  $.sk_desc=R.bool($.unlock)?"⟪023197⟫":event("mercCommandHint",{cash:'<span class="yellow">'+R.str($.mccost)+'</span>',name:'<span class="yellow">'+R.str(R.at($.mdata,"name"))+'</span>',lock:'<span class="yellow">'+R.str("⟪023200⟫")+'</span>',chase:'<span class="yellow">'+R.str("⟪002359⟫")+'</span>'});
                   R.child(R.child(R.slot($, "cskills"), (R.str($.sk) + R.str($.mkey))), "name").value = "⟪023202⟫";
                   R.child(R.slot($, "battle_skills"), $.sk_nums).value = R.list([R.copy($.unlock), (R.str($.sk) + R.str($.mkey)), R.copy($.sk_desc)]);
                   R.increment(R.slot($, "sk_nums"), 1, true);
@@ -315,7 +326,7 @@ export default function run(c, $) {
                   break _loop4;
                 }
               }
-              if (R.bool($.pos_a)) {
+              if (!c.revisiting && R.bool($.pos_a)) {
                 R.modify(R.slot($, "log"), ".", "⟪023203⟫");
                 c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/game/item2.func.php")), $, true, false);
                 c.f.itemuse_ugb(R.slot($, "pdata"), $.pos_a);
@@ -386,7 +397,7 @@ export default function run(c, $) {
         $.action = "";
         $.bid = 0;
         if (R.bool((R.cmp(R.at($.pd, "hp"), 0) > 0))) {
-          $.nm = R.copy((R.bool($.fog) ? "？？？" : R.at($.pd, "name")));
+          $.nm = R.copy((R.bool($.fog) ? event("obscured") : npcCaption($.pd)));
           c.f.check_add_searchmemory(R.at($.pd, "pid"), "enemy", $.nm, R.slot($, "pa"));
         } else {
           c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/game/search.func.php")), $, true, false);
@@ -419,7 +430,7 @@ export default function run(c, $) {
         R.child(R.slot($, "pdata"), "clbpara").value = R.copy(c.f.get_clbpara(R.at($.pdata, "clbpara")));
         R.child(R.slot($, "edata"), "clbpara").value = R.copy(c.f.get_clbpara(R.at($.edata, "clbpara")));
         c.f.init_battle_rev($.pdata, $.edata, 1);
-        R.modify(R.slot($, "log"), ".", ("⟪019163⟫<span class=\"yellow\">" + R.str(R.at($.edata, "name")) + "</span>⟪025704⟫<br>"));
+        R.modify(R.slot($,"log"),".",event("foeSpotted",{name:'<span class="yellow">'+R.str(npcCaption($.edata))+'</span>'})+"<br>");
         if (R.bool(!R.bool($.kind))) {
           R.modify(R.slot($, "log"), ".", "⟪023209⟫<br>");
         }
@@ -479,20 +490,20 @@ export default function run(c, $) {
       if (_args.length <= 2) $.ismeet = 0;
       try {
         R.alias(R.slot($, "fog"), R.slot(c.globals, "fog"));
-        R.child(R.slot($, "pd"), "name").value = R.copy((R.bool((R.bool((R.bool($.fog) && R.bool(!R.bool($.ismeet)))) && R.bool(c.f.check_skill_unlock("c6_godeyes", $.pa)))) ? "？？？" : R.at($.pd, "name")));
+        R.child(R.slot($, "pd"), "name").value = R.copy((R.bool((R.bool((R.bool($.fog) && R.bool(!R.bool($.ismeet)))) && R.bool(c.f.check_skill_unlock("c6_godeyes", $.pa)))) ? event("obscured") : R.at($.pd, "name")));
         if (R.bool(!R.eq(c.f.strpos(R.at($.pa, "action"), "chase"), false, true))) {
           if (R.bool(!R.eq(c.f.strpos(R.at($.pa, "action"), "pchase"), false, true))) {
-            $.battle_log = ("⟪023143⟫<span class=\"red\">" + R.str(R.at($.pd, "name")) + "</span>⟪023219⟫<br>");
+            $.battle_log = ("⟪023143⟫<span class=\"red\">" + R.str(npcCaption($.pd)) + "</span>⟪023219⟫<br>");
           } else {
-            $.battle_log = ("⟪023220⟫<span class=\"red\">" + R.str(R.at($.pd, "name")) + "</span>⟪025704⟫<br>");
+            $.battle_log = ("⟪023220⟫<span class=\"red\">" + R.str(npcCaption($.pd)) + "</span>⟪025704⟫<br>");
           }
         } else if (R.bool(!R.eq(c.f.strpos(R.at($.pa, "action"), "dfight"), false, true))) {
-          $.battle_log = ("⟪023221⟫<span class=\"red\">" + R.str(R.at($.pd, "name")) + "</span>⟪023222⟫<br>");
+          $.battle_log = ("⟪023221⟫<span class=\"red\">" + R.str(npcCaption($.pd)) + "</span>⟪023222⟫<br>");
         } else {
           if (R.bool(R.eq(R.at($.pd, "pose"), 7))) {
-            $.battle_log = ("⟪019163⟫<span class=\"lime\">" + R.str(R.at($.pd, "name")) + "</span>⟪025704⟫<br>⟪023223⟫<br>");
+            $.battle_log=event("foeSpotted",{name:'<span class="lime">'+R.str(npcCaption($.pd))+'</span>'})+"<br>⟪023223⟫<br>";
           } else {
-            $.battle_log = ("⟪023224⟫<span class=\"red\">" + R.str(R.at($.pd, "name")) + "</span>⟪025704⟫<br>⟪023225⟫<br>");
+            $.battle_log=event("enemyUnaware",{name:'<span class="red">'+R.str(npcCaption($.pd))+'</span>'})+"<br>⟪023225⟫<br>";
           }
         }
         return $.battle_log;

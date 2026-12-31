@@ -59,7 +59,18 @@ export function validate(req:Request){
     }
     for(const key of ['motto','killmsg','lastword'])if(post[key]&&(typeof post[key]!=='string'||[...value(post,key)].length>120))throw new Notice('profile')
   }
+  if(page==='command'){
+    if(['rename','ntitm','usemode'].some(k=>get[k]!=null))throw new Notice('method',405)
+    if(post.mode==='item'&&['nametag','supernametag'].includes(value(post,'usemode'))&&post.command!=='menu'){
+      if(!/^ren(?:wep|arb|arh|ara|arf|art|itm[1-6])$/.test(value(post,'command'))||
+        !/^[0-6]$/.test(value(post,'ntitm'))||
+        (post.rename!=null&&(typeof post.rename!=='string'||[...post.rename].length>256||/[\u0000-\u001f\u007f]/u.test(post.rename))))
+        throw new Notice('field_value')
+    }
+  }
   if(page==='chat'){
+    if(post.chatmsg!=null&&typeof post.chatmsg!=='string')throw new Notice('field_value')
+    if(post.chattype!=null&&(typeof post.chattype!=='string'||!['0','1'].includes(post.chattype)))throw new Notice('field_value')
     if(value(post,'chatmsg').length>1000)throw new Notice('message_size')
     if(post.lastcid&&!/^\d{1,12}$/.test(value(post,'lastcid')))throw new Notice('field_value')
   }

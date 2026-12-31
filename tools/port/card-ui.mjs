@@ -1,7 +1,37 @@
 // Parameter order belongs to each language. Data arguments below are numbers,
 // escaped labels, or the renderer’s own number markup. Client strings in
 // template files never execute as JavaScript or enter event attributes.
+// The classroom is modal. Loading the entire list behind it brings in
+// several megabytes of portraits before a new player can start the quiz.
+const lobbyPortraits=`  const showPortrait=img=>{
+    if(!img.dataset.foeSrc||!img.isConnected)return;
+    img.src=img.dataset.foeSrc;
+    delete img.dataset.foeSrc;
+    img.style.visibility='';
+  };
+  const portraits=window.IntersectionObserver&&new IntersectionObserver(rows=>{
+    for(const entry of rows)if(entry.isIntersecting){
+      portraits.unobserve(entry.target);
+      if(!dialog.open)showPortrait(entry.target);
+    }
+  },{rootMargin:'140px 0px'});
+  function queuePortraits(){
+    if(portraits)portraits.disconnect();
+    if(dialog.open)return;
+    for(const image of content.querySelectorAll('img[data-foe-src]')){
+      if(portraits)portraits.observe(image);
+      else showPortrait(image);
+    }
+  }
+  dialog.addEventListener('close',queuePortraits);
+`
+const paint="content.innerHTML=({lobby,battle:()=>uiMode==='table'?battleTable():battleClassic(),deck,shop,draft:expedition}[tab]||lobby)();"
 export const cardUi=[
+  ["  function render() {",lobbyPortraits+"  function render() {"],
+  [paint,paint+"\n    requestAnimationFrame(queuePortraits);"],
+  [`+'<img src="'+esc(o.portrait)+'" alt="'+esc(o.name)+'"><div><h3>`,
+    `+'<img width="64" height="80" style="visibility:hidden" loading="lazy" decoding="async" data-foe-src="'+esc(o.portrait)+'" alt="'+esc(o.name)+'"><div><h3>`],
+  [`<img src="img/fcg/stickers/'+String(id)`,`<img loading="lazy" decoding="async" src="img/fcg/stickers/'+String(id)`],
   ["const app = document.getElementById('fcg-app')",`const duelLabels=/* buffalo:duels */{};
   const line=(name,values={})=>esc(duelLabels[name]).replace(/\\{(\\w+)\\}/g,(_,k)=>values[k]);
   const app = document.getElementById('fcg-app')`],

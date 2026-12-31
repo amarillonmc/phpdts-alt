@@ -1,3 +1,8 @@
+import {heard} from "../engine/combat-text.mjs"
+import {event} from "../engine/events.mjs"
+import {laikaChoice,resumeAfterChoice} from "../engine/encounter.mjs"
+import {updatePlayDraft} from "../engine/play-draft.mjs"
+import {takePlacement} from "../engine/placement.mjs"
 // BUFFALO · command.php · f9b507c
 import * as R from "../engine/values.mjs"
 
@@ -74,10 +79,10 @@ export default function run(c, $) {
         if (R.bool((R.bool((R.bool((R.bool((R.cmp($.now, R.add($.noisetime, $.noiselimit)) <= 0)) && R.bool($.noisemode))) && R.bool(!R.eq($.noiseid, $.pid)))) && R.bool(!R.eq($.noiseid2, $.pid))))) {
           if (R.bool((R.cmp((R.num($.now) - R.num($.noisetime)), 60) < 0))) {
             $.noisesec = (R.num($.now) - R.num($.noisetime));
-            R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">" + R.str($.noisesec) + "⟪000086⟫" + R.str(R.at($.plsinfo, $.noisepls)) + "⟪000087⟫" + R.str(R.at($.noiseinfo, $.noisemode)) + "⟪025703⟫</span><br>"));
+            R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(heard($,"Seconds",$.noisesec))+'</span>'+"<br>");
           } else {
             $.noisemin = R.copy(c.f.floor(R.arithmetic((R.num($.now) - R.num($.noisetime)), "/", 60)));
-            R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">" + R.str($.noisemin) + "⟪000088⟫" + R.str(R.at($.plsinfo, $.noisepls)) + "⟪000087⟫" + R.str(R.at($.noiseinfo, $.noisemode)) + "⟪025703⟫</span><br>"));
+            R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(heard($,"Minutes",$.noisemin))+'</span>'+"<br>");
           }
         }
         if (R.bool((R.bool(R.eq($.club, 0)) && R.bool(!R.bool(($.clubavl != null)))))) {
@@ -101,6 +106,17 @@ export default function run(c, $) {
         }
         if (R.bool((R.bool((R.cmp($.hp, 0) > 0)) && R.bool(!R.bool(!R.bool(R.lookup($.clbpara, "lasttimes"))))))) {
           c.f.check_skilllasttimes(R.slot($, "pdata"));
+        }
+        if (R.str($.command).startsWith("end_dialogue") && R.bool(R.lookup($.clbpara,"noskip_dialogue")) &&
+            R.bool(R.lookup($.dialogue_branch,R.lookup($.clbpara,"dialogue",true),true))) $.command="menu";
+        if ($.command==="end_dialogue" && R.bool(R.lookup($.clbpara,"noskip_dialogue")) && (R.bool($.itms0)||R.bool($.action))) {
+          const id=R.lookup($.clbpara,"dialogue");
+          const pending=R.lookup(R.lookup(R.lookup($.clbpara,"laika",true),"pending",true),"type",true);
+          if (!R.bool(pending) && (id==="laika_pc_warning"||id==="laika_cog_start") && R.lookup($.dialogue_branch,id)==null) {
+            R.modify(R.slot($,"log"),".",R.lookup($.dialogue_log,id,true)??"");
+            R.remove($.clbpara,"dialogue"); R.remove($.clbpara,"noskip_dialogue");
+            $.dialogue_skipped=true; _jump="ruleset_command_finished"; continue _flow;
+          }
         }
         if (R.bool(R.eq($.command, "skip_dialogue", true))) {
           if (R.bool((R.bool(!R.bool(R.lookup($.clbpara, "noskip_dialogue"))) && R.bool((R.bool(!R.bool(R.lookup($.clbpara, "dialogue"))) || R.bool((R.bool((R.bool(!R.bool((R.lookup($.dialogue_branch, R.at($.clbpara, "dialogue")) != null))) && R.bool(!R.bool((R.lookup($.dialogue_ending, R.at($.clbpara, "dialogue")) != null))))) && R.bool(!R.bool((R.lookup($.dialogue_end, R.at($.clbpara, "dialogue")) != null)))))))))) {
@@ -126,9 +142,10 @@ export default function run(c, $) {
           $.command = R.copy($.action);
           _jump = "chase_flag"; continue _flow;
         }
+        $.isLaikaChoice = laikaChoice($);
         $.ruleset_command_blocked = false;
         $.ruleset_command_value = R.copy((R.bool(($.command != null)) ? $.command : ""));
-        if (R.bool((R.bool((R.bool(!R.bool(!R.bool($.action))) && R.bool(c.f.in_array($.action, R.list(["chase", "pchase", "dfight", "cover"]))))) && R.bool(!R.eq($.mode, "revcombat", true))))) {
+        if (!$.isLaikaChoice && R.bool((R.bool((R.bool(!R.bool(!R.bool($.action))) && R.bool(c.f.in_array($.action, R.list(["chase", "pchase", "dfight", "cover"]))))) && R.bool(!R.eq($.mode, "revcombat", true))))) {
           $.ruleset_command_value = R.copy($.action);
         }
       }
@@ -156,7 +173,7 @@ export default function run(c, $) {
             $.mode = "command";
             _jump = "ruleset_command_finished"; continue _flow;
           }
-          if (R.bool((R.bool((R.bool(!R.bool(!R.bool($.action))) && R.bool(c.f.in_array($.action, R.list(["chase", "pchase", "dfight", "cover"]))))) && R.bool(!R.eq($.mode, "revcombat", true))))) {
+          if (!$.isLaikaChoice && R.bool((R.bool((R.bool(!R.bool(!R.bool($.action))) && R.bool(c.f.in_array($.action, R.list(["chase", "pchase", "dfight", "cover"]))))) && R.bool(!R.eq($.mode, "revcombat", true))))) {
             $.command = R.copy($.action);
             _jump = "chase_flag"; continue _flow;
           }
@@ -239,7 +256,7 @@ export default function run(c, $) {
               $.edata = R.copy(c.f.fetch_playerdata_by_pid($.bid));
               if (R.bool((R.bool((R.bool((R.bool($.edata) && R.bool((R.cmp(R.at($.edata, "hp"), 0) <= 0)))) && R.bool(R.eq(R.at($.edata, "pls"), $.pls)))) && R.bool(R.eq(R.at($.edata, "pgroup"), $.pgroup))))) {
                 c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/game/battle.func.php")), $, true, false);
-                c.f.findcorpse(R.slot($, "edata"));
+                c.f.findcorpse(R.slot($,"edata"),true);
               } else {
                 $.mode = "command";
               }
@@ -284,7 +301,7 @@ export default function run(c, $) {
               $.edata = R.copy(c.f.fetch_playerdata_by_pid($.bid));
               if (R.bool((R.bool((R.bool((R.bool($.edata) && R.bool((R.cmp(R.at($.edata, "hp"), 0) <= 0)))) && R.bool(R.eq(R.at($.edata, "pls"), $.pls)))) && R.bool(R.eq(R.at($.edata, "pgroup"), $.pgroup))))) {
                 c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/game/battle.func.php")), $, true, false);
-                c.f.findcorpse(R.slot($, "edata"));
+                c.f.findcorpse(R.slot($,"edata"),true);
               } else {
                 $.mode = "command";
               }
@@ -313,12 +330,13 @@ export default function run(c, $) {
             $.command = "itemmain";
             $.itemcmd = "itemmix";
           }
+          takePlacement(c,$.pdata);
           if (R.bool(!R.bool(!R.bool($.action)))) {
             if (R.bool(R.eq($.action, "tpmove"))) {
               $.mode = "command";
               $.command = "search";
             }
-            if (R.bool((R.bool((R.bool((R.bool((R.bool((R.bool((R.bool(!R.eq($.action, "chase")) && R.bool(!R.eq($.action, "dfight")))) && R.bool(!R.eq($.mode, "combat", true)))) && R.bool(!R.eq($.mode, "revcombat", true)))) && R.bool(!R.eq($.mode, "corpse", true)))) && R.bool(!R.eq($.action, "pacorpse")))) && R.bool(!R.eq($.mode, "senditem", true))))) {
+            if ((!$.isLaikaChoice || ($.action==="corpse" && $.clbpara.laika.pending?.type==="tax")) && R.bool((R.bool((R.bool((R.bool((R.bool((R.bool((R.bool(!R.eq($.action, "chase")) && R.bool(!R.eq($.action, "dfight")))) && R.bool(!R.eq($.mode, "combat", true)))) && R.bool(!R.eq($.mode, "revcombat", true)))) && R.bool(!R.eq($.mode, "corpse", true)))) && R.bool(!R.eq($.action, "pacorpse")))) && R.bool(!R.eq($.mode, "senditem", true))))) {
               $.action = "";
               $.bid = 0;
             }
@@ -327,7 +345,7 @@ export default function run(c, $) {
         if ((!_jump && R.bool(R.eq($.command, "menu")))) {
           $.mode = "command";
         } else if ((!_jump && R.bool(R.eq($.mode, "command")))) {
-          if (R.bool((R.bool(!R.bool(!R.bool($.itms0))) && R.bool(!R.bool(c.f.in_array($.command, R.list(["itemget", "itm0", "dropitm0", "split_itm"]))))))) {
+          if (!$.isLaikaChoice && R.bool((R.bool(!R.bool(!R.bool($.itms0))) && R.bool(!R.bool(c.f.in_array($.command, R.list(["itemget", "itm0", "dropitm0", "split_itm"]))))))) {
             R.modify(R.slot($, "log"), ".", "⟪000101⟫<br>⟪000100⟫<br><br>");
             $.mode = "command";
           } else if (R.bool(R.eq($.command, "move"))) {
@@ -603,7 +621,7 @@ export default function run(c, $) {
               R.child(R.slot($, "p12"), 2).value = 2;
               $.mode = "sp_skpts";
             } else if (R.bool(R.eq($.sp_cmd, "sp_pickpocket_selected"))) {
-              if (R.bool(!R.bool(($.choice != null)))) {
+              if (!/^[1-6]$/.test(R.str($.choice))) {
                 $.mode = "command";
               } else {
                 $.choice = R.int($.choice);
@@ -634,7 +652,7 @@ export default function run(c, $) {
                     $.itmsk0 = R.copy(R.at($.item, "itmsk"));
                     $.itmpara0 = R.copy((R.bool((R.lookup($.item, "itmpara") != null)) ? R.at($.item, "itmpara") : ""));
                     R.remove(R.at(R.at(R.at($.clbpara, "fireseed"), $.fireseed_item_id), "items"), $.item_id);
-                    R.modify(R.slot($, "log"), ".", (R.str((R.str("<span class=\"lime\">⟪000121⟫") + R.str($.fs_name))) + R.str("⟪000122⟫</span><br>")));
+                    R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str(event("seedHand",{seed:$.fs_name}))+'</span>'+"<br>");
                     c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/game/itemmain.func.php")), $, true, false);
                     c.f.itemfind(R.slot($, "pdata"));
                   } else {
@@ -645,7 +663,7 @@ export default function run(c, $) {
                     c.f.check_add_searchmemory($.new_item_id, "itm", R.at($.item, "itm"), R.slot($, "pdata"));
                     $.encoded_clbpara = R.copy(c.f.json_encode($.clbpara, c.constant("JSON_UNESCAPED_UNICODE")));
                     $.db.array_update((R.str($.tablepre) + R.str("players")), R.dict(["clbpara", R.copy($.encoded_clbpara)]), ("pid='" + R.str($.pid) + "'"));
-                    R.modify(R.slot($, "log"), ".", (R.str((R.str((R.str((R.str("<span class=\"lime\">⟪000121⟫") + R.str($.fs_name))) + R.str("⟪000123⟫"))) + R.str(R.at($.item, "itm")))) + R.str("」⟪025704⟫</span><br>")));
+                    R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str(event("seedDrop",{seed:$.fs_name,item:R.at($.item,"itm")}))+'</span>'+"<br>");
                     R.modify(R.slot($, "log"), ".", "<span class=\"yellow\">⟪000124⟫</span><br>");
                     $.mode = "command";
                   }
@@ -724,7 +742,7 @@ export default function run(c, $) {
                   c.f.raid_shackle_apply_choice(R.slot($, "pdata"), R.int($.choice_index));
                 }
                 R.child(R.slot($, "clbpara"), "dialogue_choice").value = R.dict(["dialogue_id", R.copy($.dialogue_id), "choice_index", R.copy($.choice_index), "choice_text", R.copy(R.at(R.at($.dialogue_branch, $.dialogue_id), $.choice_index))]);
-                R.modify(R.slot($, "log"), ".", ("⟪000129⟫<span class=\"yellow\">" + R.str(R.at(R.at($.dialogue_branch, $.dialogue_id), $.choice_index)) + "</span><br>"));
+                R.modify(R.slot($,"log"),".",event("dialogueAccepted",{reply:'<span class="yellow">'+R.str(R.at(R.at($.dialogue_branch,$.dialogue_id),$.choice_index))+'</span>'})+"<br>");
                 $.choice_log_key = (R.str((R.str($.dialogue_id) + R.str("_choice_"))) + R.str($.choice_index));
                 if (R.bool((R.bool((R.lookup($.dialogue_log, $.choice_log_key) != null)) && R.bool(!R.bool(!R.bool(R.lookup($.dialogue_log, $.choice_log_key))))))) {
                   R.modify(R.slot($, "log"), ".", R.at($.dialogue_log, $.choice_log_key));
@@ -1120,7 +1138,7 @@ export default function run(c, $) {
           }
         }
         if (!_jump) {
-          if (R.bool((R.bool(R.eq($.action, "pacorpse")) && R.bool((R.cmp($.gamestate, 40) < 0))))) {
+          if (!$.isLaikaChoice && R.bool((R.bool(R.eq($.action, "pacorpse")) && R.bool((R.cmp($.gamestate, 40) < 0))))) {
             $.cid = R.copy($.bid);
             if (R.bool($.cid)) {
               $.result = R.copy($.db.query(("SELECT * FROM " + R.str($.tablepre) + "players WHERE pid='" + R.str($.cid) + "' AND hp=0")));
@@ -1158,6 +1176,7 @@ export default function run(c, $) {
         if (R.bool(c.f.function_exists("ruleset_command_end_hook"))) {
           c.f.ruleset_command_end_hook(R.slot($, "pdata"), (R.bool(($.command != null)) ? $.command : ""));
         }
+        if ($.isLaikaChoice) resumeAfterChoice(c,$);
         $.just_made_choice = (R.bool((R.bool(R.eq(c.f.strpos($.command, "dialogue_choice"), 0, true)) && R.bool(!R.bool(R.lookup($.clbpara, "dialogue"))))) && R.bool(!R.bool(R.lookup($.clbpara, "noskip_dialogue"))));
         if (R.bool((R.bool(!R.bool($.just_made_choice)) && R.bool(!R.bool(!R.bool(R.lookup($.clbpara, "dialogue"))))))) {
           $.opendialog = "dialogue";
@@ -1178,6 +1197,7 @@ export default function run(c, $) {
         if (R.bool((R.bool((R.bool((R.lookup($.clbpara, "tr_92") != null)) && R.bool(c.f.is_array(R.at($.clbpara, "tr_92"))))) && R.bool((R.bool(!R.eq(R.at(R.at($.clbpara, "tr_92"), "pls"), $.pls)) || R.bool(!R.eq(R.at(R.at($.clbpara, "tr_92"), "pgroup"), $.pgroup))))))) {
           R.remove($.clbpara, "tr_92");
         }
+        if (!R.bool($.pdata.itm0) || !R.bool($.pdata.itms0)) R.remove($.clbpara,"raid_ground_find");
         c.f.race_ai_sync_master(R.slot($, "pdata"));
         c.f.player_save($.pdata);
       }
@@ -1312,7 +1332,8 @@ export default function run(c, $) {
         R.child(R.child(R.slot($, "gamedata"), "innerHTML"), "chattype").value = ("<select name=\"chattype\" value=\"2\"><option value=\"0\" selected>" + R.str(R.at($.chatinfo, 0)) + "</select>");
       }
       c.f.ob_clean();
-      $.jgamedata = R.copy(c.f.compatible_json_encode($.gamedata));
+      updatePlayDraft(c,$);
+  $.jgamedata = R.copy(c.f.compatible_json_encode($.gamedata));
       if (R.bool((R.bool((R.bool(R.eq($.jgamedata, false, true)) || R.bool(R.eq($.jgamedata, null, true)))) || R.bool(R.eq($.jgamedata, "", true))))) {
         $.jgamedata = "{\"url\":\"game.php\"}";
       }

@@ -28,6 +28,9 @@ function order(ref,flags=0,preserve=false,desc=false,byKey=false){
   return true
 }
 function combine(seq,replace,recursive){
+  // PHP 7.4 returns null if *any* argument is not an array. Skipping
+  // a missing override would turn the base NPC into a new combatant.
+  if(!seq.every(isArray))return null
   const a=record()
   for(const b of seq){
     for(const k of keys(b)){
@@ -172,8 +175,14 @@ export function collections(c) {
       const ks=keys(a)
       if(n<1||n>ks.length)return null
       if(n===1)return ks[random(0,ks.length-1)]
-      const selected=new Set(shuffle(ks.slice(),random).slice(0,n))
-      return list(ks.filter(k=>selected.has(k)))
+      // BUFFALO's PHP array_rand samples positions without replacement,
+      // collecting the smaller of the two sets. The result preserves input
+      // order. Choosing all keys consumes no dice (except a single key).
+      const omit=n>ks.length/2
+      const count=omit?ks.length-n:n
+      const selected=new Set()
+      while(selected.size<count)selected.add(random(0,ks.length-1))
+      return list(ks.filter((_,index)=>selected.has(index)!==omit))
     },
     key:a=>R.point(a,'key'), reset:a=>R.point(a,0),end:a=>R.point(a,size(a)-1),
     sort:order, rsort:(a,flags)=>order(a,flags,false,true),

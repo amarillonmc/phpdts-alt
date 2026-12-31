@@ -22,6 +22,13 @@ export function escapeHtml(s,flags=3,encoding='UTF-8',double=true) {
     return htmlChars[ch]
   })
 }
+// A battle line is stored as text ready for the original HTML templates.
+// Keep apostrophes and backslashes as entities through rule queries and
+// replay snapshots. Text nodes and input values decode exactly one layer.
+export function battleLine(text,limit=30){
+  const line=Array.from(text.normalize('NFC')).slice(0,limit).join('').replace(/[\p{C}]/gu,'')
+  return escapeHtml(line).replaceAll('\\','&#92;')
+}
 export function htmlDecode(s,flags=3,full=true) {
   return str(s).replace(/&(#(?:\d+|[xX][\dA-Fa-f]+)|[a-zA-Z]+);/g,(all,entity)=>{
     let v=htmlCodes[entity]

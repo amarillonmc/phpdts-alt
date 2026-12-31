@@ -1,3 +1,4 @@
+import {roomGroup,roomPanel,staleSelection} from "../engine/rooms.mjs"
 // BUFFALO · index.php · f9b507c
 import * as R from "../engine/values.mjs"
 
@@ -8,6 +9,8 @@ export default function run(c, $) {
     if (!_jump) {
       c.f.define("CURSCRIPT", "index");
       c.include("./include/common.inc.php", $, false, true);
+      if(!R.bool($.roomact)&&c.options.get?.roomview==="1"){c.emit(roomPanel(c,$));return 1;}
+      if(R.bool($.roomact)&&staleSelection(c,$))return 1;
       $.timing = 0;
       if (R.bool((R.cmp($.gamestate, 10) > 0))) {
         $.timing = (R.num($.now) - R.num($.starttime));
@@ -95,7 +98,7 @@ export default function run(c, $) {
                 "id", R.copy($.ruleset_id),
                 "name", R.copy(R.at($.config, "name")),
                 "description", R.copy(R.at($.config, "description")),
-                "category", R.copy((R.bool(c.f.in_array($.ruleset_id, R.list(["FCG", "BUILD", "LAIKAADVENT", "RAIDCAGEDBIRD", "ANOTHER"]), true)) ? "special" : "history")),
+                "category", roomGroup($.ruleset_id),
                 "cost", R.copy(R.at($.config, "credits_cost")),
                 "admin_free", (R.bool(R.at($.config, "admin_free")) && R.bool((R.cmp(R.at($.udata, "groupid"), 2) >= 0)))
               ]);

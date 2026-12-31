@@ -1,3 +1,5 @@
+import {event} from "../../../engine/events.mjs"
+import {target} from "../../../engine/combat-text.mjs"
 // BUFFALO · include/game/club24.func.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -138,15 +140,15 @@ export default function run(c, $) {
         R.child(R.child(R.slot($, "data"), "clbpara"), "c24_shopmult").value = R.copy($.mult);
         if (R.bool($.reroll)) {
           if (R.bool((R.cmp($.mult, 0.5) <= 0))) {
-            R.modify(R.slot($, "log"), ".", ("<span class=\"lime\">⟪019371⟫·" + R.str($.mult) + "x⟪019372⟫</span><br>"));
+            R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str(event("priceBargain",{rate:$.mult}))+'</span>'+"<br>");
           } else if (R.bool((R.cmp($.mult, 0.9) <= 0))) {
-            R.modify(R.slot($, "log"), ".", ("<span class=\"lime\">⟪019371⟫·" + R.str($.mult) + "x⟪019373⟫</span><br>"));
+            R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str(event("priceReduced",{rate:$.mult}))+'</span>'+"<br>");
           } else if (R.bool((R.cmp($.mult, 1.1) <= 0))) {
-            R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">⟪019371⟫·" + R.str($.mult) + "x⟪019374⟫</span><br>"));
+            R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("priceEven",{rate:$.mult}))+'</span>'+"<br>");
           } else if (R.bool((R.cmp($.mult, 1.5) <= 0))) {
-            R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">⟪019371⟫·" + R.str($.mult) + "x⟪019375⟫</span><br>"));
+            R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("priceRise",{rate:$.mult}))+'</span>'+"<br>");
           } else {
-            R.modify(R.slot($, "log"), ".", ("<span class=\"red\">⟪019371⟫·" + R.str($.mult) + "x⟪019376⟫</span><br>"));
+            R.modify(R.slot($,"log"),".",'<span class="red">'+R.str(event("priceSurge",{rate:$.mult}))+'</span>'+"<br>");
           }
         }
       }
@@ -225,7 +227,7 @@ export default function run(c, $) {
       }
       $.cost = R.copy(c.f.club24_skill_rage($.sk, $.data));
       if (R.bool((R.cmp(R.at($.data, "rage"), $.cost) < 0))) {
-        R.modify(R.slot($, "log"), ".", ("⟪019380⟫" + R.str($.cost) + "⟪019381⟫<br>"));
+        R.modify(R.slot($,"log"),".",event("wheelCost",{rage:$.cost})+"<br>");
         return 0;
       }
       if (R.bool(R.eq($.sk, "c24_reforge"))) {
@@ -247,7 +249,7 @@ export default function run(c, $) {
         if (R.bool(R.eq($.slot, 0))) {
           R.child(R.child(R.slot($, "data"), "clbpara"), "c24_pickup").value = R.copy(c.f.club24_item_signature($.data));
         }
-        R.modify(R.slot($, "log"), ".", ("⟪019387⟫" + R.str(R.at($.data, (R.str("itm") + R.str($.slot)))) + "⟪019388⟫<br>"));
+        R.modify(R.slot($,"log"),".",event("wheelRoll",{item:R.at($.data,"itm"+R.str($.slot))})+"<br>");
       } else {
         if (R.bool(R.eq($.sk, "c24_coin"))) {
           $.face = R.copy((R.bool(c.f.rand(0, 1)) ? "⟪019389⟫" : "⟪019390⟫"));
@@ -316,7 +318,7 @@ export default function run(c, $) {
           $.damage = R.copy(c.f.rand(c.f.max(0, R.int(c.f.round((R.num(R.at($.pa, "wepe")) * R.num(R.at($.cfg, "roulette_mult_low")))))), c.f.max(0, R.int(c.f.round((R.num(R.at($.pa, "wepe")) * R.num(R.at($.cfg, "roulette_mult_high"))))))));
         }
         R.child(R.slot($, "pa"), "c24_selfshot").value = !R.eq($.dice, $.sides);
-        R.modify(R.slot($, "log"), ".", (R.str((R.str(("⟪019401⟫" + R.str($.dice) + "】⟪025704⟫")) + R.str((R.bool(R.at($.pa, "c24_selfshot")) ? "⟪019402⟫" : ("⟪019403⟫" + R.str(R.at($.pd, "nm")) + "⟪025704⟫"))))) + R.str("<br>")));
+        R.modify(R.slot($,"log"),".",(R.bool(R.at($.pa,"c24_selfshot"))?event("battleOwnShot",{number:$.dice}):event("battleLuckyShot",{number:$.dice,target:target(R.at($.pd,"nm"))}))+"<br>");
         return $.damage;
       }
       if (R.bool((R.lookup($.pa, "bskill_c24_gamble") != null))) {
@@ -331,7 +333,7 @@ export default function run(c, $) {
           $.next = R.copy(c.f.diceroll($.base));
           $.rolled = R.copy((R.bool((R.cmp($.rerolls, 0) > 0)) ? c.f.max($.rolled, $.next) : c.f.min($.rolled, $.next)));
         }
-        R.modify(R.slot($, "log"), ".", ("⟪019404⟫" + R.str($.base) + " → " + R.str($.rolled) + "⟪025704⟫<br>"));
+        R.modify(R.slot($,"log"),".",event("highStakes",{base:$.base,rolled:$.rolled})+"<br>");
         return $.rolled;
       }
       return null;

@@ -13,6 +13,7 @@ export default function run(c, $) {
     c.emit($.itme1);
     c.emit("/");
     c.emit($.itms1);
+    c.emit(" · "+c.f.parse_skinfo_desc($.itmsk1,$.itmk1));
     c.emit("</a><br>\n");
   }
   if (R.bool($.itms2)) {
@@ -22,6 +23,7 @@ export default function run(c, $) {
     c.emit($.itme2);
     c.emit("/");
     c.emit($.itms2);
+    c.emit(" · "+c.f.parse_skinfo_desc($.itmsk2,$.itmk2));
     c.emit("</a><br>\n");
   }
   if (R.bool($.itms3)) {
@@ -31,6 +33,7 @@ export default function run(c, $) {
     c.emit($.itme3);
     c.emit("/");
     c.emit($.itms3);
+    c.emit(" · "+c.f.parse_skinfo_desc($.itmsk3,$.itmk3));
     c.emit("</a><br>\n");
   }
   if (R.bool($.itms4)) {
@@ -40,6 +43,7 @@ export default function run(c, $) {
     c.emit($.itme4);
     c.emit("/");
     c.emit($.itms4);
+    c.emit(" · "+c.f.parse_skinfo_desc($.itmsk4,$.itmk4));
     c.emit("</a><br>\n");
   }
   if (R.bool($.itms5)) {
@@ -49,6 +53,7 @@ export default function run(c, $) {
     c.emit($.itme5);
     c.emit("/");
     c.emit($.itms5);
+    c.emit(" · "+c.f.parse_skinfo_desc($.itmsk5,$.itmk5));
     c.emit("</a><br>\n");
   }
   if (R.bool($.itms6)) {
@@ -58,6 +63,7 @@ export default function run(c, $) {
     c.emit($.itme6);
     c.emit("/");
     c.emit($.itms6);
+    c.emit(" · "+c.f.parse_skinfo_desc($.itmsk6,$.itmk6));
     c.emit("</a><br>\n");
   }
   c.emit("<br>\n<input type=\"button\" class=\"cmdbutton\" id=\"zz\" name=\"submit\" value=\"[Z]⟪011508⟫\" onclick=\"$('command').value='itemencase';itemmixchooser();postCmd('gamecmd','command.php');this.disabled=true;\">\n<input type=\"button\" class=\"cmdbutton\" id=\"x\" name=\"submit\" value=\"[X]⟪012068⟫\" onclick=\"postCmd('gamecmd','command.php');this.disabled=true;\">");

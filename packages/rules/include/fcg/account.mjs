@@ -1,3 +1,4 @@
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · include/fcg/account.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -380,7 +381,7 @@ export default function run(c, $) {
             }
             $.drop = R.copy(R.at(R.at($.m, "drop_pool"), c.f.random_int(0, (R.num(c.f.count(R.at($.m, "drop_pool"))) - R.num(1)))));
             R.child(R.slot($, "data"), "last_reward").value = R.copy((R.child(R.slot($, "m"), "reward").value = R.copy(c.f.fcg_add_card(R.slot($, "data"), $.drop))));
-            c.f.fcg_log(R.slot($, "m"), (R.str((R.str((R.str((R.bool(!R.bool(!R.bool(R.lookup($.m, "hard")))) ? "⟪018616⟫" : "⟪018617⟫")) + R.str("⟪018618⟫"))) + R.str(R.at(R.at(c.f.fcg_cards(), $.drop), "name")))) + R.str("」。")));
+            c.f.fcg_log(R.slot($,"m"),event(R.bool($.m.hard)?"fcgDropHard":"fcgDrop",{card:c.f.fcg_cards()[$.drop].name}));
           }
         }
       }

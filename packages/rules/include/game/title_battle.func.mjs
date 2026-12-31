@@ -1,3 +1,5 @@
+import {event} from "../../../engine/events.mjs"
+import {asActor,possessive,target} from "../../../engine/combat-text.mjs"
 // BUFFALO · include/game/title_battle.func.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -58,14 +60,14 @@ export default function run(c, $) {
       if (R.bool(R.eq(R.at($.p, "tr_guard"), 78))) {
         $.cut = R.copy(c.f.min(300, c.f.round((R.num($.damage) * R.num(.2)))));
         R.child(R.child(R.slot($, "p"), "clbpara"), "tr_78").value = R.add((R.lookup(R.lookup($.p, "clbpara", true), "tr_78", true) ?? 0), 1);
-        $.msg = ("⟪023963⟫" + R.str($.cut) + "⟪007189⟫");
+        $.msg=event("titleGuardValue",{title:"⟪005681⟫",amount:$.cut});
       } else {
         $.cut = R.copy(c.f.min(1000, c.f.floor(R.arithmetic($.damage, "/", 2))));
         R.child(R.child(R.slot($, "p"), "clbpara"), "tr_92").value = "used";
-        $.msg = ("⟪023964⟫" + R.str($.cut) + "⟪007189⟫");
+        $.msg=event("titleGuardValue",{title:"⟪005724⟫",amount:$.cut});
       }
       R.remove($.p, "tr_guard");
-      R.modify(R.slot($, "log"), ".", (R.str(R.at($.p, "nm")) + "⟪001824⟫" + R.str($.msg) + "<br>"));
+      R.modify(R.slot($,"log"),".",event("titleGuard",{whose:possessive(R.at($.p,"nm"),true),block:$.msg})+"<br>");
       R.child(R.slot($, "p"), "logsave").value = (R.str((R.str((R.lookup($.p, "logsave", true) ?? "")) + R.str($.msg))) + R.str("<br>"));
       return (R.num($.damage) - R.num($.cut));
       return null;
@@ -121,13 +123,13 @@ export default function run(c, $) {
       if (R.bool((R.bool((R.bool((R.bool(!R.bool($.type)) && R.bool(R.eq($.gamestate, 50)))) && R.bool(c.f.title_reward_has($.p, 80)))) && R.bool((R.cmp((R.lookup($.c, "tr_80_kills", true) ?? 0), 3) < 0))))) {
         R.child(R.slot($, "c"), "tr_80_kills").value = R.add((R.lookup($.c, "tr_80_kills", true) ?? 0), 1);
         R.child(R.slot($, "p"), "hp").value = R.copy(c.f.min(R.at($.p, "mhp"), R.add(R.at($.p, "hp"), c.f.round(R.arithmetic(R.at($.p, "mhp"), "/", 4)))));
-        R.modify(R.slot($, "log"), ".", (R.str(R.at($.p, "nm")) + "⟪023965⟫<br>"));
+        R.modify(R.slot($,"log"),".",asActor("titleRestore",R.at($.p,"nm"))+"<br>");
       }
       if (R.bool((R.bool((R.bool((R.bool((R.cmp($.type, 20) >= 0)) && R.bool((R.cmp($.type, 22) <= 0)))) && R.bool(c.f.title_reward_has($.p, 68)))) && R.bool((R.cmp((R.lookup($.c, "tr_68", true) ?? 0), 3) < 0))))) {
         R.child(R.slot($, "c"), "tr_68").value = R.add((R.lookup($.c, "tr_68", true) ?? 0), 1);
         R.child(R.slot($, "p"), "sp").value = R.copy(R.at($.p, "msp"));
         c.f.title_reward_mastery(R.slot($, "p"), 25);
-        R.modify(R.slot($, "log"), ".", ("⟪023966⟫" + R.str(R.at($.p, "nm")) + "⟪023967⟫25⟪025704⟫<br>"));
+        R.modify(R.slot($,"log"),".",event("titleFireworks",{title:"⟪005649⟫",target:target(R.at($.p,"nm")),value:25})+"<br>");
       }
       if (R.bool((R.bool((R.bool((R.bool((R.bool(R.eq($.type, 14)) && R.bool(c.f.title_reward_has($.p, 92)))) && R.bool(!R.eq((R.lookup($.c, "tr_92", true) ?? ""), "used", true)))) && R.bool(R.eq(R.at($.p, "pls"), R.at($.enemy, "pls"))))) && R.bool(R.eq(R.at($.p, "pgroup"), R.at($.enemy, "pgroup")))))) {
         R.child(R.slot($, "c"), "tr_92").value = R.dict(["pls", R.copy(R.at($.p, "pls")), "pgroup", R.copy(R.at($.p, "pgroup"))]);
@@ -140,17 +142,17 @@ export default function run(c, $) {
       if (R.bool((R.bool((R.bool($.skill) && R.bool(c.f.title_reward_has($.p, 103)))) && R.bool(!R.bool(R.lookup(R.lookup($.c, "tr_103", true), $.skill)))))) {
         R.child(R.child(R.slot($, "c"), "tr_103"), $.skill).value = 1;
         c.f.title_reward_mastery(R.slot($, "p"), 10);
-        R.modify(R.slot($, "log"), ".", ("⟪023969⟫" + R.str(R.at($.p, "nm")) + "⟪023970⟫10⟪025704⟫<br>"));
+        R.modify(R.slot($,"log"),".",event("titleEveryone",{title:"⟪005762⟫",whose:possessive(R.at($.p,"nm")),value:10})+"<br>");
         if (R.bool(R.eq(c.f.count(R.at($.c, "tr_103")), 6))) {
           R.child(R.slot($, "p"), "sp").value = R.copy(R.at($.p, "msp"));
-          R.modify(R.slot($, "log"), ".", ("⟪023971⟫" + R.str(R.at($.p, "nm")) + "⟪023972⟫<br>"));
+          R.modify(R.slot($,"log"),".",asActor("titleSix",R.at($.p,"nm"))+"<br>");
         }
       }
       if (R.bool((R.bool((R.bool((R.bool((R.bool((R.cmp($.type, 90) >= 0)) && R.bool((R.cmp($.type, 93) <= 0)))) && R.bool(c.f.title_reward_has($.p, 104)))) && R.bool(!R.bool(R.lookup($.c, "tr_104"))))) && R.bool((R.cmp(R.at($.p, "final_damage"), R.at($.enemy, "mhp")) >= 0))))) {
         R.child(R.slot($, "c"), "tr_104").value = 1;
         R.child(R.slot($, "p"), "hp").value = R.copy(c.f.min(R.at($.p, "mhp"), R.add(R.at($.p, "hp"), c.f.round(R.arithmetic(R.at($.p, "mhp"), "/", 2)))));
         R.child(R.slot($, "p"), "sp").value = R.copy(R.at($.p, "msp"));
-        R.modify(R.slot($, "log"), ".", ("⟪023973⟫" + R.str(R.at($.p, "nm")) + "⟪023974⟫<br>"));
+        R.modify(R.slot($,"log"),".",asActor("titleLunch",R.at($.p,"nm"),{title:"⟪005765⟫"})+"<br>");
       }
       return null;
     } finally { R.release($); }

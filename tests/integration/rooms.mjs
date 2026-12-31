@@ -26,8 +26,8 @@ export async function roomFixture(database,log=()=>{}){
     await world.tick(stamp(seconds))
     log('tick',seconds,Math.round(performance.now()-t))
   }
-  async function run(uid,page,post){
-    const c=await world.store.turn(({view})=>world.arena.request(view,{page,uid,post,
+  async function run(uid,page,post,language='zh-Hans'){
+    const c=await world.store.turn(({view})=>world.arena.request(view,{page,uid,post,language,
       now:stamp(elapsed),ip:'127.0.0.'+uid,seed:123,strict:true,skin:'universal'}),stamp(elapsed))
     log('request',uid,page,c.status,c.output.length,c.headers.get('location')??'')
     return c
@@ -35,6 +35,23 @@ export async function roomFixture(database,log=()=>{}){
   const val=(s,k)=>s.split('name="'+k+'"')[1]?.match(/value="([^"]*)"/)?.[1]??''
   const roster=['Lift','Speed','Mirror']
   const modes=['ELEVATOR','FLASH','ANOTHER']
+  const journal=async(uid,roomId)=>{
+    assert.equal((await row('SELECT roomid FROM bra_users WHERE uid=?',uid)).roomid,roomId)
+    const lines=[]
+    for(const language of ['en','zh-Hans','zh-Hant']){
+      const result=await run(uid,'end',null,language)
+      assert.equal(result.status,200)
+      const text=world.catalog.render(result.output,language)
+        .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,'')
+        .replace(/<[^<>]*>/g,' ').replace(/\s+/g,' ').trim()
+      log('ending',uid,language,text.slice(0,164),text.slice(-155))
+      if(language==='en')assert.doesNotMatch(text.replace(/简体中文|繁體中文/g,''),/.{0,14}[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}].{0,14}/u)
+      assert.doesNotMatch(text,/[⟬⟦⟪]/u)
+      assert.ok(text.length>20)
+      lines.push(text)
+    }
+    return lines
+  }
   const ids={}
   try{
     await world.store.turn(({view})=>{
@@ -75,7 +92,7 @@ export async function roomFixture(database,log=()=>{}){
       assert.ok(players.every(p=>p.hp>0),mode)
     }
     const lift=ids.ELEVATOR,speed=ids.FLASH,mirror=ids.ANOTHER
-    const first=await funds(2)
+    const first=await funds(2),mirrorBefore=await funds(4),speedBefore=await funds(3)
     const liftState=JSON.parse((await room(lift)).gamevars).elevator
     log('lift initial',liftState.round,liftState.limit,first.credits2)
     settings.bots=false
@@ -92,8 +109,14 @@ export async function roomFixture(database,log=()=>{}){
     assert.equal((await room(mirror)).winner,'Mirror')
     assert.equal((await room(mirror)).gamestate,0)
     assert.equal((await room(mirror)).weather,3)
+    const mirrorAfter=await funds(4)
+    assert.equal(mirrorAfter.validgames,mirrorBefore.validgames+1)
+    assert.equal(mirrorAfter.wingames,mirrorBefore.wingames+1)
+    assert.ok(mirrorAfter.credits2>=mirrorBefore.credits2+10)
     const result=await row('SELECT clbpara FROM bra_winners WHERE gid=?',(await room(mirror)).gamenum)
     assert.equal(JSON.parse(result.clbpara).another_victors.length,2)
+    const mirrorEnd=await journal(4,mirror)
+    assert.ok(mirrorEnd.every(s=>s.includes('Mirror')))
     await tick(5+1200)
     const main=await room(0)
     log('area time',main.areatime-started)
@@ -110,8 +133,18 @@ export async function roomFixture(database,log=()=>{}){
     await tick(5+3600)
     assert.equal((await room(speed)).gamestate,0)
     assert.equal((await room(speed)).winmode,1)
+    const speedAfter=await funds(3)
+    assert.equal(speedAfter.validgames,speedBefore.validgames+1)
+    assert.equal(speedAfter.wingames,speedBefore.wingames)
+    // FLASH settles independently. Timing out adds one game but no win bonus.
+    assert.equal(speedAfter.credits2,speedBefore.credits2)
+    assert.deepEqual(await funds(4),mirrorAfter)
     assert.equal((await room(lift)).gamestate,0)
     assert.equal((await room(lift)).winmode,8)
+    const speedEnd=await journal(3,speed)
+    assert.ok(speedEnd.every(s=>s.includes('FL3')))
+    const liftEnd=await journal(2,lift)
+    assert.ok(liftEnd.every(s=>s.includes('ELEVATOR / JOURNAL')))
     const wins=await read('SELECT gid FROM bra_winners')
     assert.ok(wins.length>=3)
     for(const {gid} of wins)assert.ok(world.store.assets.get('gamedata/bak/'+gid+'_newsinfo.html')?.length,'news '+gid)

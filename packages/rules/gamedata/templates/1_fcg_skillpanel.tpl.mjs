@@ -1,3 +1,4 @@
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · gamedata/templates/1_fcg_skillpanel.tpl.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -250,11 +251,7 @@ export default function run(c, $) {
     $.rd_pouch = R.copy((R.bool((R.bool(!R.bool(!R.bool(R.lookup(R.lookup($.rd_c, "raid_tl", true), "pouch")))) && R.bool(c.f.is_array(R.at(R.at($.rd_c, "raid_tl"), "pouch"))))) ? c.f.array_values(R.at(R.at($.rd_c, "raid_tl"), "pouch")) : R.record()));
     $.rd_pouch_cnt = R.copy(c.f.count($.rd_pouch));
     $.rd_bag_has_empty = R.copy((R.bool(c.f.function_exists("raid_bag_has_empty_slot")) ? c.f.raid_bag_has_empty_slot($.pdata) : true));
-    c.emit("<div style=\"margin:14px 0;padding:14px;border:1px solid #8a7343;background:#161b24;text-align:left;border-radius:8px\">\n<b class=\"yellow\">⟪013071⟫");
-    c.emit($.rd_pouch_cnt);
-    c.emit(" / ");
-    c.emit($.rd_cap);
-    c.emit("）</b><br><small>⟪013072⟫/⟪013073⟫</small>\n<p style=\"margin:8px 0\">\n");
+    c.emit("<div style=\"margin:14px 0;padding:14px;border:1px solid #8a7343;background:#161b24;text-align:left;border-radius:8px\">\n<b class=\"yellow\">"); c.emit(event("pouchPanel",{used:$.rd_pouch_cnt,cap:$.rd_cap})); c.emit("</b><br><small>"); c.emit(event("pouchDirections")); c.emit("</small>\n<p style=\"margin:8px 0\">\n");
     if (R.bool(!R.bool(!R.bool($.rd_pouch)))) {
       c.emit("⟪013074⟫\n");
       if (R.bool(c.f.is_array($.rd_pouch))) {
@@ -265,11 +262,7 @@ export default function run(c, $) {
           $.rd_pitem = R.copy(_loop4Source[_loop4Key]);
           c.emit("<span class=\"lime\">\n");
           c.emit(c.f.htmlspecialchars(R.str(R.at($.rd_pitem, "itm")), c.constant("ENT_QUOTES"), "UTF-8"));
-          c.emit("</span>⟪013075⟫");
-          c.emit(R.at($.rd_pitem, "itme"));
-          c.emit("/⟪013076⟫");
-          c.emit(R.at($.rd_pitem, "itms"));
-          c.emit("）\n<input type=\"button\" class=\"cmdbutton\" value=\"⟪010115⟫\" onclick=\"if(postCmd('gamecmd','command.php',{data:{mode:'command',command:'rdskill_pouch_take_");
+          c.emit("</span> "); c.emit(event("pouchStats",{effect:$.rd_pitem.itme,uses:$.rd_pitem.itms})); c.emit("\n<input type=\"button\" class=\"cmdbutton\" value=\"⟪010115⟫\" onclick=\"if(postCmd('gamecmd','command.php',{data:{mode:'command',command:'rdskill_pouch_take_");
           c.emit($.rd_pi);
           c.emit("',rdskill_nonce:'");
           c.emit($.rd_nonce_value);
@@ -300,11 +293,7 @@ export default function run(c, $) {
           ]);
           $.rd_can_put = (R.bool((R.bool(!R.bool(!R.bool(R.lookup($.rd_cand, "itm")))) && R.bool(!R.bool(!R.bool(R.lookup($.rd_cand, "itms")))))) && R.bool((R.bool(!R.bool(c.f.function_exists("raid_pouch_item_forbidden"))) || R.bool(!R.bool(c.f.raid_pouch_item_forbidden($.rd_cand))))));
           if (R.bool($.rd_can_put)) {
-            c.emit("<input type=\"button\" class=\"cmdbutton\" value=\"⟪013077⟫");
-            c.emit($.rd_si);
-            c.emit(":\n");
-            c.emit(c.f.htmlspecialchars(R.str(R.at($.rd_cand, "itm")), c.constant("ENT_QUOTES"), "UTF-8"));
-            c.emit("\" onclick=\"if(postCmd('gamecmd','command.php',{data:{mode:'command',command:'rdskill_pouch_put_");
+            c.emit("<input type=\"button\" class=\"cmdbutton\" value=\""); c.emit(event("pouchStore",{slot:$.rd_si,item:c.f.htmlspecialchars(R.str($.rd_cand.itm),c.constant("ENT_QUOTES"),"UTF-8")})); c.emit("\" onclick=\"if(postCmd('gamecmd','command.php',{data:{mode:'command',command:'rdskill_pouch_put_");
             c.emit($.rd_si);
             c.emit("',rdskill_nonce:'");
             c.emit($.rd_nonce_value);

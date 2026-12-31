@@ -88,7 +88,10 @@ export function testSongs(database,log=()=>{}){
     const npc=await row("SELECT pid FROM bra_players WHERE type<>0 AND hp>0 AND pls<>? LIMIT 1",loc)
     await t.world.store.turn(({view})=>{
       view.write('UPDATE bra_game SET weather=3 WHERE groomid=0')
-      view.write('UPDATE bra_players SET pls=? WHERE pid=?',loc,npc.pid)
+      const data=JSON.stringify({smeo:[[3,'item','sample']],reserve:302})
+      view.write('UPDATE bra_players SET pls=?,clbpara=? WHERE pid=?',loc,data,npc.pid)
+      view.write("INSERT INTO bra_players(name,hp,mhp,pls,clbpara,type) VALUES('Local',400,900,?,?,0)",loc,data)
+      view.write("INSERT INTO bra_players(name,hp,mhp,pls,clbpara,type) VALUES('Remote',400,900,254,?,0)",data)
       view.write("INSERT INTO bra_maptrap(itm,itmk,itme,itms,itmsk,pls,itmpara) VALUES('probe','TO',5,1,'',?,'')",loc)
     })
     const ok=await sis('sing',correct)
@@ -105,12 +108,51 @@ export function testSongs(database,log=()=>{}){
     assert.equal((await row('SELECT COUNT(*) AS n FROM bra_maptrap WHERE pls=?',loc)).n,0)
     assert.notEqual((await row('SELECT pls FROM bra_players WHERE pid=?',npc.pid)).pls,loc)
     const saved=await restart()
+    for(const pid of [npc.pid,(await row("SELECT pid FROM bra_players WHERE name='Local'")).pid]){
+      const info=status(await row('SELECT clbpara FROM bra_players WHERE pid=?',pid))
+      assert.deepEqual(info.smeo,[])
+      assert.equal(info.reserve,302)
+    }
+    assert.deepEqual(status(await row("SELECT clbpara FROM bra_players WHERE name='Remote'")).smeo,[[3,'item','sample']])
     assert.equal(saved.art,'')
     assert.equal((await field()).sunisshining[loc].extra,6)
     assert.equal(status(saved).sis,undefined)
     const replay=await sis('sing',correct)
     assert.equal(replay.p.mhp,saved.mhp)
     assert.equal(replay.p.wp,saved.wp)
-    return {actions:actions.length,notes:14,duplicates:2,locales:3,sanctuary:true,restarts:3}
+    // An Element Master reads the reverse and consumes the item before
+    // music progress is checked. A duplicate shop letter still grants an
+    // element hint, though it can't grant another song segment.
+    const elementParams={...open.params,skill:[],elements:{info:{}}}
+    await arrange({...inventory(),...gear(21),ss:500,mss:500,action:'',bid:0,club:20,
+      clbpara:JSON.stringify(elementParams)})
+    const notes=doc=>Object.keys(doc.elements?.info?.sd??{})
+    const checkHint=step=>{
+      for(const [index,lang] of languages.entries()){
+        const message=t.text(step.ctx,lang)
+        assert.ok(message.includes(['one more hint','再送你一条提示','再送你一條提示'][index]))
+        if(lang==='en')assert.doesNotMatch(message,/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u)
+      }
+    }
+    const fieldNote=await take(5,'zh-Hant')
+    checkHint(fieldNote)
+    assert.equal(fieldNote.p.itm1,'')
+    assert.deepEqual(fieldNote.params.sis.segments,[pool[0]])
+    assert.equal(notes(fieldNote.params).length,1)
+    await arrange({...inventory({1:[slip(0),'Y',1,'2','']})})
+    const fromShop=await step({mode:'command',command:'itm1'},'en',551)
+    checkHint(fromShop)
+    assert.deepEqual([fromShop.p.itm1,fromShop.p.itms1],[slip(0),'1'])
+    assert.deepEqual(fromShop.params.sis.segments,pool.slice(0,2))
+    assert.ok(notes(fromShop.params).some(k=>/^sd[012]$/.test(k)))
+    const copy=await step({mode:'command',command:'itm1'},'zh-Hans',550)
+    checkHint(copy)
+    assert.equal(copy.p.itm1,'')
+    assert.deepEqual(copy.params.sis.segments,pool.slice(0,2))
+    assert.deepEqual(copy.params.sis.used_shop,['A'])
+    const resumed=status(await restart())
+    assert.deepEqual(resumed.sis,copy.params.sis)
+    assert.deepEqual(notes(resumed),notes(copy.params))
+    return {actions:actions.length,notes:14,duplicates:2,locales:3,sanctuary:true,restarts:4,sharedNotes:3}
   })
 }

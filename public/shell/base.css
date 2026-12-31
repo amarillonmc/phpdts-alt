@@ -3,6 +3,33 @@ body.alert-view{margin:0;min-height:100dvh;background:#101419;color:#e0e5e9;disp
 .alert-view h1{font-size:1.1em;letter-spacing:.1em;color:#f59e55}
 .alert-view a{color:#92d8ee;text-underline-offset:4px}
 :focus-visible{outline:2px solid #ffc96b;outline-offset:3px}
+/* Keep focused action controls clear of the mobile toolbar and dock. */
+html[data-theme=mobile][data-page=game] #gamecmd :is(input,textarea,select,button,a){
+  scroll-margin-block:64px 120px
+}
+/* The crafting and pursuit controls share the command form and travel
+   with it on a language change. Keep actions reachable on narrow screens. */
+html[data-page=game] .wheelchair-panel{
+  box-sizing:border-box;min-width:0;max-width:100%;
+  overflow-wrap:anywhere;white-space:normal
+}
+html[data-page=game] .wheelchair-panel summary{cursor:pointer;line-height:1.75}
+html[data-page=game] .wheelchair-panel :is(button,input,select),
+html[data-page=game] #log button[onclick*="wc_route_pick_"]{
+  box-sizing:border-box;min-width:0;max-width:100%;margin-block:2px;
+  white-space:normal;overflow-wrap:anywhere;height:auto
+}
+html[data-page=game] .wheelchair-panel input[name=wc_hunt_target]{width:9.25em}
+html[data-page=game] .wheelchair-panel input[name=wc_target]{width:12.5em}
+html[data-page=game] #log button[onclick*="wc_route_pick_"]{text-align:start}
+@media (max-width:600px),(pointer:coarse){
+  html[data-page=game] .wheelchair-panel :is(button,input,select,summary),
+  html[data-page=game] #log button[onclick*="wc_route_pick_"]{min-height:38px;line-height:1.4;padding-block:6px}
+}
+/* A full-width legacy masthead also carried six pixels of inline margin. */
+html[data-theme=classic] body>:is(.title,.subtitle,.headerlink){
+  margin-inline:auto;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere;white-space:normal
+}
 
 /* Keep the legacy entry screens usable when a translated field exceeds its column. */
 html:is([data-page=valid],[data-page=game],[data-page=help]) :is(.title,.subtitle){box-sizing:border-box;max-width:100%;margin-inline:auto}
@@ -44,6 +71,30 @@ html[lang=en] body.nouveau-ui #side-panel-button span{letter-spacing:.025em}
 html[data-theme=classic] #sliding-panel{box-sizing:border-box;max-width:100vw}
 html[data-theme=classic] #sliding-panel .tab-container{flex-wrap:wrap}
 
+/* Jojo is draggable and can be anywhere when the quest drawer opens.
+   Preserve her position and keep the whole list clickable. */
+body:has(#sliding-panel.open) #flash-jojo{visibility:hidden}
+body:has(#flash-state) #sliding-panel #quest-list .progress-item>span{
+  display:inline-block;max-width:100%;margin:2px 3px 2px 0;padding:2px 6px;
+  box-sizing:border-box;border:1px solid #49627c;border-radius:4px;
+  background:#132131;color:#c5e1fc;font:inherit;line-height:1.35;overflow-wrap:anywhere
+}
+html[lang=en] body:has(#flash-state) #sliding-panel #quest-list{
+  text-align:left;line-height:1.48
+}
+html[lang=en] body:has(#flash-state) #sliding-panel #quest-list .progress-item{
+  margin:12px 0 8px;padding:10px 0 0;border-top:1px solid #364153
+}
+html[lang=en] body:has(#flash-state) #sliding-panel #quest-list :is(.progress-label,.quest-item){
+  font-family:Arial,sans-serif;font-size:14px;line-height:1.45;text-align:left;letter-spacing:normal
+}
+html[lang=en] body:has(#flash-state) #sliding-panel #quest-list .progress-label{
+  color:#baddfa;font-weight:bold
+}
+html[lang=en] body:has(#flash-state) #sliding-panel #quest-list .quest-item{
+  font-weight:normal;margin:6px 0
+}
+
 /* The handbook keeps its Classic tables. Scroll a wide table within its own
    bounds so the surrounding text and the table of contents can still reflow. */
 html[data-page=help] .bf-guide-index{
@@ -62,6 +113,11 @@ html[data-page=help] .bf-guide-index a{
   text-decoration:none;transition:background .1s
 }
 html[data-page=help] .bf-guide-index a:is(:hover,:focus-visible){background:#254658;color:white;text-decoration:underline;text-underline-offset:3px}
+html[data-page=help] .bf-guide-command{
+  padding:.03em .38em .1em;margin-inline:.12em;border:1px solid #536a84;border-radius:4px;
+  background:#1e3046;color:#f1f8ff;box-shadow:0 1px 0 #536a84;
+  font:inherit;font-weight:650;font-size:.94em;white-space:nowrap;
+}
 html[data-page=help] .bf-guide-anchor{scroll-margin-block-start:94px;display:inline-block;max-width:100%;text-decoration:none}
 html[data-page=help] .bf-guide-anchor:target .subtitle2{color:#ffda8f}
 html[data-page=help] .help-body{
@@ -74,6 +130,13 @@ html[data-page=help] .help-body :is(table:not(table table)){
   display:block;overflow:auto;max-width:100%;box-sizing:border-box;min-width:0
 }
 html[data-page=help] .help-body table:not(table table)>tbody{display:table;width:100%}
+/* Keep the browser's search index and every anchor available. Layout is
+   needed only for tables near the viewport. Never contain the nested cells. */
+@media screen {
+  html[data-page=help] .help-body>table {
+    content-visibility:auto;contain-intrinsic-block-size:auto 420px
+  }
+}
 html[data-page=help] .help-body td{line-height:1.5;overflow-wrap:normal;word-break:normal}
 html[data-page=help] .help-body tr td:not(:empty){min-width:3.3em}
 html[data-page=help] .help-body p{margin-block:1em}
@@ -111,11 +174,11 @@ html[data-page=help][data-theme=universal] .bf-page>hr{display:none}
 html[data-page=help][data-theme=universal] .bf-guide-index{margin-top:24px}
 html[data-page=help] .help-body input[type=button]{margin-inline:4px}
 @media (max-width:620px){
-  html[data-page=help][data-theme=classic] #footer :is(table,tbody,tr,td){
+  html[data-theme=classic] #footer :is(table,tbody,tr,td){
     display:block;box-sizing:border-box;min-width:0;width:auto;max-width:100%;
     padding:3px;white-space:normal;overflow-wrap:anywhere
   }
-  html[data-page=help][data-theme=classic] #footer{max-width:100%;margin-inline:auto}
+  html[data-theme=classic] #footer{max-width:100%;margin-inline:auto}
   html[data-page=help] dialog[id^=skillhelp] .skilltable .skilldesc_left{padding:6px}
 }
 html[data-page=help][data-theme=universal] .help-body{font:400 15px/1.75 system-ui,sans-serif;color:#c5d5e0}
@@ -140,3 +203,819 @@ html[data-theme=mobile] .mb-hud__loc{flex:1 1 16rem;flex-wrap:wrap;height:auto;m
 html[data-theme=mobile] .mb-hud__loc strong,
 html[data-theme=mobile] .mb-hud__weather{white-space:normal;overflow-wrap:anywhere;line-height:1.28}
 html[data-theme=mobile] .mb-hud__quick{max-width:100%;flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
+
+/* FLASH keeps its own sign-up page, independent of the usual entry form. */
+table.flash-sheet{
+  table-layout:fixed;width:min(720px,100%);box-sizing:border-box;margin-inline:auto;overflow-wrap:anywhere
+}
+.flash-sheet :is(td,label){white-space:normal}
+.flash-sheet select{box-sizing:border-box;min-width:0;max-width:100%}
+@media(max-width:750px){
+  .flash-sheet form label{display:block;min-width:0;max-width:100%;text-align:start}
+  .flash-sheet form select{display:block;width:100%;margin:6px 0 0;min-height:40px;font-size:16px}
+  .flash-sheet form .cmdbutton{width:100%;max-width:100%;min-height:40px;white-space:normal}
+}
+
+/* Classic keeps the original markup and palette. On narrow screens reflow
+   the two outer cells. Keep the wound diagram's coordinates untouched. */
+@media(max-width:1069px){
+  html[data-theme=classic][data-page=game] body{min-width:0;margin-inline:auto;overflow-wrap:anywhere}
+  html[data-theme=classic] table[cellspacing="10"]:has(#gamecmd){
+    display:block;border-spacing:0;margin:8px auto;width:min(728px,100%);box-sizing:border-box;padding-inline:4px
+  }
+  html[data-theme=classic] table[cellspacing="10"]:has(#gamecmd)>tbody,
+  html[data-theme=classic] table[cellspacing="10"]:has(#gamecmd)>tbody>tr,
+  html[data-theme=classic] table[cellspacing="10"]:has(#gamecmd)>tbody>tr>td{
+    display:block;width:100%;margin:0 auto 8px;min-width:0;box-sizing:border-box
+  }
+  html[data-theme=classic] td[rowspan="2"]>table:has(#gamecmd){
+    width:100%;height:auto;table-layout:fixed
+  }
+  html[data-theme=classic] td[rowspan="2"]>table:has(#gamecmd)>tbody>tr>td{height:auto}
+  html[data-theme=classic] :is(#main,#log,#chat,#cmd){box-sizing:border-box;width:100%;max-width:100%;min-width:0}
+  html[data-theme=classic] :is(#log,#cmd){padding:6px;overflow-wrap:anywhere}
+  html[data-theme=classic] #log{height:auto;min-height:100px;max-height:min(34dvh,310px);overflow-y:auto}
+  html[data-theme=classic] #cmd :is(select,input,button){box-sizing:border-box;max-width:100%}
+  html[data-theme=classic] #cmd button{height:auto;min-height:30px;white-space:normal}
+  html[data-theme=classic] #chat{table-layout:fixed}
+  html[data-theme=classic] #chat :is(.newslist,.chatlist){width:100%;min-width:0;box-sizing:border-box;overflow-wrap:anywhere}
+  html[data-theme=classic] #sendchat{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;padding-block:5px}
+  html[data-theme=classic] #sendchat #chatmsg{width:50%;min-width:0;flex:1 1 12em}
+  html[data-theme=classic][data-page=game] #footer{box-sizing:border-box;max-width:100%;overflow-wrap:anywhere}
+}
+@media(max-width:749px){
+  html[data-theme=classic] #main>table[width="720"]:has(#nickinfo),
+  html[data-theme=classic] #main>table[width="720"]:has(#nickinfo)>tbody>tr>td>table{
+    width:100%;max-width:100%;table-layout:fixed;box-sizing:border-box;height:auto
+  }
+  html[data-theme=classic] #main table:has(>tbody>tr>#nickinfo)>tbody{
+    display:grid;grid-template-columns:repeat(2,minmax(0,0.94fr) minmax(0,1.06fr));align-items:stretch;width:100%
+  }
+  html[data-theme=classic] #main table:has(>tbody>tr>#nickinfo)>tbody>tr{display:contents}
+  html[data-theme=classic] #main table:has(>tbody>tr>#nickinfo)>tbody>tr>td{
+    display:flex;align-items:center;justify-content:center;padding:4px 2px;width:auto;height:auto;
+    min-height:24px;min-width:0;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere
+  }
+  html[data-theme=classic] #main table:has(>tbody>tr>#nickinfo)>tbody>tr:first-child>td{grid-column:span 2}
+  html[data-theme=classic] #main table:has(>tbody>tr>#nickinfo)>tbody>tr:nth-child(2)>td:first-child{grid-area:3/1/4/3}
+  html[data-theme=classic] #main table:has(>tbody>tr>#nickinfo)>tbody>tr:nth-child(2)>td:first-child img{max-width:100%;height:auto}
+  html[data-theme=classic] #main table:has(>tbody>tr>#nickinfo)>tbody>tr:nth-child(2)>td:last-child{grid-area:3/3/4/5}
+  html[data-theme=classic] #main table:has(>tbody>tr>#nickinfo)>tbody>tr:nth-child(2)>td:last-child>div{zoom:.8}
+  html[data-theme=classic] #main table:has(>tbody>tr>#nickinfo)>tbody>tr:nth-child(n+8)>td:nth-child(2){grid-column:span 3}
+  html[data-theme=classic] #main :is(#pose,#tactic,#clubsel,#horizon){min-width:0;max-width:100%;min-height:27px}
+  html[data-theme=classic] #main table[height="140"]:has(>tbody>tr>td>table[width="100%"])>tbody>tr{
+    display:flex;flex-direction:column;gap:8px;height:auto
+  }
+  html[data-theme=classic] #main table[height="140"]>tbody>tr>td>table[width="100%"]{
+    table-layout:fixed;height:auto;box-sizing:border-box;width:100%;overflow-wrap:anywhere
+  }
+  html[data-theme=classic] #main table[height="140"]>tbody>tr>td>table[width="100%"] td{
+    white-space:normal;line-height:1.35;overflow-wrap:anywhere;padding-block:3px
+  }
+  html[data-theme=classic] #main table[height="140"]>tbody>tr>td>table[width="100%"] td:nth-child(3){width:17%}
+  html[data-theme=classic][data-page=game] #footer :is(table,tbody,tr,td){display:block;width:auto;max-width:100%;white-space:normal}
+}
+@media(max-width:388px){
+  html[data-theme=classic] #main table:has(>tbody>tr>#nickinfo)>tbody>tr:nth-child(2)>td:last-child>div{zoom:.66}
+}
+
+/* Long dialogue pages fit inside the viewport, including the first,
+   formerly sized to its max-content width even on phones. */
+html[data-page=game] dialog:is(#dialogue,#opening){
+  box-sizing:border-box;max-width:calc(100vw - 14px)!important;
+  max-height:calc(100dvh - 26px)!important;overflow-wrap:anywhere;overscroll-behavior:contain
+}
+html[data-page=game] #dialogue .ach_box{box-sizing:border-box;max-width:100%!important}
+html[data-page=game] #dialogue .ach_box table{max-width:100%;margin-inline:auto}
+html[data-page=game] #dialogue .ach-cont{white-space:normal;line-height:1.55}
+html[data-page=game] #dialogue .cmdbutton{white-space:normal;height:auto;min-height:32px;max-width:100%}
+@media(max-width:550px){
+  html[data-page=game] dialog#dialogue{width:calc(100% - 14px)!important;padding:13px 10px}
+  html[data-page=game] dialog#dialogue .ach_box{width:100%!important;max-height:70dvh;overflow:auto}
+  html[data-page=game] #dialogue .ach_box :is(table,tbody,tr,td){display:block;box-sizing:border-box;width:100%!important;max-width:100%;height:auto!important}
+  html[data-page=game] #dialogue .ach_box td{padding:9px!important}
+  html[data-page=game] #dialogue .ach_box td img{max-width:100%}
+}
+
+/* Telemetry, blessings and room announcements must wrap even in Classic,
+   where the surrounding table cell normally prevents line breaks. */
+html[data-page=game] :is(#main [role=alert],#main [role=status],[data-bf-urgent]),
+html[data-page=game] :is(#main [role=alert],#main [role=status],[data-bf-urgent]) :is(span,strong){
+  box-sizing:border-box;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:normal
+}
+html[data-page=game] :is([role=alert].red,[data-bf-urgent].red){color:#ffb3a5}
+html[data-page=game] [data-bf-urgent]{margin:4px 0 8px;padding:8px 10px!important;border-radius:6px}
+html[data-theme=universal] [data-bf-urgent]{display:none}
+@media(max-width:950px){
+  html[data-theme=universal] [data-bf-urgent]{display:block;border-radius:0;margin:0!important}
+  html[data-theme=universal] body:has([data-bf-urgent]) #main :is(.red[role=alert],.ltcrimson[role=status]){display:none}
+}
+
+/* Classic keeps its original navigation. On a narrow viewport the real
+   panel button shares this row, away from skills and the numeric columns. */
+.bf-classic-tools,.bf-classic-tools .bf-prefs,.bf-classic-tools label,
+#bf-display .bf-prefs,#bf-display label,.bf-display-toggle{
+  display:flex;align-items:center;justify-content:center;gap:6px;box-sizing:border-box
+}
+.bf-classic-tools{
+  color:#e4e6f4;max-width:100%;margin:5px auto 8px;line-height:1.3;flex-wrap:wrap
+}
+.bf-classic-tools .bf-prefs{flex-wrap:wrap}
+.bf-classic-tools select,#bf-display select{
+  color:#e4edf4;background:#18232f;border:1px solid #495769;box-sizing:border-box;
+  font:500 13px/1.3 system-ui,sans-serif;cursor:pointer;margin:0;padding:4px;max-width:100%;width:auto;border-radius:4px
+}
+.bf-classic-tools svg,.bf-display-toggle svg,#bf-display svg{
+  width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.4;flex:none
+}
+html[data-theme=classic] #side-panel-button{transition-property:background-color,box-shadow}
+.bf-classic-tools #side-panel-button{
+  position:static!important;display:inline-flex!important;align-items:center;justify-content:center;
+  height:auto!important;width:auto!important;min-height:31px;max-width:100%;
+  color:#f4d5fb;background:#512951;border:1px solid #995a97;border-radius:4px;box-shadow:none;
+  padding:4px 7px!important;margin:0!important;transform:none!important;letter-spacing:normal;
+  writing-mode:horizontal-tb;cursor:pointer;line-height:1.1;z-index:auto
+}
+.bf-classic-tools #side-panel-button span{
+  font:600 13px/1.25 system-ui,sans-serif;display:inline;white-space:normal;
+  letter-spacing:normal;writing-mode:horizontal-tb
+}
+body button.bf-display-toggle{
+  display:inline-flex;flex:none;font:600 12px/1.2 system-ui,sans-serif;min-height:28px;gap:4px;
+  padding:4px 6px;border-radius:5px;cursor:pointer;background:#142b36;color:#b9ffec;border:1px solid #386559
+}
+body button.bf-display-toggle:hover{background:#1b3e4b;color:#fff}
+#bf-display{
+  width:min(340px,calc(100vw - 24px));max-width:100%;padding:18px;border-radius:12px;
+  box-sizing:border-box;color:#edf6f7;border:1px solid #50666b;background:#13212c;
+  box-shadow:0 12px 48px #020508a8;margin:auto;font:15px/1.5 system-ui,sans-serif
+}
+#bf-display::backdrop{background:#040a104a}
+#bf-display>div:first-child{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+#bf-display button{color:#d7e5ea;min-width:32px;font-size:20px;line-height:1;cursor:pointer}
+#bf-display label,#bf-display select{min-width:0;flex:auto;width:100%;font-size:14px}
+#bf-display select{min-height:40px;padding:5px}
+#bf-display .bf-prefs{gap:12px}
+#bf-display svg{color:#8ce4d0}
+@media(max-width:550px){
+  .bf-classic-tools :is(svg){display:none}
+  .bf-classic-tools select{font-size:12px;min-height:32px;padding:4px}
+  .bf-classic-tools,.bf-classic-tools .bf-prefs{gap:4px}
+  html[data-page=game] #dialogue input[onclick*="handleDialogueChoice"]{
+    display:block;width:calc(100% - 10px)!important;margin:6px auto!important;line-height:1.4
+  }
+}
+
+/* The radio is also embedded in a resizable Nouveau window. Keep both
+   feeds and the controls inside the panel, even on a wide desktop. */
+html[data-page=game] #chat :is(.chatlist,.newslist){
+  word-break:normal;overflow-wrap:anywhere;box-sizing:border-box;max-width:100%;
+  overscroll-behavior:contain
+}
+html[data-page=game] #chat #sendchat{
+  box-sizing:border-box;min-height:35px;height:auto;max-width:100%
+}
+html[data-page=game] #chat #sendchat [role=status]{flex:1 0 100%;text-align:left;overflow-wrap:anywhere}
+html[data-page=game] #chat #sendchat [role=status][hidden]{display:none}
+html[data-page=game] #chat #empanel{
+  box-sizing:border-box;position:static;width:100%;max-width:100%;flex:1 0 100%;
+  max-height:min(230px,38dvh);overflow-y:auto;overscroll-behavior:contain;text-align:center
+}
+html[data-page=game] #chat #empanel img{
+  width:44px;height:44px;object-fit:contain;vertical-align:middle;cursor:pointer
+}
+html[data-page=game] #chat #empanel img:hover{outline:1px solid currentColor;outline-offset:-1px}
+html[data-page=game] #chat #chatlist img{max-height:42px;width:auto;vertical-align:middle}
+html[data-theme=nouveau] #nv-chat-window .nv-window__body{min-width:0}
+html[data-theme=nouveau] #nv-chat-window #chat{
+  width:100%;max-width:100%;min-width:0;box-sizing:border-box;table-layout:fixed
+}
+html[data-theme=nouveau] #nv-chat-window #chat :is(#chatlist,#newslist){
+  width:100%;min-width:0;line-height:1.55;padding:6px 8px;overflow:auto;text-align:left
+}
+html[data-theme=nouveau] #nv-chat-window #sendchat{
+  display:flex;flex-wrap:wrap;align-items:center;gap:5px;width:100%;padding:4px 0
+}
+html[data-theme=nouveau] #nv-chat-window #chatmsg{
+  flex:1 1 124px;width:0;min-width:90px;max-width:100%;box-sizing:border-box
+}
+html[data-theme=nouveau] #nv-chat-window #sendchat :is(input,select){
+  min-height:28px;max-width:100%;margin:0
+}
+html[data-theme=mobile] #mb-pane-chat #chat{table-layout:fixed}
+html[data-theme=mobile] #mb-pane-chat #sendchat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+html[data-theme=mobile] #mb-pane-chat #sendchat :is(input,select){min-width:0;width:100%!important;margin:0}
+html[data-theme=mobile] #mb-pane-chat #sendchat :is(#chattype,#chatmsg,#empanel,[role=status]){
+  grid-column:1/-1
+}
+html[data-theme=mobile] #mb-pane-chat #sendchat #chatmsg{font-size:16px}
+html[data-theme=mobile] #mb-pane-chat{padding-bottom:20px}
+@media(min-width:450px){
+  html[data-theme=mobile] #mb-pane-chat #sendchat{grid-template-columns:repeat(4,minmax(0,1fr))}
+  html[data-theme=mobile] #mb-pane-chat #sendchat #chattype{grid-column:span 1}
+  html[data-theme=mobile] #mb-pane-chat #sendchat #chatmsg{grid-column:span 3}
+}
+/* Both the pane heading and the HUD already provide the same action. */
+html[data-theme=mobile] body:has(.mb-workspace[data-mb-active-tab=chat]) #side-panel-button,
+html[data-theme=mobile] body:has(.mb-workspace[data-mb-tablet-left=chat]) #side-panel-button{display:none!important}
+
+/* The skill dialogs are shared by all layouts. Keep controls in their
+   original form, including their hotkeys and skill-specific field names. */
+html dialog:is(#skillpage,#enemy_skillpage,#mercpage){
+  box-sizing:border-box;width:min(820px,96vw)!important;max-width:96vw!important;
+  max-height:86dvh!important;line-height:1.5;overflow:auto;overscroll-behavior:contain;
+}
+html[data-theme=universal] dialog:is(#skillpage,#enemy_skillpage,#mercpage){font:14px/1.5 system-ui,sans-serif}
+html dialog:is(#skillpage,#enemy_skillpage) .skilltable{
+  width:100%!important;max-width:100%;margin-inline:0;border-spacing:0;box-sizing:border-box;
+}
+html dialog:is(#skillpage,#enemy_skillpage) .skilltable:not(.skilltable .skilltable){
+  table-layout:fixed;margin-bottom:12px;
+}
+html dialog:is(#skillpage,#enemy_skillpage) .skilltable:not(.skilltable .skilltable)>tbody>tr>td:first-child{
+  width:20%;font-weight:600;line-height:1.4;padding:9px 8px;vertical-align:middle;
+}
+html dialog:is(#skillpage,#enemy_skillpage) .skilltable td{
+  min-width:0;white-space:normal;overflow-wrap:anywhere;word-break:normal;line-height:1.5;box-sizing:border-box;
+}
+html dialog:is(#skillpage,#enemy_skillpage) .skilltable .skilldesc_left{
+  width:auto!important;text-align:start;padding:9px 10px;
+}
+html dialog:is(#skillpage,#enemy_skillpage) .skilltable .skilldesc_right{
+  width:22%;text-align:center;min-width:6.5em;padding:8px 6px;
+}
+html dialog:is(#skillpage,#enemy_skillpage) .skilltable .skilldesc_right:not(:has(input,button,select,a,textarea)){min-width:0;width:auto;padding:0}
+html dialog:is(#skillpage,#enemy_skillpage) .skilldesc{display:block;max-width:100%;white-space:normal;line-height:inherit}
+html dialog:is(#skillpage,#enemy_skillpage) .skilldesc :is(table,span,div){max-width:100%;box-sizing:border-box}
+html dialog:is(#skillpage,#enemy_skillpage) .skilldesc table:not(.skilltable) td{padding:4px 5px}
+html dialog:is(#skillpage,#mercpage) :is(input,button,select){
+  box-sizing:border-box;min-width:0;max-width:100%;margin-block:2px;vertical-align:middle
+}
+html dialog:is(#skillpage,#mercpage) input[type=button]{
+  width:auto!important;height:auto!important;min-height:28px;white-space:normal;word-break:normal;
+  overflow-wrap:normal;padding-inline:9px;line-height:1.4
+}
+html dialog:is(#skillpage,#mercpage) input[type=number]{width:5.2em!important;min-height:30px;padding:3px 6px}
+html dialog:is(#skillpage,#mercpage) select{width:auto!important;min-height:30px}
+/* Skills that are currently locked. Keep the requirements readable on
+   touch devices and separate from any controls that can still be used. */
+.bf-skill-lock{display:block;min-width:0;width:100%;box-sizing:border-box}
+fieldset.bf-skill-preview{
+  display:block;margin:0;padding:0;min-inline-size:0;max-inline-size:100%;border:0;
+}
+.bf-skill-lock .bf-skill-reason{padding:7px 10px;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent)}
+.bf-skill-lock .bf-skill-reason td:first-child{text-align:start;vertical-align:middle}
+.bf-skill-lock .bf-skill-reason input[type=button]{margin:0!important;float:none!important}
+html[data-theme=universal] .bf-skill-reason{background:#202b36}
+@media(max-width:680px){
+  html dialog#skillpage .bf-skill-reason .skilltable .skilldesc_right:has(input){padding:8px 0 0}
+  html dialog#skillpage .bf-skill-reason input[type=button]{min-width:5.2em;min-height:40px}
+}
+html dialog#mercpage{width:min(760px,96vw)!important;text-align:start}
+#mercpage .bf-merc-head{font-size:1.08em;font-weight:600;line-height:1.5;text-align:center;padding:4px 0 14px}
+#mercpage .bf-roster{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,316px),1fr));gap:14px}
+#mercpage .bf-soldier{
+  min-width:0;box-sizing:border-box;border:1px solid color-mix(in srgb,currentColor 34%,transparent);
+  border-radius:5px;overflow:hidden;font-size:14px;line-height:1.5;text-align:start;overflow-wrap:anywhere;white-space:normal;
+}
+#mercpage .bf-soldier>header{font-weight:600;padding:6px 12px;line-height:1.6}
+#mercpage .bf-contract{display:grid;grid-template-columns:min(26%,96px) minmax(0,1fr);align-items:start;gap:12px;padding:12px}
+#mercpage .bf-contract img{display:block;width:100%;height:auto;border:none;object-fit:contain}
+#mercpage .inactive img{filter:grayscale(100%)}
+#mercpage .bf-contract strong{font-size:1.1em}
+#mercpage dl{display:grid;margin:6px 0 0;grid-template-columns:max-content minmax(0,1fr);gap:4px 10px}
+#mercpage dt{font-weight:500;opacity:.82}
+#mercpage dd{min-width:0;margin:0}
+#mercpage small{display:block;font-size:.92em;line-height:1.5}
+#mercpage .bf-order{border-top:1px solid color-mix(in srgb,currentColor 19%,transparent);padding:8px 12px}
+#mercpage .bf-order,#mercpage .bf-relocate{display:flex;align-items:center;justify-content:space-between;gap:4px 10px;flex-wrap:wrap}
+#mercpage .bf-relocate{width:100%;min-width:0;flex-wrap:nowrap}
+html dialog#mercpage .bf-relocate select{width:0!important;min-width:0;flex:1 1 0;padding-inline:4px}
+#mercpage .bf-order small{flex:1 1 9em}
+@media(min-width:730px){
+  html dialog#mercpage:has(.bf-soldier:only-child){width:435px!important}
+}
+@media(max-width:425px){
+  #mercpage .bf-contract{padding:10px;gap:9px}
+  #mercpage dl{column-gap:7px}
+  #mercpage .bf-order{padding:8px 10px}
+}
+@media(max-width:680px){
+  html dialog:is(#skillpage,#enemy_skillpage,#mercpage){padding:10px;max-height:90dvh!important}
+  html dialog:is(#skillpage,#enemy_skillpage) .skilltable,
+  html dialog:is(#skillpage,#enemy_skillpage) .skilltable>tbody,
+  html dialog:is(#skillpage,#enemy_skillpage) .skilltable>tbody>tr,
+  html dialog:is(#skillpage,#enemy_skillpage) .skilltable>tbody>tr>td,
+  html dialog:is(#skillpage,#enemy_skillpage) .skilltable:not(.skilltable .skilltable)>tbody>tr>td:first-child{
+    width:100%!important;min-width:0!important;display:block;max-width:100%;text-align:start;
+  }
+  html dialog:is(#skillpage,#enemy_skillpage) .skilltable:not(.skilltable .skilltable)>tbody>tr:first-child:has(>td.b1+td.b1){display:none}
+  html dialog:is(#skillpage,#enemy_skillpage) .skilltable:not(.skilltable .skilltable)>tbody>tr{margin-top:10px}
+  html dialog:is(#skillpage,#enemy_skillpage) .skilltable:not(.skilltable .skilltable)>tbody>tr>td:not(:first-child){padding:0}
+  html dialog:is(#skillpage,#enemy_skillpage) .skilltable .skilldesc_left{padding:9px 7px}
+  html dialog#skillpage .skilltable .skilldesc_right:has(input,button,select){
+    display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:0 7px 10px;
+  }
+  html dialog:is(#skillpage,#mercpage) :is(input[type=button],input[type=number],select){min-height:36px;font-size:15px}
+  html dialog#skillpage .skilldesc select{display:block;width:100%!important}
+}
+
+/* Shop names, traits and stock levels vary in length between all three
+   languages. Keep a single readable detail column next to the controls. */
+#gamecmd .store-departments{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr));
+  gap:6px;max-width:100%;margin:10px 0;align-items:stretch;
+}
+#gamecmd .store-departments button.cmdbutton{
+  width:auto!important;max-width:none;min-width:0;height:auto!important;min-height:36px;
+  margin:0;padding:7px 5px;line-height:1.28;white-space:normal;overflow-wrap:anywhere;
+  border:1px solid #536576;border-radius:4px;background-color:#1a2934;color:#e0eaf1;
+  font:inherit;font-weight:600;cursor:pointer;text-shadow:none;
+}
+#gamecmd .store-departments button[data-dept="17"]{color:#ffd789;border-color:#967346}
+#gamecmd .store-departments button:is([data-dept="19"],[data-dept="30"]){color:#9edfd4;border-color:#4e8d88}
+#gamecmd .store-departments button:is(:hover,:focus-visible){background-color:#2d4857;color:white;border-color:#9dd6e2}
+#gamecmd .shoprow{
+  box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) max-content;
+  gap:10px;align-items:center;width:100%;padding:10px 3px;text-align:left;line-height:1.45;
+  border-bottom:1px solid #8698aa55;
+}
+#gamecmd .stock-detail{min-width:0;white-space:normal;overflow-wrap:anywhere}
+#gamecmd .stock-detail>strong{display:block;font-weight:650;line-height:1.45}
+#gamecmd .stock-detail :is(.stock-type,.stock-extras,.stock-stats){font-size:.92em}
+#gamecmd .stock-extras{margin-inline-start:.5em}
+#gamecmd .stock-stats{display:block;opacity:.86}
+#gamecmd .stock-quote{display:flex;flex-wrap:wrap;gap:0 12px;font-variant-numeric:tabular-nums}
+#gamecmd .stock-quote b{color:#ffd68f;font-weight:600}
+#gamecmd .stock-actions{display:grid;gap:5px;grid-template-columns:minmax(62px,auto)}
+#gamecmd .stock-actions :is(input[type=number],input[type=button]){
+  margin:0;width:100%!important;min-width:62px;max-width:80px;text-align:center;min-height:32px;
+  padding:4px;box-sizing:border-box;
+}
+@media(max-width:580px){
+  #gamecmd .store-departments button.cmdbutton,#gamecmd .stock-actions input{min-height:40px!important}
+  #gamecmd .stock-actions input[type=number]{font-size:16px}
+}
+
+/* The ten columns are clickable locations. Keep the coordinate strip and
+   the controls apart even when a translated caption is several words. */
+html[data-page=game] #terminal:has(.terminal-layout) {
+  box-sizing:border-box;width:min(1100px,96vw);max-width:96vw!important;
+  max-height:93dvh!important;overflow:auto;overscroll-behavior:contain;
+  padding:12px;
+}
+#terminal .terminal-layout{
+  text-align:center;display:grid;grid-template-columns:minmax(0,1fr) 216px;
+  grid-template-areas:"music music" "chart tools";gap:10px;align-items:start;
+}
+#terminal .terminal-layout>div:first-child{grid-area:music;padding:4px 44px}
+#terminal .terminal-close{position:absolute;inset:8px 10px auto auto;min-height:26px;padding:3px 8px;cursor:pointer}
+#terminal .terminal-chart{grid-area:chart;overflow:auto;max-height:77dvh;overscroll-behavior-x:contain}
+#terminal .terminal-options{grid-area:tools;display:grid;min-width:0;gap:8px}
+#terminal .terminal-options table{table-layout:fixed;width:100%;margin:0}
+#terminal .terminal-options td{padding:3px;box-sizing:border-box;text-align:center;white-space:normal;height:auto}
+#terminal .terminal-options input[type=button],#terminal .mb-console-btns input[type=button]{
+  box-sizing:border-box;cursor:pointer;width:100%;min-height:40px;height:auto;white-space:normal;
+  overflow-wrap:normal;word-break:normal;padding:4px;line-height:1.28;
+}
+#terminal .terminal-options #cwth{width:100%!important;max-width:100%;height:auto;min-height:32px}
+#terminal .terminal-options .dangerbutton{width:100%;box-sizing:border-box;min-height:68px}
+#terminal .terminal-options .lockmap{height:310px}
+#terminal :is(.mb-terminal-map-wrap,.terminal-chart){box-sizing:border-box;min-width:0;max-width:100%}
+#terminal :is(.mb-terminal-map-wrap,.terminal-chart)>table{
+  width:100%;min-width:530px!important;border-collapse:separate;table-layout:fixed;background-size:100% calc(100% - 25px)!important;
+}
+html:lang(en) #terminal :is(.mb-terminal-map-wrap,.terminal-chart)>table{min-width:808px!important}
+#terminal :is(.mb-terminal-map-wrap,.terminal-chart)>table td{
+  padding:1px;box-sizing:border-box;text-align:center;vertical-align:middle;white-space:normal;word-break:normal;
+}
+#terminal td.map .nttx{overflow-wrap:anywhere;white-space:normal;line-height:1.15;font-size:12px}
+#terminal :is(.mb-terminal-map-wrap,.terminal-chart) td.map:first-child{position:sticky;left:0;z-index:2;background:#192533;color:#f6fafb}
+#terminal td.map2{height:46px}
+#terminal td.map2>img{max-width:100%;height:auto}
+#terminal td.map2>a{cursor:pointer;display:grid;place-items:center;min-height:44px;text-decoration:none}
+#terminal td.map2>a>span{display:block;max-width:100%;white-space:normal;line-height:1.2;overflow-wrap:anywhere;text-wrap:balance}
+html:lang(en) #terminal td.map2>a>span{font:600 11px/1.17 system-ui,sans-serif;letter-spacing:0}
+#terminal td.map2>a:is(:hover,:focus-visible){background:#355168;outline:1px solid #fff}
+#consle_search :is([name=csnm],#cstype){
+  box-sizing:border-box;margin:6px auto 0;min-height:32px;max-width:100%;width:17rem;
+}
+#consle_search [name=csc]{margin-right:5px}
+#consle_search [name=csc]+a{display:inline-block;cursor:pointer;line-height:2.1}
+#consle_search>center{line-height:1.42;white-space:normal}
+#consle_search [name=submit]{min-height:32px}
+@media(max-width:950px){
+  #terminal .terminal-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"music" "tools" "chart"}
+  #terminal .terminal-options{grid-template-columns:minmax(150px,1fr) minmax(210px,1.35fr);align-items:start}
+  #terminal .terminal-options .lockmap{height:124px}
+  #terminal .terminal-chart{max-height:62dvh}
+}
+@media(max-width:510px){
+  #terminal .terminal-options{grid-template-columns:minmax(0,1fr)}
+  #terminal .terminal-options .lockmap{height:48px}
+  #terminal .terminal-options .dangerbutton{min-height:48px}
+  html[data-page=game] #terminal:has(.terminal-layout){padding:8px}
+  html[data-page=game] #consle_search{padding:12px;max-width:95vw!important;box-sizing:border-box}
+}
+/* Both axes scroll within the scan. Use the existing location column and
+   header cells as anchors, preserving unknown readings and closed zones. */
+html[data-page=game] #main .field-radar{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+html[data-page=game] #main .radar-grid{
+  display:block;position:relative;box-sizing:border-box;overflow:auto;
+  width:100%;max-width:100%;max-height:min(67dvh,780px);overscroll-behavior-x:contain;
+}
+#main .field-radar .radar-grid>table{
+  border-spacing:0;border-collapse:separate;min-width:100%;width:max-content;height:auto;
+  background:var(--bf-card,#111922);color:var(--bf-ink,#ecf0f8);
+}
+#main .field-radar .radar-grid td{padding:5px 8px;text-align:center;border:0;border-bottom:1px solid #8da9c32b}
+#main .radar-grid .nttx{font:inherit;line-height:1.25;white-space:normal;word-break:normal;text-align:inherit}
+#main .radar-grid tr td:first-child{
+  position:sticky;left:0;background:#1a2938;color:#f3f6fa;z-index:1;text-align:start;
+  width:auto;max-width:min(38vw,180px);overflow-wrap:anywhere;box-shadow:1px 0 #536579;
+}
+#main .radar-grid tr:first-child td{
+  position:sticky;top:0;z-index:2;background:#25394a;color:#ecf0f8;
+  font-weight:bold;max-width:8.5em;overflow-wrap:anywhere;box-shadow:0 1px #536579;
+}
+#main .radar-grid tr:first-child td:first-child{z-index:3}
+#main .radar-grid tr:has(.yellow) td{background:#393423}
+#main .radar-grid tr:has(.yellow) td:first-child{color:#ffdc76}
+#main .radar-grid tr:hover td:not([class=b2]){background:#294359}
+/* A suggested height keeps the next free-floating window from covering
+   the actions at the bottom of long commands. Inline user sizes win. */
+@media(min-width:1101px){
+  html[data-theme=nouveau] #nv-action{height:300px;min-height:110px}
+  html[data-theme=nouveau] #nv-log-window{height:185px;min-height:110px}
+  #nv-action .nv-window__body{scroll-padding-block:10px}
+}
+/* Nouveau places normal panels in movable windows. A scan replaces all
+   profile windows at once. Reserve its grid cell until the player returns. */
+html[data-theme=nouveau] #nv-game-workspace:has(.field-radar,.nv-window--battle,.mix-notebook){
+  min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start;
+}
+html[data-theme=nouveau] #nv-game-workspace:has(.field-radar,.nv-window--battle,.mix-notebook)>:is(#nv-map,#nv-action,#nv-log-window,#nv-chat-window){
+  position:relative!important;inset:auto!important;min-height:0;min-width:0;
+  box-sizing:border-box;width:100%!important;height:auto!important;transform:none!important;
+}
+#nv-game-workspace:has(.field-radar,.nv-window--battle,.mix-notebook) #nv-map{order:3}
+#nv-game-workspace:has(.field-radar,.nv-window--battle,.mix-notebook) #nv-chat-window{order:4}
+@media(min-width:1101px){
+  html[data-theme=nouveau] #nv-game-workspace:has(.field-radar,.nv-window--battle,.mix-notebook){
+    grid-template-columns:minmax(0,1fr) clamp(324px,28vw,400px);
+  }
+  #nv-game-workspace :is(.field-radar,.nv-window--battle,.mix-notebook){grid-column:1;grid-row:1/5}
+  #nv-game-workspace:has(.field-radar,.nv-window--battle,.mix-notebook)>:is(#nv-map,#nv-action,#nv-log-window,#nv-chat-window){grid-column:2}
+}
+#main .field-radar .radar-grid{scroll-margin-block:var(--scan-inset,8px) 10px}
+html[data-theme=mobile] #main .field-radar .radar-grid{max-height:min(62dvh, max(155px,100dvh - var(--scan-inset,175px) - 96px))}
+html[data-page=game] #terminal:has(.terminal-layout) .terminal-close{z-index:5}
+#terminal .terminal-chart tr:nth-child(2) td.map{position:sticky;top:0;z-index:1;background:#192533;color:#f6fafb}
+#terminal .terminal-chart tr:nth-child(2) td.map:first-child{z-index:3}
+
+
+/* The main table also carries two portraits, the turn number and the
+   opponent skill trigger. Reflow these cells without cloning controls. */
+#main #enemy_skillpage{white-space:normal;overflow-wrap:anywhere;word-break:normal}
+#main .battle .cmdbutton{width:auto;min-width:0;max-width:100%;height:auto;white-space:normal;padding:5px}
+#gamecmd:has(#enemy) input[name=message]{max-width:100%;box-sizing:border-box}
+#gamecmd #enemy{width:100%;min-width:0;box-sizing:border-box;white-space:normal}
+#gamecmd #enemy>table{width:100%;box-sizing:border-box;border-spacing:0;table-layout:fixed}
+#gamecmd #cmd #enemy td{
+  width:auto;white-space:normal;word-break:normal;overflow-wrap:anywhere;
+  min-width:0;box-sizing:border-box;padding:2px;vertical-align:top;
+}
+#gamecmd #cmd #enemy .cmdbutton{
+  width:100%!important;min-width:0;height:auto;min-height:36px;box-sizing:border-box;
+  margin:2px 0;white-space:normal;line-height:1.26;padding:5px 3px;cursor:pointer;
+}
+#gamecmd #cmd #enemy td>div{width:auto!important;line-height:1.45;text-align:start!important}
+#gamecmd #cmd #enemy td select{box-sizing:border-box;width:100%;max-width:100%!important}
+#gamecmd #cmd:has(input[name=mode][value=corpse]){
+  white-space:normal;word-break:normal;overflow-wrap:anywhere;line-height:1.6;text-align:start;
+}
+#gamecmd #cmd:has(input[name=mode][value=corpse]) #zz{
+  min-width:7.5em;width:auto!important;min-height:33px;padding:4px 10px;
+}
+#gamecmd #cmd:has(input[name=mode][value=corpse]) input[type=radio]{vertical-align:middle;margin-inline:4px}
+#gamecmd #cmd:has(input[name=mode][value=corpse]) a{white-space:normal;cursor:pointer}
+#main .nv-window--battle{box-sizing:border-box;max-width:100%;min-width:0;min-height:0}
+#main .nv-window--battle .nv-window__titlebar{
+  display:flex;gap:8px;align-items:center;justify-content:space-between;padding:6px 10px;border-bottom:1px solid var(--nv-border)
+}
+#main .nv-window--battle .nv-window__body{min-width:0}
+#main .nv-window--battle .battle{background:#0b1521}
+#main .battle{max-width:100%;white-space:normal;line-height:1.38;overflow-wrap:anywhere;word-break:normal}
+#main .battle table td{box-sizing:border-box}
+html:not([data-theme=classic]) #main table.battle{
+  display:block;width:100%;height:auto;container-type:inline-size;
+}
+.bf-field #main:has(>table.battle){border-radius:8px;border:1px solid var(--bf-line)}
+.bf-field #main table.battle td.b1{color:#f4f7fa;background:#233448;font-weight:650}
+.bf-field #main table.battle td.b2{color:#abc2d7;background:#1a293a}
+.bf-field #main table.battle td.b3{background:#101a25}
+.bf-field #main table.battle font{color:#ff9870;font:700 16px/1.3 system-ui,sans-serif;letter-spacing:.015em}
+.bf-field #main table.battle td.b8:not([rowspan]){background:#38252a;border-block:1px solid #633b3e}
+@media(max-width:1069px){
+  html[data-theme=classic] #main .battle{display:block;width:100%;height:auto;container-type:inline-size}
+}
+@container (min-width:1px){
+  #main table.battle>tbody{
+    --portrait-size:clamp(72px,16cqw,129px);
+    display:grid;grid-template-columns:var(--portrait-size) minmax(0,1fr) var(--portrait-size);
+    grid-template-areas:"villain them them" "title title title" "us us hero";
+    width:100%;align-items:stretch;
+  }
+  #main table.battle>tbody>tr{display:contents}
+  #main table.battle>tbody>tr>td{width:auto;height:auto;min-width:0;padding:0;align-content:center}
+  #main table.battle>tbody>tr:first-child>td:first-child{grid-area:villain}
+  #main table.battle>tbody>tr:first-child>td:last-child{grid-area:them}
+  #main table.battle>tbody>tr:nth-child(2)>td:first-child{grid-area:title}
+  #main table.battle>tbody>tr:nth-child(2)>td:last-child{grid-area:hero}
+  #main table.battle>tbody>tr:last-child>td{grid-area:us}
+  #main table.battle>tbody>tr>td[rowspan]>div{
+    width:var(--portrait-size)!important;height:auto!important;display:grid;place-items:center;
+  }
+  #main table.battle>tbody>tr>td[rowspan]>div>img{
+    position:static!important;max-width:100%;height:auto!important;object-fit:contain;max-height:234px;
+  }
+  #main table.battle>tbody>tr>td.b8:not([rowspan])>div{width:100%!important;height:auto!important;min-height:50px}
+  #main table.battle table{width:100%;height:auto;table-layout:fixed;max-width:100%}
+  #main table.battle table td{width:auto;height:auto;padding:7px 4px;line-height:1.38}
+  #main table.battle .cmdbutton{margin:0;white-space:normal}
+}
+@container (max-width:790px){
+  #main table.battle table,#main table.battle table tbody{display:block}
+  #main table.battle table tbody{
+    display:grid;grid-template-columns:1fr 1.15fr 1fr 1.15fr;
+  }
+  #main table.battle table tr{display:contents}
+  #main table.battle table tr:first-child{
+    grid-column:1/-1;display:grid;grid-template-columns:1fr 1.45fr 1fr;
+  }
+  #main table.battle table td{display:grid;align-items:center;min-width:0;padding:6px 3px}
+  #main table.battle table td:empty{display:none}
+}
+@container (max-width:570px){
+  #main table.battle>tbody{--portrait-size:clamp(50px,18cqw,90px)}
+  #main table.battle table tbody{grid-template-columns:1fr 1.45fr}
+  #main table.battle table tr:first-child{grid-template-columns:1fr 1fr}
+  #main table.battle table tr:first-child>td:nth-child(2){
+    grid-column:1/-1;grid-row:1;font-weight:bold;font-size:1.1em;padding-top:7px
+  }
+  #main table.battle table td{padding:3px 4px;line-height:1.34;font-size:13px}
+  #main table.battle table .b2{text-align:start}
+  #main table.battle table .b3{text-align:end}
+}
+
+/* Crafting notes stay beside the command panel on desktop. The six
+   element columns may reflow independently without hiding trait pairs. */
+#main .mix-notebook{
+  width:min(100%,760px);max-width:100%;margin-inline:auto;min-width:0;
+  white-space:normal;line-height:1.55;box-sizing:border-box;overflow-wrap:anywhere;
+}
+#main .mix-notebook>.b1{height:auto!important;min-height:26px;padding:3px;text-align:center}
+#main .mix-notebook>.b3{min-height:0!important;padding:5px;max-width:100%;box-sizing:border-box}
+#main .mix-notebook .mix-pages{
+  min-width:0;width:100%;padding:5px;box-sizing:border-box;max-height:min(65dvh,620px)!important;
+  word-break:normal!important;text-align:start!important;scroll-padding-block:10px
+}
+#main .element-notes .mix-pages{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,143px),1fr));
+  justify-items:stretch;gap:8px;
+}
+#main .element-notes .infotable{
+  float:none;margin:0;width:100%;min-width:0;border-collapse:separate;table-layout:fixed;line-height:1.25;
+}
+#main .element-notes .infotable td{
+  width:auto!important;padding:4px;box-sizing:border-box;vertical-align:middle;white-space:normal
+}
+#main .element-notes .mix-pages>div{grid-column:1/-1;min-width:0;word-break:normal!important}
+#main .mix-pages ul,#itemmix_tips ul{padding-inline-start:1.4em;margin:.4em 0 1em;text-align:start}
+#main .mix-pages li,#itemmix_tips li{padding-block:.15em}
+#main .mix-pages a,#itemmix_tips a{display:inline;cursor:pointer;white-space:normal;line-height:1.65}
+#main .mix-pages a:hover,#itemmix_tips a:hover{text-decoration:underline}
+html[data-page=game] #itemmix_tips{
+  width:min(95vw,660px);min-width:0!important;min-height:0!important;
+  max-width:95vw!important;max-height:85dvh!important;overflow:auto;box-sizing:border-box;
+  padding:0 12px 12px;line-height:1.6;overflow-wrap:anywhere;white-space:normal;scroll-padding-top:42px
+}
+html[data-page=game] #itemmix_tips .notebook-close{
+  position:sticky;z-index:5;top:3px;display:block;margin:3px 0 4px auto;
+  min-height:32px;padding:3px 10px;cursor:pointer
+}
+#itemmix_tips #tipsinfo div{word-break:normal!important;overflow:visible!important}
+#gamecmd .element-plan{
+  width:100%;min-width:0;line-height:1.5;text-align:start;white-space:normal;overflow-wrap:anywhere;
+  container:stock / inline-size;
+}
+#gamecmd .element-plan p{margin-block:4px}
+#gamecmd .element-plan section,#emixinfotop{border-top:1px solid #879eb048;margin-top:8px;padding-block:6px}
+#gamecmd .element-plan [hidden]{display:none!important}
+#gamecmd .element-bin{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,5em) minmax(2.4em,.7fr) max-content;
+  align-items:center;gap:4px;margin-block:5px;min-width:0
+}
+#gamecmd .element-stock{font-variant-numeric:tabular-nums;color:#bfccd5}
+#gamecmd .element-plan :is(input[type=button],button,input[type=number]){
+  box-sizing:border-box;min-height:32px;max-width:100%;min-width:0;height:auto;
+  width:auto!important;margin:1px 0;padding:4px 7px;line-height:1.2;white-space:normal
+}
+#gamecmd .element-plan .element-bin input[type=number]{width:100%!important;padding-inline:3px;text-align:end}
+#gamecmd .element-plan input[type=range]{display:block;width:100%;max-width:100%;min-width:0;margin:4px 0;cursor:pointer}
+#gamecmd .element-plan section label{display:block;width:auto}
+#gamecmd .element-plan .element-quick input{margin:4px 5px 4px 0}
+#gamecmd #emixinfo{margin-bottom:6px}
+#gamecmd #element-alert:not(:empty){padding:6px}
+@container stock (width<245px){
+  #gamecmd .element-bin{grid-template-columns:minmax(0,1fr) 4.5em max-content}
+  #gamecmd .element-bin label{grid-column:1/-1}
+}
+@media(max-width:620px){
+  #gamecmd .element-plan :is(input[type=number],input[type=button],button){min-height:40px!important}
+  #gamecmd .element-plan input[type=number]{font-size:16px}
+  #main .mix-notebook .mix-pages{max-height:52dvh!important}
+  #main .element-notes .mix-pages{grid-template-columns:repeat(auto-fit,minmax(min(100%,126px),1fr))}
+}
+
+/* Keep room names, fees and actions together. The picker also serves
+   classic clients where the surrounding index uses a fixed-width table. */
+html[data-page=index] #roomlist.room-dialog{
+  --room-deep:#101b28;--room-base:#182637;--room-fg:#ecf4fb;--room-dim:#b9c9d8;
+  --room-line:#3c5066;--room-accent:#71e4c4;--room-warm:#ffac7f;
+  box-sizing:border-box;position:fixed;inset:0;margin:auto!important;
+  width:min(820px,96vw)!important;max-width:96vw!important;min-width:0!important;
+  height:fit-content!important;min-height:0!important;max-height:88dvh!important;
+  padding:0!important;border:1px solid var(--room-line);background:var(--room-deep);color:var(--room-fg);
+  overflow:auto;overscroll-behavior:contain;scroll-padding-top:72px;
+  font-size:14px;line-height:1.55;text-align:start;white-space:normal;
+  overflow-wrap:anywhere;word-break:normal;border-radius:12px;
+}
+html[data-theme=universal] #roomlist.room-dialog,
+html[data-theme=universal] #roomlist.room-dialog :is(h2,h3,h4,p,ol,li,strong,span,div,button){
+  font-family:var(--bf-font,system-ui,sans-serif);
+}
+html[data-theme=classic][data-page=index] #roomlist.room-dialog{
+  --room-deep:#140f1d;--room-base:#231b30;--room-fg:#fff4fe;--room-dim:#dfc5dd;
+  --room-line:#67456b;--room-accent:#f5bcf2;--room-warm:#ffda8b;border-radius:3px
+}
+#roomlist.room-dialog::backdrop{background:#050a12b8;backdrop-filter:blur(3px)}
+#roomlist.room-dialog *{box-sizing:border-box;max-width:100%;min-width:0}
+#roomlist.room-dialog [hidden]{display:none!important}
+#roomlist.room-dialog .room-header{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  position:sticky;top:0;z-index:2;background:var(--room-base);margin:0;padding:12px 18px;
+  border-bottom:1px solid var(--room-line);text-align:start;
+}
+#roomlist.room-dialog :is(h2,h3,h4,p,ol,li){margin:0;padding:0;line-height:1.45;text-align:start}
+#roomlist.room-dialog .room-header h2{flex:1;font-size:1.2em;line-height:1.25;color:var(--room-fg)}
+#roomlist.room-dialog button{
+  display:inline-flex;align-items:center;justify-content:center;flex:0 1 auto;min-height:36px;
+  margin:0;padding:6px 12px;width:auto!important;height:auto!important;white-space:normal;
+  font:inherit;font-weight:600;line-height:1.25;cursor:pointer;background:var(--room-base);text-align:center;
+  border:1px solid var(--room-line);color:var(--room-fg);border-radius:5px
+}
+#roomlist.room-dialog button[data-dismiss]{font-size:21px;line-height:1;width:36px!important;flex:none;padding:0}
+#roomlist.room-dialog button[data-room-action^=join],
+#roomlist.room-dialog button[data-room-action=create_ruleset]:enabled,
+#roomlist.room-dialog .room-opener button:first-child{color:#111820;background:var(--room-warm);border-color:transparent}
+#roomlist.room-dialog button:enabled:is(:hover,:focus-visible){color:#111820;background:var(--room-accent);border-color:transparent}
+#roomlist.room-dialog button:disabled{cursor:default;color:var(--room-dim);opacity:.75}
+#roomlist.room-dialog .room-body{padding:14px 20px 20px}
+#roomlist.room-dialog .room-summary{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;
+  gap:4px 12px;color:var(--room-dim);font-variant-numeric:tabular-nums;margin:0 0 12px
+}
+#roomlist.room-dialog .room-opener{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+#roomlist.room-dialog .room-opener button{flex:1 1 122px}
+#roomlist.room-dialog ol{margin-top:14px;list-style:none}
+#roomlist.room-dialog .room-empty{text-align:center;border-top:1px solid var(--room-line);padding:24px 0 8px;color:var(--room-dim)}
+#roomlist.room-dialog li[data-room]{
+  display:grid;grid-template-columns:1fr 2.2fr 1.65fr auto;align-items:center;
+  padding:12px 8px;gap:14px;border-top:1px solid var(--room-line)
+}
+#roomlist.room-dialog li[aria-current]{background:var(--room-base)}
+#roomlist.room-dialog :is(.room-rule,.room-members,.room-no,.room-cost){display:grid;gap:3px}
+#roomlist.room-dialog :is(.room-no strong,.room-rule strong,h3,h4){color:var(--room-accent)}
+#roomlist.room-dialog :is(.room-rule span,.room-members span+span,.room-directory p){color:var(--room-dim)}
+#roomlist.room-dialog .room-tools{display:flex;gap:5px;flex-wrap:wrap;justify-content:end}
+#roomlist.room-dialog #rulesetDialog{display:block;position:static;width:100%;max-height:none;overflow:visible}
+#roomlist.room-dialog h3{margin:14px 0 3px;font-size:1.15em}
+#roomlist.room-dialog .room-modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px;margin:12px auto}
+#roomlist.room-dialog .room-modes article{
+  display:flex;flex-direction:column;justify-content:flex-start;gap:8px;
+  border:1px solid var(--room-line);padding:14px;background:var(--room-base);border-radius:7px;
+}
+#roomlist.room-dialog h4{font-size:1.08em}
+#roomlist.room-dialog .room-modes article p{flex:1;color:var(--room-dim);white-space:pre-line}
+#roomlist.room-dialog .room-modes article>div{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#roomlist.room-dialog .room-cost{color:var(--room-fg);font-variant-numeric:tabular-nums}
+#roomlist.room-dialog :is(.room-cost strong,#roomerror){color:#ffa99b}
+#roomlist.room-dialog :is(.room-state,#roomerror):not(:empty){display:block;padding:12px 18px;line-height:1.5}
+@media(max-width:645px){
+  #roomlist.room-dialog .room-header{padding:9px 10px}
+  #roomlist.room-dialog .room-header h2{font-size:1.07em}
+  #roomlist.room-dialog .room-body{padding:12px}
+  #roomlist.room-dialog button{min-height:40px;padding-inline:9px}
+  #roomlist.room-dialog li[data-room]{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:10px 8px;padding-inline:4px}
+  #roomlist.room-dialog .room-tools{align-self:end}
+  #roomlist.room-dialog .room-tools button{flex:1}
+}
+
+/* Selected fragment details remain readable with a long localized item. */
+#gamecmd select[data-code-slot]{max-width:100%;min-width:0;box-sizing:border-box}
+#gamecmd output.bf-code-slot:not([hidden]){display:flex;flex-flow:column;align-items:flex-start;gap:.2em;box-sizing:border-box;max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.45;text-align:start;padding:.22em .55em;margin:.32em 0;border-inline-start:2px solid currentColor}
+#gamecmd output.bf-code-slot>span{max-width:100%}
+#gamecmd output.bf-code-slot>b{font-variant-numeric:tabular-nums;font-weight:600;opacity:.85}
+
+/* A single pair of materials can yield both Synchro and Xyz options. */
+#gamecmd .bf-combinations{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(224px,100%),1fr));align-items:start;gap:12px 10px;width:100%;max-width:100%;box-sizing:border-box;white-space:normal}
+#gamecmd .bf-combinations section{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;min-width:0}
+#gamecmd .bf-combinations strong{display:block;text-align:start;padding:4px 0 6px;line-height:1.35;border-bottom:1px solid currentColor;overflow-wrap:anywhere}
+#gamecmd .bf-combinations button.cmdbutton{box-sizing:border-box;display:block;width:100%!important;min-width:0;max-width:100%;height:auto!important;min-height:36px;margin:0;padding:7px 9px;white-space:normal;overflow-wrap:anywhere;line-height:1.35;text-align:start;cursor:pointer}
+#gamecmd .bf-combinations>button.cmdbutton{grid-column:1/-1;text-align:center}
+@media(max-width:640px){#gamecmd .bf-combinations button.cmdbutton{min-height:42px}}
+
+/* Advice after a death. Crop the original two-speaker illustration to
+   portraits in the margin so long lines never cross the faces. */
+html[data-page=game] .seedhint{
+  background:none;color:#8196ac;-webkit-text-stroke:0;
+  white-space:normal;overflow-wrap:anywhere;line-height:1;text-align:start
+}
+html[data-page=game] .seedhint>br{display:none}
+html[data-page=game] .seedhint :is(.redseed,.blueseed){
+  display:block;position:relative;min-height:36px;margin-block:9px;
+  padding-inline-start:45px;font-family:inherit;font-size:14px;line-height:1.45;
+  font-weight:500;box-sizing:border-box;text-shadow:none;-webkit-text-stroke:0
+}
+html[data-page=game] .seedhint .redseed{color:#ffb1c8}
+html[data-page=game] .seedhint .blueseed{color:#c1deff}
+html[data-page=game] .seedhint :is(.redseed,.blueseed)::before{
+  content:"";position:absolute;inset:1px auto auto 0;
+  width:36px;height:36px;border-radius:50%;
+  background:#29384f url("../img/rbfireseed.png") -66px -41px / 165px no-repeat
+}
+html[data-page=game] .seedhint .redseed::before{
+  background-position:-127px -41px;background-color:#50303f
+}
+
+/* Irreversible X-Brand choices share the original radio + submit workflow.
+   Never elide the numeric costs or the distinction between guns and bows. */
+#gamecmd .bf-modify{
+  margin:8px 0 12px;padding:0;border:0;min-inline-size:0;max-inline-size:100%;
+  text-align:start;white-space:normal;overflow-wrap:anywhere;line-height:1.55
+}
+#gamecmd .bf-modify :is(legend,label,span){
+  white-space:normal;overflow-wrap:anywhere;box-sizing:border-box;line-height:inherit
+}
+#gamecmd .bf-modify legend{width:100%;padding:0 0 6px;font-weight:600;color:inherit}
+#gamecmd .bf-modify legend .red{display:block;color:#ff9797}
+#gamecmd .bf-modify label{
+  display:flex;align-items:flex-start;min-height:44px;gap:8px;margin:2px 0;
+  padding:10px 8px;cursor:pointer;border:1px solid transparent;border-radius:4px
+}
+#gamecmd .bf-modify label>span{display:block;min-width:0;flex:1}
+#gamecmd .bf-modify label>input[type=radio]{
+  margin:3px 1px 0;flex:none;width:16px;height:16px;min-height:0;accent-color:#ffc177
+}
+#gamecmd .bf-modify label:hover{background:#ffffff0b}
+#gamecmd .bf-modify label:has(:checked){background:#ffc17716;border-color:#ffc17799}
+#gamecmd .bf-modify label:focus-within{outline:2px solid #ffc177;outline-offset:-1px}
+#gamecmd .bf-modify+input.cmdbutton{min-height:38px;min-width:7em;cursor:pointer}
+
+/* Settled passengers can open the result immediately, even before a poll. */
+#gamecmd a.bf-lift-journal{
+  box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;max-width:100%;padding:6px 16px;
+  background:#242016;color:#ffecc2;border:1px solid #b8975e;
+  border-radius:4px;text-decoration:none;line-height:1.45;overflow-wrap:anywhere
+}
+#gamecmd a.bf-lift-journal:is(:hover,:focus-visible){
+  background:#43351e;color:#fff4d8;outline:2px solid #ffe6aa;outline-offset:2px
+}
+
+
+html[data-page=register][data-theme=classic] .subtitle{box-sizing:border-box;max-width:100%;margin-inline:0}
+/* Retain the original account fields and colors, giving hints a full
+   line when three columns would squeeze a word down to one character. */
+@media(max-width:680px){
+  html[data-page=register]:not([data-theme=universal]) #reg {
+    width:min(440px,calc(100% - 24px));min-width:0;margin-inline:auto;overflow-wrap:anywhere;
+  }
+  html[data-page=register] #reg :is(table,tbody,tr,td){
+    display:block;box-sizing:border-box;width:100%;min-width:0;height:auto;
+    padding:0;border-spacing:0;white-space:normal;text-align:start
+  }
+  html[data-page=register] #reg tr:not(:empty){margin:12px auto}
+  html[data-page=register] #reg td:first-child{margin-bottom:5px;font-weight:bold}
+  html[data-page=register] #reg td+td{line-height:1.55}
+  html[data-page=register] #reg td:nth-child(3){margin:3px 0}
+  html[data-page=register] #reg input:is([type=text],[type=password]){
+    display:block;box-sizing:border-box;width:100%;max-width:100%;
+    font-size:16px;min-height:44px;padding-inline:8px;margin:3px 0 4px
+  }
+  html[data-page=register] #reg select,html[data-page=register] #postreg input{min-height:44px}
+  html[data-page=register] #reg td>div:has(#icon){display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  html[data-page=register] #reg td>div:has(#icon)>div:first-child>br:nth-child(-n+2){display:none}
+  html[data-page=register] #reg #userIconImg{max-width:100%}
+}

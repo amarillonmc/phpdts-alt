@@ -1,6 +1,20 @@
+import {fieldMenu} from './field-menu.mjs'
+import {backpack} from './backpack.mjs'
 import {bulletinText} from './news.mjs'
 import {history} from './history.mjs'
+import {replayViews} from './replay.mjs'
+import {talentText} from './talents.mjs'
+import {dropList} from './drop-list.mjs'
+import {dailyText} from './daily.mjs'
+import {displayBadges} from './badges.mjs'
+import {mailText} from './mailbox.mjs'
+import {mercenaryRules} from './mercenary.mjs'
+import {actionText} from './action-text.mjs'
 import {outputText} from './output-text.mjs'
+import {cardText} from './card-text.mjs'
+import {marketText} from './market.mjs'
+import {guideCommands} from './guide.mjs'
+import {npcLabels} from './npc-labels.mjs'
 import {battleText} from './battle-text.mjs'
 // The new service supplies authentication, the clock and a per-turn database.
 // The remainder of the source module contains the original round transitions.
@@ -197,6 +211,494 @@ function bindEventText(file,code){
     .replaceAll('c.f.implode("、",','c.f.implode(event("list"),')
 }
 export function adapt(file,code){
+  code=fieldMenu(file,backpack(file,code))
+  if(/^gamedata\/templates\/1_skill_(?:c10_inspire|c11_merc|c1_veteran|c21_creation|c3_enchant|c4_roar|c4_sniper|c5_focus|temp)\.tpl\.php$/.test(file)){
+    // The old mouse-over area superimposed the reason for a lock on the
+    // description. Put them in reading order. Preview controls must not
+    // dispatch commands from a keyboard, but the live choice still can.
+    const literal=s=>JSON.stringify(s).slice(1,-1)
+    const preview=literal('<div style="position:relative; height:100%; width:100%;" onmouseover="skill_unacquired_mouseover.call(this,event)" onmouseout="skill_unacquired_mouseout.call(this,event)">\n        <div class="skill_unacquired">')
+    const hint=literal('</div>\n        <div class="skill_unacquired_hint">')
+    if(!code.includes(preview)||!code.includes(hint))throw Error('Missing locked skill preview '+file)
+    code=code.replace(preview,literal('<div class="bf-skill-lock"><fieldset class="bf-skill-preview" disabled>'))
+      .replace(hint,literal('</fieldset><div class="bf-skill-reason">'))
+    if(file.includes('skill_c4_')){
+      const dummy=literal('<input type="button" style="width:47px;margin-right:25px;float:right;" value="⟪016695⟫">')
+      if(!code.includes(dummy))throw Error('Missing duplicate unlock button')
+      code=code.replace(dummy,'')
+    }
+  }
+  if(file==='include/game/revattr_extra.func.php'){
+    // Mina copies an equipped weapon, files a copy in slots 1..5, or
+    // transfers the opponent's occupied inventory slots. Move the original
+    // instance data in the last case, clone it in the first two.
+    const moves=[
+      ['"weps").value = R.copy(R.at($.pd, "weps"));',
+       'R.put($.pa,"weppara",R.copy(R.at($.pd,"weppara")??""));'],
+      ['R.str($.dice2))).value = R.copy(R.at($.pd, "weps"));',
+       'R.put($.pa,"itmpara"+$.dice2,R.copy(R.at($.pd,"weppara")??""));'],
+      ['R.str($.i))).value = R.copy(R.at($.pd, (R.str("itms") + R.str($.i))));',
+       'R.put($.pa,"itmpara"+$.i,R.copy(R.at($.pd,"itmpara"+$.i)??"")); R.put($.pd,"itmpara"+$.i,"");']
+    ]
+    const lines=code.split('\n')
+    for(const [suffix,action]of moves){
+      const ids=lines.flatMap((line,i)=>line.endsWith(suffix)?[i]:[])
+      if(ids.length!==1)throw Error('Missing Mina transfer '+suffix)
+      lines.splice(ids[0]+1,0,lines[ids[0]].match(/^\s*/)[0]+action)
+    }
+    code=lines.join('\n')
+  }
+  if(file==='include/game/elementmix.func.php'){
+    // The dispatcher resets mode. Use the actual operation selected for
+    // this body, after all eligibility and affordability checks pass.
+    const action='R.eq($.mode, "element_split")'
+    if(code.split(action).length!==2)throw Error('Missing split news condition')
+    code=code.replace(action,'R.eq($.emode, "element_split")')
+  }
+  if(file==='include/game/item.nachster_booster.php'){
+    // A solved octahedron remains the same instance. Newly minted items
+    // and cleared slots must not inherit the previous occupant's data.
+    const empty='$.itme = R.copy(($.itms = 0));'
+    const box='$.itmpara = "";'
+    const cards='$.itm1 = "⟦i02658⟧";'
+    const power='$.itm0 = (R.str($.name) + R.str("⟪021712⟫"));'
+    for(const [key,n] of [[empty,25],[box,1],[cards,1],[power,1]])
+      if(code.split(key).length!==n+1)throw Error('Missing novelty item assignment '+key)
+    const low=code.indexOf('⟪021667⟫')
+    const hit=code.indexOf(empty,low)
+    if(low<0||hit<low||hit>code.indexOf('⟪021669⟫'))throw Error('Missing low-HP cannon')
+    // Finish the failure before rerolling stats or teleporting. Otherwise
+    // the second branch overwrites 1 HP with a nonpositive maximum.
+    code=(code.slice(0,hit+empty.length)+' return null;'+code.slice(hit+empty.length))
+      .replace('⟪021667⟫<br>', '⟪021667⟫<br></span>')
+      .replaceAll(empty,empty+' R.put($.data,"itmpara"+$.itmn,"");')
+      .replace(box,'R.put($.data,"itmpara0","");')
+      .replace(power,power+' R.put($.data,"itmpara0","");')
+      .replace(cards,cards+' for(let i=1;i<=6;i++)R.put($.data,"itmpara"+i,"");')
+  }
+  if(file==='include/game/item.recovery.php'){
+    const spent='$.itme = R.copy(($.itms = 0));'
+    if(code.split(spent).length!==7)throw Error('Missing recovery stack cleanup')
+    code=code.replaceAll(spent,spent+' R.put($.data,"itmpara"+$.itmn,"");')
+  }
+  if(file==='include/game/item.giftbox.php'){
+    // Five fixed fields, then an optional JSON object (possibly including
+    // commas) and a trailing separator in BUFFALO's f99 table.
+    const marker='  c.declare("item_debug_box"'
+    const split=code.indexOf(marker)
+    const reward='$.itmsk0 = R.copy($.isk);'
+    const fields='c.f.explode(",", R.at($.plist1, $.rand1))'
+    if(split<0||code.slice(0,split).split(reward).length!==4||code.slice(split).split(fields).length!==2)
+      throw Error('Missing gift parameters')
+    code=code.slice(0,split).replaceAll(reward,reward+' $.itmpara0 = "";')+
+      code.slice(split).replace(fields,'c.f.explode(",", R.str(R.at($.plist1,$.rand1)).replace(/,\\s*$/,""),6)')
+  }
+  if(file==='include/game/item.dice.php'){
+    // Replacing a whole slot must replace its instance data too. Keep
+    // BUFFALO's with-replacement draws from the initial map snapshot.
+    const fromMap=/^( +)\$\.itmsk([1-6]) = R\.copy\(R\.at\(\$\.mi, "itmsk"\)\);$/gm
+    const fresh=/^( +)\$\.itm0 = "⟦i(?:02648|02649|02650|00154)⟧";$/gm
+    if(code.match(fromMap)?.length!==18||code.match(fresh)?.length!==4)throw Error('Missing dice rewards')
+    code=code.replace(fromMap,(line,indent,i)=>line+'\n'+indent+'$.itmpara'+i+' = R.copy(R.at($.mi,"itmpara") ?? "");')
+      .replace(fresh,(line,indent)=>line+'\n'+indent+'$.itmpara0 = "";')
+  }
+  if(file==='include/game/item.ammo.php'){
+    // The slot arrives as "0" from the menu, or 0 from an assisted pickup.
+    // Nocking in-place could otherwise overwrite the item awaiting pickup.
+    const manual='c.f.itemuse_ugb(R.slot($, "pdata"), $.itmn);',pending='R.eq(0, $.itmn, true)'
+    if(!code.includes(manual)||!code.includes(pending))throw Error('Missing bow slot checks')
+    code=code.replace(manual,'c.f.itemuse_ugb(R.slot($,"data"),$.itmn);').replace(pending,'R.int($.itmn)===0')
+  }
+  if(file==='include/game/item2.func.php'){
+    // In BUFFALO skillinfo is out of scope here. Keep the *observed*
+    // two-shot rapid-fire limit. The combat hit cap is calculated separately.
+    const lines=code.split('\n'),start=lines.findIndex(l=>l.includes('c.declare("itemuse_ugb"'))
+    const cap=lines.findIndex((l,i)=>i>start&&l.includes('$.arrowmax ='))
+    const swap=lines.findIndex((l,i)=>i>start&&l.includes('c.f.itemget();'))
+    if(start<0||cap<start||swap<cap||!lines[cap].includes('$.skillinfo'))throw Error('Missing arrow handling')
+    lines[cap]='      $.arrowmax = c.f.in_array("r",$.itmsk_arr)||c.f.in_array("r",$.wepsk_arr)?2:1;'
+    lines[swap]='        c.f.itemget(R.slot($,"pdata"));'
+    code=lines.join('\n')
+  }
+  if(file==='include/game/item2.func.php'){
+    // A second use on an eliminated target still spends a page and gives
+    // the same inconclusive result as a wrong face. Never settle death twice.
+    const target=/players WHERE name='" \+ R\.str\(\$\.dnname\) \+ "' AND type = 0/g
+    if(code.match(target)?.length!==1)throw Error('Missing live target lookup')
+    code=code.replace(target,query=>query+' AND hp > 0')
+  }
+  // Apply amplifiers before a single ordinary death check. The named
+  // scripted deaths retain their own protections, even if they restore HP.
+  if(/^(?:gamedata\/ruleset\/[^/]+\/)?include\/game\/event\.func\.php$/.test(file)&&!file.includes('ACBRA_2009')){
+    if(!code.includes('c.f.death("event");')||!code.includes('c.f.death("gradius");'))throw Error('Missing event result')
+    code=code.replace('c.f.death("event");','if (!c.mapEvent) c.f.death("event");')
+      .replace(/c\.f\.death\("(?:gradius|kagari[123])"\);/g,match=>'if (c.mapEvent) c.mapEvent.instant=true; '+match)
+  }
+  if(file==='include/game/revbattle.calc.php'){
+    // calc_clbskill_active_rate did not import the current time. With
+    // wall-clock timestamps the caster's two initiative dice never grew.
+    const clock='$.wthlastime = (R.num($.now) - R.num(R.at($.gamevars, "wth18stime")));'
+    if(code.split(clock).length!==2)throw Error('Missing Orb Shower initiative clock')
+    code=code.replace(clock,clock.replace('$.now','c.globals.now'))
+  }
+  if(file==='include/game/search.func.php'){
+    // Orb Shower rolls HP and SP separately. The second value was sent
+    // to HP in BUFFALO, contradicting the skill and the player's log.
+    const gain='R.modify(R.slot($, "hp"), "+", $.sp_up);'
+    if(code.split(gain).length!==2)throw Error('Missing Orb Shower stamina gain')
+    code=code.replace(gain,'R.modify(R.slot($, "sp"), "+", $.sp_up);')
+    const a=code.indexOf('$.event_hp_before = R.copy($.hp);')
+    const b=code.indexOf('if (R.bool($.event_flag)) {',a)
+    if(a<0||b<=a||!code.slice(a,b).includes('ruleset_damage_immunity_hook'))throw Error('Missing event boundary')
+    code='import {resolveMapEvent} from "../../../engine/map-events.mjs"\n'+code.slice(0,a)+'if (resolveMapEvent(c,$)) {'+
+      code.slice(b+'if (R.bool($.event_flag)) {'.length)
+  }
+  // Match a combat result to its own public last words. The news uses
+  // "title|name", while the public broadcast has a localized type prefix.
+  // Never guess a match by stripping text or by timestamp alone.
+  if(file==='include/state.func.php'){
+    const boundary='$.dtype, $.kname, R.at($.pa, "wep_name"), $.lastword);'
+    if(code.split(boundary).length!==2)throw Error('Missing public combat announcement')
+    code=code.replace(boundary,'$.dtype, $.kname, R.at($.pa, "wep_name"), $.lastword, $.db.insert_id?.() ?? 0);')
+  }
+  if(file==='include/global.func.php'){
+    const columns='newsinfo (`time`,`news`,`a`,`b`,`c`,`d`,`e`)'
+    const values='R.str($.e) + "\')"'
+    const line=code.split('\n').find(row=>row.includes(columns))
+    if(!line||!line.includes(values))throw Error('Missing combat news values')
+    code=code.replace(line,line.replace(columns,columns.slice(0,-1)+',`deathcid`)')
+      .replace(values,'R.str($.e) + "\'," + R.int(R.value(_args[7]??0)) + ")"'))
+  }
+  if(file==='include/game/wheelchair_action.func.php'){
+    for(const [old,replacement] of [
+      ['SELECT time,send,recv FROM ','SELECT time,cid,recv FROM '],
+      ['R.str(R.at($.row, "send"))','R.str(R.at($.row, "cid"))'],
+      ['SELECT time,news,a,b,c FROM ','SELECT time,news,a,b,c,deathcid FROM '],
+      ['R.str($.victim));','R.str(R.at($.row, "deathcid")));']
+    ]){
+      if(code.split(old).length!==2)throw Error('Public clues: missing '+old)
+      code=code.replace(old,replacement)
+    }
+  }
+  if(file==='include/game/wheelchair.func.php'){
+    const original=/\$\.details = R\.copy\(\(R\.bool\(c\.f\.function_exists\("mb_substr"\)\).*?;\n\s*\$\.row = .*?⟪024201⟫.*?;/
+    if(!original.test(code))throw Error('Missing wheelchair review')
+    const note=/R\.modify\(R\.slot\(\$, "log"\), "\.", .*?【.*?\$\.skill.*?htmlspecialchars\(\$\.message,.*?;\n/
+    if(!note.test(code))throw Error('Missing assist note')
+    code=code.replace(note,()=>`R.modify(R.slot($, "log"), ".", '<span class="lime">'+event("assistNote",{skill:$.skill,text:c.f.htmlspecialchars($.message,c.constant("ENT_QUOTES"),"UTF-8")})+'</span><br>');\n`)
+      .replace('<input name=\\"wc_target\\"','<input aria-label=\\"⟪024216⟫\\" name=\\"wc_target\\"')
+      .replace('<select name=\\"wc_hunt_kind\\"','<select aria-label=\\"⟪005493⟫\\" name=\\"wc_hunt_kind\\"')
+      .replace('<input name=\\"wc_hunt_target\\"','<input aria-label=\\"⟪024224⟫／⟪011574⟫\\" name=\\"wc_hunt_target\\"')
+    code='import {clipReview} from "../../../engine/excerpt.mjs"\nimport {event} from "../../../engine/events.mjs"\n'+code
+      .replace(original,()=>[
+        '$.details = clipReview($.details);',
+        '    $.row = event("reviewStep",{time:c.f.date("H:i:s",$.now),changes:c.f.implode(event("list"),$.delta)||"⟪024201⟫",excerpt:$.details});'
+      ].join('\n'))
+      .replace('c.f.implode("、", c.f.wheelchair_plan_names','c.f.implode(event("list"), c.f.wheelchair_plan_names')
+  }
+  if(file==='include/game/club21.func.php'){
+    // A previous tab can point at a slot whose contents have changed.
+    // Revalidate the action when applying it, before moving any attributes.
+    const load='R.extract($, $.data, c.constant("EXTR_REFS"));'
+    const sections=code.split(load)
+    if(sections.length!==3)throw Error('Missing Code Fragment checks')
+    const invalid=' { R.modify(R.slot($,"log"),".","⟪019237⟫<br>"); $.mode="command"; return null; }'
+    code=sections[0]+load+sections[1]
+      .replace('$.tmp_trait = ',()=>'if(!["itm","itme","itms","itmsk"].includes($.which))'+invalid+'\n      $.tmp_trait = ')+
+      load+'\n      if($.data["itmk"+$.item_position]!=="🥚"||!R.bool($.data["itms"+$.item_position]))'+invalid+sections[2]
+    if(!code.includes('includes($.which)'))throw Error('Missing extract field')
+    // An attribute such as 🧰 or 🍎 occupies one slot. Deduplicating its
+    // individual UTF-8 bytes would corrupt both attributes and the save.
+    const unique='c.f.implode(c.f.array_unique(c.f.str_split($.itmskc2)))'
+    if(!code.includes(unique))throw Error('Missing equipment trait merge')
+    code=code.replace(unique,'[...new Set(R.str($.itmskc2))].join("")')
+  }
+  if(file==='include/game/item2.func.php'){
+    let n=0
+    code=code.replace(/R\.modify\(R\.slot\(\$, "log"\), "\.", \(R\.str\(\$\.rn0\) \+ "⟪022544⟫.*?;\n/g,line=>{
+      unbindHint(line)
+      n++
+      return 'R.modify(R.slot($, "log"), ".", renameResult(c,$,'+line.includes('⟪025704⟫')+'));\n'
+    })
+    if(n!==2)throw Error('Missing rename branches')
+    code='import {renameResult} from "../../../engine/nametags.mjs"\n'+code
+  }
+  if(file==='game.php'||file==='command.php'){
+    const screen=file==='game.php'
+    const marker=screen?'c.include(c.f.template("game"), $, false, false);':'$.jgamedata = R.copy(c.f.compatible_json_encode($.gamedata));'
+    const fn=screen?'preparePlayDraft':'updatePlayDraft'
+    if(code.split(marker).length!==(screen?2:3))throw Error('Missing layout switch '+file)
+    const offset=code.lastIndexOf(marker)
+    code='import {'+fn+'} from "../engine/play-draft.mjs"\n'+code.slice(0,offset)+fn+'(c,$);\n  '+code.slice(offset)
+  }
+  if(/^gamedata\/templates\/1_sp_(?:add|consume)_trait\.tpl\.php$/.test(file)){
+    // Earlier forms had three successful controls all called "choice".
+    // Keep exactly one value for each input, plus an explicit safe return.
+    let fields=0
+    code=code.replace(/<input type=\\"hidden\\" id=\\"choice2?\\" name=\\"choice\\" value=\\"menu\\" \/>\\n/g,'')
+      .replace(/<select name=\\"(choice2?)\\" onclick=sl\('choice2?'\); href=\\"javascript:void\(0\);\\"/g,(_,name)=>{
+        fields++
+        const label=file.includes('_consume_')?'017007':name==='choice'?'015436':'015438'
+        return '<select data-code-slot data-power=\\"⟪007408⟫\\" data-uses=\\"⟪007659⟫\\" id=\\"'+name+'\\" name=\\"'+name+'\\" aria-label=\\"⟪'+label+'⟫\\"'
+      })
+    const cancel='<input type="button" class="cmdbutton" data-fragment-return value="⟪016656⟫" onclick="this.form.elements.command.value=\'menu\';postCmd(\'gamecmd\',\'command.php\');this.disabled=true;">'
+    if(fields!==(file.includes('_consume_')?1:2)||code.includes('id=\\"choice\\" name=\\"choice\\" value=\\"menu'))throw Error('Missing fragment select '+file)
+    code=code.replace('  return 1;',()=> '  c.emit('+JSON.stringify(' '+cancel)+');\n  return 1;')
+  }
+  if(file==='gamedata/templates/1_game.tpl.php'){
+    // Keep the live count replaceable in place. Put the unit in the label,
+    // so the browser never needs to infer a plural after an AJAX update.
+    const suffix='</span>⟪008716⟫</span>】'
+    if(!code.includes(suffix)||!code.includes('⟪013156⟫'))throw Error('Missing survivors counter')
+    unbindHint('⟪008716⟫')
+    code=code.replace(suffix,'</span></span>】')
+  }
+  if(file==='gamedata/templates/1_command.tpl.php'||file==='gamedata/templates/1_battle_rev.tpl.php'){
+    // Retribution, Dream values and die rolls shared the census DOM id.
+    const fields=file.includes('command')?['rp','randver1','randver2','randver3','diceRolled','traitorRoll']:['rp']
+    let index=0
+    code=code.replaceAll('id=\\"anum\\"',()=>'data-roll=\\"'+fields[index++]+'\\"')
+    if(index!==fields.length)throw Error('Unexpected live marker in '+file)
+  }
+  if(file==='gamedata/templates/1_skill_mercpage.tpl.php'){
+    const start=code.indexOf('  c.emit(')
+    if(start<0)throw Error('Missing mercenary view '+file)
+    unbindHint(code.slice(start))
+    return 'import {mercenaryPanel} from "../../../engine/mercenaries.mjs"\n'+code.slice(0,start)+'  c.emit(mercenaryPanel(c,$));\n  return 1;\n}\n'
+  }
+  if(/^gamedata\/templates\/(?:[123]_(?:profile|index)|1_news)\.tpl\.php$/.test(file)){
+    if(!file.endsWith('3_profile.tpl.php')){
+      const start=code.indexOf('c.emit($.month);')
+      const last='c.emit($.min);'
+      const end=code.indexOf(last,start)+last.length
+      if(start<0||end<=start||!code.slice(start,end).includes('⟪003246⟫'))throw Error('Missing date '+file)
+      unbindHint(code.slice(start,end))
+      code=code.slice(0,start)+'c.emit(arenaDate($));'+code.slice(end)
+      code='import {arenaDate} from "../../../engine/time.mjs"\n'+code
+    }
+    if(file.endsWith('_profile.tpl.php')){
+      const start=code.indexOf('c.emit(R.at($.sexinfo, $.gd));')
+      const end=code.indexOf('⟪000055⟫',start)
+      if(start<0||end<=start)throw Error('Missing player number '+file)
+      unbindHint('⟪000055⟫')
+      code=code.slice(0,start)+'c.emit(event("arenaNumber",{sex:R.str(R.at($.sexinfo,$.gd)),n:R.str($.sNo)}));\n  c.emit("'+code.slice(end+'⟪000055⟫'.length)
+      if(file.endsWith('2_profile.tpl.php')||file.endsWith('3_profile.tpl.php')){
+        const mobile=file.endsWith('3_profile.tpl.php')
+        const a=code.indexOf(mobile?'c.emit(" · ⟪007132⟫ ':'c.emit(" · No.")',start)
+        const tail=mobile?'⟪017518⟫':'c.emit($.gamenum);'
+        const b=code.indexOf(tail,a)+tail.length
+        if(a<0||b<=a)throw Error('Missing round number '+file)
+        unbindHint(code.slice(a,b))
+        code=code.slice(0,a)+'c.emit(" · ",event("hallRound",{round:R.str($.gamenum)}));'+(mobile?'\n  c.emit("':'')+code.slice(b)
+      }
+      code='import {event} from "../../../engine/events.mjs"\n'+code
+    }
+  }
+  if(/^gamedata\/templates\/1_end(?:ing_story)?\.tpl\.php$/.test(file)){
+    // Only the original seventh ending contains the two decorated passages.
+    // Other routes still load this script, including alternate endings for mode 7.
+    for(const [letter,count] of [['j',16],['p',17]]){
+      const loop='for (i=1;i<='+count+';i++){'
+      if(!code.includes(loop))throw Error('Missing ending decoration '+file)
+      code=code.replace(loop,'for (var i=1;i<='+count+';i++){if(!document.getElementById(\\"'+letter+'\\"+i))continue;')
+    }
+  }
+  if(/^gamedata\/templates\/1_(?:opening|ending)\.tpl\.php$/.test(file)){
+    // Preserve the template's actual actions (including postCmd), while
+    // allowing keyboard focus and the browser's native activation behavior.
+    let controls=0
+    code=code.replace(/<div class=\\"glow_buttons h25 w125\\" id=\\"shooting_(?:previous|next|ending)\\".*?<\/div>/g,tag=>{
+      controls++
+      return tag.replace('<div ','<button type=\\"button\\" ').replace('</div>','</button>')
+    })
+    if(controls!==3)throw Error('Missing story controls '+file)
+    code=code.replace('id=\\"shootings_container\\"','id=\\"shootings_container\\" tabindex=\\"0\\"')
+  }
+  if(file==='gamedata/templates/1_fcg_skillpanel.tpl.php'){
+    const swap=(from,to,replacement)=>{
+      const start=code.indexOf(from),end=code.indexOf(to,start)
+      if(start<0||end<=start||start!==code.lastIndexOf(from))throw Error('Missing pouch panel '+from)
+      unbindHint(code.slice(start,end))
+      code=code.slice(0,start)+replacement+code.slice(end)
+    }
+    swap('⟪013071⟫','</small>',
+      '"); c.emit(event("pouchPanel",{used:$.rd_pouch_cnt,cap:$.rd_cap})); c.emit("</b><br><small>"); c.emit(event("pouchDirections")); c.emit("')
+    swap('⟪013075⟫','\\n<input type=',
+      ' "); c.emit(event("pouchStats",{effect:$.rd_pitem.itme,uses:$.rd_pitem.itms})); c.emit("')
+    swap('⟪013077⟫','\\" onclick=',
+      '"); c.emit(event("pouchStore",{slot:$.rd_si,item:c.f.htmlspecialchars(R.str($.rd_cand.itm),c.constant("ENT_QUOTES"),"UTF-8")})); c.emit("')
+    code='import {event} from "../../../engine/events.mjs"\n'+code
+  }
+  if(file==='gamedata/templates/1_rest.tpl.php'){
+    const state='c.emit(R.at($.restinfo, $.state));'
+    const running=' ⟪016632⟫',exit='⟪000046⟫'
+    if(code.split(state).length!==3||!code.includes(running)||!code.includes(exit))throw Error('Missing rest controls')
+    unbindHint(running+exit)
+    const say=keys=>'c.emit(event(['+keys.map(JSON.stringify).join(',')+'][R.int($.state)-1]??"restRecovering"));'
+    code=code.replace(state,say(['restSleeping','restTreating','restRecovering']))
+      .replace(running,'').replace(state,say(['restMoreSleep','restMoreCare','restMoreRecovery']))
+      .replace(exit,'"); c.emit(event("restExit")); c.emit("')
+    code='import {event} from "../../../engine/events.mjs"\n'+code
+  }
+  if(file==='gamedata/templates/2_rest.tpl.php'){
+    const heading='Recovery Mode / ⟪017608⟫'
+    if(!code.includes(heading))throw Error('Missing rest window heading')
+    unbindHint(heading)
+    code='import {event} from "../../../engine/events.mjs"\n'+code.replace(heading,'"); c.emit(event("restWindow")); c.emit("')
+  }
+  if(file==='gamedata/templates/1_raid_status.tpl.php'){
+    const alert='event($.rd_rem===1?"raidAlarmLast":"raidAlarm",{place:$.rd_loc,remaining:\'<strong class="yellow">\'+$.rd_rem+"</strong>"})'
+    for(const [key,text] of [['016611',alert],['016615','event("raidNear",{place:$.rd_loc})']]){
+      const a=code.indexOf('⟪'+key+'⟫'),b=code.indexOf('</span>',a)
+      if(a<0||b<a)throw Error('Missing raid warning '+key)
+      unbindHint(code.slice(a,b))
+      code=code.slice(0,a)+'");\n      c.emit('+text+');\n      c.emit("'+code.slice(b)
+    }
+    code='import {event} from "../../../engine/events.mjs"\n'+code
+  }
+  if(file==='gamedata/templates/1_dialogue.tpl.php'){
+    // These LAIKA messages use the dialogue lock without choices or
+    // custom finishes. Supply a final button after the choice and custom
+    // ending paths. The original does not expose a means to leave them.
+    const spot='c.emit(R.at($.dialogue_end, $.dialogue_id));\n        c.emit("    \\n");'
+    if(!code.includes(spot))throw Error('Missing opening dialogue end')
+    code=code.replace(spot,spot+
+      '\n      } else if (R.bool(R.lookup($.clbpara,"noskip_dialogue")) && ["laika_intro","laika_pc_warning","laika_cog_start"].includes($.dialogue_id)) {'+
+      '\n        c.emit(`<button type="button" class="cmdbutton" data-finish-opening>`,$.dialogue_id==="laika_intro"?"⟪016430⟫":"⟪008569⟫","</button>");')
+  }
+  // Page refresh and post-skill menu redraws are not new encounters.
+  // Keep the post-combat pacorpse entry intact: that can be a new body.
+  if(file==='command.php'){
+    const view='c.f.findcorpse(R.slot($, "edata"));'
+    const parts=code.split(view)
+    if(parts.length!==4)throw Error('Missing corpse view '+file)
+    code=parts.map((part,i)=>!i?part:(i===3?view:'c.f.findcorpse(R.slot($,"edata"),true);')+part).join('')
+  }
+  if(file==='command.php'){
+    // The appraisal credit belongs to the find in hand. Declining,
+    // dismantling or consuming it must not subsidize a later purchase.
+    const savePlayer='c.f.race_ai_sync_master(R.slot($, "pdata"));'
+    if(code.split(savePlayer).length!==2)throw Error('Missing hand resolution')
+    code=code.replace(savePlayer,
+      'if (!R.bool($.pdata.itm0) || !R.bool($.pdata.itms0)) R.remove($.clbpara,"raid_ground_find");\n        '+savePlayer)
+    // Do not turn a response to a pending Laika offer into an attack or a
+    // fresh field action. Keep the validation in ruleset_command_prepare_hook.
+    const holding=code.split('\n').find(l=>l.includes('R.list(["itemget", "itm0", "dropitm0", "split_itm"])'))
+    const start='$.ruleset_command_blocked = false;'
+    const finish='$.just_made_choice = '
+    const conditions=code.split('\n').filter(l=>l.includes('R.list(["chase", "pchase", "dfight", "cover"]))')&&
+      l.includes('R.eq($.mode, "revcombat", true)')&&!l.includes('function_exists')&&l.trim().startsWith('if ('))
+    const release=code.split('\n').find(l=>l.includes('!R.eq($.mode, "corpse", true)')&&l.includes('!R.eq($.mode, "senditem", true)'))
+    if(!holding||!release||conditions.length!==2||!code.includes(start)||!code.includes(finish))throw Error('Missing Laika dialogue boundaries')
+    const passive=code.split('\n').find(l=>l.trim().startsWith('if (')&&l.includes('R.eq($.action, "pacorpse")')&&l.includes('R.cmp($.gamestate, 40)'))
+    if(!passive)throw Error('Missing passive loot preview')
+    // A kill levy deliberately releases an ordinary corpse. Other players
+    // can reach the remains while payment and a new search are pending.
+    const lines=new Set([holding,passive,...conditions])
+    code='import {laikaChoice,resumeAfterChoice} from "../engine/encounter.mjs"\n'+code.split('\n')
+      .map(line=>line===release?line.replace('if (','if ((!$.isLaikaChoice || ($.action==="corpse" && $.clbpara.laika.pending?.type==="tax")) && '):
+        lines.has(line)?line.replace('if (','if (!$.isLaikaChoice && '):line).join('\n')
+      .replace(start,()=> '$.isLaikaChoice = laikaChoice($);\n        '+start)
+      .replace(finish,()=> 'if ($.isLaikaChoice) resumeAfterChoice(c,$);\n        '+finish)
+    // A non-choice warning may coincide with a pickup or encounter. This
+    // acknowledgement is not an action. Preserve the existing transient
+    // menu just as skip_dialogue does, but never skip a pending decision.
+    const before='        if (R.bool(R.eq($.command, "skip_dialogue", true))) {'
+    if(!code.includes(before))throw Error('Missing dialogue dispatch')
+    code=code.replace(before,[
+      // A stale final-page click must not silently decline a locked choice.
+      // Let the existing blocked-action path request the same dialog again.
+      '        if (R.str($.command).startsWith("end_dialogue") && R.bool(R.lookup($.clbpara,"noskip_dialogue")) &&',
+      '            R.bool(R.lookup($.dialogue_branch,R.lookup($.clbpara,"dialogue",true),true))) $.command="menu";',
+      '        if ($.command==="end_dialogue" && R.bool(R.lookup($.clbpara,"noskip_dialogue")) && (R.bool($.itms0)||R.bool($.action))) {',
+      '          const id=R.lookup($.clbpara,"dialogue");',
+      '          const pending=R.lookup(R.lookup(R.lookup($.clbpara,"laika",true),"pending",true),"type",true);',
+      '          if (!R.bool(pending) && (id==="laika_pc_warning"||id==="laika_cog_start") && R.lookup($.dialogue_branch,id)==null) {',
+      '            R.modify(R.slot($,"log"),".",R.lookup($.dialogue_log,id,true)??"");',
+      '            R.remove($.clbpara,"dialogue"); R.remove($.clbpara,"noskip_dialogue");',
+      '            $.dialogue_skipped=true; _jump="ruleset_command_finished"; continue _flow;',
+      '          }',
+      '        }',before
+    ].join('\n'))
+  }
+  if(file==='gamedata/ruleset/FLASH/include/flash.combat.php'){
+    // discover() checks the DB row before the full character load. The
+    // mode-specific encounters already pass an object. Accept both here.
+    const role='return (R.lookup(R.lookup(R.lookup($.p, "clbpara", true), "flash_npc", true), "role", true) ?? "");'
+    if(code.split(role).length!==2)throw Error('Missing FLASH role filter')
+    code=code.replace(role,`const raw=$.p?.clbpara;
+    const state=typeof raw==="string" ? c.f.json_decode(raw,true) : raw;
+    return state?.flash_npc?.role ?? "";`)
+  }
+  if(file==='gamedata/ruleset/FLASH/include/flash.state.php'){
+    // Both the special-item roll and natural button death pass state 30.
+    // The localised cause is a message token, never an item label.
+    const clause='!R.eq(c.objects.position($.reason, "button"), false, true)'
+    if(!code.includes(clause))throw Error('Missing FLASH button report')
+    code=code.replace(clause,'$.state===30 || c.objects.has($.reason,"button")')
+    // The existing collection path already restores lost skills and the
+    // maximum of each numeric parameter. Also offer it for a skill-only
+    // loss. A class skill already reinstated at the same level costs nothing.
+    const loss='if (R.bool($.has_loss)) {'
+    if(!code.includes(loss))throw Error('Missing FLASH loss check')
+    code=code.replace(loss,`if ($.has_loss || R.vals($.lost.skill).some(sk=>{
+      if(!c.globals.cskills?.[sk])return false
+      const now=$.p.clbpara
+      if(!R.vals(now.skill).includes(sk))return true
+      const prior=$.lost.skillpara?.[sk]
+      return R.keys(prior).some(k=>c.f.is_numeric(prior[k])&&R.num(prior[k])>R.num(now.skillpara?.[sk]?.[k]))
+    })) {`)
+  }
+  if(file==='gamedata/templates/1_flash.tpl.php'){
+    const band='width=\\"720\\"'
+    if(!code.includes(band))throw Error('Missing FLASH frame')
+    code=code.replace(band,'class=\\"flash-sheet\\"')
+  }
+  if(/^gamedata\/templates\/[123]_vn_postitem\.tpl\.php$/.test(file)){
+    const end='c.emit("    </datalist>'
+    if(!code.includes(end))throw Error('Missing ingredient list')
+    const button='onClick=\\"$(\'vnmode\').value=\'postmode\';postCmd(\'vn_postitem\',\'vn_postitem.php\');disabled=true;setTimeout(function(){disabled=false;},1000);\\"'
+    if(!code.includes(button))throw Error('Missing recipe submit control')
+    code='import {submittedOptions,ingredientField,ingredientOption} from "../../../engine/recipes.mjs"\n'+code
+      .replace(end,'c.emit(submittedOptions(c));\n    '+end)
+      .replace(button,'data-publish')
+      .replace('c.emit($.in);','c.emit(ingredientOption(c,$.in));')
+      .replace(/c\.emit\(R\.at\(\$\.carr, "(stf[0-4])"\)\);/g,'c.emit(ingredientField(c,$.carr.$1));')
+      .replace('name=\\"vrname\\" list=\\"vsnamelist\\"','name=\\"vrname\\" placeholder=\\"⟦i02695⟧\\"')
+      .replace('c.emit(R.at($.carr, "itm"));','if($.self_edit_flag)c.emit(c.f.htmlspecialchars($.carr.itm,3));')
+  }
+  if(file==='gamedata/templates/1_vn_records.tpl.php'){
+    code=code.replace(' onsubmit=\\"vn_postitem.php\\"','')
+  }
+  if(file==='include/vnworld/vnmix.func.php'){
+    // The upstream denial was a discarded string literal. Keep its text
+    // and make the non-author branch return it to both editors.
+    const msg='"<span class=\\"red\\">⟪024765⟫<br>";'
+    if(!code.includes(msg))throw Error('Missing author guard')
+    code=code.replace(msg,'return '+msg)
+      .replace('!R.eq($.name, R.at($.varr, "creator"))','R.str($.name)!==R.str($.varr.creator)')
+  }
+  if(file==='vn_postitem.php'){
+    code=code.replace('c.f.gexit($.flag, "/vn_postitem.php", 36);','c.f.gexit($.carr, "/vn_postitem.php", 36);')
+  }
+  if(file==='include/roommng.func.php'){
+    const header='game (gamenum,groomid,groomownid,gamestate,starttime,gruleset)'
+    const end='R.str($.ruleset_sql) + ")"'
+    if(!code.includes(header)||code.split(end).length!==2)throw Error('Missing room allocation')
+    code=code.replace(header,header.slice(0,-1)+',roominstance)')
+      .replace(end,'R.str($.ruleset_sql) + ",\'" + c.f.bin2hex(c.f.random_bytes(16)) + "\')"')
+  }
+  if(file==='include/fcg/social.php'){
+    // Temporary-card mirrors validate exactly the room key used when saved.
+    const scope='SELECT m.data,g.groomid,g.gamenum,g.starttime,g.gruleset FROM '
+    if(!code.includes(scope))throw Error('Missing borrowed mirror lookup')
+    code=code.replace(scope,scope.replace(' FROM ',',g.roominstance FROM '))
+    const start=code.indexOf('c.declare("fcg_room_key"')
+    const body=code.indexOf('    return (R.str(',start)
+    const stop=code.indexOf('\n',body)
+    if(start<0||body<0||!code.slice(body,stop).includes('"starttime"'))throw Error('Missing table identity')
+    code=code.slice(0,body)+code.slice(body,stop-1)+' + ($.room?.roominstance?":"+$.room.roominstance:"");'+code.slice(stop)
+  }
   if(file==='include/game/itemplace.func.php'){
     const check='if (R.bool(!R.bool(!R.bool($.itemindex)))) {'
     const match='R.child(R.slot($, "ma"), "type").value = "normal";'
@@ -207,8 +709,26 @@ export function adapt(file,code){
       .replace(check,check+'\n        $.itemindex = recipeTarget(c,$.itemindex);\n        if (!$.itemindex) return "";')
       .replace(match,'if ($.ma.class === "hidden") continue;\n      '+match)
       .replace(link,link.replace('R.str','recipeLink'))
+      .replace('><a ")) + R.str((R.bool($.sstyle)', '><a href=\\"#itemmix_tips\\" ")) + R.str((R.bool($.sstyle)')
+      .replace("postCmd('maincmd','command.php');", "postCmd('maincmd','command.php');return false;")
+    if(!code.includes('#itemmix_tips'))throw Error('Missing focusable recipe link')
+  }
+  if(file==='gamedata/templates/1_itemmix_result.tpl.php'){
+    const start=code.indexOf('  c.emit("<input ')
+    const end=code.lastIndexOf('  return 1;')
+    if(start<0||end<=start||!code.includes('itemselect'))throw Error('Missing recipe alternatives')
+    unbindHint(code.slice(start,end))
+    code='import {showMixChoice} from "../../../engine/mix-choice.mjs"\n'+code.slice(0,start)+
+      '  c.emit(showMixChoice(c,$));\n'+code.slice(end)
   }
   if(file==='include/game/itemmix.func.php'){
+    const options='$.mix_res = R.copy(c.f.itemmix_get_result($.mlist, R.slot($, "data")));'
+    if(!code.includes(options))throw Error('Missing crafting result lookup')
+    code='import {checkMixChoice} from "../../../engine/mix-choice.mjs"\n'+code.replace(options,options+
+      '\n      if(!checkMixChoice(c,$)){ $.log=R.str($.log)+"⟪010055⟫<br>"; $.mode="itemmix"; $.itemcmd="itemmix"; return null; }')
+    const material='return c.objects.material($.n);'
+    if(!code.includes(material))throw Error('Missing recipe ingredient handler')
+    code='import {currentProduct} from "../../../engine/recipes.mjs"\n'+code.replace(material,'return currentProduct(c,c.objects.material($.n));')
     const original='$.royal_rose_stuff = R.copy(c.f.preg_replace("/[^红]/u", "＊", $.royal_rose_stuff));'
     if(!code.includes(original))throw Error('Missing Royal Rose clue')
     code='import {roseHint} from "../../../engine/clues.mjs"\n'+code.replace(original,
@@ -225,6 +745,11 @@ export function adapt(file,code){
       const header='c.include(c.f.template("header"), $, false, false);'
       if(!code.includes(block)||!code.includes(header))throw Error('Missing Nouveau room boundary')
       code=code.replace(block,'').replace(header,header+'\n  '+panel)
+      // The first Nouveau frame omitted the assist controls. All other
+      // skins and later command responses have them inside gamecmd.
+      const cmd=/<div id=\\"cmd\\">(?:\\n|\s)*"\);/
+      if(!cmd.test(code)||code.includes('c.emit($.wheelchair_panel)'))throw Error('Missing Nouveau command boundary')
+      code=code.replace(cmd,line=>line+'\n  c.emit($.wheelchair_panel);')
     }
     const before=code
     code=code.replace(/\$\.location_image = R\.copy\(\(\(_v\) => R\.bool\(_v\) \? _v : R\.int\(\$\.pls\)\)\((.*)\)\);/,'$.location_image = locationStill($.pls, $1);')
@@ -239,7 +764,28 @@ export function adapt(file,code){
     code=code.replace(expected,'R.cmp($.k, c.f.count($.tmp_kind)) < 0')
   }
   if(file==='include/game/itemmain.func.php'){
+    // Infinite uses are a marker, never a stack count. Multiplying the
+    // marker in itembuy consumed cash and stock for an unusable item.
+    const quantity='$.itms0 = (R.num(R.at($.iteminfo, "itms")) * R.num($.bnum));'
+    const single=code.split('\n').find(line=>line.includes('R.at($.iteminfo, "itmk")')&&line.includes('R.cmp($.bnum, 1)'))
+    if(!single||!code.includes(quantity))throw Error('Missing shop quantity validation')
+    const infinite='R.at($.iteminfo, "itms") === (c.globals.nosta ?? "∞")'
+    code=code.replace(single,()=>single.replace('else if (','else if (($.bnum>1 && '+infinite+') || '))
+      .replace(quantity,()=> '$.itms0 = '+infinite+' ? R.at($.iteminfo, "itms") : '+quantity.slice('$.itms0 = '.length))
     const parts=code.split('\n')
+    // A client may put a found item straight into a free slot with
+    // itemadd. Only that successful path bypasses the normal itemget
+    // award. Use the same one-shot source flag, never credit a swap,
+    // purchase, discarded item or corpse find with a previous marker.
+    const clear='R.remove($.clbpara, "c24_pickup");'
+    const resets=parts.flatMap((line,index)=>line.trim()===clear?[index]:[])
+    if(resets.length!==4||!parts[resets[1]-1].includes('⟪022677⟫'))throw Error('Missing item source changes')
+    for(const [i,index] of resets.entries()){
+      const indent=parts[index].match(/^\s*/)[0]
+      parts[index]+='\n'+indent+(i===1?
+        'if ($.clbpara?.raid_ground_find) { R.remove($.clbpara,"raid_ground_find"); if (c.f.function_exists("raid_skill_on_ground_pickup")) c.f.raid_skill_on_ground_pickup(R.slot($,"data")); }':
+        'R.remove($.clbpara,"raid_ground_find");')
+    }
     for(const [id,key] of [['022656','pickup'],['022677','packed']]){
       const idx=parts.findIndex(l=>l.includes('⟪'+id+'⟫'))
       if(idx<0||!parts[idx].includes('R.str($.itm0)'))throw Error('Missing inventory message '+id)
@@ -255,6 +801,31 @@ export function adapt(file,code){
     code=`import {event} from "../../../engine/events.mjs"
 const paint=v=>'<span class="yellow">'+R.str(v)+'</span>'
 `+parts.join('\n')
+  }
+  if(file==='include/game/elevator.func.php'){
+    // A call during the five seconds after this stop has closed cannot
+    // board on this opening. If another trip is already waiting it will
+    // open here before departure. Otherwise register a fresh stop.
+    const head=code.indexOf('c.declare("elevator_request",')
+    const same='if (R.bool(R.eq(R.at($.r, "floor"), $.floor, true))) {'
+    const match=code.indexOf(same,head)
+    if(head<0||match<head||!code.slice(head,match).includes('R.at($.e, "route")')||
+      code.slice(head,match).includes('R.at($.e, "reqs")'))throw Error('Missing committed elevator stop')
+    code=code.slice(0,match)+'if ($.r.floor===$.floor && !($.via==="call" && $.e.state==="closing" && $.e.floor===$.floor && !R.bool($.e.reqs))) {'+code.slice(match+same.length)
+  }
+  if(file.endsWith('ELEVATOR/include/ruleset.func.php')){
+    // The ordinary death screen deliberately disables its joke button.
+    // These two lift states promise a journal, so use the existing controls slot.
+    const action='"button", "⟪008819⟫"'
+    if(code.split(action).length!==3)throw Error('Missing lift result controls')
+    const link='<a class="bf-lift-journal" href="end.php">⟪008819⟫</a>'
+    code=code.replaceAll(action,action+',"controls",'+JSON.stringify(link))
+  }
+  if(file.endsWith('ELEVATOR/include/elevator.actions.php')){
+    // A missing form value must not silently spend a gift on choice zero.
+    const call='c.f.elevator_choose_endless_skill(R.slot($, "p"), R.int($.arg), $.token, $.e);'
+    if(!code.includes(call))throw Error('Missing endless gift action')
+    code=code.replace(call,call.replace('R.int($.arg)','/^(?:0|[1-9][0-9]*)$/.test($.arg)?R.int($.arg):-1'))
   }
   if(file.endsWith('ELEVATOR/include/elevator.config.php')){
     const parts=code.split('\n'),idx=parts.findIndex(l=>l.includes('⟪007858⟫'))
@@ -324,7 +895,10 @@ const paint=v=>'<span class="yellow">'+R.str(v)+'</span>'
     rewrites('008706',[
       ['⟪001280⟫/⟪001913⟫400⟪008706⟫8⟪008707⟫300⟪008708⟫','"+event("elKit",{base:400,kits:8,money:300})+"']
     ])
-    code='import {event} from "../../../../../engine/events.mjs"\n'+parts.join('\n')
+    const end=parts.findIndex(line=>line.includes('id=\\"el-help\\"'))+1
+    if(!end||!parts[end]?.includes('return (R.str($.html)'))throw Error('Missing lift panel end')
+    parts.splice(end,0,'      $.html = liftControls($.html, $.e, $.s, $.floor);')
+    code='import {liftControls} from "../../../../../engine/lift.mjs"\nimport {event} from "../../../../../engine/events.mjs"\n'+parts.join('\n')
   }
   if(file==='gamedata/ruleset/ANOTHER/include/another.ui.php'){
     code='import {event} from "../../../../../engine/events.mjs"\n'+code.replaceAll('c.f.implode("、",','c.f.implode(event("list"),')
@@ -359,6 +933,11 @@ const paint=v=>'<span class="yellow">'+R.str(v)+'</span>'
     code='import {raidNews} from "../../../../../engine/raid.mjs"\n'+code
   }
   if(file==='gamedata/ruleset/RAIDCAGEDBIRD/include/raid.routes.php'){
+    // The source tests supply their own small fake DB. Keep that path, and
+    // keep the original location, scoring and material predicates in both.
+    const allItems=`$.db.query(("SELECT * FROM " + R.str($.tablepre) + "mapitem WHERE itms<>'0'"))`
+    if(code.split(allItems).length!==3)throw Error('Missing raid material scans')
+    code=code.replaceAll(allItems,'(typeof $.db.mapMaterial==="function"?$.db.mapMaterial($.tablepre,$.material):'+allItems+')')
     const where=code.indexOf('          $.deploy_name = R.copy(')
     const a=code.indexOf('\n',where),b=code.indexOf('          $.slot = R.copy(c.f.raid_find_part_slot(',a)
     const button='"label", (R.str("⟪010857⟫") + R.str(R.at($.part, "name"))),'
@@ -368,6 +947,18 @@ const paint=v=>'<span class="yellow">'+R.str(v)+'</span>'
     code=code.slice(0,a)+'\n          R.child(R.slot($,"part_lines")).value=raidPart(c.f,$.part,$.deploy_name);\n'+code.slice(b)
     code=code.replace(button,'"label", event("deploy",{part:R.str($.part.name)}),').replace(join,'c.f.implode(event("separator"), $.part_lines)')
     const lines=[
+      ['⟪010780⟫','c.f.raid_routes_log(event("raidBank",{item:$.entry.name,points:$.score}),"lime");'],
+      ['⟪010784⟫','c.f.raid_routes_log(event("raidExtracted",{score:$.final_score}),"lime");'],
+      ['⟪010801⟫','c.f.raid_routes_log(event("raidConverted",{item:$.item.itm,points:$.value}),"lime");'],
+      ['⟪010803⟫','c.f.raid_routes_log(event("raidDelivered",{list:c.f.implode(event("list"),$.part_coords)}),"evergreen");'],
+      ['⟪010806⟫','c.f.raid_routes_log(raidReturn($.part.name,$.reason,c.f.raid_routes_location_name($.pickup)),"cyan");'],
+      ['⟪010812⟫','c.f.raid_routes_log(event("raidWhere",{part:$.part.name,place:c.f.raid_routes_location_name($.part.deploy)}),"red");'],
+      ['⟪010814⟫','c.f.raid_routes_log(event("raidLocked",{part:$.part.name}),"lime");'],
+      ['⟪010815⟫','c.f.raid_routes_log(event("raidAnchorOne",{place:$.deploy_loc_name,total:$.total_parts}),"cyan");'],
+      ['⟪010818⟫','$.rem_hint=c.f.is_array($.remaining_part)?event("raidLastSite",{part:$.remaining_part.name,place:c.f.raid_routes_location_name($.remaining_part.deploy)}):"";'],
+      ['⟪010820⟫','c.f.raid_routes_log(event("raidAnchorTwo",{count:$.deployed_count,total:$.total_parts,hint:$.rem_hint}),"evergreen");'],
+      ['⟪010825⟫','c.f.systemputchat($.now,"raid_part_deploy",event("raidAnchorNotice",{part:$.part.name,place:$.deploy_loc_name,count:$.deployed_count,total:$.total_parts}));'],
+      ['⟪010826⟫','c.f.raid_routes_log(event("raidWarpBack",{place:c.f.raid_routes_location_name($.return_pls)}),"cyan");'],
       ['⟪010832⟫','"desc", event("countdown",{actions:$.actions,threshold:$.spawn_threshold})'],
       ['⟪010835⟫','$.desc = event("target",{place:c.f.raid_routes_location_name($.boss_pls),target:$.target,progress:$.counter});'],
       ['⟪010838⟫','$.desc += $.remaining===1?event("lastAction"):event("charging",{count:$.remaining});'],
@@ -383,10 +974,47 @@ const paint=v=>'<span class="yellow">'+R.str(v)+'</span>'
       unbindHint(line)
       code=code.slice(0,start)+line.match(/^ */)[0]+body+code.slice(end)
     }
+    code=code.replace(/^ *\$\.coord_summary = .*$/m,'')
     code=code.replaceAll('c.f.implode("、", $.','c.f.implode(event("list"), $.')
-    code='import {raidPart} from "../../../../../engine/raid.mjs"\nimport {event} from "../../../../../engine/events.mjs"\n'+code
+    code='import {raidPart,raidReturn} from "../../../../../engine/raid.mjs"\nimport {event} from "../../../../../engine/events.mjs"\n'+code
   }
   if(file==='gamedata/ruleset/LAIKAADVENT/include/ruleset.func.php'){
+    const end='$.did_action = !R.bool(!R.bool(R.lookup($.state, "action_in_progress")));'
+    const inventory='$.npc_update = R.copy(c.f.array_merge($.npc_update, R.at($.rollback, "npc_inventory")));'
+    const update='$.db.array_update((R.str($.tablepre) + "players"), $.npc_update,'
+    for(const point of [end,inventory,update])if(code.split(point).length!==2)throw Error('Missing Laika death boundary')
+    code='import {recordDeathChanges,restoreDeathChanges,priorStacks,recordStacks,undoPickup} from "../../../../../engine/levy.mjs"\n'+code
+      .replace(end,'recordDeathChanges(c,$.state);\n      '+end)
+      .replace(inventory,'$.npc_update = restoreDeathChanges(c,$.rollback,$.npc_update);')
+      .replace(update,'if ($.npc_update) '+update)
+    const counts='R.child(R.slot($, "state"), "important_items_before").value = R.copy(c.f.laika_collect_important_item_counts($.data));'
+    const direct='"before_count", R.copy(c.f.laika_count_inventory_item($.data, $.item_name)),'
+    const queued='"before_count", R.add($.before, $.already_queued),'
+    const gain='"kind", "item", "item_name", R.copy(R.at($.candidate, "name")),'
+    const rollback='c.f.laika_remove_inventory_item(R.slot($, "data"), R.at($.rollback, "item_name"), c.f.intval(R.at($.rollback, "amount")));'
+    for(const point of [counts,direct,queued,gain,rollback])if(code.split(point).length!==2)throw Error('Missing Laika item boundary '+point)
+    code=code.replace(counts,counts+'\n      recordStacks($.data,$.state.important_items_before);')
+      .replace(direct,direct+'\n        "prior", priorStacks($.data,$.item_name),')
+      .replace(queued,queued+' "prior", R.copy($.before_counts?._stacks?.[$.item_name] ?? null),')
+      .replace(gain,gain+' "prior", R.copy($.candidate.prior ?? null),')
+      .replace(rollback,'undoPickup(c,R.slot($,"data"),$.rollback);')
+    // The command epilogue also runs on rejected commands. Only the single
+    // displayed refusal index can roll back progress and count as refusal.
+    const refuse='$.refuse_idx = R.copy(c.f.count($.demands));'
+    if(code.split(refuse).length!==2)throw Error('Missing Laika tax choices')
+    code=code.replace(refuse,refuse+'\n      if (!Number.isSafeInteger($.choice)||$.choice<0||$.choice>$.refuse_idx) return false;')
+    // The activation request has fresh gear scenes in memory. Teammates
+    // and players returning after a reload only have the persistent state.
+    // Rebuild these pages for them as well, without advancing any counters.
+    const guard='if (R.bool(!R.bool(c.f.laika_has_pending_event($.data)))) {\n        return false;\n      }\n      $.changed = R.copy(c.f.laika_install_dynamic_dialogue'
+    if(code.split(guard).length!==2)throw Error('Missing Laika page reload guard')
+    code=code.replace(guard,guard.replace('return false;',[
+      'const meta=$.data?.clbpara;',
+      'if (R.bool(meta?.laika?.cog?.active) && ["laika_cog_start","thiphase"].includes(meta.dialogue)) {',
+      '  c.f.laika_install_dynamic_dialogue(R.slot($,"data"));',
+      '}',
+      'return false;'
+    ].join('\n        ')))
     const a=code.indexOf('          $.last_page = R.copy(c.f.end(R.at($.dialogues, "thiphase")));')
     const b=code.indexOf('\n        }\n      }\n      return $.blessing_state_changed;',a)
     if(a<0||b<=a||!code.slice(a,b).includes('$.cog_pages'))throw Error('Missing Laika chapter boundary')
@@ -395,6 +1023,10 @@ const paint=v=>'<span class="yellow">'+R.str(v)+'</span>'
   if(file==='include/global.func.php'){
     const end='      if (R.bool(!R.bool(!R.bool($.info_tp)))) {\n        $.escaped_tp ='
     if(code.split(end).length!==2)throw Error('Missing name tooltip boundary')
+    const init='      R.alias(R.slot($, "tps_ik"), R.slot(c.globals, "tps_ik"));'
+    const marker=code.indexOf(init,code.indexOf('function rule_parse_kinfo_desc'))
+    if(marker<0)throw Error('Missing category caption')
+    code='import {event} from "../../engine/events.mjs"\n'+code.slice(0,marker)+'      if ($.info==="ticket") return event("ticketKind");\n'+code.slice(marker)
     const hints=weaponHints()
     code=code.replace(end,`      if ($.itmk === "WP") {
         if (c.objects.has($.info, "club")) $.info_tp += ($.info_tp ? "\\r" : "") + "${hints.club}";
@@ -427,6 +1059,12 @@ const paint=v=>'<span class="yellow">'+R.str(v)+'</span>'
     code=code.replaceAll(count,'(R.int($.target)===1?"⟪p00001⟫":'+count+')')
   }
   if(file==='include/build/account.php'){
+    // A worker restart loses the PNG cache, not the player's layout. Render
+    // on demand on the image route. A revision only tracks a real change.
+    const dirty='$.layout_dirty = (R.bool($.is_first_init) || R.bool(!R.bool(c.f.is_file(c.f.build_city_cache_file($.uid)))));'
+    const paint='c.f.build_render_city_png($.state, $.uid, true);'
+    if(!code.includes(dirty)||code.split(paint).length!==2)throw Error('Missing city cache invalidation')
+    code=code.replace(dirty,'$.layout_dirty = $.is_first_init;').replace(paint,'c.f.unlink(c.f.build_city_cache_file($.uid));')
     code=code.replace('"normal_pull", R.int(', '"hourly_cap", R.num(R.at($.cfg,"max_qiegao_per_hour") ?? 1.20), "daily_free", Math.max(0,R.int(R.at($.cfg,"daily_free_pulls") ?? 1)), "normal_pull", R.int(')
   }
   if(file==='include/build/selfy.php'){
@@ -437,12 +1075,58 @@ const paint=v=>'<span class="yellow">'+R.str(v)+'</span>'
     if(start<0||at<0||end<=at||!code.slice(at,end).includes('https?'))throw Error('Missing Selfy URL guard')
     code=code.slice(0,at)+'if ($.base !== "/studio" && !/^https?:\\/\\//i.test($.base))'+code.slice(end)
   }
+  if(file==='chat.php'){
+    // Keep the room bootstrap, chat labels, ordered JSON and original hooks.
+    const a=code.indexOf('  if (R.bool(')
+    const b=code.indexOf('  c.f.ob_clean();',a)
+    if(a<0||b<=a||!code.slice(a,b).includes('getchat('))throw Error('Missing chat boundary')
+    code='import {chat} from "../engine/chat.mjs"\n'+code.slice(0,a)+'  $.chatdata = chat(c,$);\n'+code.slice(b)
+  }
+  if(file==='include/global.func.php'){
+    const lines=code.split('\n')
+    const game=lines.findIndex(line=>line.includes('$.gameinfo = R.copy($.db.fetch_array($.result))'))
+    if(game<0)throw Error('Missing room instance binding')
+    lines[game]+='\n      c.roomInstance = R.str($.gameinfo?.roominstance);'
+    const emote=lines.findIndex(line=>line.includes('img/emoticons/$1.png'))
+    const image=lines.findIndex(line=>line.includes('insertEm('))
+    if(emote<0||image<0)throw Error('Missing chat emoticons')
+    lines[emote]='        R.child(R.slot($, "chat"), "msg").value = emotes(c, R.at($.chat, "msg"));'
+    lines[image]=lines[image].replace('<img src=',"<img loading='lazy' decoding='async' src=")
+    code='import {emotes} from "../../engine/chat.mjs"\n'+lines.join('\n')
+  }
+  if(file==='gamedata/templates/1_chat.tpl.php'){
+    const start=code.indexOf('  c.emit("</div>\\n</form>')
+    if(start<0)throw Error('Missing chat status location')
+    const controls=['send','read'].map(type=>{
+      const warning=type==='send'?'chatSendIssue':'chatReadIssue'
+      return '  c.emit('+JSON.stringify('<span class="red" hidden role="status" id="chat-'+type+'-issue">')+',event("'+warning+'"),"</span>");'
+    })
+    code='import {event} from "../../../engine/events.mjs"\n'+code.slice(0,start)+'  c.emit("</div>");\n'+controls.join('\n')+'\n'+code.slice(start).replace('</div>','')
+  }
+  if(file==='include/user.func.php'){
+    // The host supplies the client address once. Do not retain old account
+    // exceptions or re-interpret proxy headers in a standalone rule context.
+    const a=code.indexOf('  c.declare("real_ip",')
+    const b=code.indexOf('  c.declare("player_icon_limit",',a)
+    if(a<0||b<=a||!code.slice(a,b).includes('"REMOTE_ADDR"'))throw Error('Missing client address binding')
+    code=code.slice(0,a)+'  c.declare("real_ip", () => c.options.server?.REMOTE_ADDR ?? "0.0.0.0");\n'+code.slice(b)
+  }
   if(file==='include/common.inc.php'){
     const start=code.indexOf('{\n',code.indexOf('export default function run'))
     const end=code.indexOf('  $.gamecfg = 1;')
     if(start<0||end<=start)throw Error('Missing arena bootstrap boundary')
     code=code.slice(0,start+2)+'  c.options.bootstrap(c,$);\n'+code.slice(end)
     code=code.replace('  $.groomid = R.copy(', '  $.groomid = c.options.systemRoom ?? R.copy(')
+    // Only the lobby reads the directory. Avoid pulling every room's
+    // serialized game data into every action or clock tick.
+    const list=code.indexOf('  $.result = ',code.indexOf('  $.roomlist = R.record();'))
+    const after=code.indexOf('  $.udata = null;',list)
+    const query=code.slice(list,after)
+    if(list<0||after<0||!query.includes('game WHERE groomid>0'))throw Error('Missing room directory')
+    const visible='groomid,groomownid,groomnums,gamestate,gamenum,gruleset,roominstance'
+    code=code.slice(0,list)+'  if (c.constants.CURSCRIPT==="index" && c.options.systemRoom==null) {\n'+
+      query.replace('SELECT * FROM ','SELECT '+visible+' FROM ').replace(/^  /gm,'    ')+'  }\n'+code.slice(after)
+    code=code.replace('SELECT * FROM " + R.str($.gtablepre) + "game WHERE groomid=','SELECT groomid FROM " + R.str($.gtablepre) + "game WHERE groomid=')
   }
   // Authentication is owned by the account service. Keep the form and profile
   // mechanics but drop sync endpoints, weak credentials and guest creation SQL.
@@ -496,6 +1180,67 @@ const paint=v=>'<span class="yellow">'+R.str(v)+'</span>'
     if(!code.includes(roster))throw Error('Missing NPC guide')
     code=code.replace(roster,'if (!c.options.guide?.hasRoster($)) '+roster)
   }
+  if(file==='include/game/revclubskills_extra.func.php'){
+    // Choosing an exclusive skill is distinct from being able to fire it.
+    // The menu offers the choice while the activation flag is the first
+    // unmet condition. A low level or an unloaded weapon must not re-open it.
+    const choose=code.split('\n').find(line=>line.includes('check_skill_unlock("c4_roar", $.pdata)'))
+    if(!choose?.includes('check_skill_unlock("c4_sniper", $.pdata)'))throw Error('Missing specialization check')
+    code=code.replace(choose,'      if (c.f.check_skill_unlock($.csk,$.pdata)!=="skillpara|"+$.csk+"-active" || '+
+      '["c4_roar","c4_sniper"].some(sk=>R.bool($.pdata.clbpara?.skillpara?.[sk]?.active))) {')
+    // addnpc only takes five arguments. The owner's position used to be
+    // passed as an ignored seventh argument while cancover was set to 1.
+    const hire='c.f.addnpc(25, $.merc, 1, $.now, R.dict(["clbpara",'
+    const match=code.split('\n').find(line=>line.includes(hire))
+    if(!match||!match.includes(', null, $.pls), 0)'))throw Error('Missing mercenary spawn')
+    code=code.replace(match,match.replace(hire,'c.f.addnpc(25, $.merc, 1, $.now, R.dict(["pls",R.int($.pls),"pgroup",R.int($.pgroup),"horizon",R.int($.horizon),"clbpara",')
+      .replace(', null, $.pls), 0)', '), 0)'))
+  }
+  if(file==='include/game/revclubskills.func.php'){
+    // A numeric choice of 0 matched any nonnumeric string under PHP 7.
+    // Accept the exact scalar option values sent by this skill's own UI.
+    const options='R.at(R.at($.cskills, $.sk), "choice")'
+    const check='c.f.in_array($.choice, '+options+')'
+    if(!code.includes(check))throw Error('Missing skill option check')
+    code=code.replace(check,'Object.values('+options+').some(v=>R.str(v)===R.str($.choice))')
+  }
+  if(file==='include/game/vanity_skills.func.php'){
+    // addnoise checks the explosive weapon flag d, not just the D mode.
+    // The projected explosion was previously silent even after paying Rage.
+    const signal='c.f.addnoise($.nmode, "__",'
+    if(!code.includes(signal))throw Error('Missing ventriloquism source')
+    code=code.replace(signal,'c.f.addnoise($.nmode, $.nmode==="D"?"d":"__",')
+  }
+  if(file==='include/game/song.inc.php'){
+    // The players table has no smeo column. Keep sight in the player's
+    // serialized class data, as lost_searchmemory() and search() do. This
+    // affects two sanctuary branches and the listeners of Norwegian Wood.
+    const empty='R.child(R.slot($, "odata"), "smeo").value = "";'
+    const check='R.lookup($.odata, "smeo")'
+    if(code.split(empty).length!==4||code.split(check).length!==2)throw Error('Unexpected sight resets in songs')
+    code=code.replace(check,'R.lookup(R.at($.odata,"clbpara"),"smeo")')
+      .replaceAll(empty,'R.put($.odata,"clbpara",c.f.get_clbpara(R.at($.odata,"clbpara"))); R.put(R.at($.odata,"clbpara"),"smeo",R.record());')
+    // BUFFALO's player variant referenced a nonexistent wepes column. Use
+    // the same six fields as the working idol variant. The singer's current
+    // character will be saved after this command, so update it in memory too.
+    const broken=code.indexOf('players SET weps=wepes=55')
+    const start=code.lastIndexOf('        $.db.query(("UPDATE "',code.indexOf("players SET wep='⟦i02595⟧'"))
+    const end=code.indexOf('        c.f.addnoise($.sn',broken)
+    if(start<0||broken<=start||end<=broken||(code.slice(start,end).match(/\.db\.query/g)||[]).length!==4)
+      throw Error('Unexpected Chicken Song statements')
+    code=code.slice(0,start)+[
+      '        $.db.query("UPDATE "+R.str($.tablepre)+"players SET wep=\\\'⟦i02595⟧\\\', wepk=\\\'WC\\\', wepe=55, weps=\\\'55\\\', wepsk=\\\'z\\\', weppara=\\\'\\\' WHERE pls="+R.int($.pls)+" AND hp>0 AND type=0");',
+      '        Object.assign($.pdata,{wep:"⟦i02595⟧",wepk:"WC",wepe:55,weps:55,wepsk:"z",weppara:""});',
+      ''
+    ].join('\n')+code.slice(end)
+  }
+  if(file==='include/game/fortune.func.php'){
+    // This is a literal sample of the old template grammar in fortune 604.
+    // Leaving it as a live HTML comment would hide the punchline.
+    const sample='<!--{if ...}-->'
+    if(!code.includes(sample))throw Error('Missing fortune example')
+    code=code.replace(sample,'<code>&lt;!--{if ...}--&gt;</code>')
+  }
   if(file==='include/game/console.func.php'){
     let replaced=0
     code=code.replace(/^(\s*\$\.result = R\.copy\()\$\.db\.query\(\("SELECT \* FROM " \+ R\.str\(\$\.tablepre\) \+ ("players WHERE name|R\.str\(\$\.tablename\) \+ " WHERE itm)[^\n]+$/gm,
@@ -509,14 +1254,49 @@ const paint=v=>'<span class="yellow">'+R.str(v)+'</span>'
     const pack=file.split('/').at(-3)
     const group=pack==='gamedata'?'BUFFALO':pack
     code=code.replace(/^([ \t]*([0-9]+), R\.dict\(\[\s*"(?:name|id)", "(?:[^"\\]|\\.)*",\s*"url", )"[^"]*"/gm,
-      (_,before,id)=>before+'(c.options.track?.('+JSON.stringify(group)+','+id+')??"")')
+      (_,before)=>before+'""')
+    const params=group==='FCG'?'$.bgm_Query,$.event_bgm_list':'$.bgmlist'
+    const hook='  c.options.audio?.apply('+JSON.stringify(group)+','+params+');'
+    code=code.replace('  return 1;',()=>hook+'\n  return 1;')
+    if(!code.includes(hook))throw Error('Missing local audio binding '+group)
     if(/https?:\/\//.test(code))throw Error('Remote audio reference')
   }
   if(file.startsWith('gamedata/templates/')){
-    code=code.replace(/<script[^<>]*tracker\.dts\.gay[^<>]*><\/script>/gi,'')
+    code=code.replace(/<a>\\n<!-- Histats\.com  START[\s\S]*?<!-- Histats\.com  END  -->\\n<\/a>/gi,'')
+      .replace(/<script[^<>]*tracker\.dts\.gay[^<>]*><\/script>/gi,'')
       .replace(/<script[^<>]*src=\\"include\/(?:pako|record|javascript\/jquery.min)\.js\\"><\/script>/gi,'')
       .replace(/<script[^<>]*id=\\"sourcecode\\">(?:\\n)?jQuery\.noConflict\(\);(?:\\n)?<\/script>/gi,'')
       .replaceAll("jQuery('.message_sl').each(", "forEachMessage(")
   }
-  return outputText(file,battleText(file,history(file,bulletinText(file,code))))
+  code=replayViews(file,code)
+  if(file==='include/game/ending_combat.func.php'){
+    // Keep an unarmed target in the original combat draw. Empty-equipment
+    // projections can affect the boss, but cannot become undroppable items
+    // in the backpack, on the ground, or in the player's loot talent.
+    const empty='["WN","DN"]'
+    for(const [anchor,guard] of [
+      ['$.pid = R.int(R.at($.entry, "owner"));','if ('+empty+'.includes(R.at(R.at($.entry,"item"),"itmk"))) continue;'],
+      ['$.item = R.copy(c.f.erc_slot_item($.victim, $.slot));','if ('+empty+'.includes(R.at($.item,"itmk"))) continue;']
+    ]){
+      if(code.split(anchor).length!==2)throw Error('Missing dimension transfer '+anchor)
+      code=code.replace(anchor,match=>match+' '+guard)
+    }
+  }
+  code=mercenaryRules(file,code)
+  code=dailyText(file,code)
+  code=dropList(file,code)
+  if(file==='api.php'){
+    const view='c.emit(c.f.json_encode(R.dict(['
+    const at=code.lastIndexOf('])));')
+    if(!code.includes(view)||at<code.indexOf(view))throw Error('Missing structured game view')
+    code='import {clientView} from "../engine/field-api.mjs"\n'+
+      (code.slice(0,at)+']))));'+code.slice(at+5)).replace(view,'c.emit(c.f.json_encode(clientView(c,$,R.dict([')
+  }
+  code=guideCommands(file,code)
+  code=talentText(file,code)
+  code=mailText(file,code)
+  code=marketText(file,code)
+  code=cardText(file,code)
+  code=outputText(file,battleText(file,history(file,bulletinText(file,code))))
+  return npcLabels(file,displayBadges(file,actionText(file,code)))
 }

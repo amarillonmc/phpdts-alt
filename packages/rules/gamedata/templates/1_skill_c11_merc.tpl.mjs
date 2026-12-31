@@ -21,7 +21,7 @@ export default function run(c, $) {
   $.unlock_flag = R.copy(c.f.check_skill_unlock($.skid, $.uidata));
   c.emit("        \n");
   if (R.bool($.unlock_flag)) {
-    c.emit("        <div style=\"position:relative; height:100%; width:100%;\" onmouseover=\"skill_unacquired_mouseover.call(this,event)\" onmouseout=\"skill_unacquired_mouseout.call(this,event)\">\n        <div class=\"skill_unacquired\">\n        \n");
+    c.emit("        <div class=\"bf-skill-lock\"><fieldset class=\"bf-skill-preview\" disabled>\n        \n");
   }
   c.emit("            <table class=\"skilltable\">\n                <tr>\n                    <td class=\"skilldesc_left b3\">\n                        <span class=\"skilldesc\">\n                            \n");
   $.cdesc = R.copy(c.f.parse_skilldesc($.skid, $.uidata));
@@ -49,7 +49,7 @@ export default function run(c, $) {
   if (R.bool($.unlock_flag)) {
     c.emit("            \n");
     $.unlock_desc = R.copy(c.f.parse_skilllockdesc($.skid, $.unlock_flag));
-    c.emit("        </div>\n        <div class=\"skill_unacquired_hint\">\n            <table class=\"skilltable\">\n                <tr>\n                    <td valign=\"center\" align=\"center\">\n                        <span class=\"yellow\">\n                            ");
+    c.emit("        </fieldset><div class=\"bf-skill-reason\">\n            <table class=\"skilltable\">\n                <tr>\n                    <td valign=\"center\" align=\"center\">\n                        <span class=\"yellow\">\n                            ");
     c.emit($.unlock_desc);
     c.emit("                        </span>\n                    </td>\n                </tr>\n            </table>\n        </div>\n        </div>\n        \n");
   }

@@ -8,5 +8,6 @@ export default function run(c, $) {
   $.bgm_Query = c.table("FCG/audio_1","bgm_Query");
   $.Force_Loop = c.table("FCG/audio_1","Force_Loop");
   $.event_bgm_list = c.table("FCG/audio_1","event_bgm_list");
+  c.options.audio?.apply("FCG",$.bgm_Query,$.event_bgm_list);
   return 1;
 }

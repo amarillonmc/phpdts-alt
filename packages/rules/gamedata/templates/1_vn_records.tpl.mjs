@@ -38,7 +38,7 @@ export default function run(c, $) {
         c.emit(R.at($.cinfo, "result"));
         c.emit("</td>\n<td class=\"b3\">\n");
         if (R.bool((R.bool((R.bool((R.bool(R.eq(R.at($.cinfo, "creator"), R.at($.udata, "username"))) || R.bool((R.cmp(R.at($.udata, "groupid"), $.vnmix_editor_group) >= 0)))) || R.bool(R.eq(R.at($.udata, "username"), $.gamefounder)))) && R.bool(!R.eq(R.at($.cinfo, "istatus"), 1))))) {
-          c.emit("<form method=\"post\" action=\"vn_postitem.php\" name=\"vn_postitem\" onsubmit=\"vn_postitem.php\" style=\"margin: 0px\">\n<input type=\"hidden\" name=\"editor\" value=\"");
+          c.emit("<form method=\"post\" action=\"vn_postitem.php\" name=\"vn_postitem\" style=\"margin: 0px\">\n<input type=\"hidden\" name=\"editor\" value=\"");
           c.emit($.cuser);
           c.emit("\">\n<input type=\"hidden\" name=\"editid\" value=\"");
           c.emit($.cid);

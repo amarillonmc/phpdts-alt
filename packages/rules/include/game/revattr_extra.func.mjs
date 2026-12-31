@@ -1,4 +1,4 @@
-import {asActor,duelOpening,target,defeated} from "../../../engine/combat-text.mjs"
+import {asActor,duelOpening,target,defeated,duelDamage,possessive} from "../../../engine/combat-text.mjs"
 import {event} from "../../../engine/events.mjs"
 // BUFFALO · include/game/revattr_extra.func.php · f9b507c
 import * as R from "../../../engine/values.mjs"
@@ -11,7 +11,7 @@ export default function run(c, $) {
       try {
         R.alias(R.slot($, "log"), R.slot(c.globals, "log"));
         if (R.bool((R.bool((R.bool((R.bool(R.eq(R.at($.pd, "type"), 19)) && R.bool(R.eq(R.at($.pd, "name"), "⟦n00032⟧")))) && R.bool(!R.eq(R.at($.pa, "wep_kind"), R.at($.pd, "wep_kind"))))) && R.bool(R.eq($.phase, "defend"))))) {
-          R.modify(R.slot($, "log"), ".", ("<span class=\"red\">⟪023173⟫" + R.str(R.at($.pa, "nm")) + "⟪023019⟫</span><br>"));
+          R.modify(R.slot($,"log"),".",'<span class="red">'+R.str(event("battleCrimson",{name:"⟦n00032⟧",whose:possessive(R.at($.pa,"nm"))}))+'</span>'+"<br>");
           return 0;
         }
         if (R.bool((R.bool((R.bool(R.eq(R.at($.pa, "type"), 19)) && R.bool(R.eq(R.at($.pa, "name"), "⟦n00032⟧")))) && R.bool(R.eq($.phase, "attack"))))) {
@@ -35,7 +35,7 @@ export default function run(c, $) {
               $.damage = R.copy(c.f.binglai_absorb(R.slot($, "pd"), $.damage));
               R.modify(R.child(R.slot($, "pd"), "hp"), "-", $.damage);
               R.modify(R.slot($, "log"), ".", "<span class=\"yellow\">⟪019559⟫</span><br>");
-              R.modify(R.slot($, "log"), ".", ("⟪019560⟫<span class=\"red\">" + R.str($.damage) + "</span>⟪019561⟫~<br>"));
+              R.modify(R.slot($,"log"),".",event("crimsonHeart",{damage:'<span class="red">'+R.str($.damage)+'</span>'})+"<br>");
             } else {
               R.modify(R.slot($, "log"), ".", "<span class=\"lime\">⟪019562⟫</span><br>");
             }
@@ -68,7 +68,7 @@ export default function run(c, $) {
             if (R.bool(R.eq($.event_dice, 1))) {
               $.damage = R.copy(c.f.binglai_absorb(R.slot($, "pd"), 1107));
               R.modify(R.child(R.slot($, "pd"), "hp"), "-", $.damage);
-              R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">⟪019573⟫<span class=\"red\">" + R.str($.damage) + "</span>⟪006864⟫</span><br>"));
+              R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("bossStrike",{strike:"⟪019573⟫",damage:'<span class="red">'+R.str($.damage)+'</span>'}))+'</span>'+"<br>");
             } else {
               R.modify(R.slot($, "log"), ".", "<span class=\"lime\">⟪019574⟫</span><br>");
             }
@@ -146,15 +146,17 @@ export default function run(c, $) {
             R.child(R.slot($, "pa"), "wepsk").value = R.copy(R.at($.pd, "wepsk"));
             R.child(R.slot($, "pa"), "wepe").value = R.copy(R.at($.pd, "wepe"));
             R.child(R.slot($, "pa"), "weps").value = R.copy(R.at($.pd, "weps"));
+            R.put($.pa,"weppara",R.copy(R.at($.pd,"weppara")??""));
             c.f["revattr\\get_wep_kind"](R.slot($, "pa"));
           } else if (R.bool((R.cmp($.dice, 635) <= 0))) {
             $.dice2 = R.copy(c.f.rand(1, 5));
-            R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str("⟪023175⟫")+'</span>'+"<br>"+'<span class="neonblue">'+R.str(event("minaScan",{item:'<span class="red">'+R.str(R.at($.pd,"wep"))+'</span>',slot:'<span class="red">'+R.str($.dice2)+'</span>'})+"<br>⟪019586⟫~”")+'</span>'+"<br>");
+            R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str("⟪023175⟫")+'</span>'+"<br>"+'<span class="neonblue">'+R.str(event("minaFile",{item:'<span class="red">'+R.str(R.at($.pd,"wep"))+'</span>',slot:'<span class="red">'+R.str($.dice2)+'</span>'})+"<br>⟪019586⟫~”")+'</span>'+"<br>");
             R.child(R.slot($, "pa"), (R.str("itm") + R.str($.dice2))).value = R.copy(R.at($.pd, "wep"));
             R.child(R.slot($, "pa"), (R.str("itmk") + R.str($.dice2))).value = R.copy(R.at($.pd, "wepk"));
             R.child(R.slot($, "pa"), (R.str("itmsk") + R.str($.dice2))).value = R.copy(R.at($.pd, "wepsk"));
             R.child(R.slot($, "pa"), (R.str("itme") + R.str($.dice2))).value = R.copy(R.at($.pd, "wepe"));
             R.child(R.slot($, "pa"), (R.str("itms") + R.str($.dice2))).value = R.copy(R.at($.pd, "weps"));
+            R.put($.pa,"itmpara"+$.dice2,R.copy(R.at($.pd,"weppara")??""));
           } else if (R.bool((R.cmp($.dice, 1024) >= 0))) {
             R.modify(R.slot($, "log"), ".", "<span class=\"red\">⟪019587⟫</span><br>\n\t\t\t\t<span class=\"neonblue\">⟪019588⟫~”<br>\n\t\t\t\t⟪019586⟫~”</span><br>");
             _loop2: for (($.i = 1); R.bool(((R.cmp($.i, 6) <= 0))); R.increment(R.slot($, "i"), 1, true)) {
@@ -165,6 +167,7 @@ export default function run(c, $) {
                 R.child(R.slot($, "pa"), (R.str("itmsk") + R.str($.i))).value = R.copy(R.at($.pd, (R.str("itmsk") + R.str($.i))));
                 R.child(R.slot($, "pa"), (R.str("itme") + R.str($.i))).value = R.copy(R.at($.pd, (R.str("itme") + R.str($.i))));
                 R.child(R.slot($, "pa"), (R.str("itms") + R.str($.i))).value = R.copy(R.at($.pd, (R.str("itms") + R.str($.i))));
+                R.put($.pa,"itmpara"+$.i,R.copy(R.at($.pd,"itmpara"+$.i)??"")); R.put($.pd,"itmpara"+$.i,"");
                 R.child(R.slot($, "pd"), (R.str("itm") + R.str($.i))).value = R.copy((R.child(R.slot($, "pd"), (R.str("itmk") + R.str($.i))).value = R.copy((R.child(R.slot($, "pd"), (R.str("itmsk") + R.str($.i))).value = ""))));
                 R.child(R.slot($, "pd"), (R.str("itme") + R.str($.i))).value = R.copy((R.child(R.slot($, "pd"), (R.str("itms") + R.str($.i))).value = 0));
               }
@@ -356,7 +359,7 @@ export default function run(c, $) {
             R.modify(R.slot($, "log"), ".", "<span class=\"neonblue\">⟪019600⟫</span><br>");
             $.damage = R.copy(c.f.rand(5, 40));
             if (R.bool((R.bool(!R.bool(!R.bool(R.lookup($.pd, "wepe")))) && R.bool(!R.eq(R.at($.pd, "wepk"), "WN"))))) {
-              R.modify(R.slot($, "log"), ".", ("⟪019565⟫<span class=\"red\">" + R.str(R.at($.pd, "wep")) + "</span>⟪023183⟫<span class=\"red\">" + R.str($.damage) + "</span>⟪010352⟫<br>"));
+              R.modify(R.slot($,"log"),".",event("ramWeapon",{item:'<span class="red">'+R.str(R.at($.pd,"wep"))+'</span>',amount:'<span class="red">'+R.str($.damage)+'</span>'})+"<br>");
               $.loss_flag = R.copy(c.f.weapon_loss(R.slot($, "pd"), $.damage, 1, 1));
               if (R.bool((R.cmp($.loss_flag, 0) < 0))) {
                 R.child(R.slot($, "pa"), "money").value = R.add(R.at($.pa, "money"), (R.num($.damage) * R.num(120)));
@@ -376,7 +379,7 @@ export default function run(c, $) {
             $.w_money = R.add($.w_money, (R.num($.damage) * R.num(30)));
             c.f["revattr\\get_inf_rev"](R.slot($, "pd"), "a");
             c.f["revattr\\get_inf_rev"](R.slot($, "pd"), "f");
-            R.modify(R.slot($, "log"), ".", "⟪019603⟫<span class=\"red\">⟪013855⟫</span>⟪002252⟫<span class=\"red\">⟪019601⟫</span>⟪019602⟫<br>");
+            R.modify(R.slot($,"log"),".",event("ramHit",{wrist:'<span class="red">'+R.str(event("ramWrist",{}))+'</span>',feet:'<span class="red">'+R.str(event("ramFeet",{}))+'</span>'})+"<br>");
           }
         }
         return null;
@@ -392,23 +395,23 @@ export default function run(c, $) {
           R.modify(R.slot($, "log"), ".", "<span class=\"neonblue\">⟪019605⟫</span><br>");
           $.dice = R.copy(c.f.diceroll(4));
           if (R.bool(R.eq($.dice, 0))) {
-            R.modify(R.slot($, "log"), ".", "<span class=\"yellow\">⟪019606⟫<span class=\"red\">250</span>⟪019607⟫<span class=\"red\">⟪001581⟫</span>⟪007048⟫</span><br>");
+            R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("beeStatus",{strike:"⟪019606⟫",damage:'<span class="red">'+R.str(250)+'</span>',status:'<span class="red">'+R.str("⟪001581⟫")+'</span>'}))+'</span>'+"<br>");
             $.dmg = 250;
             c.f["revattr\\get_inf_rev"](R.slot($, "pd"), "e");
           } else if (R.bool(R.eq($.dice, 1))) {
-            R.modify(R.slot($, "log"), ".", "<span class=\"yellow\">⟪019608⟫<span class=\"red\">250</span>⟪019607⟫<span class=\"red\">⟪003507⟫</span>⟪007048⟫</span><br>");
+            R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("beeStatus",{strike:"⟪019608⟫",damage:'<span class="red">'+R.str(250)+'</span>',status:'<span class="red">'+R.str("⟪003507⟫")+'</span>'}))+'</span>'+"<br>");
             $.dmg = 250;
             c.f["revattr\\get_inf_rev"](R.slot($, "pd"), "w");
           } else if (R.bool(R.eq($.dice, 2))) {
-            R.modify(R.slot($, "log"), ".", "<span class=\"yellow\">⟪019609⟫<span class=\"red\">250</span>⟪019607⟫<span class=\"red\">⟪019610⟫</span>⟪007048⟫</span><br>");
+            R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("beeStatus",{strike:"⟪019609⟫",damage:'<span class="red">'+R.str(250)+'</span>',status:'<span class="red">'+R.str(event("beeFire",{}))+'</span>'}))+'</span>'+"<br>");
             $.dmg = 250;
             c.f["revattr\\get_inf_rev"](R.slot($, "pd"), "u");
           } else if (R.bool(R.eq($.dice, 3))) {
-            R.modify(R.slot($, "log"), ".", "<span class=\"yellow\">⟪019611⟫<span class=\"red\">250</span>⟪019607⟫<span class=\"red\">⟪001616⟫</span>⟪007048⟫</span><br>");
+            R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("beeStatus",{strike:"⟪019611⟫",damage:'<span class="red">'+R.str(250)+'</span>',status:'<span class="red">'+R.str("⟪001616⟫")+'</span>'}))+'</span>'+"<br>");
             $.dmg = 250;
             c.f["revattr\\get_inf_rev"](R.slot($, "pd"), "p");
           } else {
-            R.modify(R.slot($, "log"), ".", "<span class=\"yellow\">⟪019612⟫<span class=\"red\">550</span>⟪006864⟫<br>");
+            R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("bossStrike",{strike:"⟪019612⟫",damage:'<span class="red">'+R.str(550)+'</span>'}))+'</span>'+"<br>");
             $.dmg = 550;
           }
           return $.dmg;

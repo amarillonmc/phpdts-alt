@@ -1,3 +1,4 @@
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · gamedata/templates/1_alivelist.tpl.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -27,12 +28,10 @@ export default function run(c, $) {
       c.emit("\">");
       c.emit(R.at($.alive, "name"));
       c.emit("</a></u><br>");
-      c.emit(R.at($.sexinfo, R.at($.alive, "gd")));
-      c.emit(" ");
-      c.emit(R.at($.alive, "sNo"));
-      c.emit(" ⟪000055⟫</span></td>\n<td class=\"b3\" style=\"padding: 5px;\"><span>");
+      c.emit(event("arenaNumber",{sex:R.str($.sexinfo[$.alive.gd]),n:R.str($.alive.sNo)}));
+      c.emit("</span></td>\n<td class=\"b3\" style=\"padding: 5px;\"><span>");
       c.emit(R.at($.alive, "nick"));
-      c.emit("</span></td>\n<td align=\"center\" class=\"b3\"><span><IMG src=\"img/");
+      c.emit("</span></td>\n<td align=\"center\" class=\"b3\"><span><img loading=\"lazy\" alt=\"\" src=\"");
       c.emit(R.at($.alive, "iconImg"));
       c.emit("\" width=\"140\" height=\"80\" border=\"0\" align=\"absmiddle\"></span></td>\n<td class=\"b3\"><span>");
       c.emit(R.at($.alive, "lvl"));
@@ -55,7 +54,7 @@ export default function run(c, $) {
       if (R.bool((R.cmp($.gamestate, 40) < 0))) {
         c.emit("<td class=\"b3\"><span>\n");
         if (R.bool(R.at($.alive, "teamID"))) {
-          c.emit("<img src=\"img/t_");
+          c.emit("<img loading=\"lazy\" src=\"img/t_");
           c.emit(R.at($.alive, "teamIcon"));
           c.emit(".gif\" alt=\"0\" style=\"max-height: 80px;\">\n");
         } else {

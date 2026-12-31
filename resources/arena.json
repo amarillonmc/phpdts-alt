@@ -16,5 +16,7 @@
   "chatlimit": 50,
   "chatrefresh": 15000,
   "chatinnews": 50,
+  "countMercenaryActions": false,
+  "botRespawnChance": 35,
   "gamecfg": 1
 }

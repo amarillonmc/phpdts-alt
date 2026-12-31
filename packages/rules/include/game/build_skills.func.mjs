@@ -1,3 +1,4 @@
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · include/game/build_skills.func.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -180,7 +181,7 @@ export default function run(c, $) {
         R.child(R.slot($, "p"), (R.str("itms") + R.str($.slot))).value = 2;
         R.child(R.slot($, "p"), (R.str("itmsk") + R.str($.slot))).value = "v";
         R.child(R.slot($, "p"), (R.str("itmpara") + R.str($.slot))).value = R.dict(["fcg_phantom", 1]);
-        c.f.build_skill_log($.p, (R.str((R.str((R.str((R.str("⟪019188⟫ ") + R.str($.eff))) + R.str("⟪019189⟫ "))) + R.str(R.at($.k, "uses_left")))) + R.str(" ⟪019190⟫")));
+        c.f.build_skill_log($.p,event("cityLunch",{effect:$.eff,uses:$.k.uses_left}));
       } else if (R.bool((R.bool(R.eq($.command, "bdskill_anchor_set", true)) && R.bool(c.f.build_skill_has($.p, "anchor"))))) {
         R.alias(R.slot($, "an"), R.child(R.slot($, "c"), "build_anchor"));
         if (R.bool((R.bool(!R.eq(R.int((R.lookup($.p, "pgroup", true) ?? 0)), 0, true)) || R.bool(R.eq(R.int(R.at($.p, "pls")), 34, true))))) {
@@ -199,7 +200,7 @@ export default function run(c, $) {
         R.child(R.slot($, "an"), "sets_left").value = (R.num(R.int(R.at($.an, "sets_left"))) - R.num(1));
         R.child(R.slot($, "an"), "pls").value = R.int(R.at($.p, "pls"));
         $.pname = R.copy(c.f.htmlspecialchars((R.lookup($.plsinfo, R.int(R.at($.p, "pls")), true) ?? (R.str("#") + R.str(R.at($.p, "pls")))), c.constant("ENT_QUOTES"), "UTF-8"));
-        c.f.build_skill_log($.p, (R.str((R.str((R.str((R.str("⟪019194⟫") + R.str($.pname))) + R.str("⟪019195⟫ +10%⟪019196⟫ "))) + R.str(R.at($.an, "sets_left")))) + R.str(" ⟪002913⟫")));
+        c.f.build_skill_log($.p,event("cityMarker",{place:$.pname,left:$.an.sets_left}));
       } else if (R.bool((R.bool(R.eq($.command, "bdskill_anchor_jump", true)) && R.bool(c.f.build_skill_has($.p, "anchor"))))) {
         R.alias(R.slot($, "an"), R.child(R.slot($, "c"), "build_anchor"));
         if (R.bool(!R.eq(R.int((R.lookup($.p, "pgroup", true) ?? 0)), 0, true))) {
@@ -229,7 +230,7 @@ export default function run(c, $) {
         $.recover = R.copy(c.f.max(25, R.int(c.f.round((R.num(R.int(R.at($.p, "msp"))) * R.num(0.30))))));
         R.child(R.slot($, "p"), "sp").value = R.copy(c.f.min(R.int(R.at($.p, "msp")), R.add(R.int(R.at($.p, "sp")), $.recover)));
         $.pname = R.copy(c.f.htmlspecialchars((R.lookup($.plsinfo, $.dest, true) ?? (R.str("#") + R.str($.dest))), c.constant("ENT_QUOTES"), "UTF-8"));
-        c.f.build_skill_log($.p, (R.str((R.str((R.str((R.str("⟪019200⟫") + R.str($.pname))) + R.str("⟪019201⟫ "))) + R.str($.recover))) + R.str(" ⟪019202⟫")));
+        c.f.build_skill_log($.p,event("cityReturn",{place:$.pname,stamina:$.recover}));
       } else if (R.bool((R.bool(R.eq($.command, "bdskill_radar", true)) && R.bool((R.cmp(R.int((R.lookup($.c, "boon_radar_left", true) ?? 0)), 0) > 0))))) {
         R.child(R.slot($, "c"), "boon_radar_left").value = (R.num(R.int(R.at($.c, "boon_radar_left"))) - R.num(1));
         $.reports = R.record();
@@ -241,12 +242,12 @@ export default function run(c, $) {
               c.tick();
               $.pnm = R.copy(c.f.htmlspecialchars((R.lookup($.plsinfo, R.int(R.at($.r, "pls")), true) ?? (R.str("#") + R.str(R.at($.r, "pls")))), c.constant("ENT_QUOTES"), "UTF-8"));
               $.tnm = R.copy(c.f.htmlspecialchars(R.str(R.at($.r, "name")), c.constant("ENT_QUOTES"), "UTF-8"));
-              R.child(R.slot($, "reports")).value = (R.str((R.str((R.str((R.str((R.str((R.str("【") + R.str($.pnm))) + R.str("】"))) + R.str($.tnm))) + R.str("(Lv."))) + R.str(R.int(R.at($.r, "lvl"))))) + R.str(")"));
+              R.child(R.slot($,"reports")).value=event("cityBeacon",{place:$.pnm,name:$.tnm,level:R.int($.r.lvl)});
             }
           }
         }
-        $.msg = R.copy((R.bool($.reports) ? (R.str((R.str("⟪019203⟫") + R.str(c.f.implode("、", $.reports)))) + R.str("。")) : "⟪019204⟫"));
-        c.f.build_skill_log($.p, (R.str((R.str((R.str($.msg) + R.str("⟪019205⟫ "))) + R.str(R.int(R.at($.c, "boon_radar_left"))))) + R.str(" ⟪010329⟫")));
+        $.msg=R.bool($.reports)?event("cityScan",{targets:c.f.implode(event("list"),$.reports)}):"⟪019204⟫";
+        c.f.build_skill_log($.p,event("cityScanLeft",{result:$.msg,left:R.int($.c.boon_radar_left)}));
       }
       return null;
     } finally { R.release($); }
@@ -281,7 +282,7 @@ export default function run(c, $) {
       }
       if (R.bool($.fixed)) {
         $.label = R.copy(c.f.htmlspecialchars((R.bool(!R.eq(R.at($.comp, "memo"), "", true)) ? R.at($.comp, "memo") : R.at($.comp, "cipher")), c.constant("ENT_QUOTES"), "UTF-8"));
-        c.f.build_skill_log($.p, (R.str((R.str((R.str((R.str("⟪019208⟫") + R.str($.label))) + R.str("⟪019209⟫"))) + R.str(c.f.implode("、", $.fixed)))) + R.str("）！")));
+        c.f.build_skill_log($.p,event("cityFix",{seed:$.label,repairs:c.f.implode(event("list"),$.fixed)}));
       }
       return null;
     } finally { R.release($); }
@@ -311,7 +312,7 @@ export default function run(c, $) {
       if (R.bool((R.cmp(c.f.mt_rand(1, 100), 35) <= 0))) {
         $.gain = R.copy(c.f.mt_rand(80, 180));
         R.child(R.slot($, "p"), "money").value = R.add(R.int((R.lookup($.p, "money", true) ?? 0)), $.gain);
-        c.f.build_skill_log($.p, (R.str((R.str("⟪019210⟫ ") + R.str($.gain))) + R.str(" ⟪019211⟫")));
+        c.f.build_skill_log($.p,event("cityTrap",{amount:$.gain}));
         return 0;
       }
       return $.damage;
@@ -330,7 +331,7 @@ export default function run(c, $) {
         R.child(R.child(R.slot($, "c"), "build_comp"), "mix_saves").value = (R.num(R.int(R.at(R.at($.c, "build_comp"), "mix_saves"))) - R.num(1));
         if (R.bool((R.cmp(c.f.mt_rand(1, 100), 30) <= 0))) {
           R.child(R.slot($, "p"), "itms0").value = R.copy(c.f.max(R.add(R.int(R.at($.p, "itms0")), 1), R.int(c.f.ceil((R.num(R.int(R.at($.p, "itms0"))) * R.num(1.20))))));
-          c.f.build_skill_log($.p, (R.str((R.str("⟪019212⟫ ") + R.str(R.at($.p, "itms0")))) + R.str("！")));
+          c.f.build_skill_log($.p,event("cityWeld",{durability:$.p.itms0}));
         }
       }
       if (R.bool((R.cmp(R.int((R.lookup($.c, "boon_mix_left", true) ?? 0)), 0) > 0))) {
@@ -341,7 +342,7 @@ export default function run(c, $) {
         if (R.bool((R.bool((R.bool(!R.eq(R.at($.p, "itms0"), $.nosta, true)) && R.bool(c.f.is_numeric(R.at($.p, "itms0"))))) && R.bool((R.cmp(R.int(R.at($.p, "itms0")), 0) > 0))))) {
           R.child(R.slot($, "p"), "itms0").value = R.copy(c.f.max(R.add(R.int(R.at($.p, "itms0")), 1), R.int(c.f.ceil((R.num(R.int(R.at($.p, "itms0"))) * R.num(1.15))))));
         }
-        c.f.build_skill_log($.p, (R.str((R.str("⟪019213⟫ 15%⟪019214⟫ ") + R.str(R.int(R.at($.c, "boon_mix_left"))))) + R.str(" ⟪019190⟫")));
+        c.f.build_skill_log($.p,event("cityMix",{left:R.int($.c.boon_mix_left)}));
       }
       return null;
     } finally { R.release($); }
@@ -457,10 +458,10 @@ export default function run(c, $) {
                 c.f.lost_searchmemory("all", R.slot($, "p"));
               }
               $.pnm = R.copy(c.f.htmlspecialchars((R.lookup($.plsinfo, R.int(R.at($.p, "pls")), true) ?? (R.str("#") + R.str(R.at($.p, "pls")))), c.constant("ENT_QUOTES"), "UTF-8"));
-              $.moved_note = (R.str((R.str("⟪019221⟫") + R.str($.pnm))) + R.str("】"));
+              $.moved_note=$.pnm;
             }
           }
-          c.f.build_skill_log($.p, (R.str((R.str("⟪019222⟫") + R.str($.moved_note))) + R.str("！")));
+          c.f.build_skill_log($.p,$.moved_note?event("citySmoke",{place:$.moved_note}):event("cityDoll"));
           return true;
         }
       }
@@ -505,7 +506,7 @@ export default function run(c, $) {
     $.short_name = R.copy((R.bool(!R.eq($.memo, "", true)) ? $.memo : $.cipher));
     $.steps = R.int((R.lookup($.comp, "steps", true) ?? 0));
     $.saves = R.int((R.lookup($.comp, "mix_saves", true) ?? 0));
-    $.lines = R.list([(R.str((R.str("⟪019223⟫ ") + R.str(c.f.max(1, (R.num(12) - R.num($.steps)))))) + R.str(" ⟪019224⟫")), "⟪019225⟫", "⟪019226⟫"]);
+    $.lines=R.list([event($.steps>=11?"cityRepairNext":"cityRepairSoon",{steps:Math.max(1,12-$.steps)}),"⟪019225⟫","⟪019226⟫"]);
     if (R.bool(!R.bool(!R.bool(R.lookup($.p, "inf"))))) {
       $.line = "⟪019227⟫";
     } else if (R.bool((R.cmp((R.num(R.int(R.at($.p, "hp"))) * R.num(5)), (R.num(R.int(R.at($.p, "mhp"))) * R.num(2))) < 0))) {

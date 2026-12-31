@@ -355,10 +355,10 @@ export default function run(c, $) {
           R.alias(R.slot($, "now"), R.slot(c.globals, "now"));
           $.flag = R.copy(c.f.getclubskill("tl_2ndchance", R.slot($, "clbpara")));
           if (R.bool($.flag)) {
-            R.modify(R.slot($, "log"), ".", ("⟪021772⟫<span class='red'>" + R.str($.itm) + "</span>⟪021773⟫<br>"));
-            R.modify(R.slot($, "log"), ".", ("⟪021774⟫<span class='yellow'>「" + R.str(R.at(R.at($.cskills, "tl_2ndchance"), "name")) + "」</span>⟪021775⟫<br>"));
-            R.modify(R.slot($, "log"), ".", ("⟪021776⟫<span class='yellow'>「" + R.str(R.at(R.at($.cskills, "tl_2ndchance"), "name")) + "」</span>⟪025704⟫<br>"));
-            R.modify(R.slot($, "log"), ".", ("⟪021777⟫<span class='red'>" + R.str($.itm) + "</span>⟪021778⟫<br>"));
+            R.modify(R.slot($,"log"),".",event("readRescue",{book:'<span class="red">'+R.str($.itm)+'</span>'})+"<br>");
+            R.modify(R.slot($,"log"),".",event("readUnveils",{skill:'<span class="yellow">'+R.str(R.at(R.at($.cskills, "tl_2ndchance"), "name"))+'</span>'})+"<br>");
+            R.modify(R.slot($,"log"),".",event("readLearnt",{skill:'<span class="yellow">'+R.str(R.at(R.at($.cskills, "tl_2ndchance"), "name"))+'</span>'})+"<br>");
+            R.modify(R.slot($,"log"),".",event("readDevour",{book:'<span class="red">'+R.str($.itm)+'</span>'})+"<br>");
           } else {
             R.modify(R.slot($, "log"), ".", "⟪021779⟫<br>");
             R.modify(R.slot($, "log"), ".", "⟪021780⟫<br>");
@@ -376,10 +376,10 @@ export default function run(c, $) {
           R.alias(R.slot($, "now"), R.slot(c.globals, "now"));
           $.flag = R.copy(c.f.getclubskill("tl_oncemore", R.slot($, "clbpara")));
           if (R.bool($.flag)) {
-            R.modify(R.slot($, "log"), ".", ("⟪021772⟫<span class='red'>" + R.str($.itm) + "</span>⟪021781⟫<br>"));
-            R.modify(R.slot($, "log"), ".", ("⟪021774⟫<span class='yellow'>「" + R.str(R.at(R.at($.cskills, "tl_oncemore"), "name")) + "」</span>⟪021775⟫<br>"));
-            R.modify(R.slot($, "log"), ".", ("⟪021776⟫<span class='yellow'>「" + R.str(R.at(R.at($.cskills, "tl_oncemore"), "name")) + "」</span>⟪025704⟫<br>"));
-            R.modify(R.slot($, "log"), ".", ("⟪021777⟫<span class='red'>" + R.str($.itm) + "</span>⟪021778⟫<br>"));
+            R.modify(R.slot($,"log"),".",event("readReversal",{book:'<span class="red">'+R.str($.itm)+'</span>'})+"<br>");
+            R.modify(R.slot($,"log"),".",event("readUnveils",{skill:'<span class="yellow">'+R.str(R.at(R.at($.cskills, "tl_oncemore"), "name"))+'</span>'})+"<br>");
+            R.modify(R.slot($,"log"),".",event("readLearnt",{skill:'<span class="yellow">'+R.str(R.at(R.at($.cskills, "tl_oncemore"), "name"))+'</span>'})+"<br>");
+            R.modify(R.slot($,"log"),".",event("readDevour",{book:'<span class="red">'+R.str($.itm)+'</span>'})+"<br>");
           } else {
             R.modify(R.slot($, "log"), ".", "⟪021779⟫<br>");
             R.modify(R.slot($, "log"), ".", "⟪021780⟫<br>");
@@ -398,16 +398,16 @@ export default function run(c, $) {
           $.flag1 = R.copy(c.f.getclubskill("tl_2ndchance", R.slot($, "clbpara")));
           $.flag2 = R.copy(c.f.getclubskill("tl_oncemore", R.slot($, "clbpara")));
           if (R.bool((R.bool($.flag1) || R.bool($.flag2)))) {
-            R.modify(R.slot($, "log"), ".", ("⟪021772⟫<span class='red'>" + R.str($.itm) + "</span>⟪021782⟫<br>"));
+            R.modify(R.slot($,"log"),".",event("readSurvive",{book:'<span class="red">'+R.str($.itm)+'</span>'})+"<br>");
             if (R.bool($.flag1)) {
-              R.modify(R.slot($, "log"), ".", ("⟪021774⟫<span class='yellow'>「" + R.str(R.at(R.at($.cskills, "tl_2ndchance"), "name")) + "」</span>⟪021775⟫<br>"));
-              R.modify(R.slot($, "log"), ".", ("⟪021776⟫<span class='yellow'>「" + R.str(R.at(R.at($.cskills, "tl_2ndchance"), "name")) + "」</span>⟪025704⟫<br>"));
+              R.modify(R.slot($,"log"),".",event("readUnveils",{skill:'<span class="yellow">'+R.str(R.at(R.at($.cskills, "tl_2ndchance"), "name"))+'</span>'})+"<br>");
+              R.modify(R.slot($,"log"),".",event("readLearnt",{skill:'<span class="yellow">'+R.str(R.at(R.at($.cskills, "tl_2ndchance"), "name"))+'</span>'})+"<br>");
             }
             if (R.bool($.flag2)) {
-              R.modify(R.slot($, "log"), ".", ("⟪021783⟫<span class='yellow'>「" + R.str(R.at(R.at($.cskills, "tl_oncemore"), "name")) + "」</span>⟪021775⟫<br>"));
-              R.modify(R.slot($, "log"), ".", ("⟪021776⟫<span class='yellow'>「" + R.str(R.at(R.at($.cskills, "tl_oncemore"), "name")) + "」</span>⟪025704⟫<br>"));
+              R.modify(R.slot($,"log"),".",event("readBonus",{skill:'<span class="yellow">'+R.str(R.at(R.at($.cskills, "tl_oncemore"), "name"))+'</span>'})+"<br>");
+              R.modify(R.slot($,"log"),".",event("readLearnt",{skill:'<span class="yellow">'+R.str(R.at(R.at($.cskills, "tl_oncemore"), "name"))+'</span>'})+"<br>");
             }
-            R.modify(R.slot($, "log"), ".", ("⟪021777⟫<span class='red'>" + R.str($.itm) + "</span>⟪021778⟫<br>"));
+            R.modify(R.slot($,"log"),".",event("readDevour",{book:'<span class="red">'+R.str($.itm)+'</span>'})+"<br>");
           } else {
             R.modify(R.slot($, "log"), ".", "⟪021779⟫<br>");
             R.modify(R.slot($, "log"), ".", "⟪021780⟫<br>");
@@ -423,12 +423,12 @@ export default function run(c, $) {
       }
       if (R.bool((R.bool(R.eq($.itm, "⟦i01711⟧")) && R.bool(R.eq($.itmk, "Y"))))) {
         if (R.bool((R.bool(!R.bool($.wep)) || R.bool(R.eq($.weps, 0))))) {
-          R.modify(R.slot($, "log"), ".", ("⟪021784⟫<span class='red'>" + R.str($.itm) + "</span>⟪025703⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("nukeEquip",{item:'<span class="red">'+R.str($.itm)+'</span>'})+"<br>");
           return true;
         }
         $.weapon_para = R.copy(c.f.get_itmpara($.weppara));
         if (R.bool(!R.bool(!R.bool(R.lookup($.weapon_para, "isNuclearWeapon"))))) {
-          R.modify(R.slot($, "log"), ".", ("⟪001792⟫<span class='yellow'>" + R.str($.wep) + "</span>⟪021785⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("nukeAlready",{weapon:'<span class="yellow">'+R.str($.wep)+'</span>'})+"<br>");
           return true;
         }
         R.child(R.slot($, "weapon_para"), "isNuclearWeapon").value = 1;
@@ -437,7 +437,7 @@ export default function run(c, $) {
           $.wep = (R.str("⟦m00007⟧") + R.str($.wep));
         }
         R.modify(R.slot($,"log"),".",event("nuclearInstall",{item:'<span class="red">'+R.str($.itm)+'</span>'})+"<br>");
-        R.modify(R.slot($, "log"), ".", ("⟪021787⟫<span class='yellow'>" + R.str($.wep) + "</span>⟪021788⟫<br>"));
+        R.modify(R.slot($,"log"),".",event("nukeReady",{weapon:'<span class="yellow">'+R.str($.wep)+'</span>'})+"<br>");
         $[R.str((R.str("itm") + R.str($.itmn)))] = "";
         $[R.str((R.str("itmk") + R.str($.itmn)))] = "";
         $[R.str((R.str("itmsk") + R.str($.itmn)))] = "";

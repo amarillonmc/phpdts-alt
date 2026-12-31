@@ -71,7 +71,7 @@
 | 原版场景 | 移植约定与验收 |
 | --- | --- |
 | [合成](https://github.com/amarillonmc/phpdts/blob/f9b507c8e0b8f15c4abaec91c9982c7530642c29/include/game/itemmix.func.php#L154-L172)与[名称特判](https://github.com/amarillonmc/phpdts/blob/f9b507c8e0b8f15c4abaec91c9982c7530642c29/include/game/itemmix.func.php#L329-L348) | 材料资格、所需份数、强化、星级、真伪由结构化属性表达。钉棍棒可当棍棒用，两份相同材料仍需两份。 |
-| [辅助导航](https://github.com/amarillonmc/phpdts/blob/f9b507c8e0b8f15c4abaec91c9982c7530642c29/include/game/wheelchair_route.func.php#L7-L45) | 先按模式和公开条件筛选，再用本地名称及别名搜索。选择后保存配方 ID，切换语言不丢目标。输入完整的隐藏产物名也不能泄露配方。 |
+| [辅助导航](https://github.com/amarillonmc/phpdts/blob/f9b507c8e0b8f15c4abaec91c9982c7530642c29/include/game/wheelchair_route.func.php#L7-L45) | 先按模式和公开条件筛选，再用当前语言的完整名称或部分名称搜索。英文字母不区分大小写。选择后保存配方 ID，切换语言不丢目标。输入完整的隐藏产物名也不能泄露配方。 |
 | [普通改名与超臆想时空](https://github.com/amarillonmc/phpdts/blob/f9b507c8e0b8f15c4abaec91c9982c7530642c29/include/game/item2.func.php#L697-L915) | 普通改名保留原有提取限制。特殊改名仍让玩家自由输入、猜词。三语有效输入在该指令内解析为对应效果，保留原物身份、玩家原文及仿制标记，展柜不能把仿品当原件。隐藏答案不进入公开搜索或前端词库。 |
 | [歌唱排序](https://github.com/amarillonmc/phpdts/blob/f9b507c8e0b8f15c4abaec91c9982c7530642c29/include/game/song.inc.php#L341-L376) | 用片段实例校验提交集合，用等价关系判定可互换的位置。切换语言不重置顺序，不因两条译文碰巧相同而放宽答案。 |
 | [遭遇界面](https://github.com/amarillonmc/phpdts/blob/f9b507c8e0b8f15c4abaec91c9982c7530642c29/api.php#L859-L871) | 用遭遇状态和服务端给出的操作列表控制尸体、队友等选项。改标题不增减操作。 |

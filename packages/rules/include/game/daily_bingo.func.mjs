@@ -1,3 +1,4 @@
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · include/game/daily_bingo.func.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -368,11 +369,13 @@ export default function run(c, $) {
           return 0;
         }
         $.previous = R.copy($.log);
-        R.modify(R.slot($, "log"), ".", (R.str((R.str("<span class=\"lime\">⟪019749⟫") + R.str(c.f.implode("」「", $.done)))) + R.str("」⟪025704⟫")));
-        if (R.bool($.lines)) {
-          R.modify(R.slot($, "log"), ".", (R.str((R.str((R.str("⟪019750⟫") + R.str($.lines))) + R.str("⟪019751⟫"))) + R.str((R.bool($.first) ? "⟪019752⟫" : ""))));
-        }
-        R.modify(R.slot($, "log"), ".", (R.str((R.str((R.str((R.str("⟪001807⟫") + R.str($.c1))) + R.str("⟪019753⟫"))) + R.str($.gain))) + R.str("⟪017386⟫</span><br>")));
+        const tasks=R.vals($.done).reduce((first,next)=>first?event("dailyTogether",{first,next}):next,"");
+      const lines=R.int($.lines);
+      const award=[event("dailyDone",{tasks})];
+      if(lines)award.push(lines===1?event("dailyOneLine"):event("dailyLines",{lines}));
+      if($.first)award.push(event("dailyFirst"));
+      award.push(event("dailyGain",{points:$.c1,qiegao:$.gain}));
+      R.modify(R.slot($, "log"), ".", '<span class="lime">'+award.join(" ")+"</span><br>");
         c.f.title_reward_daily(R.slot($, "p"), c.f.count($.done));
         if (R.bool((R.bool(($.cuser != null)) && R.bool(!R.eq($.cuser, $.who, true))))) {
           R.child(R.slot($, "p"), "logsave").value = (R.str((R.lookup($.p, "logsave", true) ?? "")) + R.str(c.f.substr($.log, c.f.strlen($.previous))));

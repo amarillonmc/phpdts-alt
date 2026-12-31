@@ -1,3 +1,4 @@
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · include/game/item.recovery.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -70,7 +71,7 @@ export default function run(c, $) {
           c.f.erc_cap_sp(R.slot($, "data"));
           $.addsp = R.copy(c.f.max(0, (R.num($.sp) - R.num($.oldsp))));
         }
-        R.modify(R.slot($, "log"), ".", ("⟪021727⟫<span class=\"red\">" + R.str($.itm) + "</span>⟪021894⟫<span class=\"yellow\">" + R.str($.addsp) + "</span>⟪010349⟫<br>"));
+        R.modify(R.slot($,"log"),".",event("recoverStamina",{item:'<span class="red">'+R.str($.itm)+'</span>',points:'<span class="yellow">'+R.str($.addsp)+'</span>'})+"<br>");
         if (R.bool(!R.bool($.type))) {
           R.child(R.slot($, "clbpara"), "vanity_food_cnt").value = R.add(R.int((R.lookup($.clbpara, "vanity_food_cnt", true) ?? 0)), 1);
         }
@@ -81,9 +82,9 @@ export default function run(c, $) {
         if (R.bool(!R.eq($.itms, $.nosta))) {
           R.increment(R.slot($, "itms"), -1, true);
           if (R.bool((R.cmp($.itms, 0) <= 0))) {
-            R.modify(R.slot($, "log"), ".", ("<span class=\"red\">" + R.str($.itm) + "</span>⟪021479⟫<br>"));
+            R.modify(R.slot($,"log"),".",event("itemSpent",{item:'<span class="red">'+R.str($.itm)+'</span>'})+"<br>");
             $.itm = R.copy(($.itmk = R.copy(($.itmsk = ""))));
-            $.itme = R.copy(($.itms = 0));
+            $.itme = R.copy(($.itms = 0)); R.put($.data,"itmpara"+$.itmn,"");
           }
         }
       } else {
@@ -141,16 +142,16 @@ export default function run(c, $) {
         } else {
           $.addhp = 0;
         }
-        R.modify(R.slot($, "log"), ".", ("⟪021727⟫<span class=\"red\">" + R.str($.itm) + "</span>⟪021894⟫<span class=\"yellow\">" + R.str($.addhp) + "</span>⟪019346⟫<br>"));
+        R.modify(R.slot($,"log"),".",event("recoverHealth",{item:'<span class="red">'+R.str($.itm)+'</span>',points:'<span class="yellow">'+R.str($.addhp)+'</span>'})+"<br>");
         if (R.bool(!R.bool($.type))) {
           R.child(R.slot($, "clbpara"), "vanity_food_cnt").value = R.add(R.int((R.lookup($.clbpara, "vanity_food_cnt", true) ?? 0)), 1);
         }
         if (R.bool(!R.eq($.itms, $.nosta))) {
           R.increment(R.slot($, "itms"), -1, true);
           if (R.bool((R.cmp($.itms, 0) <= 0))) {
-            R.modify(R.slot($, "log"), ".", ("<span class=\"red\">" + R.str($.itm) + "</span>⟪021479⟫<br>"));
+            R.modify(R.slot($,"log"),".",event("itemSpent",{item:'<span class="red">'+R.str($.itm)+'</span>'})+"<br>");
             $.itm = R.copy(($.itmk = R.copy(($.itmsk = ""))));
-            $.itme = R.copy(($.itms = 0));
+            $.itme = R.copy(($.itms = 0)); R.put($.data,"itmpara"+$.itmn,"");
           }
         }
       } else {
@@ -176,7 +177,7 @@ export default function run(c, $) {
       R.alias(R.slot($, "itmsk"), R.slot($, R.str((R.str("itmsk") + R.str($.itmn)))));
       R.modify(R.slot($, "mss"), "+", $.itme);
       R.modify(R.slot($, "ss"), "+", $.itme);
-      R.modify(R.slot($, "log"), ".", ("⟪021727⟫<span class=\"red\">" + R.str($.itm) + "</span>⟪021959⟫<span class=\"yellow\">" + R.str($.itme) + "</span>⟪021960⟫<br>"));
+      R.modify(R.slot($,"log"),".",event("gainSong",{item:'<span class="red">'+R.str($.itm)+'</span>',points:'<span class="yellow">'+R.str($.itme)+'</span>'})+"<br>");
       if (R.bool(R.eq(R.at($.clbpara, "BGMBrand"), "lila"))) {
         $.check = R.copy(c.f.diceroll(20));
         if (R.bool((R.cmp($.check, 17) > 0))) {
@@ -188,9 +189,9 @@ export default function run(c, $) {
       if (R.bool(!R.eq($.itms, $.nosta))) {
         R.increment(R.slot($, "itms"), -1, true);
         if (R.bool((R.cmp($.itms, 0) <= 0))) {
-          R.modify(R.slot($, "log"), ".", ("<span class=\"red\">" + R.str($.itm) + "</span>⟪021479⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("itemSpent",{item:'<span class="red">'+R.str($.itm)+'</span>'})+"<br>");
           $.itm = R.copy(($.itmk = R.copy(($.itmsk = ""))));
-          $.itme = R.copy(($.itms = 0));
+          $.itme = R.copy(($.itms = 0)); R.put($.data,"itmpara"+$.itmn,"");
         }
       }
       return null;
@@ -217,13 +218,13 @@ export default function run(c, $) {
         R.modify(R.slot($, "ss"), "+", $.ssup);
         $.ss = R.copy((R.bool((R.cmp($.ss, $.mss) > 0)) ? $.mss : $.ss));
         $.oldss = (R.num($.ss) - R.num($.oldss));
-        R.modify(R.slot($, "log"), ".", ("⟪021727⟫<span class=\"red\">" + R.str($.itm) + "</span>⟪021894⟫<span class=\"yellow\">" + R.str($.oldss) + "</span>⟪021960⟫<br>"));
+        R.modify(R.slot($,"log"),".",event("recoverSong",{item:'<span class="red">'+R.str($.itm)+'</span>',points:'<span class="yellow">'+R.str($.oldss)+'</span>'})+"<br>");
         if (R.bool(!R.eq($.itms, $.nosta))) {
           R.increment(R.slot($, "itms"), -1, true);
           if (R.bool((R.cmp($.itms, 0) <= 0))) {
-            R.modify(R.slot($, "log"), ".", ("<span class=\"red\">" + R.str($.itm) + "</span>⟪021479⟫<br>"));
+            R.modify(R.slot($,"log"),".",event("itemSpent",{item:'<span class="red">'+R.str($.itm)+'</span>'})+"<br>");
             $.itm = R.copy(($.itmk = R.copy(($.itmsk = ""))));
-            $.itme = R.copy(($.itms = 0));
+            $.itme = R.copy(($.itms = 0)); R.put($.data,"itmpara"+$.itmn,"");
           }
         }
       } else {
@@ -251,13 +252,13 @@ export default function run(c, $) {
         R.modify(R.slot($, "rage"), "+", $.rageup);
         $.rage = R.copy((R.bool((R.cmp($.rage, $.mrage) > 0)) ? $.mrage : $.rage));
         $.oldrage = (R.num($.rage) - R.num($.oldrage));
-        R.modify(R.slot($, "log"), ".", ("⟪021965⟫<span class=\"red\">" + R.str($.itm) + "</span>⟪021966⟫<span class=\"yellow b\">" + R.str($.oldrage) + "</span>⟪010352⟫<br>"));
+        R.modify(R.slot($,"log"),".",event("gainRage",{item:'<span class="red">'+R.str($.itm)+'</span>',points:'<span class="yellow b">'+R.str($.oldrage)+'</span>'})+"<br>");
         if (R.bool(!R.eq($.itms, $.nosta))) {
           R.increment(R.slot($, "itms"), -1, true);
           if (R.bool((R.cmp($.itms, 0) <= 0))) {
-            R.modify(R.slot($, "log"), ".", ("<span class=\"red\">" + R.str($.itm) + "</span>⟪021479⟫<br>"));
+            R.modify(R.slot($,"log"),".",event("itemSpent",{item:'<span class="red">'+R.str($.itm)+'</span>'})+"<br>");
             $.itm = R.copy(($.itmk = R.copy(($.itmsk = ""))));
-            $.itme = R.copy(($.itms = 0));
+            $.itme = R.copy(($.itms = 0)); R.put($.data,"itmpara"+$.itmn,"");
           }
         }
       } else {
@@ -340,7 +341,7 @@ export default function run(c, $) {
           $.addhp = 0;
         }
         if (R.bool((R.bool((R.bool(!R.bool($.heal_internal)) || R.bool($.addhp))) || R.bool($.addsp)))) {
-          R.modify(R.slot($, "log"), ".", ("⟪021727⟫<span class=\"red\">" + R.str($.itm) + "</span>⟪021894⟫<span class=\"yellow\">" + R.str($.addhp) + "</span>⟪021842⟫<span class=\"yellow\">" + R.str($.addsp) + "</span>⟪010349⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("recoverBoth",{item:'<span class="red">'+R.str($.itm)+'</span>',hp:'<span class="yellow">'+R.str($.addhp)+'</span>',sp:'<span class="yellow">'+R.str($.addsp)+'</span>'})+"<br>");
         }
         if (R.bool(!R.bool($.type))) {
           R.child(R.slot($, "clbpara"), "vanity_food_cnt").value = R.add(R.int((R.lookup($.clbpara, "vanity_food_cnt", true) ?? 0)), 1);
@@ -352,9 +353,9 @@ export default function run(c, $) {
         if (R.bool(!R.eq($.itms, $.nosta))) {
           R.increment(R.slot($, "itms"), -1, true);
           if (R.bool((R.cmp($.itms, 0) <= 0))) {
-            R.modify(R.slot($, "log"), ".", ("<span class=\"red\">" + R.str($.itm) + "</span>⟪021479⟫<br>"));
+            R.modify(R.slot($,"log"),".",event("itemSpent",{item:'<span class="red">'+R.str($.itm)+'</span>'})+"<br>");
             $.itm = R.copy(($.itmk = R.copy(($.itmsk = ""))));
-            $.itme = R.copy(($.itms = 0));
+            $.itme = R.copy(($.itms = 0)); R.put($.data,"itmpara"+$.itmn,"");
           }
         }
       } else {

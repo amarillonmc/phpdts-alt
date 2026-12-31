@@ -1,3 +1,5 @@
+import {event} from "../../../engine/events.mjs"
+import {arenaDate} from "../../../engine/time.mjs"
 // BUFFALO · gamedata/templates/2_profile.tpl.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -367,26 +369,15 @@ export default function run(c, $) {
   c.emit("            </div>\n            <div class=\"nv-agent-card__info\">\n                <div class=\"nv-agent-card__name\">");
   c.emit($.name);
   c.emit("</div>\n                <div class=\"nv-agent-card__sub\">");
-  c.emit(R.at($.sexinfo, $.gd));
-  c.emit(" · ");
-  c.emit($.sNo);
-  c.emit("⟪000055⟫\n");
+  c.emit(event("arenaNumber",{sex:R.str(R.at($.sexinfo,$.gd)),n:R.str($.sNo)}));
+  c.emit("\n");
   if (R.bool(!R.bool(!R.bool($.nickinfo)))) {
     c.emit(" · ");
     c.emit($.nickinfo);
   }
   c.emit("</div>\n                <div class=\"nv-agent-card__meta\">");
-  c.emit($.month);
-  c.emit("⟪000368⟫");
-  c.emit($.day);
-  c.emit("⟪003246⟫ ⟪014491⟫");
-  c.emit(R.at($.week, (R.str($.wday))));
-  c.emit(" ");
-  c.emit($.hour);
-  c.emit(":");
-  c.emit($.min);
-  c.emit(" · No.");
-  c.emit($.gamenum);
+  c.emit(arenaDate($));
+  c.emit(" · ",event("hallRound",{round:R.str($.gamenum)}));
   if (R.bool(R.eq($.gamestate, 40))) {
     c.emit(" · <span class=\"yellow\">⟪016545⟫</span>\n");
   }

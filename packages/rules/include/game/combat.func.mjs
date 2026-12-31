@@ -1,3 +1,4 @@
+import {npcCaption} from "../../../engine/combat-text.mjs"
 import {asActor} from "../../../engine/combat-text.mjs"
 import {event} from "../../../engine/events.mjs"
 // BUFFALO · include/game/combat.func.php · f9b507c
@@ -200,14 +201,14 @@ export default function run(c, $) {
             $.hpls = R.copy(_loop1Source[_loop1Key]);
             R.modify(R.slot($, "plsinfo"), "+", $.hpls);
           }
-          R.modify(R.slot($, "log"), ".", (R.str((R.str("<span class=\"yellow\">") + R.str(R.at($.edata, "name")))) + R.str(("</span>⟪019168⟫<span class=\"yellow\">" + R.str(R.at($.plsinfo, $.pls)) + "</span>⟪025703⟫<br>"))));
+          R.modify(R.slot($, "log"), ".", (R.str((R.str("<span class=\"yellow\">") + R.str(npcCaption($.edata)))) + R.str(("</span>⟪019168⟫<span class=\"yellow\">" + R.str(R.at($.plsinfo, $.pls)) + "</span>⟪025703⟫<br>"))));
           $.action = "";
           $.mode = "command";
           return null;
         } else if (R.bool((R.cmp(R.at($.edata, "hp"), 0) <= 0))) {
           R.alias(R.slot($, "corpseprotect"), R.slot(c.globals, "corpseprotect"));
           R.alias(R.slot($, "gamestate"), R.slot(c.globals, "gamestate"));
-          R.modify(R.slot($, "log"), ".", (R.str((R.str("<span class=\"red\">") + R.str(R.at($.edata, "name")))) + R.str("</span>⟪019471⟫<br>")));
+          R.modify(R.slot($, "log"), ".", (R.str((R.str("<span class=\"red\">") + R.str(npcCaption($.edata)))) + R.str("</span>⟪019471⟫<br>")));
           if (R.bool((R.bool((R.cmp(R.at($.edata, "endtime"), (R.num($.now) - R.num($.corpseprotect))) < 0)) && R.bool((R.cmp($.gamestate, 40) < 0))))) {
             $.action = (R.str("corpse") + R.str(R.at($.edata, "pid")));
             c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/game/battle.func.php")), $, true, false);
@@ -216,7 +217,7 @@ export default function run(c, $) {
           return null;
         }
         if (R.bool($.message)) {
-          R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str(event("tauntOut",{enemy:R.str(R.at($.edata,"name")),text:R.str($.message)}))+'</span>'+"<br>");
+          R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str(event("tauntOut",{enemy:R.str(npcCaption($.edata)),text:R.str($.message)}))+'</span>'+"<br>");
           if (R.bool(!R.bool(R.at($.edata, "type")))) {
             $.w_log = '<span class="lime">'+R.str(event("tauntIn",{enemy:R.str($.name),text:R.str($.message)}))+'</span>'+"<br>";
             c.f.logsave(R.at($.edata, "pid"), $.now, $.w_log, "c");
@@ -397,7 +398,7 @@ export default function run(c, $) {
               R.modify(R.slot($, "rp"), "+", $.rpup);
             }
             if (R.bool($.killmsg)) {
-              R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">⟪019171⟫" + R.str($.w_name) + "⟪019172⟫" + R.str($.killmsg) + "”</span><br>"));
+              R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("duelTellSelf",{target:$.w_name,words:$.killmsg}))+'</span>'+"<br>");
             }
             c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/game/battle.func.php")), $, true, false);
             $.result = R.copy($.db.query(("SELECT * FROM " + R.str($.tablepre) + "players WHERE pid='" + R.str($.w_pid) + "'")));

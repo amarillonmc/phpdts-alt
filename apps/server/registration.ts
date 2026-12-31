@@ -31,6 +31,10 @@ export class Registration{
   check(name:string,ip:string){
     const normalized=name.normalize('NFKC')
     if(normalized.length>60||this.#patterns.some(r=>r.test(normalized)))throw new Notice('bad_name')
-    if(isIP(ip)&&this.#addresses.check(ip,isIP(ip)===6?'ipv6':'ipv4'))throw new Notice('registration_closed',403)
+    this.checkAddress(ip)
+  }
+  checkAddress(ip:string){
+    const type=isIP(ip)
+    if(type&&this.#addresses.check(ip,type===6?'ipv6':'ipv4'))throw new Notice('address_blocked',403)
   }
 }

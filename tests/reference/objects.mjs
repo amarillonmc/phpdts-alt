@@ -3,7 +3,7 @@
 import {spawnSync} from 'node:child_process'
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
 import assert from 'node:assert/strict'
-import {item,originals} from '../../tools/port/object-data.mjs'
+import {item,originals,traits,patterns,selectors} from '../../tools/port/object-data.mjs'
 import {ObjectIndex} from '../../packages/engine/objects.mjs'
 import {Library} from '../../packages/engine/library.mjs'
 import {RuleContext} from '../../packages/engine/context.mjs'
@@ -35,6 +35,25 @@ if(result.status!==0)throw Error('PHP reference failed '+(result.stderr||result.
 if(result.stderr)throw Error(result.stderr.slice(0,450))
 const expected=JSON.parse(result.stdout)
 const issues=[]
+// Check raw identifier traits individually. A matching trigger must have a
+// real object and must never be recoverable from a lookalike display label.
+let traitCases=0
+for(const [pattern,key] of [...traits,...patterns,...selectors]){
+  const matcher=traits.has(pattern)?null:new RegExp(pattern,'u')
+  let hits=0
+  for(const [id,caption] of Object.entries(originals)){
+    const pos=matcher?caption.search(matcher):caption.indexOf(pattern)
+    const actual=obj.position('⟦'+id+'⟧',key)
+    if((actual!==false)!==(pos>=0)||(actual===0)!==(pos===0))issues.push([id,key,actual,pos])
+    if(pos>=0){
+      hits++
+      if(obj.has(caption,key))issues.push([id,key,'unmarked text'])
+    }
+    traitCases++
+  }
+  // An upgrade suffix is stored separately from its base nail item.
+  if(!hits&&key!=='nailEnhanced')issues.push(['missing trigger',key])
+}
 for(const [i,[id,raw]] of samples.entries()){
   const [clean,len,rank,accept,reject,wild]=expected.out[i]
   const actual=original(obj.material(raw))
@@ -86,7 +105,7 @@ for(const [pool,answers] of expected.liftPools.entries()){
     boosted+=Number(match)
   }
 }
-const report={items:items.length,questCases,themeCases,accepted,boosted,materials:samples.length,fragmentCases:fragments.length*2,orders:sequences.length,mismatches:issues.length}
+const report={items:items.length,traitCases,questCases,themeCases,accepted,boosted,materials:samples.length,fragmentCases:fragments.length*2,orders:sequences.length,mismatches:issues.length}
 mkdirSync('.work/report',{recursive:true})
 writeFileSync('.work/report/object-diff.json',JSON.stringify({report,issues},null,1))
 console.log(report)

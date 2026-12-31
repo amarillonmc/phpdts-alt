@@ -1,3 +1,4 @@
+import {DropTable} from "../engine/drop-list.mjs"
 // BUFFALO · itemhelp.php · f9b507c
 import * as R from "../engine/values.mjs"
 
@@ -17,7 +18,8 @@ export default function run(c, $) {
   }
   $.writefile = (R.str((R.str((R.str($.help_cache_dir) + R.str("/itemhelp_"))) + R.str($.item_cache_key))) + R.str(".htm"));
   if (R.bool((R.bool((R.bool(!R.bool(c.f.file_exists($.writefile))) || R.bool((R.bool(c.f.file_exists($.mapitemfile)) && R.bool((R.cmp(c.f.filemtime($.mapitemfile), c.f.filemtime($.writefile)) > 0)))))) || R.bool((R.bool(c.f.file_exists($.resourcesfile)) && R.bool((R.cmp(c.f.filemtime($.resourcesfile), c.f.filemtime($.writefile)) > 0))))))) {
-    $.itemhelpinfo = "<div align=\"middle\"><table>\n\t\t<tr>\n\t\t\t<td class=\"b1\" height=20px><span>⟪014533⟫</span></td>\n\t\t\t<td class=\"b1\"><span>⟪014534⟫</span></td>\n\t\t\t<td class=\"b1\"><span>⟪014535⟫</span></td>\n\t\t\t<td class=\"b1\"><span>⟪005841⟫/⟪013076⟫</span></td>\n\t\t\t<td class=\"b1\"><span>⟪011751⟫</span></td>\n\t\t\t<td class=\"b1\"><span>⟪014536⟫</span></td>\n\t\t</tr>\n\t\t";
+    const drops=new DropTable(["⟪014533⟫","⟪014534⟫","⟪014535⟫","⟪005841⟫/⟪013076⟫","⟪011751⟫","⟪014536⟫"]);
+    $.itemhelpinfo = "";
     $.itemlist = R.copy((R.bool(c.f.file_exists($.mapitemfile)) ? c.f.openfile($.mapitemfile) : R.record()));
     $.in = R.copy(c.f.sizeof($.itemlist));
     if (R.bool((R.bool(!R.bool(!R.bool($.hplsinfo))) && R.bool(c.f.is_array($.hplsinfo))))) {
@@ -45,9 +47,10 @@ export default function run(c, $) {
         })(R.copy(c.f.array_pad(c.f.explode(",", R.at($.itemlist, $.i)), 8, "")));
         $.iskind = R.copy(c.f.trim($.iskind));
         $.pls_label = R.copy((R.bool(R.eq($.imap, 99)) ? "⟪014713⟫" : (R.bool((R.lookup($.plsinfo, $.imap) != null)) ? R.at($.plsinfo, $.imap) : ("⟪010771⟫#" + R.str($.imap)))));
-        R.modify(R.slot($, "itemhelpinfo"), ".", ("<tr><td class=\"b3\" height=20px><span>" + R.str($.pls_label) + "</span></td>\n"));
-        R.modify(R.slot($, "itemhelpinfo"), ".", ("<td class=\"b3\"><span>" + R.str($.iname) + "</span></td>\n"));
-        R.modify(R.slot($, "itemhelpinfo"), ".", "<td class=\"b3\"><span>");
+        R.modify(R.slot($, "itemhelpinfo"), ".", drops.row($));
+        R.modify(R.slot($, "itemhelpinfo"), ".", ("<td>" + R.str($.pls_label) + "</td>"));
+        R.modify(R.slot($, "itemhelpinfo"), ".", ("<td>" + R.str($.iname) + "</td>"));
+        R.modify(R.slot($, "itemhelpinfo"), ".", "<td>");
         if (R.bool(R.eq(c.f.substr($.ikind, 0, 2), "GB"))) {
           if (R.bool(R.eq($.ikind, "GBr"))) {
             R.modify(R.slot($, "itemhelpinfo"), ".", "⟪004325⟫");
@@ -87,9 +90,9 @@ export default function run(c, $) {
             }
           }
         }
-        R.modify(R.slot($, "itemhelpinfo"), ".", "</span></td>\n");
-        R.modify(R.slot($, "itemhelpinfo"), ".", ("<td class=\"b3\"><span>" + R.str($.ieff) + "/" + R.str($.ista) + "</span></td>\n"));
-        R.modify(R.slot($, "itemhelpinfo"), ".", "<td class=\"b3\"><span>");
+        R.modify(R.slot($, "itemhelpinfo"), ".", "</td>");
+        R.modify(R.slot($, "itemhelpinfo"), ".", ("<td>" + R.str($.ieff) + "/" + R.str($.ista) + "</td>"));
+        R.modify(R.slot($, "itemhelpinfo"), ".", "<td>");
         $.sk_parts = R.record();
         if (R.bool(!R.eq($.iskind, "", true))) {
           $.sk_chars = R.copy(c.f.preg_split("//u", $.iskind, (-R.num(1)), c.constant("PREG_SPLIT_NO_EMPTY")));
@@ -103,17 +106,17 @@ export default function run(c, $) {
           }
         }
         R.modify(R.slot($, "itemhelpinfo"), ".", c.f.implode("+", $.sk_parts));
-        R.modify(R.slot($, "itemhelpinfo"), ".", "</span></td>\n");
-        R.modify(R.slot($, "itemhelpinfo"), ".", "<td class=\"b3\"><span>");
+        R.modify(R.slot($, "itemhelpinfo"), ".", "</td>");
+        R.modify(R.slot($, "itemhelpinfo"), ".", "<td>");
         if (R.bool(R.eq($.iarea, 99))) {
           R.modify(R.slot($, "itemhelpinfo"), ".", "⟪022781⟫");
         } else {
           R.modify(R.slot($, "itemhelpinfo"), ".", (R.str($.iarea) + "⟪010133⟫"));
         }
-        R.modify(R.slot($, "itemhelpinfo"), ".", ("⟪011871⟫" + R.str($.inum) + "⟪007061⟫</span></td></tr>\n"));
+        R.modify(R.slot($, "itemhelpinfo"), ".", ("⟪011871⟫" + R.str($.inum) + "⟪007061⟫</td></tr>"));
       }
     }
-    R.modify(R.slot($, "itemhelpinfo"), ".", "</table></div><br>\n");
+    $.itemhelpinfo = drops.finish($.itemhelpinfo);
     c.f.writeover($.writefile, $.itemhelpinfo);
   } else {
     $.itemhelpinfo = R.copy(c.f.file_get_contents($.writefile));

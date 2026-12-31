@@ -17,18 +17,29 @@ function report(error:unknown,where:string){
 }
 try{await world.open()}
 catch(error){report(error,'startup');throw Error('World initialization failed')}
-let busy=0,ticking=false
+let busy=0,ticking=false,closing=false
+const idle=Promise.withResolvers<void>()
+function finish(){
+  if(closing&&!busy&&!ticking)idle.resolve()
+}
 const clock=setInterval(async ()=>{
+  if(closing||ticking)return
   if(!world.store.healthy)throw Error('World connection lost')
-  if(ticking||busy>10)return
+  if(busy>10)return
   ticking=true
   try{await world.tick()}
   catch(error){report(error,'room clock')}
-  finally{ticking=false}
+  finally{ticking=false;finish()}
 },1000)
 port.on('message',async(call:Call|{close:true})=>{
+  if(closing)return
   if('close' in call){
+    // Calls received before close are already counted. The clock performs
+    // housekeeping outside the turn queue and can still need the pool.
+    closing=true
     clearInterval(clock)
+    finish()
+    await idle.promise
     await world.close()
     send({id:0,shutdown:true})
     port.close()
@@ -43,6 +54,6 @@ port.on('message',async(call:Call|{close:true})=>{
     report(error,request.page)
     send({id,result:failure(request,new Notice('failure',500),world.catalog)})
     if(!world.store.healthy)throw Error('World connection lost')
-  }finally{busy--}
+  }finally{busy--;finish()}
 })
 send({id:0,ready:true})

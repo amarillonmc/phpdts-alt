@@ -1,3 +1,4 @@
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · include/game/quest.func.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -427,7 +428,7 @@ export default function run(c, $) {
           c.f.quest_spawn_item($.item_key, R.slot($, "data"));
         }
       }
-      R.modify(R.slot($, "log"), ".", (R.str((R.str("<span class=\"yellow\">⟪022889⟫") + R.str(R.at(R.at(R.at(R.at($.clbpara, "quest"), "active"), $.qid), "title")))) + R.str(" ⟪022890⟫</span><br>")));
+      R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("questStart",{title:R.at(R.at(R.at(R.at($.clbpara,"quest"),"active"),$.qid),"title")}))+'</span>'+"<br>");
       $.start_note = R.copy(c.f.quest_flavor_note($.qid, "start"));
       if (R.bool(!R.eq($.start_note, "", true))) {
         R.modify(R.slot($, "log"), ".", (R.str((R.str("<span class=\"clan\">") + R.str($.start_note))) + R.str("</span><br>")));
@@ -457,7 +458,7 @@ export default function run(c, $) {
       }
       $.is_quest_item = !R.bool(!R.bool(R.lookup($.itmpara, "IsQuestItem")));
       $.itmpara = R.copy((R.bool(!R.bool($.itmpara)) ? "" : c.f.json_encode($.itmpara, c.constant("JSON_UNESCAPED_UNICODE"))));
-      $.item_label = R.copy((R.bool($.is_quest_item) ? "⟪022891⟫" : "⟪022892⟫"));
+
       if (R.bool(!R.bool(R.lookup($.data, "itms0")))) {
         R.child(R.slot($, "data"), "itm0").value = R.copy(R.at($.item, "itm"));
         R.child(R.slot($, "data"), "itmk0").value = R.copy(R.at($.item, "itmk"));
@@ -465,7 +466,7 @@ export default function run(c, $) {
         R.child(R.slot($, "data"), "itms0").value = R.copy(R.at($.item, "itms"));
         R.child(R.slot($, "data"), "itmsk0").value = R.copy(R.at($.item, "itmsk"));
         R.child(R.slot($, "data"), "itmpara0").value = R.copy($.itmpara);
-        R.modify(R.slot($, "log"), ".", (R.str((R.str((R.str((R.str("⟪007645⟫") + R.str($.item_label))) + R.str("<span class=\"yellow\">"))) + R.str(R.at($.item, "itm")))) + R.str("</span>⟪025703⟫<br>")));
+        R.modify(R.slot($,"log"),".",event(R.bool($.is_quest_item)?"questItem":"questReward",{item:'<span class="yellow">'+R.str(R.at($.item,"itm"))+'</span>'})+"<br>");
         return true;
       }
       $.db.query(("INSERT INTO " + R.str($.tablepre) + "mapitem (itm, itmk, itme, itms, itmsk, itmpara, pls) VALUES ('" + R.str(R.at($.item, "itm")) + "', '" + R.str(R.at($.item, "itmk")) + "', '" + R.str(R.at($.item, "itme")) + "', '" + R.str(R.at($.item, "itms")) + "', '" + R.str(R.at($.item, "itmsk")) + "', '" + R.str($.itmpara) + "', '" + R.str(R.at($.data, "pls")) + "')"));
@@ -473,7 +474,7 @@ export default function run(c, $) {
       if (R.bool(c.f.function_exists("check_add_searchmemory"))) {
         c.f.check_add_searchmemory($.iid, "itm", R.at($.item, "itm"), R.slot($, "data"));
       }
-      R.modify(R.slot($, "log"), ".", (R.str((R.str((R.str($.item_label) + R.str("<span class=\"yellow\">"))) + R.str(R.at($.item, "itm")))) + R.str("</span>⟪022893⟫<br>")));
+      R.modify(R.slot($,"log"),".",event(R.bool($.is_quest_item)?"questItemGround":"questRewardGround",{item:'<span class="yellow">'+R.str(R.at($.item,"itm"))+'</span>'})+"<br>");
       return true;
       return null;
     } finally { R.release($); }
@@ -807,7 +808,7 @@ export default function run(c, $) {
         R.child(R.slot($, "qstate"), "linked_npc_id").value = 0;
         R.remove($.qstate, "target_pls");
         R.child(R.slot($, "qstate"), "step").value = 2;
-        R.child(R.slot($, "qstate"), "step_desc").value = (R.str((R.str((R.str((R.str("⟪017334⟫") + R.str(R.at($.qstate, "progress")))) + R.str("/"))) + R.str($.need))) + R.str("⟪022903⟫"));
+        R.child(R.slot($,"qstate"),"step_desc").value = event("questCandy",{count:R.at($.qstate,"progress"),need:$.need});
         $.db.query(("DELETE FROM " + R.str($.tablepre) + "players WHERE pid='" + R.str(R.at($.npc, "pid")) + "'"));
         return (-R.num(1));
       }

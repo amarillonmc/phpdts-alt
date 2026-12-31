@@ -1,3 +1,6 @@
+import {entryTag,playDraftField} from './play-draft.mjs'
+import {arenaDate} from './time.mjs'
+import {escapeHtml} from './strings.mjs'
 import {locationStill} from './scenes.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -6,10 +9,10 @@ import {bool,str,int,at,keys,vals} from './values.mjs'
 const template=name=>'gamedata/templates/1_'+name+'.tpl.php'
 const html=text=>str(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const sub=(c,$,name)=>c.include(c.f.template(name),$)
-function fragment(c,$,name){
+function fragment(c,$,name,id=template(name)){
   c.buffers.push([])
   try{
-    c.resources.modules.get(template(name))(c,$)
+    c.resources.modules.get(id)(c,$)
     return c.buffers.at(-1).join('')
   }finally{c.buffers.pop()}
 }
@@ -34,8 +37,37 @@ function select(name,choice,options,label){
   return `<select aria-label="${label}" name="${name}" onchange="buffaloPreference({${name}:this.value})">${options.map(([id,text])=>`<option value="${id}"${id===choice?' selected':''}>${text}</option>`).join('')}</select>`
 }
 export function switcher(t,lang,skin){
-  return `<div class="bf-prefs" onkeyup="event.stopPropagation()"><label>${globe}${select('language',lang,[['zh-Hans','简体中文'],['zh-Hant','繁體中文'],['en','English']],t('language'))}</label>
+  return `<div class="bf-prefs" data-save-error="${t('displayError')}" onkeydown="event.stopPropagation()" onkeyup="event.stopPropagation()"><label>${globe}${select('language',lang,[['zh-Hans','简体中文'],['zh-Hant','繁體中文'],['en','English']],t('language'))}</label>
     <label>${select('skin',skin,[['universal',t('universal')],['classic',t('classic')],['nouveau','Nouveau'],['mobile',t('mobile')]],t('theme'))}</label></div>`
+}
+
+// An entry draft may travel only within this account, room and round.
+function entryKey(c,$){
+  const tag=entryTag(c,$)
+  return tag?' data-bf-entry="'+tag+'"':''
+}
+function originalHeader(c,$,t,skin,id){
+  const template=fragment(c,$,'header',id).replace('<span>⟪006497⟫</span>','<span>'+t('siteMenu')+'</span>')
+  const controls=switcher(t,c.options.language,skin)
+  if(skin==='classic'){
+    c.emit(template,playDraftField(c),`<div class="bf-classic-tools"${entryKey(c,$)}>${controls}</div>`)
+    return 1
+  }
+  const mobile=skin==='mobile'
+  const trigger=`<button type="button" class="bf-display-toggle${mobile?' mb-topbar__btn':''}" aria-label="${t('displaySettings')}" title="${t('displaySettings')}" popovertarget="bf-display">${globe}<span>${c.options.language==='en'?'EN':c.options.language==='zh-Hant'?'繁':'简'}</span></button>`
+  const panel=`<section popover="auto" id="bf-display" aria-label="${t('displaySettings')}"${entryKey(c,$)}>
+    <div><strong>${t('displaySettings')}</strong><button type="button" popovertarget="bf-display" popovertargetaction="hide" aria-label="${t('close')}">×</button></div>
+    ${controls}</section>`
+  const place=mobile?'<a href="?ui_mode=desktop" class="mb-topbar__btn':'<a href="?ui_mode=mobile" class="nv-topbar__tool"'
+  const start=template.indexOf(place)
+  if(start<0)throw Error('Missing layout switch '+skin)
+  // Mobile keeps the direct Classic shortcut in its navigation drawer.
+  const after=mobile?template.indexOf('</a>',start)+4:start
+  const source=template.slice(0,start)+trigger+template.slice(after)
+  const pos=source.indexOf('<main ')
+  if(pos<0)throw Error('Missing layout body '+skin)
+  c.emit(source.slice(0,pos),playDraftField(c),panel,source.slice(pos))
+  return 1
 }
 
 function header(c,$,t){
@@ -47,7 +79,7 @@ function header(c,$,t){
   const logged=bool($.cuser)
   const link=(key,url=key+'.php',label=key,extra='')=>`<a href="${url}" ${key===page?'aria-current="page"':''}>${t(label)}${extra}</a>`
   c.emit(base.slice(0,cut).replace(/<!DOCTYPE[^>]*>/i,'<!doctype html>').replace(/<title>[^<]*<\/title>/,'<title>'+t('title')+' · BUFFALO</title>'))
-  c.emit(`<header class="bf-bar"><div class="bf-inner">
+  c.emit(playDraftField(c),`<header class="bf-bar"${entryKey(c,$)}><div class="bf-inner">
     <a class="bf-brand" href="/" title="${t('title')}">${logo}<span>BUFFALO</span></a>
     <nav>${link('index','/','lobby')}${link('game')}${link('map')}${link('news')}${link('record','record.php','replay')}${link('help')}
       <details class="bf-more">
@@ -72,18 +104,70 @@ function footer(c,$){
   if(cut<0)throw Error('Missing game credits')
   c.emit('</main>',base.slice(cut))
 }
-const digits=n=>String(int(n)).padStart(2,'0')
-function serverTime($,lang){
-  return `<time>${lang==='en'?digits($.month)+'/'+digits($.day):digits($.month)+'-'+digits($.day)} ${digits($.hour)}:${digits($.min)}</time>`
+const serverTime=$=>'<time>'+arenaDate($)+'</time>'
+const battleLines=[['motto','011702','017391'],['killmsg','017244','017392'],['lastword','003513','017393']]
+function portrait(c,$,t,icon=0){
+  const gender=(id,field)=>`<label><input id="${id}" type="radio" name="gender" value="${field}"${($.gender==='f')===(field==='f')?' checked':''}>${html(at($.sexinfo,field))}</label>`
+  return `<h2>${t('entryPreview')}</h2>
+      <div id="userIconImg"><img width="140" height="80" src="${html(c.f.avatar_image_path($.gender,icon))}" alt="${icon}"></div>
+      ${bool($.username)?`<strong>${html($.username)}</strong>`:''}
+      <div class="bf-gender" role="group" aria-label="⟪011577⟫">${gender('male','m')}${gender('female','f')}</div>
+      <div class="bf-portrait-number">
+        <button type="button" data-step="-1" aria-label="${t('entryPrev')}">‹</button>
+        <select id="icon" name="icon" aria-label="⟪011580⟫">${vals($.iconarray).map(str).join('')}</select>
+        <button type="button" data-step="1" aria-label="${t('entryNext')}">›</button>
+      </div>
+      <small>${t('entryRandom')}</small>`
 }
+
+function registration(c,$,t){
+  sub(c,$,'header')
+  c.emit(`<section class="bf-entry bf-registration">
+    <header>
+      <div><h1>${t('register')}</h1><p>${t('registrationIntro')}</p></div>
+      <a href="/">${t('registrationBack')}${chevron}</a>
+    </header>
+    <form method="post" action="register.php" name="reg" id="reg" data-offline="${t('registrationError')}">
+      <input type="hidden" name="cmd" value="post_register">
+      <section class="bf-credentials">
+        <h2>${t('registrationDetails')}</h2>
+        <label>${t('username')}
+          <input type="text" name="username" maxlength="15" autocomplete="username" required spellcheck="false" autocapitalize="off" aria-describedby="signup-name">
+        </label>
+        <small id="signup-name">⟪017383⟫</small>
+        <div class="bf-pass-pair">
+          <label>${t('password')}
+            <input id="npass" type="password" name="npass" minlength="8" maxlength="256" autocomplete="new-password" required aria-describedby="signup-pass">
+          </label>
+          <label>${t('registrationConfirm')}
+            <input id="rnpass" type="password" name="rnpass" minlength="8" maxlength="256" autocomplete="new-password" required aria-describedby="signup-pass">
+          </label>
+        </div>
+        <small id="signup-pass">${t('registrationPasswordHint')}</small>
+      </section>
+      <section class="bf-identity">${portrait(c,$,t)}</section>
+      <section class="bf-register-lines">
+        <h2>${t('entryLines')} <small>${t('entryLimit')}</small></h2>
+        <div>${battleLines.map(([key,label,help])=>`<label><span>⟪${label}⟫</span>
+          <input type="text" name="${key}" maxlength="30" aria-describedby="guide-${key}" placeholder="${t('hint_'+key)}">
+          <small id="guide-${key}">⟪${help}⟫</small></label>`).join('')}</div>
+        <output id="notice" role="alert" tabindex="-1"></output>
+        <div class="bf-entry-actions">
+          <button type="reset" id="reset" name="reset">⟪016631⟫</button>
+          <button type="submit" id="post">${t('register')}${chevron}</button>
+        </div>
+      </section>
+    </form>
+  </section>`)
+  sub(c,$,'footer')
+}
+
 // Keep the entry form tied to the same eligible titles, classes, races and
 // portrait limits as the other layouts. A hidden option must never grant it.
 function entry(c,$,t){
   sub(c,$,'header')
   const icon=int($.select_icon)
   const current=icon>=0&&icon<=c.f.player_icon_limit($.gender)?icon:0
-  const lines=[['motto','011702','017391'],['killmsg','017244','017392'],['lastword','003513','017393']]
-  const gender=(id,field)=>`<label><input id="${id}" type="radio" name="gender" value="${field}"${($.gender==='f')===(field==='f')?' checked':''}>${html(at($.sexinfo,field))}</label>`
   const opt=(key,label)=>`<option value="${int(key)}">${html(label)}</option>`
   const classes=(values,label)=>`<optgroup label="⟪${label}⟫">${vals(values).map(k=>opt(k,at($.clubinfo,k))).join('')}</optgroup>`
   const titles=bool($.udata)?vals(at($.nicksrev,'nicks')).map(id=>{
@@ -98,16 +182,7 @@ function entry(c,$,t){
     <form method="post" action="valid.php" name="valid" id="bf-entry" autocomplete="off">
     <input type="hidden" name="mode" value="enter">
     <section class="bf-identity">
-      <h2>${t('entryPreview')}</h2>
-      <div id="userIconImg"><img width="140" height="80" src="${html(c.f.avatar_image_path($.gender,current))}" alt="${current}"></div>
-      <strong>${html($.username)}</strong>
-      <div class="bf-gender" role="group" aria-label="⟪011577⟫">${gender('male','m')}${gender('female','f')}</div>
-      <div class="bf-portrait-number">
-        <button type="button" data-step="-1" aria-label="${t('entryPrev')}">‹</button>
-        <select id="icon" name="icon" aria-label="⟪011580⟫">${vals($.iconarray).map(str).join('')}</select>
-        <button type="button" data-step="1" aria-label="${t('entryNext')}">›</button>
-      </div>
-      <small>${t('entryRandom')}</small>
+      ${portrait(c,$,t,current)}
       ${c.f.talent_enabled()?`<label class="bf-race">${t('entryAppearance')}
       <select name="race">${keys($.entry_races).map(key=>opt(key,at($.entry_races,key))).join('')}</select></label>
       <small>⟪017401⟫</small>`:''}
@@ -121,7 +196,7 @@ function entry(c,$,t){
           <small>${t('entryClassHelp')}</small></div>`:''}
       </div><output id="nickcmt" for="nick" aria-live="polite"></output>`:''}
      <h2>${t('entryLines')} <small>${t('entryLimit')}</small></h2>
-     ${lines.map(([key,label,help])=>`<label class="bf-entry-line"><span>⟪${label}⟫</span><input type="text" name="${key}" maxlength="30" title="⟪${help}⟫" placeholder="${t('hint_'+key)}" value="${html($[key])}"></label>`).join('')}
+     ${battleLines.map(([key,label,help])=>`<label class="bf-entry-line"><span>⟪${label}⟫</span><input type="text" name="${key}" maxlength="30" title="⟪${help}⟫" placeholder="${t('hint_'+key)}" value="${escapeHtml($[key],3,'UTF-8',false)}"></label>`).join('')}
      <div class="bf-entry-actions">
       <button type="reset" name="reset">⟪016631⟫</button>
       <button type="submit" name="enter" value="1">${t('entryStart')}${chevron}</button>
@@ -165,7 +240,7 @@ function lobby(c,$,t){
       </section>
     </div>
     <div class="bf-census"><dl>${stat('total','validnum')}${stat('survivors','alivenum')}${stat('dead','deathnum')}</dl>
-      <div class="bf-clock">${t('serverTime')}${serverTime($,c.options.language)}</div>
+      <div class="bf-clock">${t('serverTime')}${serverTime($)}</div>
       <button type="button" class="bf-rooms" onclick="showModalDialog(document.getElementById('roomlist'))">${t('rooms')}${chevron}</button>
     </div>
     <div class="bf-panels">
@@ -237,7 +312,7 @@ function profile(c,$,t){
       <div class="bf-summary"><strong id="nickinfo">${r[0][0]}</strong>
         <span>${t('playerNo',{sex:str(at($.sexinfo,$.gd)),n:str($.sNo)})}</span>
         <span>${t('weather')} · <span id="weather-name">${str(at($.wthinfo,$.weather))}</span></span>
-        <span>${serverTime($,c.options.language)} ${hostile}</span>
+        <span>${serverTime($)} ${hostile}</span>
       </div>
       <div class="bf-stats">
         <div class="bf-identity"><div class="bf-avatar">${r[1][0]}</div>
@@ -309,8 +384,24 @@ function field(c,$,t){
 
 export function universal(root,override){
   const translator=texts(root,override),handlers=new Map()
-  for(const [name,view] of Object.entries({header,footer,index:lobby,game:field,profile,valid:entry})){
+  for(const [name,view] of Object.entries({header,footer,index:lobby,game:field,profile,valid:entry,register:registration})){
     handlers.set(template(name),(c,$)=>{view(c,$,translator(c));return 1})
+  }
+  handlers.entryCaption=c=>translator(c)('entryStart')
+  handlers.original=new Map()
+  // The old layouts share one credentials table for sign-up and password
+  // changes. Only the latter may leave both new-password fields empty.
+  handlers.original.set(template('userbasicdata'),(c,$)=>{
+    const fields=fragment(c,$,'userbasicdata')
+    const t=translator(c)
+    c.emit(c.constants.CURSCRIPT==='register'?fields
+      .replace('⟪017384⟫',t('registrationPasswordHint'))
+      .replace('⟪017384⟫',t('registrationRepeatHint')):fields)
+    return 1
+  })
+  for(const [index,skin] of ['classic','nouveau','mobile'].entries()){
+    const id=`gamedata/templates/${index+1}_header.tpl.php`
+    handlers.original.set(id,(c,$)=>originalHeader(c,$,translator(c),skin,id))
   }
   return handlers
 }

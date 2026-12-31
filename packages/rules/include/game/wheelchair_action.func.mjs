@@ -1,3 +1,4 @@
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · include/game/wheelchair_action.func.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -49,17 +50,17 @@ export default function run(c, $) {
       $.deaths = R.record();
       $.chat = R.record();
       $.since = (R.num(R.int($.now)) - R.num(120));
-      $.r = R.copy($.db.query(("SELECT time,send,recv FROM " + R.str($.tablepre) + "chat WHERE type=3 AND time>=" + R.str($.since) + " ORDER BY cid DESC LIMIT 100")));
+      $.r = R.copy($.db.query(("SELECT time,cid,recv FROM " + R.str($.tablepre) + "chat WHERE type=3 AND time>=" + R.str($.since) + " ORDER BY cid DESC LIMIT 100")));
       _loop2: while (R.bool(($.row = R.copy($.db.fetch_array($.r))))) {
         c.tick();
-        R.child(R.slot($, "chat"), (R.str((R.str(R.at($.row, "time")) + R.str("|"))) + R.str(R.at($.row, "send")))).value = R.int(R.at($.row, "recv"));
+        R.child(R.slot($, "chat"), (R.str((R.str(R.at($.row, "time")) + R.str("|"))) + R.str(R.at($.row, "cid")))).value = R.int(R.at($.row, "recv"));
       }
-      $.r = R.copy($.db.query(("SELECT time,news,a,b,c FROM " + R.str($.tablepre) + "newsinfo WHERE time>=" + R.str($.since) + " AND news LIKE 'death%' ORDER BY nid DESC LIMIT 100")));
+      $.r = R.copy($.db.query(("SELECT time,news,a,b,c,deathcid FROM " + R.str($.tablepre) + "newsinfo WHERE time>=" + R.str($.since) + " AND news LIKE 'death%' ORDER BY nid DESC LIMIT 100")));
       _loop3: while (R.bool(($.row = R.copy($.db.fetch_array($.r))))) {
         c.tick();
         $.victim = R.copy(c.f.explode("|", R.at($.row, "a")));
         $.victim = R.copy(c.f.end($.victim));
-        $.key = (R.str((R.str(R.at($.row, "time")) + R.str("|"))) + R.str($.victim));
+        $.key = (R.str((R.str(R.at($.row, "time")) + R.str("|"))) + R.str(R.at($.row, "deathcid")));
         if (R.bool((R.bool(!R.bool((R.lookup($.chat, $.key) != null))) || R.bool(!R.bool(c.f.in_array(R.at($.row, "news"), R.list(["death20", "death21", "death22", "death23", "death24", "death25", "death29", "death60"]), true)))))) {
           continue _loop3;
         }
@@ -108,9 +109,9 @@ export default function run(c, $) {
           c.f.move(R.int($.dest), R.slot($, "data"));
           $.cmdcdtime = R.copy($.movecoldtime);
           if (R.bool(!R.eq(R.at($.data, "pls"), $.old))) {
-            c.f.wheelchair_log($.skill, (R.str((R.str((R.str($.reason) + R.str("⟪024229⟫ "))) + R.str((R.lookup($.plsinfo, R.at($.data, "pls"), true) ?? (R.lookup(R.lookup($.hplsinfo, R.at($.data, "pgroup"), true), R.at($.data, "pls"), true) ?? R.at($.data, "pls")))))) + R.str("。")));
+            c.f.wheelchair_log($.skill,event("assistArrive",{reason:$.reason,place:($.plsinfo?.[$.data.pls]??$.hplsinfo?.[$.data.pgroup]?.[$.data.pls]??$.data.pls)}));
           } else {
-            c.f.wheelchair_log($.skill, (R.str($.reason) + R.str("⟪024230⟫")));
+            c.f.wheelchair_log($.skill,event("assistFailed",{reason:$.reason}));
           }
           return true;
         }
@@ -153,7 +154,7 @@ export default function run(c, $) {
         $.item = R.copy(c.f.wheelchair_item($.data, (R.str("itm") + R.str($.i))));
         if (R.bool(c.f.wheelchair_junk($.data, $.item))) {
           c.f.itemdrop((R.str("itm") + R.str($.i)), R.slot($, "data"));
-          c.f.wheelchair_log("⟪006495⟫", (R.str((R.str("⟪024231⟫ ") + R.str(R.at($.item, "itm")))) + R.str("⟪024232⟫")));
+          c.f.wheelchair_log("⟪006495⟫",event("assistSpace",{item:$.item.itm}));
           return !R.bool(R.lookup($.data, (R.str("itms") + R.str($.i))));
         }
       }
@@ -191,13 +192,13 @@ export default function run(c, $) {
         c.f.itemuse(0, R.slot($, "data"));
         $.after = R.copy(c.f.wheelchair_power($.data, true));
         if (R.bool((R.cmp($.after, $.before) > 0))) {
-          c.f.wheelchair_log("⟪006495⟫", (R.str((R.str((R.str((R.str((R.str((R.str("⟪024233⟫ ") + R.str(R.at($.item, "itm")))) + R.str("⟪024234⟫ "))) + R.str($.before))) + R.str(" → "))) + R.str($.after))) + R.str("。")));
+          c.f.wheelchair_log("⟪006495⟫",event("assistEquipped",{item:$.item.itm,before:$.before,after:$.after}));
         }
         return !R.bool(R.lookup($.data, "itms0"));
       }
       if (R.bool((R.bool($.prepare) && R.bool(c.f.wheelchair_junk($.data, $.item))))) {
         c.f.itemdrop("itm0", R.slot($, "data"));
-        c.f.wheelchair_log("⟪006495⟫", (R.str((R.str("⟪024235⟫ ") + R.str(R.at($.item, "itm")))) + R.str("⟪024236⟫")));
+        c.f.wheelchair_log("⟪006495⟫",event("assistReject",{item:$.item.itm}));
         return !R.bool(R.lookup($.data, "itms0"));
       }
       if (R.bool((R.bool($.prepare) && R.bool(c.f.in_array(R.at($.item, "itmk"), R.list(["HH", "HS", "HB"]), true))))) {
@@ -209,7 +210,7 @@ export default function run(c, $) {
             if (R.bool(!R.bool(R.lookup($.data, "itms0")))) {
               $.cmd = "";
               $.mode = "command";
-              c.f.wheelchair_log("⟪006495⟫", (R.str((R.str("⟪024237⟫ ") + R.str(R.at($.item, "itm")))) + R.str("。")));
+              c.f.wheelchair_log("⟪006495⟫",event("assistStack",{item:$.item.itm}));
               return true;
             }
           }
@@ -223,7 +224,7 @@ export default function run(c, $) {
         if (R.bool(!R.bool(R.lookup($.data, "itms0")))) {
           $.cmd = "";
           $.mode = "command";
-          c.f.wheelchair_log("⟪006495⟫", (R.str((R.str("⟪000058⟫ ") + R.str(R.at($.item, "itm")))) + R.str(" ⟪024238⟫")));
+          c.f.wheelchair_log("⟪006495⟫",event("assistKeep",{item:$.item.itm}));
           return true;
         }
       }
@@ -264,13 +265,13 @@ export default function run(c, $) {
         if (R.bool((R.cmp($.use, 0) >= 0))) {
           $.name = R.copy(R.at($.data, (R.str("itm") + R.str($.use))));
           c.f.itemuse($.use, R.slot($, "data"));
-          c.f.wheelchair_log("⟪006495⟫", (R.str((R.str((R.str((R.str((R.str((R.str((R.str((R.str((R.str((R.str((R.str((R.str("⟪007650⟫") + R.str((R.bool($.lowhp) ? "⟪001280⟫" : "⟪001913⟫")))) + R.str("⟪024239⟫ "))) + R.str($.name))) + R.str("⟪024240⟫ "))) + R.str($.hp))) + R.str(" → "))) + R.str(R.at($.data, "hp")))) + R.str("⟪024241⟫ "))) + R.str($.sp))) + R.str(" → "))) + R.str(R.at($.data, "sp")))) + R.str("。")));
+          c.f.wheelchair_log("⟪006495⟫",event("assistHeal",{stat:R.bool($.lowhp)?"⟪001280⟫":"⟪001913⟫",item:$.name,hp:$.hp,newHp:$.data.hp,sp:$.sp,newSp:$.data.sp}));
         } else if (R.bool((R.bool((R.cmp(R.at($.data, "skillpoint"), 0) > 0)) && R.bool(c.f.in_array("f_heal", (R.lookup(R.lookup($.data, "clbpara", true), "skill", true) ?? R.record()), true))))) {
           c.f.upgclbskills("f_heal");
           if (R.bool(R.eq(($.opendialog ?? ""), "skillpage", true))) {
             R.remove($, "opendialog");
           }
-          c.f.wheelchair_log("⟪006495⟫", (R.str((R.str((R.str((R.str((R.str((R.str((R.str((R.str("⟪024242⟫ ") + R.str($.hp))) + R.str(" → "))) + R.str(R.at($.data, "hp")))) + R.str("⟪024241⟫ "))) + R.str($.sp))) + R.str(" → "))) + R.str(R.at($.data, "sp")))) + R.str("。")));
+          c.f.wheelchair_log("⟪006495⟫",event("assistSelfHeal",{hp:$.hp,newHp:$.data.hp,sp:$.sp,newSp:$.data.sp}));
         } else {
           break _loop9;
         }
@@ -289,7 +290,7 @@ export default function run(c, $) {
           $.before = R.copy(c.f.wheelchair_power($.data, true));
           c.f.itemuse($.i, R.slot($, "data"));
           if (R.bool((R.cmp(c.f.wheelchair_power($.data, true), $.before) > 0))) {
-            c.f.wheelchair_log("⟪006495⟫", (R.str((R.str((R.str((R.str((R.str((R.str("⟪024243⟫ ") + R.str(R.at($.item, "itm")))) + R.str("⟪024234⟫ "))) + R.str($.before))) + R.str(" → "))) + R.str(c.f.wheelchair_power($.data, true)))) + R.str("。")));
+            c.f.wheelchair_log("⟪006495⟫",event("assistEquipped",{item:$.item.itm,before:$.before,after:c.f.wheelchair_power($.data,true)}));
             $.changed = true;
           }
           if (R.bool((R.bool($.coldtimeon) && R.bool($.changed)))) {
@@ -331,7 +332,7 @@ export default function run(c, $) {
           R.remove($, "opendialog");
         }
         if (R.bool((R.cmp(R.at($.data, "skillpoint"), $.before) < 0))) {
-          c.f.wheelchair_log("⟪006500⟫", (R.str((R.str((R.str((R.str("⟪024244⟫ ") + R.str(R.at(R.at($.cskills, $.skill), "name")))) + R.str("⟪001510⟫ "))) + R.str((R.num($.before) - R.num(R.at($.data, "skillpoint")))))) + R.str(" ⟪024245⟫")));
+          c.f.wheelchair_log("⟪006500⟫",event("assistLearn",{skill:$.cskills[$.skill].name,points:R.num($.before)-R.num($.data.skillpoint)}));
           return true;
         }
       }
@@ -401,7 +402,7 @@ export default function run(c, $) {
       R.child(R.child(R.child(R.slot($, "data"), "clbpara"), "wheelchair"), "working_hunt").value = R.copy($.hunt);
       if (R.bool((R.bool(c.f.in_array(R.int(R.at($.data, "pose")), R.list([3, 5]), true)) && R.bool(c.f.in_array(1, $.apose))))) {
         R.child(R.slot($, "data"), "pose").value = 1;
-        c.f.wheelchair_log("⟪005493⟫", (R.str((R.str("⟪024248⟫") + R.str(R.at($.poseinfo, 1)))) + R.str("⟪024249⟫")));
+        c.f.wheelchair_log("⟪005493⟫",event("assistPose",{stance:$.poseinfo[1]}));
       }
       $.seen = R.copy((R.lookup(R.lookup(R.lookup($.data, "clbpara", true), "wheelchair", true), "seen", true) ?? R.record()));
       if (R.bool((R.bool((R.bool((R.bool($.seen) && R.bool((R.cmp((R.num($.now) - R.num(R.at($.seen, "time"))), 120) <= 0)))) && R.bool(c.f.wheelchair_hunt_match($.seen, $.hunt)))) && R.bool(!R.eq(R.at($.seen, "pls"), R.at($.data, "pls")))))) {
@@ -556,7 +557,7 @@ export default function run(c, $) {
               $.item = R.copy(c.f.wheelchair_item($.corpse, $.slot));
               if (R.bool((R.bool((R.bool(!R.bool(!R.bool(R.lookup($.item, "itms")))) && R.bool(c.f.wheelchair_material($.data, $.item)))) && R.bool(!R.bool(R.lookup($.data, "itms0")))))) {
                 c.f.getcorpse($.slot, R.slot($, "data"));
-                c.f.wheelchair_log("⟪006497⟫", (R.str((R.str("⟪024260⟫ ") + R.str(R.at($.item, "itm")))) + R.str("。")));
+                c.f.wheelchair_log("⟪006497⟫",event("assistRemains",{item:$.item.itm}));
                 return true;
               }
             }
@@ -587,7 +588,7 @@ export default function run(c, $) {
                 R.child(R.slot($, "data"), "action").value = "corpse";
                 R.child(R.slot($, "data"), "bid").value = R.copy(R.at($.corpse, "pid"));
                 c.f.getcorpse($.slot, R.slot($, "data"));
-                c.f.wheelchair_log("⟪006497⟫", (R.str((R.str("⟪024261⟫ ") + R.str(R.at($.item, "itm")))) + R.str("。")));
+                c.f.wheelchair_log("⟪006497⟫",event("assistSightLoot",{item:$.item.itm}));
                 return true;
               }
             }
@@ -725,7 +726,7 @@ export default function run(c, $) {
           R.child(R.child(R.child(R.slot($, "data"), "clbpara"), "wheelchair"), "hunt").value = R.dict(["kind", R.copy($.kind), "target", R.copy($.target), "label", R.copy($.label)]);
           R.remove(R.at(R.at(R.at($.data, "clbpara"), "wheelchair"), "paused"), "wc_hunt");
           R.child(R.child(R.child(R.slot($, "data"), "clbpara"), "wheelchair"), "hunt_tries").value = 0;
-          c.f.wheelchair_log("⟪005493⟫", (R.str((R.str("⟪024273⟫ ") + R.str($.label))) + R.str("⟪024274⟫")));
+          c.f.wheelchair_log("⟪005493⟫",event("pursuitChosen",{target:$.label}));
         }
       } else {
         c.f.wheelchair_log("⟦i00900⟧", "⟪024275⟫");

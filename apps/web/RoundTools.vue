@@ -5,9 +5,10 @@ import {t} from './ui.ts'
 const props=defineProps<{mode:'actors'|'overview'}>()
 const o=useOffice()
 interface Match{
-  round:number,state:number,room:number,alive:number,weather:number,hack:number,starttime:number,areatime:number,
+  round:number,state:number,room:number,roomKey:string,alive:number,weather:number,hack:number,starttime:number,areatime:number,
   now:number,zones:number,afkMin:number,states:Record<string,string>,weathers:Record<string,string>,places:Record<string,string>,
   order:number[],areaadd:number
+  bots?:{enabled:boolean,paused:boolean,waiting:number,scheduled:number,start:number,respawn:number}
 }
 interface Actor{pid:number,name:string,pls:number,lvl:number,hp:number,mhp:number,sp:number,msp:number,state:number,killnum:number}
 interface ActorDetail{id:number,name:string,fields:Record<string,number|string|null>,stamp:string,round:number}
@@ -40,6 +41,9 @@ function refresh(){
 }
 function move(id:number){
   if(!o.discard())return
+  match.value=editing.value=undefined
+  actors.value=[]
+  chosen.value=[]
   room.value=id
   void o.run(load)
 }
@@ -62,7 +66,8 @@ function command(label:string,action:string,extra:Params={},service='round'){
     t('askRound',{room:roomName(room.value),n:match.value.round,action:t(label)})
   if(!confirm(confirmText))return
   void o.run(async()=>{
-    const answer=await post<{count?:number,affected?:number}>(service,{action,round:match.value!.round,room:room.value,...extra})
+    const {round,room:roomId,roomKey}=match.value!
+    const answer=await post<{count?:number,affected?:number}>(service,{action,round,room:roomId,roomKey,...extra})
     o.dirty=false
     if(service==='rooms')room.value=0
     await o.refresh()
@@ -102,6 +107,18 @@ onMounted(()=>o.run(load))
         <button v-if="canManage" :disabled="!!o.pending" @click="command('closeIdle','idle',{},'rooms')">{{ t('closeIdle') }}</button>
       </div>
       <template v-if="canManage">
+        <section class="subpane" v-if="match.bots" data-bots>
+          <div class="office-row">
+            <h3>{{ t('botRoster') }}</h3>
+            <strong>{{ t(!match.bots.enabled?'botOff':match.bots.paused?'botPaused':'botOn') }}</strong>
+            <button type="button" v-if="match.bots.enabled&&match.state>=20" :disabled="!!o.pending"
+              @click="command(match.bots.paused?'botResume':'botPause','bots',{value:match.bots.paused?0:1})">
+              {{ t(match.bots.paused?'botResume':'botPause') }}
+            </button>
+          </div>
+          <p>{{ t('botCounts',{start:match.bots.start,scheduled:match.bots.scheduled,waiting:match.bots.waiting,rate:match.bots.respawn}) }}</p>
+          <small>{{ t('botHelp') }}</small>
+        </section>
         <details class="subpane">
           <summary>{{ t('zoneOrder') }} · {{ asTime(match.areatime) }}</summary>
           <div class="zones-grid"><span v-for="(id,i) of areas" :key="i" :class="{banned:i<=match.zones,upcoming:i<=match.zones+match.areaadd&&i>match.zones}">{{ i+1 }} · {{ plain(match.places[id]||id) }}</span></div>
@@ -141,7 +158,7 @@ onMounted(()=>o.run(load))
     </template>
     <template v-if="match&&mode==='actors'">
       <form class="office-row" @submit.prevent="page()">
-        <select v-model="kind" :aria-label="t('kind')" :disabled="!!o.pending" @change="page()"><option value="pc">{{ t('pc') }}</option><option value="npc">NPC</option></select>
+        <select v-model="kind" :aria-label="t('kind')" :disabled="!!o.pending" @change="page()"><option value="pc">{{ t('pc') }}</option><option value="npc">NPC</option><option value="bot">BOT</option></select>
         <input v-model="q" type="search" :placeholder="t('findActor')">
         <button>{{ t('query') }}</button>
       </form>

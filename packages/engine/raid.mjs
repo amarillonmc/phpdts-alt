@@ -37,6 +37,15 @@ export function raidNews(f,news,time,a,b,c){
   return '<li>'+clock+'<span class="'+tone+'">'+message+'</span><br>\n'
 }
 
+// The original caller sometimes supplies an internal cause instead of
+// visible text. Keep this translation in the event saved for each viewer.
+export function raidReturn(part,reason,place){
+  if(reason==='wipe_no_corpse')reason=event('raidNoBody')
+  if(reason==='old_corpse_wipe')reason=event('raidRemainsLost')
+  if(reason==='bird_direct_hit')reason=event('raidBirdLost',{bird})
+  return event('raidPartReturned',{reason,part,place})
+}
+
 export function raidPart(f,row,destination){
   const part=R.str(row.name)
   if(R.bool(row.deployed))return event('deployed',{part,destination})

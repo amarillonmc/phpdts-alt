@@ -7,7 +7,8 @@
       if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}
     })
   }
-  const entry=document.getElementById('bf-entry')
+  const signup=document.querySelector('.bf-registration #reg')
+  const entry=document.getElementById('bf-entry')||signup
   if(entry){
     const select=entry.querySelector('#icon')
     const nick=entry.querySelector('#nick')
@@ -29,7 +30,46 @@
       })
     }
     entry.addEventListener('reset',()=>requestAnimationFrame(()=>{showIcon();updateTitle()}))
-    entry.addEventListener('submit',()=>entry.classList.add('bf-submitting'))
+    if(signup){
+      const notice=signup.querySelector('#notice')
+      const submit=signup.querySelector('#post')
+      const reset=signup.querySelector('#reset')
+      const clear=()=>{
+        notice.textContent=''
+        for(const field of signup.querySelectorAll('[aria-invalid]'))field.removeAttribute('aria-invalid')
+      }
+      signup.addEventListener('reset',clear)
+      signup.addEventListener('input',clear)
+      signup.addEventListener('submit',async e=>{
+        e.preventDefault()
+        if(submit.disabled)return
+        clear()
+        const entries=new URLSearchParams(new FormData(signup))
+        submit.disabled=reset.disabled=true
+        signup.setAttribute('aria-busy','true')
+        try{
+          const reply=await fetch(signup.action,{method:'POST',body:entries,headers:{Accept:'application/json'}})
+          const data=await reply.json()
+          if(reply.ok&&data.url==='index.php'){
+            location.assign(data.url)
+            return
+          }
+          notice.textContent=data.info||data.error||signup.dataset.offline
+          const key={bad_name:'username',name_taken:'username',bad_password:'npass',password_mismatch:'rnpass'}[data.code]
+          const field=key?signup.elements.namedItem(key):null
+          if(field){
+            field.setAttribute('aria-invalid','true')
+            field.setAttribute('aria-errormessage','notice')
+          }
+        }catch{
+          notice.textContent=signup.dataset.offline
+        }finally{
+          submit.disabled=reset.disabled=false
+          signup.removeAttribute('aria-busy')
+        }
+        notice.focus()
+      })
+    }else entry.addEventListener('submit',()=>entry.classList.add('bf-submitting'))
     window.addEventListener('pageshow',()=>entry.classList.remove('bf-submitting'))
     updateTitle()
     showIcon()

@@ -1,3 +1,4 @@
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · include/game/elementmix.calc.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -87,9 +88,9 @@ export default function run(c, $) {
       $.esid = R.copy(R.at($.earr, 0));
       $.esnum = R.copy(R.at($.earr, 1));
       if (R.bool(R.eq($.spt, "corpse"))) {
-        R.modify(R.slot($, "log"), ".", ("<span class='grey'>⟪019820⟫" + R.str(R.at($.typeinfo, R.at($.edata, "type"))) + "⟪019821⟫<span class='red'>" + R.str($.esnum) + "</span>⟪000026⟫" + R.str(R.at($.elements_info, $.esid)) + "⟪019822⟫</span><br>"));
+        R.modify(R.slot($,"log"),".",'<span class="grey">'+R.str(event("elementCorpseClue",{body:R.str(R.at($.typeinfo,R.at($.edata,"type"))),amount:'<span class="red">'+R.str($.esnum)+'</span>',element:R.str(R.at($.elements_info,$.esid))}))+'</span>'+"<br>");
       } else {
-        R.modify(R.slot($, "log"), ".", ("<span class='grey'>⟪019823⟫" + R.str(R.at($.edata, "itm")) + "⟪001824⟫<span class='red'>" + R.str($.esnum) + "</span>⟪000026⟫" + R.str(R.at($.elements_info, $.esid)) + "⟪019822⟫</span><br>"));
+        R.modify(R.slot($,"log"),".",'<span class="grey">'+R.str(event("elementItemClue",{item:R.str(R.at($.edata,"itm")),amount:'<span class="red">'+R.str($.esnum)+'</span>',element:R.str(R.at($.elements_info,$.esid))}))+'</span>'+"<br>");
       }
       if (R.bool(!R.bool(R.lookup(R.lookup(R.lookup(R.lookup(R.lookup($.clbpara, "elements", true), "info", true), "hd", true), (R.str("h") + R.str($.erkey)), true), (R.str("s") + R.str($.eskey)))))) {
         R.child(R.child(R.child(R.child(R.child(R.slot($, "clbpara"), "elements"), "info"), "hd"), (R.str("h") + R.str($.erkey))), (R.str("s") + R.str($.eskey))).value = 1;

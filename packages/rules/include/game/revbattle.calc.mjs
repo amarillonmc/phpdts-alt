@@ -1,3 +1,5 @@
+import {npcCaption} from "../../../engine/combat-text.mjs"
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · include/game/revbattle.calc.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -208,7 +210,7 @@ export default function run(c, $) {
           R.modify(R.slot($, "r"), "+", $.sk_r);
         }
         if (R.bool((R.bool(R.eq($.weather, 18)) && R.bool(R.eq(R.at($.gamevars, "wth18pid"), R.at($.pa, "pid")))))) {
-          $.wthlastime = (R.num($.now) - R.num(R.at($.gamevars, "wth18stime")));
+          $.wthlastime = (R.num(c.globals.now) - R.num(R.at($.gamevars, "wth18stime")));
           $.wthlastime = R.copy((R.bool((R.cmp($.wthlastime, 420) <= 0)) ? $.wthlastime : (R.num(600) - R.num($.wthlastime))));
           $.wthpow = R.copy(c.f.min(7, c.f.max(1, c.f.round(R.arithmetic($.wthlastime, "/", 60)))));
           R.modify(R.slot($, "r"), "+", R.add(c.f.diceroll($.wthpow), c.f.diceroll($.wthpow)));
@@ -235,7 +237,7 @@ export default function run(c, $) {
       try {
         R.alias(R.slot($, "log"), R.slot(c.globals, "log"));
         if (R.bool(!R.bool(c.f.check_skill_unlock("inf_dizzy", $.pd)))) {
-          R.modify(R.slot($, "log"), ".", (R.str(R.at($.pd, "name")) + "⟪023184⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("enemyIsDizzy",{name:npcCaption($.pd)})+"<br>");
           $.r = 100;
         }
         return $.r;

@@ -42,7 +42,7 @@ export default function run(c, $) {
           if (R.bool($.portrait)) {
             c.emit("<a class=\"icon portrait-preview\" href=\"");
             c.emit($.portrait_url);
-            c.emit("\" aria-label=\"⟪016417⟫\">\n<img width=\"140\" src=\"");
+            c.emit("\" aria-label=\"⟪016417⟫\">\n<img loading=\"lazy\" decoding=\"async\" width=\"140\" src=\"");
             c.emit($.npc_icon_url);
             c.emit("\" alt=\"\">\n<span class=\"icona\">\n");
             $.portrait_preview = true;
@@ -50,7 +50,7 @@ export default function run(c, $) {
             c.include(c.f.template("large_avatar"), $, false, false);
             c.emit("</span>\n</a>\n");
           } else {
-            c.emit("<img width=\"140\" src=\"");
+            c.emit("<img loading=\"lazy\" decoding=\"async\" width=\"140\" src=\"");
             c.emit($.npc_icon_url);
             c.emit("\" alt=\"\">\n");
           }

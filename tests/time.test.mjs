@@ -1,6 +1,7 @@
 import {describe,expect,it} from 'vitest'
 import {gzipSync,gunzipSync} from 'node:zlib'
-import {time} from '../packages/engine/time.mjs'
+import {time,arenaDate} from '../packages/engine/time.mjs'
+import base from '../resources/rules/BUFFALO/resources_1.json' with {type:'json'}
 import {Catalog} from '../apps/server/catalog.ts'
 import {scene} from '../apps/server/replay.ts'
 import {json} from '../apps/server/contracts.ts'
@@ -34,6 +35,16 @@ describe.each([
       expect(loaded.at).toBe(clock)
     }
   })
+})
+it('uses the calendar suffix only in Chinese, even when the real weekday is Sunday',()=>{
+  const names=['Sun','Mon','Tue','Wed','Thu','Fri','Sat']
+  for(const [wday,weekday] of names.entries()){
+    const raw=arenaDate({week:base.week,wday,month:3,day:3+wday,hour:0,min:4})
+    expect(catalog.render(raw,'en')).toBe('03/0'+(3+wday)+' · '+weekday+' 00:04')
+    for(const lang of ['zh-Hans','zh-Hant']){
+      expect(catalog.render(raw,lang)).toBe('03月0'+(3+wday)+'日 星期'+'日一二三四五六'[wday]+' 00:04')
+    }
+  }
 })
 it('keeps control masks and midnight rollover numeric',()=>{
   expect(date('YmdHis')).toBe('20240229230705')

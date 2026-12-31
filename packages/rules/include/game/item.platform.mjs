@@ -1,3 +1,4 @@
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · include/game/item.platform.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -59,7 +60,7 @@ export default function run(c, $) {
           R.child(R.child(R.child(R.slot($, "data"), "clbpara"), "platform"), "hide_duration").value = 1;
           R.modify(R.slot($, "log"), ".", "⟪021877⟫<br>");
         } else {
-          R.modify(R.slot($, "log"), ".", ("⟪021878⟫<span class=\"yellow\">" + R.str($.duration) + "</span>⟪025703⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("platformCapacity",{limit:'<span class="yellow">'+R.str($.duration)+'</span>'})+"<br>");
         }
       } else {
         R.modify(R.slot($, "log"), ".", "⟪021879⟫<br>");
@@ -77,7 +78,7 @@ export default function run(c, $) {
           }
         }
       }
-      R.modify(R.slot($, "log"), ".", ("⟪021880⟫<span class=\"yellow\">" + R.str($.target_name) + "</span>⟪025703⟫<br>"));
+      R.modify(R.slot($,"log"),".",event("platformName",{target:'<span class="yellow">'+R.str($.target_name)+'</span>'})+"<br>");
       $.ibis_lines = R.dict(["⟦n00015⟧", "<span class=\"clan\">⟪021881⟫</span><br>", "⟦n00016⟧", "<span class=\"yellow\">⟪021882⟫</span><br>", "⟦n00017⟧", "<span class=\"lime\">⟪021883⟫</span><br>"]);
       if (R.bool((R.lookup($.ibis_lines, $.target_name) != null))) {
         R.modify(R.slot($, "log"), ".", R.at($.ibis_lines, $.target_name));
@@ -108,7 +109,7 @@ export default function run(c, $) {
       R.child(R.slot($, "capture_data"), $.itmpara_key).value = "";
       $.platform_data = R.copy(c.f.platform_filter_projectable_data($.capture_data));
       $.owner_name = R.copy((R.bool((R.lookup($.data, "name") != null)) ? R.at($.data, "name") : "⟪021884⟫"));
-      $.generated_name = R.copy(c.f.platform_config_value($.itmpara, R.list(["GeneratedItm", "generatedItm"]), ("【" + R.str($.owner_name) + "⟪021885⟫")));
+      $.generated_name = c.f.platform_config_value($.itmpara,R.list(["GeneratedItm","generatedItm"]),event("platformDevice",{owner:$.owner_name}));
       $.new_para = R.dict([
         "IsPlatformItem", 1,
         "platformPlayerMode", "REPLAY",
@@ -126,7 +127,7 @@ export default function run(c, $) {
       R.child(R.slot($, "data"), $.itms_key).value = R.copy(c.f.platform_config_value($.itmpara, R.list(["GeneratedItms", "generatedItms"]), 1));
       R.child(R.slot($, "data"), $.itmsk_key).value = R.copy(c.f.platform_config_value($.itmpara, R.list(["GeneratedItmsk", "generatedItmsk"]), (R.bool((R.lookup($.data, $.itmsk_key) != null)) ? R.at($.data, $.itmsk_key) : "")));
       R.child(R.slot($, "data"), $.itmpara_key).value = R.copy($.new_para);
-      R.modify(R.slot($, "log"), ".", ("⟪021886⟫<span class=\"yellow\">" + R.str($.generated_name) + "</span>⟪021887⟫<br>"));
+      R.modify(R.slot($,"log"),".",event("platformRecorded",{item:'<span class="yellow">'+R.str($.generated_name)+'</span>'})+"<br>");
       return null;
     } finally { R.release($); }
   });

@@ -1,3 +1,5 @@
+import {emotes} from "../../engine/chat.mjs"
+import {event} from "../../engine/events.mjs"
 // BUFFALO · include/global.func.php · f9b507c
 import * as R from "../../engine/values.mjs"
 
@@ -434,7 +436,7 @@ export default function run(c, $) {
         $.place = R.copy($.db.result($.result, 0));
         $.db.query(("INSERT INTO " + R.str($.tablepre) + "chat (type,`time`,send,recv,msg) VALUES ('3','" + R.str($.t) + "','" + R.str($.a) + "','" + R.str($.place) + "','" + R.str($.lastword) + "')"));
       }
-      $.db.query(("INSERT INTO " + R.str($.tablepre) + "newsinfo (`time`,`news`,`a`,`b`,`c`,`d`,`e`) VALUES ('" + R.str($.t) + "','" + R.str($.n) + "','" + R.str($.a) + "','" + R.str($.b) + "','" + R.str($.c) + "','" + R.str($.d) + "','" + R.str($.e) + "')"));
+      $.db.query(("INSERT INTO " + R.str($.tablepre) + "newsinfo (`time`,`news`,`a`,`b`,`c`,`d`,`e`,`deathcid`) VALUES ('" + R.str($.t) + "','" + R.str($.n) + "','" + R.str($.a) + "','" + R.str($.b) + "','" + R.str($.c) + "','" + R.str($.d) + "','" + R.str($.e) + "'," + R.int(R.value(_args[7]??0)) + ")"));
       return null;
     } finally { R.release($); }
   });
@@ -491,6 +493,7 @@ export default function run(c, $) {
       R.alias(R.slot($, "noisemode"), R.slot(c.globals, "noisemode"));
       $.result = R.copy($.db.query(("SELECT * FROM " + R.str($.gtablepre) + "game WHERE groomid = " + R.str($.groomid))));
       $.gameinfo = R.copy($.db.fetch_array($.result));
+      c.roomInstance = R.str($.gameinfo?.roominstance);
       if (R.bool(!R.bool(!R.bool($.gameinfo)))) {
         R.extract($, $.gameinfo);
       }
@@ -686,7 +689,7 @@ export default function run(c, $) {
           R.child(R.slot($, "chatdata"), "lastcid").value = R.copy(R.at($.chat, "cid"));
         }
         R.child(R.slot($, "chat"), "msg").value = R.copy(c.f.htmlspecialchars(R.at($.chat, "msg")));
-        R.child(R.slot($, "chat"), "msg").value = R.copy(c.f.preg_replace("/\\[(\\w+)\\]/", "<img src='img/emoticons/$1.png'>", R.at($.chat, "msg")));
+        R.child(R.slot($, "chat"), "msg").value = emotes(c, R.at($.chat, "msg"));
         if (R.bool(R.eq(R.at($.chat, "type"), "0"))) {
           $.msg = (R.str((R.str(("【" + R.str(R.at($.chatinfo, R.at($.chat, "type"))) + "】" + R.str(R.at($.chat, "send")) + "：" + R.str(R.at($.chat, "msg")))) + R.str(c.f.date("\\(H:i:s\\)", R.at($.chat, "time"))))) + R.str("<br>"));
         } else if (R.bool(R.eq(R.at($.chat, "type"), "1"))) {
@@ -722,7 +725,7 @@ export default function run(c, $) {
         c.tick();
         $.emfile = R.copy(_loop9Source[_loop9Key]);
         $.name = R.copy(c.f.basename($.emfile, ".png"));
-        R.child(R.slot($, "emdata")).value = ("<img src='" + R.str($.emdir) + R.str($.name) + ".png' alt='" + R.str($.name) + "' onClick=\"insertEm('" + R.str($.name) + "')\">");
+        R.child(R.slot($, "emdata")).value = ("<img loading='lazy' decoding='async' src='" + R.str($.emdir) + R.str($.name) + ".png' alt='" + R.str($.name) + "' onClick=\"insertEm('" + R.str($.name) + "')\">");
       }
       return $.emdata;
       return null;
@@ -1006,6 +1009,7 @@ export default function run(c, $) {
     if (_args.length <= 3) $.tiptype = "";
     try {
       R.alias(R.slot($, "iteminfo"), R.slot(c.globals, "iteminfo"));
+      if ($.info==="ticket") return event("ticketKind");
       R.alias(R.slot($, "tps_ik"), R.slot(c.globals, "tps_ik"));
       R.alias(R.slot($, "noitm"), R.slot(c.globals, "noitm"));
       if (R.bool(!R.bool($.info))) {

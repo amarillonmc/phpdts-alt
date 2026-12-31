@@ -71,6 +71,47 @@ const basePosition=fixtureObjects.position.bind(fixtureObjects)
 fixtureObjects.position=(s,k)=>samples.get(s)?.includes(k)?0:basePosition(s,k)
 const auxiliary=name=>tests.get('gamedata/tests/virtual/'+name+'.php')
 class FixtureContext extends RuleContext{
+  cityPreview(file,db,now,uid){
+    if(process.env.DTS_OLD_EXPECTATIONS)return file
+    if(this.f.is_file(file))throw Error('The layout was not saved with a cold city cache')
+    const raw=R.at(R.at(R.at(db,'users'),uid),'citydata')
+    if(!raw)throw Error('Missing saved city')
+    const state=this.f.build_load_account(raw,now)
+    if(state.grid_size!==3||R.size(state.buildings)!==2)throw Error('Unexpected initial layout')
+    const png=this.f.build_render_city_png(state,uid,true)
+    if(!png||this.f.file_get_contents(file)!==png)throw Error('City preview does not match the cached image')
+    this.deviations=['build_ruleset_test:212 — render the saved layout on first image request']
+    return file
+  }
+  damagedOutfit(original,sample){
+    if(sample!==original||process.env.DTS_OLD_EXPECTATIONS)return sample
+    if(!original.endsWith('AA'))throw Error('Incorrect SF1 negative fixture')
+    this.deviations=[...this.deviations??[],'build_ruleset_test — original AA suffix already present, used QA for the negative sample']
+    return original.slice(0,-2)+'QA'
+  }
+  inspectVault(thief){
+    if(process.env.DTS_OLD_EXPECTATIONS)return
+    const entries=R.vals(thief.clbpara.dimension_store??R.dict([]))
+    if(this.vaultInspected){
+      if(entries.length)throw Error('Vault was not cleared before repeat callback')
+      return
+    }
+    const expected=[['长剑','WK',100,100],['盔甲','DB',300,100],['⟦i00428⟧','WN',0,65535]]
+    const actual=entries.map(({owner,item})=>{
+      if(owner!==10)throw Error('Incorrect vault owner')
+      return [item.itm,item.itmk,item.itme,item.itms]
+    })
+    if(JSON.stringify(actual)!==JSON.stringify(expected))throw Error('Unexpected vault contents '+JSON.stringify(actual))
+    this.vaultInspected=true
+  }
+  verifyVault(owner,found,before){
+    if(process.env.DTS_OLD_EXPECTATIONS)return found===before
+    this.deviations=['ending_combat_test:140 — three thefts, two real items returned, unarmed WN remains a stance']
+    return this.vaultInspected&&before===3&&found===2&&owner.wepk==='WN'&&owner.weps===65535&&
+      owner.itm1==='长剑'&&owner.itmk1==='WK'&&owner.itme1===100&&owner.itms1===100&&
+      owner.itm2==='盔甲'&&owner.itmk2==='DB'&&owner.itme2===300&&owner.itms2===100&&
+      owner.itmpara2?.custom==='keep'
+  }
   verifyShopRename(actual,legacyAssertion){
     const row=R.vals(this.table('BUFFALO/base/fcg_shop','fcg_shop_seed')).find(r=>r[0]===24)
     if(process.env.DTS_OLD_EXPECTATIONS)return this.observe(actual)===legacyAssertion
@@ -441,7 +482,10 @@ for(const name of entries){
   let err
   try{
     if(/(ending_routes_timeout|title_mix)_test/.test(name))c.include('include/game/vanity_skills.func.php',c.globals,true)
-    vm.runInNewContext('run()', {run:()=>c.run(name)}, {timeout:Number(process.env.DTS_TEST_MS||((id.includes('ai93')||id.includes('build_ruleset')||id.includes('fcg_test')||id.includes('ANOTHER_tests_combat'))?180000:22000))})
+    // These scripts replay many complete encounters or database operations
+    // inside one VM invocation. Keep the watchdog separate from game time.
+    const longRun=/ai93|build_ruleset|fcg_(?:database_)?test|ANOTHER_tests_(?:combat|http|another_session)|FLASH_tests_|showcase_test/.test(id)
+    vm.runInNewContext('run()', {run:()=>c.run(name)}, {timeout:Number(process.env.DTS_TEST_MS||(longRun?180000:22000))})
     for(const cb of c.after)cb()
   }catch(e){err=e}
   finally{if(view){view.finish(false);view.close()}}

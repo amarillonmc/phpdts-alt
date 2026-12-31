@@ -61,6 +61,8 @@ export default function run(c, $) {
         c.emit("        ");
         c.emit(R.at($.dialogue_end, $.dialogue_id));
         c.emit("    \n");
+      } else if (R.bool(R.lookup($.clbpara,"noskip_dialogue")) && ["laika_intro","laika_pc_warning","laika_cog_start"].includes($.dialogue_id)) {
+        c.emit(`<button type="button" class="cmdbutton" data-finish-opening>`,$.dialogue_id==="laika_intro"?"⟪016430⟫":"⟪008569⟫","</button>");
       }
       c.emit("</div>\n \n");
     }

@@ -1,4 +1,5 @@
 import {event} from "../../../engine/events.mjs"
+import {placementBody} from "../../../engine/placement.mjs"
 // BUFFALO · include/game/revclubskills_extra.func.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -59,7 +60,7 @@ export default function run(c, $) {
       if (R.bool(R.eq($.event, "tl_timescout"))) {
         $.ragecost = R.copy(c.f.get_skillvars($.sk, "ragecost"));
         if (R.bool((R.cmp($.rage, $.ragecost) < 0))) {
-          R.modify(R.slot($, "log"), ".", ("⟪019380⟫<span class=\"yellow\">" + R.str($.ragecost) + "</span>⟪019381⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("ragePrice",{amount:'<span class="yellow">'+R.str($.ragecost)+'</span>'})+"<br>");
           return 0;
         }
         $.res = R.copy($.db.query(("SELECT iid,itm,pls FROM " + R.str($.tablepre) + "mapitem WHERE itms > 0")));
@@ -80,7 +81,7 @@ export default function run(c, $) {
       if (R.bool(R.eq($.event, "tl_allin"))) {
         $.ragecost = R.copy(c.f.get_skillvars($.sk, "ragecost"));
         if (R.bool((R.cmp($.rage, $.ragecost) < 0))) {
-          R.modify(R.slot($, "log"), ".", ("⟪019380⟫<span class=\"yellow\">" + R.str($.ragecost) + "</span>⟪019381⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("ragePrice",{amount:'<span class="yellow">'+R.str($.ragecost)+'</span>'})+"<br>");
           return 0;
         }
         R.modify(R.slot($, "rage"), "-", $.ragecost);
@@ -88,13 +89,13 @@ export default function run(c, $) {
         $.nikstatusa = 4;
         $.nikstatuse = R.copy($.target_val);
         R.child(R.slot($, "clbpara"), "tl_allin_val").value = R.copy($.target_val);
-        R.modify(R.slot($, "log"), ".", ("<span class=\"lime\">⟪023244⟫" + R.str($.ragecost) + "⟪023248⟫<span class=\"yellow\">" + R.str($.target_val) + "</span>⟪025704⟫</span><br>"));
+        R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str(event("lockRoll",{cost:$.ragecost,value:'<span class="yellow">'+R.str($.target_val)+'</span>'}))+'</span>'+"<br>");
         return 1;
       }
       if (R.bool(R.eq($.event, "tl_turnabout"))) {
         $.minrage = R.copy(c.f.get_skillvars($.sk, "minrage"));
         if (R.bool((R.cmp($.rage, $.minrage) < 0))) {
-          R.modify(R.slot($, "log"), ".", ("⟪023249⟫<span class=\"yellow\">" + R.str($.minrage) + "</span>⟪019381⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("rageFloor",{amount:'<span class="yellow">'+R.str($.minrage)+'</span>'})+"<br>");
           return 0;
         }
         $.cost_rage = R.copy($.rage);
@@ -203,12 +204,12 @@ export default function run(c, $) {
             $.get_skill = R.copy(R.at($.sk_list, c.f.array_rand($.sk_list)));
           } while (R.bool(c.f.get_skilltags($.get_skill, "player")));
           $.gsk_name = R.copy(R.at(R.at($.cskills, $.get_skill), "name"));
-          R.modify(R.slot($, "log"), ".", ("⟪023261⟫<span class='lime'>「" + R.str($.gsk_name) + "」</span>⟪023262⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("skillFlash",{skill:'<span class="lime">'+R.str($.gsk_name)+'</span>'})+"<br>");
           if (R.bool(!R.bool(c.f.in_array($.get_skill, R.at(R.at($.data, "clbpara"), "skill"))))) {
             c.f.getclubskill($.get_skill, R.child(R.slot($, "data"), "clbpara"));
             c.f.addnews($.now, (R.str("inssk_") + R.str($.get_skill)), $.name, $.sk);
           } else {
-            R.modify(R.slot($, "log"), ".", ("⟪023263⟫<span class='lime'>「" + R.str($.gsk_name) + "」</span>⟪023264⟫<br>"));
+            R.modify(R.slot($,"log"),".",event("skillKnown",{skill:'<span class="lime">'+R.str($.gsk_name)+'</span>'})+"<br>");
             c.f.addnews($.now, "inssk_failed", $.name, $.sk);
           }
           return 1;
@@ -243,7 +244,7 @@ export default function run(c, $) {
           R.modify(R.slot($, "rp"), "-", $.rploss);
           $.ragecost = R.copy(c.f.get_skillvars($.sk, "ragecost"));
           R.modify(R.slot($, "rage"), "-", $.ragecost);
-          R.modify(R.slot($, "log"), ".", ("<span class='lime'>⟪023267⟫" + R.str($.sldt) + "⟪023269⟫</span><br>⟪023268⟫<br>"));
+          R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str(event("shieldAllies",{count:$.sldt}))+'</span>'+"<br>⟪023268⟫"+"<br>");
         } else {
           R.modify(R.slot($, "log"), ".", "⟪023270⟫<br>");
           return 0;
@@ -252,7 +253,7 @@ export default function run(c, $) {
       }
       if (R.bool(R.eq($.event, "woesea"))) {
         if (R.bool(R.eq($.weather, 18))) {
-          R.modify(R.slot($, "log"), ".", ("⟪023271⟫" + R.str(R.at($.wthinfo, 18)) + "⟪023272⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("showerAlready",{weather:R.at($.wthinfo,18)})+"<br>");
           return 0;
         } else {
           R.modify(R.slot($, "ss"), "-", 100);
@@ -292,14 +293,14 @@ export default function run(c, $) {
         }
         $.mid = R.copy(c.f.get_skillpara($.sk, "active_t", $.clbpara));
         c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/system.func.php")), $, true, false);
-        $.merc_pid = R.copy(R.at(c.f.addnpc(25, $.merc, 1, $.now, R.dict(["clbpara", R.dict(["mkey", R.copy($.mid), "oid", R.copy($.pid), "onm", R.copy($.name), "mate", R.list([R.copy($.pid)])])]), null, $.pls), 0));
+        $.merc_pid = R.copy(R.at(c.f.addnpc(25, $.merc, 1, $.now, R.dict(["pls",R.int($.pls),"pgroup",R.int($.pgroup),"horizon",R.int($.horizon),"clbpara", R.dict(["mkey", R.copy($.mid), "oid", R.copy($.pid), "onm", R.copy($.name), "mate", R.list([R.copy($.pid)])])])), 0));
         R.child(R.child(R.child(R.child(R.slot($, "clbpara"), "skillpara"), $.sk), "id"), $.mid).value = R.copy($.merc_pid);
         R.child(R.child(R.child(R.child(R.slot($, "clbpara"), "skillpara"), $.sk), "paid"), $.mid).value = R.copy(R.at(R.at($.mercinfo, $.merc), "mercsalary"));
         R.child(R.child(R.child(R.child(R.slot($, "clbpara"), "skillpara"), $.sk), "leave"), $.mid).value = R.copy(R.at(R.at($.mercinfo, $.merc), "mercfireaction"));
         R.child(R.child(R.child(R.child(R.slot($, "clbpara"), "skillpara"), $.sk), "coverp"), $.mid).value = R.copy(R.at(R.at($.mercinfo, $.merc), "coverp"));
         R.child(R.child(R.child(R.child(R.slot($, "clbpara"), "skillpara"), $.sk), "mms"), $.mid).value = 0;
         R.child(R.child(R.child(R.child(R.slot($, "clbpara"), "skillpara"), $.sk), "cancover"), $.mid).value = 1;
-        R.modify(R.slot($, "log"), ".", ("⟪023279⟫" + R.str(R.at(R.at($.mercinfo, $.merc), "name")) + "⟪023280⟫<br>"));
+        R.modify(R.slot($,"log"),".",event("mercHire",{cash:$.mcost,name:R.at(R.at($.mercinfo,$.merc),"name")})+"<br>");
         return 1;
       }
       if (R.bool(R.eq($.event, "windfall"))) {
@@ -328,7 +329,7 @@ export default function run(c, $) {
           c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/game/elementmix.calc.php")), $, true, false);
           $.add_ev = R.copy(c.f.get_clbskill_emgain_r($.add_ev, R.slot($, "data")));
           R.modify(R.slot($, R.str((R.str("element") + R.str($.key)))), "+", $.add_ev);
-          R.modify(R.slot($, "log"), ".", ("⟪007645⟫" + R.str($.add_ev) + "⟪000026⟫" + R.str($.info) + "⟪025704⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("elementGain",{amount:$.add_ev,element:$.info})+"<br>");
         }
         return 1;
       }
@@ -356,7 +357,7 @@ export default function run(c, $) {
           if (R.bool((R.cmp($.sp, $.sp_cost) < 0))) {
             if (R.bool((R.cmp(R.add($.sp, (R.num($.skillpoint_value) * R.num($.skillpoint))), $.sp_cost) >= 0))) {
               $.skillpoint_cost = R.copy(c.f.ceil(R.arithmetic((R.num($.sp_cost) - R.num($.sp)), "/", $.skillpoint_value)));
-              R.modify(R.slot($, "log"), ".", (R.str((R.str("⟪000600⟫") + R.str($.skillpoint_cost))) + R.str("⟪023283⟫<br>")));
+              R.modify(R.slot($,"log"),".",event("fragmentPoints",{cost:$.skillpoint_cost})+"<br>");
               R.modify(R.slot($, "skillpoint"), "-", $.skillpoint_cost);
               $.sp_cost = R.copy($.sp);
             } else {
@@ -364,7 +365,7 @@ export default function run(c, $) {
               return 1;
             }
           }
-          R.modify(R.slot($, "log"), ".", (R.str((R.str("⟪019248⟫") + R.str($.sp_cost))) + R.str("⟪023285⟫<br>")));
+          R.modify(R.slot($,"log"),".",event("fragmentCreate",{cost:$.sp_cost})+"<br>");
           $.sp = (R.num($.sp) - R.num($.sp_cost));
           $.itm0 = "⟦i02687⟧";
           $.itmk0 = "🥚";
@@ -387,8 +388,8 @@ export default function run(c, $) {
         $.spcost = R.copy(c.f.get_skillvars($.sk, "spcost"));
         $.hpcost = R.copy(c.f.get_skillvars($.sk, "hpcost"));
         if (R.bool((R.bool((R.cmp($.sp, $.spcost) > 0)) && R.bool((R.cmp($.hp, $.hpcost) > 0))))) {
-          R.modify(R.slot($, "log"), ".", (R.str((R.str("⟪023287⟫") + R.str($.spcost))) + R.str("⟪001062⟫<br>")));
-          R.modify(R.slot($, "log"), ".", (R.str((R.str("⟪023288⟫") + R.str($.hpcost))) + R.str("⟪001062⟫<br>")));
+          R.modify(R.slot($,"log"),".",event("fragmentStamina",{cost:$.spcost})+"<br>");
+          R.modify(R.slot($,"log"),".",event("fragmentHealth",{cost:$.hpcost})+"<br>");
           R.modify(R.slot($, "msp"), "-", $.spcost);
           R.modify(R.slot($, "mhp"), "-", $.hpcost);
           if (R.bool((R.cmp($.sp, $.msp) > 0))) {
@@ -399,7 +400,7 @@ export default function run(c, $) {
           }
           $.rand_key = R.copy(c.f.array_rand(R.at(R.at($.gamevars, "name_fragment_list"), $.rank)));
           $.new_frag = R.copy(R.at(R.at(R.at($.gamevars, "name_fragment_list"), $.rank), $.rand_key));
-          R.modify(R.slot($, "log"), ".", (R.str((R.str("⟪023289⟫<span class='yellow'>「") + R.str($.new_frag))) + R.str("」</span>⟪025703⟫<br>")));
+          R.modify(R.slot($,"log"),".",event("fragmentFound",{field:'<span class="yellow">'+R.str($.new_frag)+'</span>'})+"<br>");
           c.f.set_skillpara($.sk, "frag", $.new_frag, R.slot($, "clbpara"));
           return 1;
         } else {
@@ -412,7 +413,7 @@ export default function run(c, $) {
         if (R.bool((R.lookup($.cskills, $.gskid) != null))) {
           c.f.getclubskill($.gskid, R.slot($, "clbpara"));
         } else {
-          R.modify(R.slot($, "log"), ".", ("⟪001651⟫" + R.str($.gskid) + "⟪023291⟫BUG⟪016537⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("skillUnavailable",{skill:$.gskid})+"<br>");
           return 0;
         }
         return 1;
@@ -446,7 +447,7 @@ export default function run(c, $) {
         if (R.bool((R.lookup($.cskills, $.gskid) != null))) {
           c.f.set_starttimes($.gskid, R.slot($, "clbpara"));
         } else {
-          R.modify(R.slot($, "log"), ".", ("⟪001651⟫" + R.str($.gskid) + "⟪023291⟫BUG⟪016537⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("skillUnavailable",{skill:$.gskid})+"<br>");
           return 0;
         }
         return 1;
@@ -459,7 +460,7 @@ export default function run(c, $) {
         if (R.bool((R.bool((R.lookup($.cskills, $.gskid) != null)) && R.bool($.gsklst)))) {
           c.f.set_lasttimes($.gskid, $.gsklst, R.slot($, "clbpara"));
         } else {
-          R.modify(R.slot($, "log"), ".", ("⟪001651⟫" + R.str($.gskid) + "⟪023293⟫" + R.str($.gsklst) + "⟪023294⟫BUG⟪016537⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("skillBadDuration",{skill:$.gskid,duration:$.gsklst})+"<br>");
           return 0;
         }
       }
@@ -502,16 +503,16 @@ export default function run(c, $) {
       R.alias(R.slot($, "pdata"), R.slot(c.globals, "pdata"));
       R.alias(R.slot($, "cskills"), R.slot(c.globals, "cskills"));
       if (R.bool((R.bool((R.bool(!R.eq($.csk, "c4_roar")) && R.bool(!R.eq($.csk, "c4_sniper")))) || R.bool(!R.bool(c.f.in_array($.csk, R.at(R.at($.pdata, "clbpara"), "skill"))))))) {
-        R.modify(R.slot($, "log"), ".", ("⟪023297⟫" + R.str($.csk) + "⟪017720⟫<br>"));
+        R.modify(R.slot($,"log"),".",event("gunUnavailable",{skill:R.at(R.at($.cskills,$.csk),"name")})+"<br>");
         return null;
       }
-      if (R.bool((R.bool(!R.bool(c.f.check_skill_unlock("c4_roar", $.pdata))) || R.bool(!R.bool(c.f.check_skill_unlock("c4_sniper", $.pdata)))))) {
-        R.modify(R.slot($, "log"), ".", "⟪023298⟫<br>");
+      if (c.f.check_skill_unlock($.csk,$.pdata)!=="skillpara|"+$.csk+"-active" || ["c4_roar","c4_sniper"].some(sk=>R.bool($.pdata.clbpara?.skillpara?.[sk]?.active))) {
+        R.modify(R.slot($,"log"),".",event("gunCommitted")+"<br>");
         return null;
       }
       c.f.set_skillpara($.csk, "active", 1, R.child(R.slot($, "pdata"), "clbpara"));
       c.f.set_skillpara(c.f.get_skillvars($.csk, "disableskill"), "disable", 1, R.child(R.slot($, "pdata"), "clbpara"));
-      R.modify(R.slot($, "log"), ".", ("<span class='yellow'>⟪023299⟫" + R.str(R.at(R.at($.cskills, $.csk), "name")) + "」⟪025704⟫</span><br>"));
+      R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("gunChosen",{skill:R.at(R.at($.cskills,$.csk),"name")}))+'</span>'+"<br>");
       return null;
       return null;
     } finally { R.release($); }
@@ -527,14 +528,17 @@ export default function run(c, $) {
       }
       R.extract($, $.data, c.constant("EXTR_REFS"));
       $.mst = R.copy(c.f.get_skillvars($.sk, "mst"));
-      $.mms = R.add(R.at(c.f.get_skillpara($.sk, "mms", $.clbpara), $.mkey), 1);
+      const counted=c.options.arena?.countMercenaryActions===true;
+      const units=counted?R.int(_args[3]??1):1;
+      $.mms=R.add(R.at(c.f.get_skillpara($.sk,"mms",$.clbpara),$.mkey),units);
+      if(counted)R.child(R.child(R.child(R.child(R.slot($, "clbpara"), "skillpara"), $.sk), "mms"), $.mkey).value=$.mms;
       if (R.bool((R.cmp($.mms, $.mst) >= 0))) {
         $.paid = R.copy(R.at(c.f.get_skillpara($.sk, "paid", $.clbpara), $.mkey));
         if (R.bool((R.cmp($.money, $.paid) >= 0))) {
           R.modify(R.child(R.slot($, "mdata"), "money"), "+", $.paid);
           R.modify(R.slot($, "money"), "-", $.paid);
           R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("mercPay",{cash:$.paid,name:R.at($.mdata,"name"),number:$.mkey}))+'</span>'+"<br>");
-          R.child(R.child(R.child(R.child(R.slot($, "clbpara"), "skillpara"), $.sk), "mms"), $.mkey).value = 0;
+          R.child(R.child(R.child(R.child(R.slot($, "clbpara"), "skillpara"), $.sk), "mms"), $.mkey).value = counted?Math.max(0,$.mms-R.int($.mst)):0;
           if (R.bool((R.cmp(R.at(R.at(R.at(R.at($.clbpara, "skillpara"), $.sk), "coverp"), $.mkey), 90) < 0))) {
             R.modify(R.child(R.child(R.child(R.child(R.slot($, "clbpara"), "skillpara"), $.sk), "coverp"), $.mkey), "+", 3);
           }
@@ -545,9 +549,9 @@ export default function run(c, $) {
           c.f.player_save($.mdata);
           R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("mercDebt",{name:R.at($.mdata,"name"),number:$.mkey})+"<br>⟪023304⟫")+'</span>'+"<br>");
           c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/game/revclubskills_extra.func.php")), $, true, false);
-          R.modify(R.slot($, "log"), ".", "<span clas='red'>⟪023306⟫");
+
           c.f.skill_merc_fire($.sk, $.mkey, R.slot($, "mdata"), 1);
-          return null;
+          return false;
         }
       }
       c.f.player_save($.mdata);
@@ -570,7 +574,7 @@ export default function run(c, $) {
         $.mpid = R.copy(R.at(c.f.get_skillpara($.sk, "id", $.clbpara), $.mkey));
         $.mdata = R.copy(c.f.fetch_playerdata_by_pid($.mpid));
         if (R.bool((R.cmp(R.at($.mdata, "hp"), 0) <= 0))) {
-          R.modify(R.slot($, "log"), ".", (R.str(R.at($.mdata, "name")) + "⟪023307⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("mercDead",{name:R.at($.mdata,"name")})+"<br>");
           return null;
         }
         c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/game/search.func.php")), $, true, false);
@@ -589,9 +593,9 @@ export default function run(c, $) {
         if (R.bool(!R.bool(!R.bool(R.lookup(R.lookup($.mdata, "clbpara", true), "mercchase"))))) {
           R.child(R.child(R.slot($, "mdata"), "clbpara"), "mercchase").value = 0;
         }
-        c.f.skill_merc_paid($.sk, $.mkey, R.slot($, "mdata"));
+        if(c.f.skill_merc_paid($.sk, $.mkey, R.slot($, "mdata"),c.f.get_skillvars($.sk, "movep"))===false)return null;
         c.f.player_save($.mdata);
-        R.modify(R.child(R.child(R.child(R.child(R.slot($, "clbpara"), "skillpara"), $.sk), "mms"), $.mkey), "+", c.f.get_skillvars($.sk, "movep"));
+        if(!(c.options.arena?.countMercenaryActions===true))R.modify(R.child(R.child(R.child(R.child(R.slot($, "clbpara"), "skillpara"), $.sk), "mms"), $.mkey), "+", c.f.get_skillvars($.sk, "movep"));
         R.child(R.child(R.child(R.child(R.slot($, "clbpara"), "skillpara"), $.sk), "cancover"), $.mkey).value = R.copy((R.bool(R.eq(R.at($.mdata, "pls"), $.pls)) ? 1 : 0));
       }
       return null;
@@ -613,7 +617,7 @@ export default function run(c, $) {
       if (R.bool((R.lookup(R.lookup(R.lookup(R.lookup($.clbpara, "skillpara", true), $.sk, true), "id", true), $.mkey) != null))) {
         $.mpid = R.copy(R.at(c.f.get_skillpara($.sk, "id", $.clbpara), $.mkey));
         $.leave_flag = R.copy(R.at(c.f.get_skillpara($.sk, "leave", $.clbpara), $.mkey));
-        $.leave_desc = R.copy((R.bool($.leave_flag) ? "⟪023311⟫" : "⟪023312⟫"));
+        $.leave_desc=event(R.bool($.leave_flag)?"mercAway":"mercStay");
         R.remove(R.at(R.at(R.at($.clbpara, "skillpara"), $.sk), "id"), $.mkey);
         R.remove(R.at(R.at(R.at($.clbpara, "skillpara"), $.sk), "paid"), $.mkey);
         R.remove(R.at(R.at(R.at($.clbpara, "skillpara"), $.sk), "leave"), $.mkey);
@@ -624,10 +628,10 @@ export default function run(c, $) {
           $.mdata = R.copy(c.f.fetch_playerdata_by_pid($.mpid));
         }
         if (R.bool($.mlog)) {
-          R.modify(R.slot($, "log"), ".", (R.str(R.at($.mdata, "name")) + "⟪023313⟫</span><br>"));
+          R.modify(R.slot($,"log"),".",'<span class="red">'+R.str(event("mercBreak",{name:R.at($.mdata,"name")}))+'</span>'+"<br>");
         } else {
-          R.modify(R.slot($, "log"), ".", ("⟪023314⟫" + R.str(R.at($.mdata, "name")) + "⟪025704⟫"));
-          R.modify(R.slot($, "log"), ".", (R.bool((R.cmp(R.at($.mdata, "hp"), 0) > 0)) ? ("⟪023315⟫" + R.str($.leave_desc) + "<br>") : "⟪023316⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("mercDismiss",{name:R.at($.mdata,"name")}));
+          R.modify(R.slot($,"log"),".",(R.num(R.at($.mdata,"hp"))>0?$.leave_desc:event("mercFallen"))+"<br>");
         }
         if (R.bool($.leave_flag)) {
           c.f.addnews($.now, "mercleave", $.name, R.at($.mdata, "name"));
@@ -693,17 +697,19 @@ export default function run(c, $) {
       R.alias(R.slot($, "pdata"), R.slot(c.globals, "pdata"));
       R.alias(R.slot($, "cskills"), R.slot(c.globals, "cskills"));
       $.lock = R.copy(c.f.check_skill_unlock("tl_cstick", $.pdata));
+      const shortage = !R.bool($.lock)&&c.f.check_skill_cost("tl_cstick",$.pdata);
+      if (R.bool(shortage)) { R.modify(R.slot($,"log"),".",R.str(shortage)+"<br>"); return null; }
       if (R.bool(!R.bool($.lock))) {
         R.modify(R.child(R.slot($, "pdata"), "rage"), "-", c.f.get_skillvars("tl_cstick", "ragecost"));
         c.f.addnews($.now, "bsk_tl_cstick", R.at($.pdata, "name"), (R.str(R.at($.edata, "name")) + R.str("⟪011917⟫")));
         c.f.addnews($.now, "cstick", R.at($.pdata, "name"), (R.str(R.at($.edata, "name")) + R.str("⟪011917⟫")));
         if (R.bool(c.f.in_array(R.at($.edata, "type"), c.f.get_skillvars("tl_cstick", "notype")))) {
-          R.modify(R.slot($, "log"), ".", ("⟪023318⟫" + R.str(R.at($.edata, "name")) + "⟪023320⟫<br>⟪023319⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("bodyCrumble",{name:R.at($.edata,"name")})+"<br>⟪023319⟫"+"<br>");
           c.f.destory_corpse(R.slot($, "edata"));
           R.modify(R.child(R.slot($, "pdata"), "rp"), "+", 333);
           return null;
         }
-        R.modify(R.slot($, "log"), ".", ("⟪023321⟫<span class='red'>" + R.str(R.at($.edata, "name")) + "</span>⟪023322⟫<br>……<br>"));
+        R.modify(R.slot($,"log"),".",event("bodySwing",{name:'<span class="red">'+R.str(R.at($.edata,"name"))+'</span>'})+"<br>……"+"<br>");
         R.child(R.slot($, "pdata"), "itm0").value = (R.str(R.at($.edata, "name")) + "⟪023323⟫");
         R.child(R.slot($, "pdata"), "itmk0").value = "WP";
         R.child(R.slot($, "pdata"), "itme0").value = R.copy(c.f.round(R.at($.edata, "msp")));
@@ -756,11 +762,11 @@ export default function run(c, $) {
         return null;
       }
       $.lock = R.copy(c.f.check_skill_unlock("tl_pickpocket", $.pdata));
-      $.id = R.copy(R.at(c.f.end(R.at(R.at($.pdata, "clbpara"), "smeo")), 0));
-      $.result = R.copy($.db.query(("SELECT * FROM " + R.str($.tablepre) + "players WHERE pid = '" + R.str($.id) + "'")));
-      $.edata = R.copy($.db.fetch_array($.result));
+      const shortage = !R.bool($.lock)&&c.f.check_skill_cost("tl_pickpocket",$.pdata);
+      if (R.bool(shortage)) { R.modify(R.slot($,"log"),".",R.str(shortage)+"<br>"); return null; }
+      $.edata = placementBody(c,$.pdata,$.itmn);
       if (R.bool(!R.bool($.edata))) {
-        R.modify(R.slot($, "log"), ".", "⟪023329⟫<br>");
+        R.modify(R.slot($,"log"),".",(c.placementChanged?event("placementChanged"):"⟪023329⟫")+"<br>");
         $.action = "";
         $.bid = 0;
         $.mode = "command";

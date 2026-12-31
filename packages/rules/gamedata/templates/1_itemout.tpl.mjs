@@ -19,6 +19,8 @@ export default function run(c, $) {
       c.emit(R.at(R.at($.itemlist, $.iid), "itme"));
       c.emit("/");
       c.emit(R.at(R.at($.itemlist, $.iid), "itms"));
+      const stored=R.at($.itemlist,$.iid);
+      c.emit(" · "+c.f.parse_skinfo_desc(stored.itmsk,stored.itmk));
       c.emit("<br>\n");
     }
   }

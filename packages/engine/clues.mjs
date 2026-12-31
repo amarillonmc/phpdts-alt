@@ -3,7 +3,9 @@
 export function roseHint(material){
   const found=/^⟦i(\d{5})⟧$/u.exec(material)
   if(!found)throw Error('Royal Rose requires a catalog item')
-  return '⟪q'+found[1]+'⟫'
+  // A named prefix cannot collide with any one-letter catalog key,
+  // in particular the q00001…q00010 handbook captions.
+  return '⟪rose'+found[1]+'⟫'
 }
 
 export function roseMask(label,language){

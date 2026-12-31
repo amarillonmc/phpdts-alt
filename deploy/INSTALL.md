@@ -61,7 +61,7 @@ runuser -u buffalo -- ./manage.sh health
 
 - `private/site.json` 中有数据库密码、站点密钥等敏感信息。不要公开、提交或随日志发送。若迁移站点，请连同原文件一起安全迁移。目录权限建议 700，文件 600。外部域名变化需同步更新 `publicOrigin` 和代理。首次本机试玩后启用反代时另设置 `"trustProxy": ["127.0.0.1", "::1"]`。代理必须重写转发头。
 - `resources/` 是文件资源和后台编辑的实际落点。可在停服后直接修改，也可登录管理后台编辑并查看历史。请保留 ID 和 JSON / CSV 文件格式。`resources/arena.json` 内的时区偏移默认为 UTC+8。`resources/starting-grants.json` 仅用于按新服 UID 授予历史特殊开局。
-- 原版使用的外部背景音乐不随包分发。播放触发保留，若有授权，可按对应音乐编号提供本地 `public/audio/模式-编号.mp3`。部署站点不会去外部抓取音轨。
+- 原版使用的外部背景音乐不随包分发。游戏保留播放触发，服务器不从外部抓取音轨。可按 [本地配乐索引](AUDIO.md) 将已获授权的 MP3 或 Ogg 放入 `public/audio`，重启服务后生效。
 - 升级前先停服，备份 `private`、`resources`、自行提供的素材和完整数据库（可用 `pg_dump -Fc -d buffalo -f buffalo.dump`）。在新目录解压程序，迁入原站点配置，逐项合并资源修改。恢复至新空库时用 `pg_restore --no-owner -d 新库名 buffalo.dump`，由新库所有者执行。切换前用 `manage.cmd check` 或 `./manage.sh check` 检查。不要覆盖已有资源目录后再尝试找回手工修改。
 - `check` 会取得独占世界锁，只能在停服时运行。在线检查用 `health` 或 `/health/ready`。启动后应看到 HTTP 200。遇到 403 先核对站点地址、代理协议和 Cookie，遇到数据库被占用请检查是否同时启动了多个进程。
 - `SHA256SUMS` 列出出厂文件的摘要。解压后、首次编辑前可用 `sha256sum -c SHA256SUMS`。Windows 可在解压前用 `Get-FileHash -Algorithm SHA256` 核对压缩包外部摘要。运行时来源见 [Node.js 官方发行目录](https://nodejs.org/dist/v26.15.1/)。游戏、依赖、字体及素材的许可在 `licenses/` 与 `dist/notices.txt`。

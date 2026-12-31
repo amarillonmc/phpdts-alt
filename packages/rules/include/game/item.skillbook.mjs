@@ -1,3 +1,4 @@
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · include/game/item.skillbook.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -17,7 +18,7 @@ export default function run(c, $) {
       R.alias(R.slot($, "itmsk"), R.slot($, R.str((R.str("itmsk") + R.str($.itmn)))));
       $.skill_minimum = 100;
       $.skill_limit = 380;
-      R.modify(R.slot($, "log"), ".", ("⟪021970⟫<span class=\"red\">" + R.str($.itm) + "</span>⟪025703⟫<br>"));
+      R.modify(R.slot($,"log"),".",event("studyItem",{item:'<span class="red">'+R.str($.itm)+'</span>'})+"<br>");
       $.dice = R.copy(c.f.rand((-R.num(10)), 10));
       if (R.bool(R.eq(c.f.strpos($.itmk, "VV"), 0, true))) {
         $.ws_sum = R.add(R.add(R.add(R.add(R.add($.wp, $.wk), $.wg), $.wc), $.wd), $.wf);
@@ -140,7 +141,7 @@ export default function run(c, $) {
         if (R.bool((R.bool(!R.bool(!R.bool($.bookskill))) && R.bool((R.lookup($.cskills, $.bookskill) != null))))) {
           $.flag = R.copy(c.f.getclubskill($.bookskill, R.slot($, "clbpara")));
           if (R.bool($.flag)) {
-            R.modify(R.slot($, "log"), ".", ("⟪021774⟫<span class='yellow'>「" + R.str(R.at(R.at($.cskills, $.bookskill), "name")) + "」</span>⟪021775⟫<br>⟪021776⟫<span class='yellow'>「" + R.str(R.at(R.at($.cskills, $.bookskill), "name")) + "」</span>⟪025704⟫<br>⟪021777⟫<span class='red'>" + R.str($.itm) + "</span>⟪021778⟫<br>"));
+            R.modify(R.slot($,"log"),".",event("bookTheory",{skill:'<span class="yellow">'+R.str(R.at(R.at($.cskills,$.bookskill),"name"))+'</span>'})+"<br>"+event("bookLearn",{skill:'<span class="yellow">'+R.str(R.at(R.at($.cskills,$.bookskill),"name"))+'</span>'})+"<br>"+event("bookFeast",{item:'<span class="red">'+R.str($.itm)+'</span>'})+"<br>");
             c.f.addnews($.now, (R.str("getsk_") + R.str($.bookskill)), $.name, $.itm, $.nick);
             if (R.bool((R.lookup($.bookpara, "wheelchair_skill") != null))) {
               c.f.wheelchair_log(R.at(R.at($.cskills, $.bookskill), "name"), (R.bool(R.eq($.bookskill, "wc_review", true)) ? "⟪021978⟫" : (R.str((R.str("⟪021979⟫ 1/") + R.str(R.arithmetic(1, "<<", c.f.wheelchair_penalty_count($.data))))) + R.str("⟪021980⟫"))));
@@ -157,18 +158,18 @@ export default function run(c, $) {
           if (R.bool(c.f.function_exists("daily_bingo_event"))) {
             c.f.daily_bingo_event(R.slot($, "data"), 708);
           }
-          R.modify(R.slot($, "log"), ".", ("⟪021982⟫<br>⟪001792⟫" + R.str($.wsname) + "⟪021578⟫<span class=\"yellow\">" + R.str($.vefct) + "</span>⟪010352⟫<br>"));
+          R.modify(R.slot($,"log"),".","⟪021982⟫<br>"+event("actionImprove",{stat:$.wsname,amount:'<span class="yellow">'+R.str($.vefct)+'</span>'})+"<br>");
         } else if (R.bool(R.eq($.vefct, 0))) {
           R.modify(R.slot($, "log"), ".", "⟪021984⟫<br>⟪021983⟫<br>");
         } else {
           $.vefct = (-R.num($.vefct));
-          R.modify(R.slot($, "log"), ".", ("⟪021984⟫<br>⟪021985⟫<br>⟪001792⟫" + R.str($.wsname) + "⟪021582⟫<span class=\"red\">" + R.str($.vefct) + "</span>⟪010352⟫<br>"));
+          R.modify(R.slot($,"log"),".","⟪021984⟫<br>⟪021985⟫<br>"+event("actionWeaken",{stat:$.wsname,amount:'<span class="red">'+R.str($.vefct)+'</span>'})+"<br>");
         }
       }
       if (R.bool(!R.eq($.itms, $.nosta))) {
         R.increment(R.slot($, "itms"), -1, true);
         if (R.bool((R.cmp($.itms, 0) <= 0))) {
-          R.modify(R.slot($, "log"), ".", ("<span class=\"red\">" + R.str($.itm) + "</span>⟪021479⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("itemSpent",{item:'<span class="red">'+R.str($.itm)+'</span>'})+"<br>");
           $.itm = R.copy(($.itmk = R.copy(($.itmsk = ""))));
           $.itme = R.copy(($.itms = 0));
         }

@@ -60,8 +60,8 @@ export default function run(c, $) {
     if (R.bool(!R.bool($.varr))) {
       return "<span class=\"red\">⟪024764⟫<br>";
     }
-    if (R.bool((R.bool(!R.bool($.gmflag)) && R.bool(!R.eq($.name, R.at($.varr, "creator")))))) {
-      "<span class=\"red\">⟪024765⟫<br>";
+    if (R.bool((R.bool(!R.bool($.gmflag)) && R.bool(R.str($.name)!==R.str($.varr.creator))))) {
+      return "<span class=\"red\">⟪024765⟫<br>";
     }
     return $.varr;
     return null;
@@ -124,13 +124,13 @@ export default function run(c, $) {
     const $ = R.bindArgs(R.scope(), _args, ["itm","stf"], [0]);
     if (_args.length <= 1) $.stf = 0;
     try {
-      $.itm = R.copy(c.f.preg_replace("/[,\\#;\\p{Cc}]+|锋利的|电气|毒性|[\\r\\n]|-改|<|>|\\\"/u", "", $.itm));
+      $.itm = R.copy(R.str($.itm).replace(/[,\x23;\p{Cc}<>\x22]/gu,""));
       $.itm = R.copy(c.f.preg_replace("/^\\s+|\\s+$/m", "", $.itm));
       if (R.bool((R.bool(!R.bool($.stf)) && R.bool(!R.bool($.itm))))) {
         R.modify(R.slot($, "vlog"), ".", "<span class=\"red\">⟪024769⟫</span><br>");
         return $.vlog;
       }
-      if (R.bool((R.cmp(c.f.mb_strlen($.itm, "utf-8"), 40) > 0))) {
+      if (R.bool((R.cmp(c.objects.width($.itm), 40) > 0))) {
         R.modify(R.slot($, "vlog"), ".", "<span class=\"red\">⟪024770⟫</span><br>");
         return $.vlog;
       }

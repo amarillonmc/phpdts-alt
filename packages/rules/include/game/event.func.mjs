@@ -1,3 +1,4 @@
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · include/game/event.func.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -40,10 +41,10 @@ export default function run(c, $) {
           $.inf = R.copy(c.f.str_replace("h", "", $.inf));
           $.inf = (R.str($.inf) + R.str("h"));
         } else if (R.bool(R.eq($.dice1, 3))) {
-          $.log = (R.str($.log) + R.str(("⟪007011⟫<br>⟪007012⟫<span class=\"red\">⟪007013⟫" + R.str($.dice2) + "⟪000644⟫</span>⟪025704⟫<BR>")));
+          R.modify(R.slot($,"log"),".","⟪007011⟫<br>"+event("mapMask",{highlight:'<span class="red">',amount:$.dice2,close:"</span>"})+"<br>");
           R.modify(R.slot($, "hp"), "-", $.dice2);
         } else if (R.bool((R.cmp($.rp, 45) <= 0))) {
-          $.log = (R.str($.log) + R.str(("⟪007011⟫<br>⟪007060⟫<span class=\"red\">" + R.str($.dice2) + "⟪007061⟫1⟪007062⟫</span>⟪025704⟫<BR>")));
+          R.modify(R.slot($,"log"),".","⟪007011⟫<br>"+event("mapWallet",{highlight:'<span class="red">',amount:$.dice2,close:"</span>"})+"<br>");
           $.money = R.add($.money, (R.num($.dice2) * R.num(1)));
           c.f.event_rp_up(15);
         } else {
@@ -97,7 +98,7 @@ export default function run(c, $) {
             $.dice2 = (R.num($.sp) - R.num(1));
           }
           R.modify(R.slot($, "sp"), "-", $.dice2);
-          $.log = (R.str($.log) + R.str(("⟪007016⟫<BR>⟪007015⟫<span class=\"red\">⟪001284⟫" + R.str($.dice2) + "⟪007017⟫</span>⟪025703⟫<BR>")));
+          R.modify(R.slot($,"log"),".","⟪007016⟫<br>"+event("mapWater",{highlight:'<span class="red">',amount:$.dice2,close:"</span>"})+"<br>");
         } else {
           $.log = (R.str($.log) + R.str("⟪007018⟫<BR>"));
         }
@@ -115,7 +116,7 @@ export default function run(c, $) {
           $.inf = R.copy(c.f.str_replace("f", "", $.inf));
           $.inf = (R.str($.inf) + R.str("f"));
         } else if (R.bool(R.eq($.dice1, 3))) {
-          $.log = (R.str($.log) + R.str(("⟪007023⟫<span class=\"red\">⟪007013⟫" + R.str($.dice2) + "⟪000644⟫</span>⟪025704⟫<BR>")));
+          R.modify(R.slot($,"log"),".",event("mapHammer",{highlight:'<span class="red">',amount:$.dice2,close:"</span>"})+"<br>");
           R.modify(R.slot($, "hp"), "-", $.dice2);
         } else {
           $.log = (R.str($.log) + R.str("⟪007024⟫<BR>"));
@@ -128,7 +129,7 @@ export default function run(c, $) {
           $.inf = R.copy(c.f.str_replace("h", "", $.inf));
           $.inf = (R.str($.inf) + R.str("h"));
         } else if (R.bool(R.eq($.dice1, 3))) {
-          $.log = (R.str($.log) + R.str(("⟪007026⟫<span class=\"red\">⟪007013⟫" + R.str($.dice2) + "⟪000644⟫</span>⟪025704⟫<BR>")));
+          R.modify(R.slot($,"log"),".",event("mapCrows",{highlight:'<span class="red">',amount:$.dice2,close:"</span>"})+"<br>");
           R.modify(R.slot($, "hp"), "-", $.dice2);
         } else {
           $.log = (R.str($.log) + R.str("⟪006865⟫<BR>"));
@@ -145,7 +146,7 @@ export default function run(c, $) {
           $.inf = R.copy(c.f.str_replace("h", "", $.inf));
           $.inf = (R.str($.inf) + R.str("h"));
         } else if (R.bool(R.eq($.dice1, 3))) {
-          $.log = (R.str($.log) + R.str(("⟪007030⟫<span class=\"red\">⟪007013⟫" + R.str($.dice2) + "⟪000644⟫</span>⟪025704⟫<BR>")));
+          R.modify(R.slot($,"log"),".",event("mapBarrage",{highlight:'<span class="red">',amount:$.dice2,close:"</span>"})+"<br>");
           R.modify(R.slot($, "hp"), "-", $.dice2);
         } else {
           $.log = (R.str($.log) + R.str("⟪007031⟫<BR>"));
@@ -158,7 +159,7 @@ export default function run(c, $) {
           $.inf = R.copy(c.f.str_replace("a", "", $.inf));
           $.inf = (R.str($.inf) + R.str("a"));
         } else if (R.bool(R.eq($.dice1, 3))) {
-          $.log = (R.str($.log) + R.str(("⟪007035⟫<span class=\"red\">⟪007013⟫" + R.str($.dice2) + "⟪000644⟫</span>⟪025704⟫<BR>")));
+          R.modify(R.slot($,"log"),".","⟪007035⟫"+event("mapDash",{highlight:'<span class="red">',amount:$.dice2,close:"</span>"})+"<br>");
           R.modify(R.slot($, "hp"), "-", $.dice2);
         } else {
           $.log = (R.str($.log) + R.str("⟪007036⟫<BR>"));
@@ -173,7 +174,7 @@ export default function run(c, $) {
           $.inf = R.copy(c.f.str_replace("h", "", $.inf));
           $.inf = (R.str($.inf) + R.str("h"));
         } else if (R.bool(R.eq($.dice1, 3))) {
-          $.log = (R.str($.log) + R.str(("⟪007026⟫<span class=\"red\">⟪007013⟫" + R.str($.dice2) + "⟪000644⟫</span>⟪025704⟫<BR>")));
+          R.modify(R.slot($,"log"),".",event("mapCrows",{highlight:'<span class="red">',amount:$.dice2,close:"</span>"})+"<br>");
           R.modify(R.slot($, "hp"), "-", $.dice2);
         } else {
           $.log = (R.str($.log) + R.str("⟪006865⟫<BR>"));
@@ -192,7 +193,7 @@ export default function run(c, $) {
             if (R.bool((R.bool((R.bool(R.eq($.dice2, 40)) && R.bool((R.cmp($.rp, 120) > 0)))) && R.bool((R.cmp($.killnum, 0) > 0))))) {
               $.log = (R.str($.log) + R.str("⟪007043⟫<BR>⟪007041⟫<br>⟪007042⟫<br>"));
               c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/state.func.php")), $, true, false);
-              c.f.death("gradius");
+              if (c.mapEvent) c.mapEvent.instant=true; c.f.death("gradius");
               return null;
             } else if (R.bool(R.eq($.dice2, 30))) {
               $.log = (R.str($.log) + R.str("⟪007073⟫<BR>⟪007071⟫<br>⟪007072⟫<br>⟪007074⟫"));
@@ -211,7 +212,7 @@ export default function run(c, $) {
               if (R.bool((R.cmp($.dice3, 6) <= 0))) {
                 $.inf = R.copy(c.f.str_replace($.value, "", $.inf));
                 R.modify(R.slot($, "infcache"), ".", $.value);
-                R.modify(R.slot($, "log"), ".", ("<span class=\"red\">⟪007047⟫" + R.str(R.at($.infwords, $.value)) + "⟪007048⟫</span><br />"));
+                R.modify(R.slot($,"log"),".",'<span class="red">'+R.str(event("mapWound",{injury:$.infwords[$.value]}))+'</span>'+"<br>");
               }
             }
             if (R.bool(!R.bool($.infcache))) {
@@ -667,7 +668,7 @@ export default function run(c, $) {
       }
       if (R.bool((R.bool((R.cmp($.hp, 0) <= 0)) && R.bool((R.cmp($.state, 10) < 0))))) {
         c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/state.func.php")), $, true, false);
-        c.f.death("event");
+        if (!c.mapEvent) c.f.death("event");
       }
       return $.event;
       return null;
@@ -692,7 +693,7 @@ export default function run(c, $) {
           }
         } else {
           c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/state.func.php")), $, true, false);
-          c.f.death("kagari1");
+          if (c.mapEvent) c.mapEvent.instant=true; c.f.death("kagari1");
           return null;
         }
       } else if (R.bool(R.eq($.type, 2))) {
@@ -707,7 +708,7 @@ export default function run(c, $) {
           }
         } else {
           c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/state.func.php")), $, true, false);
-          c.f.death("kagari2");
+          if (c.mapEvent) c.mapEvent.instant=true; c.f.death("kagari2");
           return null;
         }
       } else if (R.bool(R.eq($.type, 3))) {
@@ -722,7 +723,7 @@ export default function run(c, $) {
           }
         } else {
           c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/state.func.php")), $, true, false);
-          c.f.death("kagari3");
+          if (c.mapEvent) c.mapEvent.instant=true; c.f.death("kagari3");
           return null;
         }
       } else {

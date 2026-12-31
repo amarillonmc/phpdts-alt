@@ -1,0 +1,52 @@
+{
+  "fallback": [
+    "种火",
+    "種火",
+    "Fireseed"
+  ],
+  "empty": [
+    "尚未收纳种火",
+    "尚未收納種火",
+    "No Fireseeds recruited"
+  ],
+  "level": [
+    "等级",
+    "等級",
+    "Lv."
+  ],
+  "unknown": [
+    "未知",
+    "未知",
+    "Unknown"
+  ],
+  "unavailable": [
+    "暂时无法刷新，显示上次的种火数据。",
+    "暫時無法更新，顯示上次的種火資料。",
+    "Unable to refresh. Showing the last known status."
+  ],
+  "saveError": [
+    "选择未保存，请重试。",
+    "選擇未儲存，請重試。",
+    "Couldn’t save your selection. Please try again."
+  ],
+  "quantity": [
+    "数量",
+    "數量",
+    "Qty."
+  ],
+  "noFireworks": [
+    "背包中没有更高倍率的焰火",
+    "背包中沒有更高倍率的焰火",
+    "No stronger Fireworks in your backpack"
+  ],
+  "choose": [
+    "请先选择种火",
+    "請先選擇種火",
+    "Select a Fireseed first"
+  ],
+  "pick": [
+    "领取",
+    "領取",
+    "Collect"
+  ]
+}

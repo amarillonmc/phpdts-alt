@@ -1,4 +1,4 @@
-import {asActor} from "../../engine/combat-text.mjs"
+import {asActor,target} from "../../engine/combat-text.mjs"
 import {event} from "../../engine/events.mjs"
 // BUFFALO · include/state.func.php · f9b507c
 import * as R from "../../engine/values.mjs"
@@ -273,7 +273,7 @@ export default function run(c, $) {
       $.db.query(("INSERT INTO " + R.str($.tablepre) + "chat (type,`time`,send,recv,msg) VALUES ('3','" + R.str($.now) + "','" + R.str($.dname) + "','" + R.str($.dpls) + "','" + R.str($.lastword) + "')"));
       $.dname = R.copy((R.bool((R.bool(!R.bool(R.at($.pd, "type"))) && R.bool((R.bool(!R.bool(!R.bool(R.lookup($.pd, "nick")))) || R.bool(R.eq(R.at($.pd, "nick"), 0)))))) ? (R.str((R.str(R.at($.pd, "nick")) + R.str("|"))) + R.str(R.at($.pd, "name"))) : R.at($.pd, "name")));
       $.kname = R.copy((R.bool((R.bool(!R.bool(R.at($.pa, "type"))) && R.bool((R.bool(!R.bool(!R.bool(R.lookup($.pa, "nick")))) || R.bool(R.eq(R.at($.pa, "nick"), 0)))))) ? (R.str((R.str(R.at($.pa, "nick")) + R.str("|"))) + R.str(R.at($.pa, "name"))) : R.at($.pa, "name")));
-      c.f.addnews($.now, (R.str("death") + R.str(R.at($.pd, "state"))), $.dname, $.dtype, $.kname, R.at($.pa, "wep_name"), $.lastword);
+      c.f.addnews($.now, (R.str("death") + R.str(R.at($.pd, "state"))), $.dname, $.dtype, $.kname, R.at($.pa, "wep_name"), $.lastword, $.db.insert_id?.() ?? 0);
       if (R.bool(c.f.in_array($.death, R.list(["N", "P", "K", "G", "J", "C", "D", "F", "B"]), true))) {
         c.f.vanity_broadcast_sponsor((R.bool((R.lookup($.pa, "wep_name") != null)) ? R.at($.pa, "wep_name") : (R.bool((R.lookup($.pa, "wep") != null)) ? R.at($.pa, "wep") : "")), (R.bool((R.lookup($.pa, "weppara") != null)) ? R.at($.pa, "weppara") : ""), (R.bool((R.lookup($.pa, "name") != null)) ? R.at($.pa, "name") : ""), !R.bool(R.lookup($.pd, "type")));
       }
@@ -321,9 +321,9 @@ export default function run(c, $) {
           if (R.bool(!R.bool((R.lookup(R.lookup($.pd, "clbpara", true), "kimi_charge") != null)))) {
             R.child(R.child(R.slot($, "pd"), "clbpara"), "kimi_charge").value = 0;
           }
-          R.modify(R.slot($, "log"), ".", ("<span class=\"clan\">【きみは⟪023679⟫る⟪024612⟫" + R.str(R.at($.pd, "nm")) + "⟪024613⟫" + R.str(R.at($.pd, "nm")) + "⟪024614⟫HP⟪024615⟫</span><br>"));
+          R.modify(R.slot($,"log"),".",'<span class="clan">'+R.str((R.at($.pd,"nm")==="⟦v00003⟧"?event("songHomeSelf",{song:"⟦s00019⟧"}):event("songHome",{song:"⟦s00019⟧",actor:R.at($.pd,"nm"),again:R.at($.pd,"nm")})))+'</span>'+"<br>");
         } else {
-          R.modify(R.slot($, "log"), ".", ("<span class=\"clan\">【きみは⟪023679⟫る⟪024616⟫HP⟪024617⟫" + R.str(R.at($.pd, "nm")) + "⟪024618⟫</span><br>"));
+          R.modify(R.slot($,"log"),".",'<span class="clan">'+R.str((R.at($.pd,"nm")==="⟦v00003⟧"?event("songGoneSelf",{song:"⟦s00019⟧"}):event("songGone",{song:"⟦s00019⟧",actor:R.at($.pd,"nm")})))+'</span>'+"<br>");
         }
         if (R.bool((R.bool($.revival_flag) && R.bool(c.f.function_exists("severe_revival"))))) {
           c.f.severe_revival(R.slot($, "pd"));
@@ -335,7 +335,7 @@ export default function run(c, $) {
         R.remove(R.at($.pd, "clbpara"), "song_rolling");
         R.child(R.slot($, "pd"), "hp").value = 1;
         R.child(R.slot($, "pd"), "state").value = 0;
-        R.modify(R.slot($, "log"), ".", ("<span class=\"lime\">「もう⟪024619⟫もう⟪024620⟫" + R.str(R.at($.pd, "nm")) + "⟪024621⟫</span><br>"));
+        R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str((R.at($.pd,"nm")==="⟦v00003⟧"?event("songRollSelf"):event("songRoll",{actor:R.at($.pd,"nm")})))+'</span>'+"<br>");
         if (R.bool((R.bool($.revival_flag) && R.bool(c.f.function_exists("severe_revival"))))) {
           c.f.severe_revival(R.slot($, "pd"));
         }
@@ -361,7 +361,7 @@ export default function run(c, $) {
           c.f.lost_searchmemory("all", R.slot($, "pd"));
         }
         $.star_place_name = R.copy((R.bool(c.f.function_exists("erc_place_name")) ? c.f.erc_place_name($.pd, $.target_pls) : R.at($.plsinfo, $.target_pls)));
-        R.modify(R.slot($, "log"), ".", ("<span class=\"clan\">⟪024622⟫をつなげて⟪024623⟫" + R.str(R.at($.pd, "nm")) + "⟪024624⟫<span class=\"yellow\">" + R.str($.star_place_name) + "</span>⟪025704⟫</span><br>"));
+        R.modify(R.slot($,"log"),".",'<span class="clan">'+R.str((R.at($.pd,"nm")==="⟦v00003⟧"?"⟪024610⟫"+'<span class="yellow">'+R.str($.star_place_name)+'</span>'+"⟪025704⟫":event("songStar",{song:"⟦s00012⟧",actor:R.at($.pd,"nm"),place:'<span class="yellow">'+R.str($.star_place_name)+'</span>'})))+'</span>'+"<br>");
         if (R.bool((R.bool($.revival_flag) && R.bool(c.f.function_exists("severe_revival"))))) {
           c.f.severe_revival(R.slot($, "pd"));
         }
@@ -379,7 +379,7 @@ export default function run(c, $) {
           R.child(R.slot($, "pd"), "hp").value = R.copy(c.f.max($.wth18_obbs, 1));
           R.child(R.slot($, "pd"), "sp").value = R.copy(c.f.max($.wth18_obbs, 1));
           R.child(R.slot($, "pd"), "state").value = 0;
-          R.modify(R.slot($, "log"), ".", ("<span class=\"lime\">⟪024625⟫" + R.str(R.at($.pd, "nm")) + "⟪024626⟫" + R.str(R.at($.pd, "nm")) + "⟪019500⟫</span><br>"));
+          R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str(asActor("reviveOrbs",R.at($.pd,"nm"),{again:R.at($.pd,"nm")}))+'</span>'+"<br>");
           if (R.bool((R.bool($.revival_flag) && R.bool(c.f.function_exists("severe_revival"))))) {
             c.f.severe_revival(R.slot($, "pd"));
           }
@@ -395,7 +395,7 @@ export default function run(c, $) {
           R.child(R.slot($, "pd"), "hp").value = R.copy(c.f.max($.aurora_dice, 1));
           R.child(R.slot($, "pd"), "sp").value = R.copy(c.f.max($.aurora_dice, 1));
           R.child(R.slot($, "pd"), "state").value = 0;
-          R.modify(R.slot($, "log"), ".", ("<span class=\"lime\">⟪019499⟫" + R.str(R.at($.pd, "nm")) + "⟪019500⟫</span><br>"));
+          R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str(event("battleAurora",{target:target(R.at($.pd,"nm"))}))+'</span>'+"<br>");
           if (R.bool((R.bool($.revival_flag) && R.bool(c.f.function_exists("severe_revival"))))) {
             c.f.severe_revival(R.slot($, "pd"));
           }
@@ -417,7 +417,7 @@ export default function run(c, $) {
           }
           R.child(R.slot($, "pd"), "rp").value = 0;
         }
-        R.modify(R.slot($, "log"), ".", (R.str((R.str("<span class=\"lime\">⟪024627⟫") + R.str(R.at($.pd, "nm")))) + R.str("⟪024376⟫</span><br>")));
+        R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str(asActor("battlePhoenix",R.at($.pd,"nm")))+'</span>'+"<br>");
         if (R.bool((R.bool($.revival_flag) && R.bool(c.f.function_exists("severe_revival"))))) {
           c.f.severe_revival(R.slot($, "pd"));
         }
@@ -461,7 +461,7 @@ export default function run(c, $) {
         R.increment(R.child(R.slot($, "pa"), "killnum"), 1, true);
         R.increment(R.slot($, "alivenum"), -1, true);
         if (R.bool(!R.bool(!R.bool($.last)))) {
-          R.modify(R.slot($, "log"), ".", (R.str((R.str(("<span class='evergreen'>" + R.str(R.at($.pd, "nm")) + "⟪024628⟫")) + R.str($.last))) + R.str("”</span><br>")));
+          R.modify(R.slot($,"log"),".",'<span class="evergreen">'+R.str(asActor("duelLast",R.at($.pd,"nm"),{words:$.last}))+'</span>'+"<br>");
         }
       } else {
         if (R.bool(!R.bool(!R.bool($.last)))) {
@@ -476,7 +476,7 @@ export default function run(c, $) {
         $.result = R.copy($.db.query(("SELECT killmsg FROM " + R.str($.gtablepre) + "users WHERE username = '" + R.str($.pname) + "'")));
         $.killmsg = R.copy($.db.result($.result, 0));
         if (R.bool(!R.bool(!R.bool($.killmsg)))) {
-          R.modify(R.slot($, "log"), ".", ("<span class=\"evergreen\">" + R.str(R.at($.pa, "nm")) + "⟪018978⟫" + R.str(R.at($.pd, "nm")) + "⟪019172⟫" + R.str($.killmsg) + "”</span><br>"));
+          R.modify(R.slot($,"log"),".",'<span class="evergreen">'+R.str(asActor("duelTell",R.at($.pa,"nm"),{target:target(R.at($.pd,"nm")),words:$.killmsg}))+'</span>'+"<br>");
         }
       } else {
         R.modify(R.slot($, "log"), ".", c.f.npc_chat_rev(R.slot($, "pa"), R.slot($, "pd"), "kill"));
@@ -572,7 +572,7 @@ export default function run(c, $) {
         c.tick();
         $.equip = R.copy(_loop1Source[_loop1Key]);
         if (R.bool((R.bool(!R.bool(!R.bool(R.lookup($.pd, (R.str($.equip) + R.str("s")))))) && R.bool((R.bool(!R.eq(c.f.strpos(R.at($.pd, (R.str($.equip) + R.str("sk"))), "v"), false, true)) || R.bool(c.f.fcg_phantom((R.lookup($.pd, (R.str($.equip) + R.str("para")), true) ?? "")))))))) {
-          R.modify(R.slot($, "log"), ".", ("⟪024631⟫" + R.str(R.at($.pd, "nm")) + "⟪024632⟫<span class=\"yellow\">" + R.str(R.at($.pd, $.equip)) + "</span>⟪024633⟫<br>"));
+          R.modify(R.slot($,"log"),".",asActor("battleAsh",R.at($.pd,"nm"),{item:'<span class="yellow">'+R.str(R.at($.pd,$.equip))+'</span>'})+"<br>");
           c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/game/itemmain.func.php")), $, true, false);
           c.f.destory_single_equip(R.slot($, "pd"), $.equip);
         }
@@ -580,7 +580,7 @@ export default function run(c, $) {
       _loop2: for (($.i = 0); R.bool(((R.cmp($.i, 6) <= 0))); R.increment(R.slot($, "i"), 1, true)) {
         c.tick();
         if (R.bool((R.bool(!R.bool(!R.bool(R.lookup($.pd, (R.str("itms") + R.str($.i)))))) && R.bool((R.bool(!R.eq(c.f.strpos(R.at($.pd, (R.str("itmsk") + R.str($.i))), "v"), false, true)) || R.bool(c.f.fcg_phantom((R.lookup($.pd, (R.str("itmpara") + R.str($.i)), true) ?? "")))))))) {
-          R.modify(R.slot($, "log"), ".", ("⟪024631⟫" + R.str(R.at($.pd, "nm")) + "⟪024632⟫<span class=\"yellow\">" + R.str(R.at($.pd, (R.str("itm") + R.str($.i)))) + "</span>⟪024633⟫<br>"));
+          R.modify(R.slot($,"log"),".",asActor("battleAsh",R.at($.pd,"nm"),{item:'<span class="yellow">'+R.str(R.at($.pd,"itm"+R.str($.i)))+'</span>'})+"<br>");
           c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/game/itemmain.func.php")), $, true, false);
           c.f.destory_single_item(R.slot($, "pd"), $.i);
         }
@@ -596,7 +596,7 @@ export default function run(c, $) {
       if (R.bool((R.lookup($.pa, "skill_c4_loot") != null))) {
         $.sk_p = R.copy(c.f.get_skillvars("c4_loot", "goldr"));
         $.lootgold = (R.num(R.at($.pa, "lvl")) * R.num($.sk_p));
-        R.modify(R.slot($, "log"), ".", ("<span class='yellow'>⟪024634⟫" + R.str(R.at($.pa, "nm")) + "⟪007645⟫" + R.str($.lootgold) + "⟪023512⟫</span><br>"));
+        R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("killCash",{actor:R.at($.pa,"nm"),amount:$.lootgold}))+'</span>'+"<br>");
       }
       if (R.bool(c.f.function_exists("laika_on_npc_kill"))) {
         c.f.laika_on_npc_kill(R.slot($, "pa"), R.slot($, "pd"));
@@ -605,7 +605,7 @@ export default function run(c, $) {
         $.rageback = R.copy(c.f.get_skillvars("c6_godpow", "rageback"));
         if (R.bool(!R.bool(!R.bool($.rageback)))) {
           R.child(R.slot($, "pa"), "rage").value = R.copy(c.f.min(255, R.add(R.at($.pa, "rage"), $.rageback)));
-          R.modify(R.slot($, "log"), ".", (R.str((R.str((R.str((R.str("<span class=\"yellow\">⟪022978⟫") + R.str(R.at($.pa, "nm")))) + R.str("⟪024635⟫"))) + R.str($.rageback))) + R.str("⟪010352⟫</span><br>")));
+          R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("killRage",{actor:R.at($.pa,"nm"),amount:$.rageback}))+'</span>'+"<br>");
         }
       }
       if (R.bool((R.lookup($.pa, "skill_c12_bloody") != null))) {
@@ -620,7 +620,7 @@ export default function run(c, $) {
         $.sk_def_vars = R.copy(c.f.get_skillvars("c12_bloody", "defgain", $.sk_lvl));
         R.modify(R.child(R.slot($, "pa"), "att"), "+", $.sk_att_vars);
         R.modify(R.child(R.slot($, "pa"), "def"), "+", $.sk_def_vars);
-        R.modify(R.slot($, "log"), ".", (R.str((R.str((R.str((R.str((R.str((R.str("<span class=\"yellow\">⟪024636⟫") + R.str(R.at($.pa, "nm")))) + R.str("⟪024637⟫"))) + R.str($.sk_att_vars))) + R.str("⟪024638⟫"))) + R.str($.sk_def_vars))) + R.str("⟪010352⟫</span><br>")));
+        R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("killStats",{actor:R.at($.pa,"nm"),attack:$.sk_att_vars,defense:$.sk_def_vars}))+'</span>'+"<br>");
       }
       if (R.bool((R.lookup(R.lookup($.pd, "clbpara", true), "oid") != null))) {
         $.odata = R.copy(c.f.fetch_playerdata_by_pid(R.at(R.at($.pd, "clbpara"), "oid")));
@@ -752,7 +752,7 @@ export default function run(c, $) {
       R.alias(R.slot($, "log"), R.slot(c.globals, "log"));
       R.alias(R.slot($, "baseexp"), R.slot(c.globals, "baseexp"));
       if (R.bool((R.bool(!R.bool(!R.bool(R.lookup(R.lookup($.pa, "clbpara", true), "skill")))) && R.bool(c.f.in_array("npc_purity", R.at(R.at($.pa, "clbpara"), "skill")))))) {
-        R.modify(R.slot($, "log"), ".", (R.str((R.str("<span class=\"yellow\">⟪024648⟫") + R.str(R.at($.pa, "nm")))) + R.str("⟪024649⟫</span><br>")));
+        R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("killNoXP",{actor:R.at($.pa,"nm")}))+'</span>'+"<br>");
         return null;
       }
       if (R.bool((R.cmp(R.at($.pa, "hitrate_times"), 0) > 0))) {
@@ -766,7 +766,7 @@ export default function run(c, $) {
       if (R.bool((R.bool((R.lookup($.pa, "bskill_c10_decons") != null)) && R.bool((R.cmp(R.at($.pa, "final_damage"), R.at($.pd, "hp")) > 0))))) {
         $.sk_up = R.copy(c.f.ceil((R.num(R.at($.pd, "lvl")) - R.num((R.num(R.at($.pa, "lvl")) * R.num(0.15))))));
         if (R.bool((R.cmp($.sk_up, 0) > 0))) {
-          R.modify(R.slot($, "log"), ".", (R.str((R.str((R.str((R.str("<span class=\"yellow\">⟪023061⟫") + R.str(R.at($.pa, "nm")))) + R.str("⟪024650⟫"))) + R.str($.sk_up))) + R.str("⟪024651⟫</span><br>")));
+          R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("battleXp",{skill:"⟪001666⟫",target:target(R.at($.pa,"nm")),xp:$.sk_up}))+'</span>'+"<br>");
           R.modify(R.slot($, "expup"), "+", $.sk_up);
         }
       }
@@ -1001,7 +1001,7 @@ export default function run(c, $) {
         if (R.bool((R.bool(!R.bool($.upsp)) && R.bool((R.cmp($.sp, $.msp) >= 0))))) {
           R.modify(R.slot($, "log"), ".", "⟪024668⟫");
         } else {
-          R.modify(R.slot($, "log"), ".", ("⟪024669⟫<span class=\"yellow\">" + R.str($.upsp) + "</span>⟪001062⟫"));
+          R.modify(R.slot($,"log"),".",event("restStamina",{amount:'<span class="yellow">'+R.str($.upsp)+'</span>'})+" ");
         }
       }
       if (R.bool((R.bool(R.eq($.state, 2)) || R.bool(R.eq($.state, 3))))) {
@@ -1018,14 +1018,14 @@ export default function run(c, $) {
         if (R.bool((R.bool(!R.bool($.uphp)) && R.bool((R.cmp($.hp, $.mhp) >= 0))))) {
           R.modify(R.slot($, "log"), ".", "⟪024670⟫");
         } else {
-          R.modify(R.slot($, "log"), ".", ("⟪024671⟫<span class=\"yellow b\">" + R.str($.uphp) + "</span>⟪001062⟫"));
+          R.modify(R.slot($,"log"),".",event("restHealth",{amount:'<span class="yellow b">'+R.str($.uphp)+'</span>'})+" ");
         }
       }
       if (R.bool(R.eq($.state, 3))) {
         if (R.bool(!R.eq($.pose, 8))) {
           $.rageup = R.copy(c.f.min((R.num(255) - R.num($.rage)), c.f.calculate_rest_rageup($.resttime, R.slot($, "data"))));
           R.modify(R.slot($, "rage"), "+", $.rageup);
-          R.modify(R.slot($, "log"), ".", ("<br>⟪024672⟫<br>⟪024673⟫<span class=\"yellow\">" + R.str($.rageup) + "</span>⟪010352⟫"));
+          R.modify(R.slot($,"log"),".","<br>⟪024672⟫<br>"+event("restRage",{amount:'<span class="yellow">'+R.str($.rageup)+'</span>'})+" ");
         }
         if (R.bool(!R.bool(!R.bool($.inf)))) {
           $.refintv = 90;
@@ -1047,7 +1047,7 @@ export default function run(c, $) {
                 $.refinfstr = R.copy(c.f.substr($.spinf, $.infno, 1));
                 $.inf = R.copy(c.f.str_replace($.refinfstr, "", $.inf));
                 $.spinf = R.copy(c.f.str_replace($.refinfstr, "", $.spinf));
-                R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">⟪023421⟫" + R.str(R.at($.exdmginf, $.refinfstr)) + "⟪018975⟫</span><br>"));
+                R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("restCure",{condition:R.at($.exdmginf,$.refinfstr)}))+'</span>'+"<br>");
                 R.modify(R.slot($, "spinflength"), "-", 1);
                 $.refflag = true;
               }
@@ -1235,7 +1235,7 @@ export default function run(c, $) {
             R.child(R.slot($, "traps")).value = R.copy($.traparr);
           }
           c.f.shuffle(R.slot($, "traps"));
-          R.child(R.slot($, "tips")).value = ("⟪024693⟫<span class=\"yellow b\">" + R.str(R.at($.plsinfo, R.at(R.at($.traps, 0), "pls"))) + "</span>⟪015927⟫<span class=\"yellow b\">" + R.str(R.at(R.at($.traps, 0), "itm")) + "</span>⟪024694⟫<br>……<br>");
+          if ($.traps?.[0]) R.child(R.slot($,"tips")).value=event("dreamMine",{place:'<span class="yellow b">'+R.str(R.at($.plsinfo,R.at(R.at($.traps,0),"pls")))+'</span>',trap:'<span class="yellow b">'+R.str(R.at(R.at($.traps,0),"itm"))+'</span>'})+"<br>……<br>"; else R.child(R.slot($,"tips")).value="";
           R.modify(R.slot($, "get_tips_count"), "-", 1);
         }
         if (R.bool((R.cmp($.get_tips_count, 0) > 0))) {
@@ -1245,7 +1245,7 @@ export default function run(c, $) {
               $.summon_ids = R.copy(c.f.addnpc(93, c.f.rand(0, 24), 1));
               if (R.bool(!R.bool(!R.bool($.summon_ids)))) {
                 $.tip_edata = R.copy(c.f.fetch_playerdata_by_pid(R.at($.summon_ids, 0)));
-                R.child(R.slot($, "tips")).value = ("⟪024695⟫<span class=\"red b\">" + R.str(R.at($.tip_edata, "name")) + "</span>⟪000323⟫<span class=\"yellow b\">" + R.str(R.at($.plsinfo, R.at($.tip_edata, "pls"))) + "</span>⟪024696⟫<br>……<br>");
+                R.child(R.slot($,"tips")).value=event("dreamWalk",{who:'<span class="red b">'+R.str(R.at($.tip_edata,"name"))+'</span>',place:'<span class="yellow b">'+R.str(R.at($.plsinfo,R.at($.tip_edata,"pls")))+'</span>'})+"<br>……<br>";
                 R.modify(R.slot($, "enemytip_count"), "-", 1);
               }
             }
@@ -1262,14 +1262,14 @@ export default function run(c, $) {
             } else {
               $.tip_edata = R.copy(c.f.array_randompick($.tip_edata_arr, $.enemytip_count));
               if (R.bool((R.lookup($.tip_edata, "name") != null))) {
-                R.child(R.slot($, "tips")).value = ("⟪024695⟫<span class=\"red b\">" + R.str(R.at($.tip_edata, "name")) + "</span>⟪000323⟫<span class=\"yellow b\">" + R.str(R.at($.plsinfo, R.at($.tip_edata, "pls"))) + "</span>⟪024696⟫<br>……<br>");
+                R.child(R.slot($,"tips")).value=event("dreamWalk",{who:'<span class="red b">'+R.str(R.at($.tip_edata,"name"))+'</span>',place:'<span class="yellow b">'+R.str(R.at($.plsinfo,R.at($.tip_edata,"pls")))+'</span>'})+"<br>……<br>";
                 $.enemytip_count = 1;
               } else {
                 const _loop7Source = $.tip_edata;
                 _loop7: for (const _loop7Key of R.keys(_loop7Source)) {
                   c.tick();
                   $.ed = R.copy(_loop7Source[_loop7Key]);
-                  R.child(R.slot($, "tips")).value = ("⟪024695⟫<span class=\"red b\">" + R.str(R.at($.ed, "name")) + "</span>⟪000323⟫<span class=\"yellow b\">" + R.str(R.at($.plsinfo, R.at($.ed, "pls"))) + "</span>⟪024696⟫<br>……<br>");
+                  R.child(R.slot($,"tips")).value=event("dreamWalk",{who:'<span class="red b">'+R.str(R.at($.ed,"name"))+'</span>',place:'<span class="yellow b">'+R.str(R.at($.plsinfo,R.at($.ed,"pls")))+'</span>'})+"<br>……<br>";
                 }
                 $.enemytip_count = R.copy(c.f.count($.tip_edata));
               }
@@ -1287,13 +1287,13 @@ export default function run(c, $) {
             if (R.bool((R.cmp(c.f.count($.tip_mipool), 0) > 0))) {
               $.tip_mi = R.copy(c.f.array_randompick($.tip_mipool, $.itemtip_count));
               if (R.bool((R.lookup($.tip_mi, "itm") != null))) {
-                R.child(R.slot($, "tips")).value = ("⟪024693⟫<span class=\"yellow b\">" + R.str(R.at($.plsinfo, R.at($.tip_mi, "pls"))) + "</span>⟪024697⟫<span class=\"yellow b\">" + R.str(R.at($.tip_mi, "itm")) + "</span>。<br>……<br>");
+                R.child(R.slot($,"tips")).value=event("dreamFind",{place:'<span class="yellow b">'+R.str(R.at($.plsinfo,R.at($.tip_mi,"pls")))+'</span>',item:'<span class="yellow b">'+R.str(R.at($.tip_mi,"itm"))+'</span>'})+"<br>……<br>";
               } else {
                 const _loop9Source = $.tip_mi;
                 _loop9: for (const _loop9Key of R.keys(_loop9Source)) {
                   c.tick();
                   $.mi = R.copy(_loop9Source[_loop9Key]);
-                  R.child(R.slot($, "tips")).value = ("⟪024693⟫<span class=\"yellow b\">" + R.str(R.at($.plsinfo, R.at($.mi, "pls"))) + "</span>⟪024697⟫<span class=\"yellow b\">" + R.str(R.at($.mi, "itm")) + "</span>。<br>……<br>");
+                  R.child(R.slot($,"tips")).value=event("dreamFind",{place:'<span class="yellow b">'+R.str(R.at($.plsinfo,R.at($.mi,"pls")))+'</span>',item:'<span class="yellow b">'+R.str(R.at($.mi,"itm"))+'</span>'})+"<br>……<br>";
                 }
               }
             }

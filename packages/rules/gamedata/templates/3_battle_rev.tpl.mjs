@@ -1,3 +1,5 @@
+import {npcCaption} from "../../../engine/combat-text.mjs"
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · gamedata/templates/3_battle_rev.tpl.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -84,9 +86,8 @@ export default function run(c, $) {
   c.emit("</strong>\n                        <span class=\"mb-combatant__tag\">Lv.");
   c.emit(R.at($.sdata, "lvl"));
   c.emit(" · ");
-  c.emit(R.at($.sexinfo, R.at($.sdata, "gd")));
-  c.emit(R.at($.sdata, "sNo"));
-  c.emit("⟪000055⟫</span>\n                    </div>\n                    <div class=\"mb-combatant__stats\">\n                        <span>⟪017611⟫<strong class=\"");
+  c.emit(event("arenaNumber",{sex:R.str(R.at($.sexinfo,$.sdata.gd)),n:R.str($.sdata.sNo)}));
+  c.emit("</span>\n                    </div>\n                    <div class=\"mb-combatant__stats\">\n                        <span>⟪017611⟫<strong class=\"");
   c.emit($.hpcolor);
   c.emit("\">\n");
   if (R.bool((R.lookup($.sdata, "shield_info") != null))) {
@@ -118,7 +119,7 @@ export default function run(c, $) {
     c.emit("    <dialog id=\"enemy_skillpage\">\n        <div class=\"mb-dialog-head\">\n            <span class=\"yellow\">");
     c.emit(R.at($.typeinfo, R.at($.tdata, "type")));
     c.emit(" ");
-    c.emit(R.at($.tdata, "name"));
+    c.emit(npcCaption($.tdata));
     c.emit(" ⟪017620⟫</span>\n            <button type=\"button\" class=\"mb-icon-close\" onclick=\"closeDialog($('enemy_skillpage'));\" aria-label=\"⟪011868⟫\">×</button>\n        </div>\n        <div class=\"mb-dialog-sub\">⟪017618⟫ <span class=\"yellow\">⟪011825⟫</span> ⟪017619⟫</div>\n        <table class=\"skilltable\">\n            <tr>\n                <td class=\"b1\" width=\"64\"><span>⟪011680⟫</span></td>\n                <td class=\"b1\"><span>⟪011826⟫</span></td>\n            </tr>\n            \n");
     $.uidata = R.copy($.tdata);
     $.no_skill_input = 1;

@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import {locationStill} from '../../packages/engine/scenes.mjs'
 import {cardUi} from './card-ui.mjs'
-import {cityUi} from './city-ui.mjs'
+import {cityUi,cityTransport} from './city-ui.mjs'
 import {read} from './files.mjs'
 function replace(source,edits){
   for(const [a,b] of edits){
@@ -20,20 +20,40 @@ fs.writeFileSync('public/'+other+'.js',replace(read(other+'.js'),[
 ]))
 const base='public/include/'
 fs.writeFileSync(base+'build/build.css',read('include/build/build.css')+'\n'+fs.readFileSync('apps/web/city.css','utf8'))
-fs.writeFileSync(base+'build/build.js',replace(read('include/build/build.js'),[
+fs.writeFileSync(base+'build/build.js',replace(cityTransport(read('include/build/build.js')),[
   ...cityUi,
   ["ev.speaker === '露比' || ev.host === 'ruby'","ev.host === 'ruby'"]
 ]))
 const game=read('include/game20130526.js')
 const controls=game.slice(0,game.indexOf('function selectRecordedFile()'))+game.slice(game.indexOf('// 辅助技能按钮'))
 if(controls.length>=game.length||!controls.includes('bskill_c25_net'))throw Error('Missing gameplay controls')
-fs.writeFileSync(base+'game20130526.js',replace(controls,[
+const first=controls.indexOf('var refchat = null;')
+const after=controls.indexOf('function openShutManager(',first)
+if(first<0||after<=first||!controls.slice(first,after).includes('function showChatdata('))throw Error('Missing chat controls')
+const withChat=controls.slice(0,first)+fs.readFileSync('apps/web/chat.js','utf8')+controls.slice(after)
+const queueStart=withChat.indexOf('function getEmitmeR(')
+const queueEnd=withChat.indexOf('function refreshBGMControls(',queueStart)
+if(queueStart<0||queueEnd<queueStart||!withChat.slice(queueStart,queueEnd).includes('function AddMixElements('))throw Error('Missing element mix controls')
+const field=withChat.slice(0,queueStart)+fs.readFileSync('apps/web/elements.js','utf8')+'\n'+withChat.slice(queueEnd)
+fs.writeFileSync(base+'game20130526.js',replace(field,[
+  ['var formElement = document.forms[formName];','var formElement = document.forms[formName];\n  const restoreChecks=recipeSelection(formElement);'],
+  ['finishSuccess();','restoreChecks?.();\n          finishSuccess();'],
+  // Never interpret typing or an IME confirmation as a battlefield action.
+  // Keep the original key assignments and cooldown rules.
+  ["if(hotkey_ok && document.activeElement.tagName != 'INPUT'){",`if(hotkey_ok){
+    const focus=document.activeElement;
+    if(evt?.defaultPrevented||evt?.isComposing||evt?.metaKey||
+      focus?.isContentEditable||focus?.closest('input,textarea,select,[role=textbox],[role=combobox],[popover]:popover-open'))return;`],
+  ["var hk = $(hkid);",`const modal=document.querySelector('dialog:modal');
+  const lookup=id=>modal?modal.querySelector('[id="'+id+'"]'):$(id);
+  var hk=lookup(hkid);`],
+  ["&& $('zx')) $('zx').click();","&& lookup('zx')) lookup('zx').click();"],
+  ["hk = $(hkid.substr(0,1));","hk = lookup(hkid.substr(0,1));"],
   ["(scene || locationId) + '.jpg'","locationStill(locationId,scene) + '.jpg'"],
   ['var changeLocationVideo;',locationStill.toString()+'\nvar changeLocationVideo;'],
   ['setTimeout("updateTime(t,tm)",1000)','setTimeout(function(){updateTime(t,tm)},1000)'],
   ['setInterval("demiSecTimer()",itv)','setInterval(demiSecTimer,itv)'],
-  [`setTimeout("chat('news',rtime)",rtime)`,`setTimeout(function(){chat('news',rtime)},rtime)`],
-  [`setTimeout("chat('ref',rtime)",rtime)`,`setTimeout(function(){chat('ref',rtime)},rtime)`],
+  ["$('gamebgm').play();","$('gamebgm').play().catch(function(){});"],
   [`$('gbgm').src = bgmlist[nowbgm].url;`,`if(bgmlist[nowbgm].url) $('gbgm').src=bgmlist[nowbgm].url; else $('gbgm').removeAttribute('src');`]
 ]))
 fs.writeFileSync(base+'json.js',`// JSON replies are data. Never execute them as script.
@@ -79,7 +99,23 @@ let script=replacePanelPart(sections[2],'function sisSyncOrderSilent(','function
 script=replacePanelPart(script,'var shopText = usedShop.length','if (segs.length === 0)',
   'var html = songPanelSummary(mainCount,extraCount,usedShop);')
 script=replace(script,[['onclick="sisCmd(', 'onclick="songPanelCommand(']])
-const panelStyles=sections[1]+'\n'+fs.readFileSync('apps/web/song-panel.css','utf8')
+script=replacePanelPart(script,'function saveFireseedSelectToServer(','function updateFireseedItems(',
+  fs.readFileSync('apps/web/fireseed-panel.js','utf8'))
+script=replacePanelPart(script,'function updateFireseedTab() {','function fetchFireseedRealTimeData(','')
+script=replacePanelPart(script,'function updateFireseedStatusTableFallback(','function getPlsName(','')
+script=replacePanelPart(script,'function updateFireseedSelects() {','function updateFireseedItemsList(','')
+script=replace(script,[
+  ["document.getElementById('deploy_mode');","document.getElementById('deploy_mode_panel');"],
+  ["console.log('Tab switched to:', tabId);","if(tabId==='fireseed-tab')updateFireseedTab();"],
+  ["option.textContent = item.name + '（' + item.multiplier + '倍，数量 ' + item.count + '）';",
+    "option.textContent=item.name+' · ×'+item.multiplier+' · '+seedCopy.quantity+' '+item.count;"],
+  ["seed ? '背包中没有更高倍率的焰火' : '请先选择种火'","seed?seedCopy.noFireworks:seedCopy.choose"],
+  ["specialCell.innerHTML = spkText;","specialCell.textContent=spkText.replace(/<[^>]*>/g,'');"],
+
+])
+script=replacePanelPart(script,'function fetchLatestClbpara() {','function showUpdateMessage(',
+  fs.readFileSync('apps/web/quest-panel.js','utf8'))
+const panelStyles=['song','fireseed'].reduce((body,part)=>body+'\n'+fs.readFileSync('apps/web/'+part+'-panel.css','utf8'),sections[1])
 for(const [loader,text] of [['css',panelStyles],['js',script]]){
   const result=transformSync(text,{
     loader,charset:'utf8',target:'es2020',minifySyntax:true,minifyWhitespace:true,

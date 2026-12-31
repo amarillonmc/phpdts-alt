@@ -31,7 +31,7 @@ export default function run(c, $) {
         throw c.create("InvalidArgumentException", ["⟪000159⟫"]);
       }
       c.f.fcg_ensure_storage();
-      c.emit(c.f.fcg_json(R.dict(["state", R.copy(c.f.fcg_request($.input, $.now))])));
+      c.emit(c.f.fcg_json(R.dict(["state", ($.fcg_state = R.copy(c.f.fcg_request($.input, $.now)))])));
     } catch (_error) {
       if (c.catches(_error, "InvalidArgumentException")) {
         $.e = _error;

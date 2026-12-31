@@ -87,6 +87,42 @@ export async function inspectEntry({base,executablePath,password,username,shots,
     await form.locator('#icon').selectOption('1')
     await form.locator('[name=club]').selectOption('1')
     await form.locator('[name=motto]').fill('Hello, world!')
+    // Work through the visible controls rather than setting a test cookie.
+    // The form is posted only after returning to the original layout.
+    await page.setViewportSize({width:320,height:820})
+    const swap=async(key,value)=>{
+      const skin=await page.locator('html').getAttribute('data-theme')
+      if(['mobile','nouveau'].includes(skin)){
+        await page.locator('.bf-display-toggle').click()
+        await page.locator('#bf-display').waitFor()
+        if(shots)await page.screenshot({path:path.join(shots,'display-'+skin+'-320.png')})
+      }
+      const input=page.locator('.bf-prefs select[name='+key+']')
+      assert.equal(await input.count(),1,skin+' selector')
+      await input.waitFor()
+      const box=await input.boundingBox()
+      assert.ok(box&&box.x>=0&&box.x+box.width<=321,skin+' selector fits')
+      await Promise.all([
+        page.waitForEvent('load'),
+        input.selectOption(value)
+      ])
+      assert.equal(await page.locator('html').getAttribute(key==='skin'?'data-theme':'lang'),value)
+      await form.waitFor()
+      assert.equal(await form.locator('[name=gender]:checked').inputValue(),'f')
+      for(const [name,val] of [['icon','1'],['club','1'],['motto','Hello, world!']])
+        assert.equal(await form.locator('[name='+name+']').inputValue(),val,skin+' → '+value+' '+name)
+      assert.match(await form.locator('#userIconImg img').getAttribute('src'),/f_1\./)
+      assert.equal(await page.evaluate(()=>sessionStorage.getItem('buffalo.entry.once')),null)
+      log('switched',skin,key,value)
+    }
+    await swap('skin','classic')
+    await swap('language','zh-Hans')
+    await swap('skin','nouveau')
+    await swap('language','zh-Hant')
+    await swap('skin','mobile')
+    await swap('language','en')
+    assert.match(await page.locator('#mb-nav-toggle').innerText(),/Menu/)
+    await swap('skin','universal')
     const [submission]=await Promise.all([
       page.waitForResponse(r=>r.request().method()==='POST'&&r.url().endsWith('/valid.php')),
       form.locator('button[type=submit]').click(),

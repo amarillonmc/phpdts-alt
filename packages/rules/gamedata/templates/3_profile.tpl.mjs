@@ -1,3 +1,4 @@
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · gamedata/templates/3_profile.tpl.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -792,12 +793,9 @@ export default function run(c, $) {
     c.emit("）\n");
   }
   c.emit("</span></div>\n                        <div class=\"mb-agent-sub\">");
-  c.emit(R.at($.sexinfo, $.gd));
-  c.emit(" · ");
-  c.emit($.sNo);
-  c.emit("⟪000055⟫ · ⟪007132⟫ ");
-  c.emit($.gamenum);
-  c.emit(" ⟪017518⟫\n");
+  c.emit(event("arenaNumber",{sex:R.str(R.at($.sexinfo,$.gd)),n:R.str($.sNo)}));
+  c.emit(" · ",event("hallRound",{round:R.str($.gamenum)}));
+  c.emit("\n");
   if (R.bool(R.eq($.gamestate, 40))) {
     c.emit(" · <span class=\"yellow\">⟪016545⟫</span>\n");
   }

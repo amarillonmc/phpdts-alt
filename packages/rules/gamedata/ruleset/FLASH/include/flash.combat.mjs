@@ -4,7 +4,9 @@ import * as R from "../../../../../engine/values.mjs"
 export default function run(c, $) {
   c.declare("flash_role", function rule_flash_role(..._args) {
     const $ = R.bindArgs(R.scope(), _args, ["p"]);
-    return (R.lookup(R.lookup(R.lookup($.p, "clbpara", true), "flash_npc", true), "role", true) ?? "");
+    const raw=$.p?.clbpara;
+    const state=typeof raw==="string" ? c.f.json_decode(raw,true) : raw;
+    return state?.flash_npc?.role ?? "";
     return null;
   });
   c.declare("flash_is_final", function rule_flash_is_final(..._args) {

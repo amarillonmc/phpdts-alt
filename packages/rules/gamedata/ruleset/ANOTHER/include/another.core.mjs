@@ -1,3 +1,4 @@
+import {event} from "../../../../../engine/events.mjs"
 // BUFFALO · gamedata/ruleset/ANOTHER/include/another.core.php · f9b507c
 import * as R from "../../../../../engine/values.mjs"
 
@@ -459,7 +460,7 @@ export default function run(c, $) {
       if (R.bool((R.bool((R.lookup($.room, "weather") != null)) && R.bool(!R.eq(R.int(R.at($.room, "weather")), $.prev_weather, true))))) {
         $.wcopy = R.dict([0, "⟪007342⟫", 2, "⟪007343⟫", 3, "⟪007344⟫", 4, "⟪007345⟫", 8, "⟪007346⟫"]);
         $.wname = R.copy((R.bool((R.lookup(R.lookup(R.lookup($.config, "weather_effects", true), R.at($.room, "weather"), true), "name") != null)) ? R.at(R.at(R.at($.config, "weather_effects"), R.at($.room, "weather")), "name") : "⟪007347⟫"));
-        c.f.another_notice(R.slot($, "room"), (R.bool((R.lookup($.wcopy, R.at($.room, "weather")) != null)) ? R.at($.wcopy, R.at($.room, "weather")) : (R.str((R.str("⟪007348⟫") + R.str($.wname))) + R.str("。"))), $.now);
+        c.f.another_notice(R.slot($,"room"),$.wcopy[$.room.weather]??event("anWeather",{weather:$.wname}),$.now);
       }
       $.warn_lead = R.copy((R.bool((R.lookup($.config, "zone_warning") != null)) ? R.int(R.at($.config, "zone_warning")) : 120));
       if (R.bool((R.cmp($.warn_lead, 0) > 0))) {
@@ -478,8 +479,8 @@ export default function run(c, $) {
               R.child(R.slot($, "wnames")).value = R.copy(R.at(R.at(R.at($.config, "maps"), $.pls), "name"));
             }
             $.rem = (R.num($.seconds) - R.num($.elapsed));
-            $.rem_label = R.copy((R.bool(R.eq(R.arithmetic($.rem, "%", 60), 0, true)) ? (R.str(R.arithmetic($.rem, "/", 60)) + R.str("⟪007349⟫")) : (R.str($.rem) + R.str("⟪000091⟫"))));
-            c.f.another_notice(R.slot($, "room"), (R.str((R.str((R.str((R.str("⟪007350⟫") + R.str(c.f.implode("、", $.wnames)))) + R.str("⟪007351⟫"))) + R.str($.rem_label))) + R.str("⟪007352⟫")), $.now);
+            $.rem_label=$.rem%60===0?event("anDelayMinutes",{value:$.rem/60}):event("anDelaySeconds",{value:$.rem});
+            c.f.another_notice(R.slot($,"room"),event("anWarning",{places:c.f.implode(event("list"),$.wnames),delay:$.rem_label}),$.now);
           }
         }
       }
@@ -510,7 +511,7 @@ export default function run(c, $) {
           $.pls = R.copy(_loop26Source[_loop26Key]);
           R.child(R.slot($, "names")).value = R.copy(R.at(R.at(R.at($.config, "maps"), $.pls), "name"));
         }
-        c.f.another_notice(R.slot($, "room"), (R.str((R.str("⟪007353⟫") + R.str(c.f.implode("、", $.names)))) + R.str("。")), $.now);
+        c.f.another_notice(R.slot($,"room"),event("anClosed",{places:c.f.implode(event("list"),$.names)}),$.now);
       }
       const _loop27Source = $.players;
       _loop27: for (const _loop27Key of R.keys(_loop27Source)) {
@@ -616,7 +617,7 @@ export default function run(c, $) {
         }
         $.killer = R.copy((R.bool((R.lookup(R.lookup(R.lookup($.dead, "clbpara", true), "another", true), "killer") != null)) ? R.int(R.at(R.at(R.at($.dead, "clbpara"), "another"), "killer")) : R.int(R.at($.dead, "bid"))));
         if (R.bool(!R.bool(R.at($.dead, "type")))) {
-          c.f.another_notice(R.slot($, "room"), (R.str(c.f.another_name($.dead)) + R.str("⟪007356⟫")), $.now);
+          c.f.another_notice(R.slot($,"room"),event("anFallen",{actor:c.f.another_name($.dead)}),$.now);
           $.dead_owner = R.copy(c.f.another_owner($.dead));
           if (R.bool(!R.eq($.dead_owner, "", true))) {
             const _loop35Source = $.players;
@@ -627,7 +628,7 @@ export default function run(c, $) {
               if (R.bool((R.bool((R.bool((R.bool(R.at($.sib, "type")) || R.bool(R.eq($.sib_id, $.pid, true)))) || R.bool(!R.eq(c.f.another_owner($.sib), $.dead_owner, true)))) || R.bool((R.cmp(R.at($.sib, "hp"), 0) <= 0))))) {
                 continue _loop35;
               }
-              c.f.another_personal_notice(R.slot($, "sib"), (R.str((R.str("⟪007357⟫") + R.str(c.f.another_name($.dead)))) + R.str("⟪007358⟫")), $.now);
+              c.f.another_personal_notice(R.slot($,"sib"),event("anTwinFallen",{actor:c.f.another_name($.dead)}),$.now);
               c.f.another_personal_notice(R.slot($, "dead"), "⟪007359⟫", $.now);
             }
           }
@@ -714,7 +715,7 @@ export default function run(c, $) {
           }
         }
       }
-      c.f.another_notice(R.slot($, "room"), (R.str((R.str("⟪007361⟫") + R.str(c.f.implode("、", $.spawned_names)))) + R.str("⟪007362⟫")), $.now);
+      c.f.another_notice(R.slot($,"room"),event("anMirrors",{actors:c.f.implode(event("list"),$.spawned_names)}),$.now);
       return null;
     } finally { R.release($); }
   });
@@ -845,7 +846,7 @@ export default function run(c, $) {
         c.tick();
         R.child(R.slot($, "talents"), $.i).value = R.copy(c.f.another_validate_talents((R.bool((R.lookup($.input, (R.str("talents") + R.str($.i))) != null)) ? R.at($.input, (R.str("talents") + R.str($.i))) : R.record()), R.slot($, "error")));
         if (R.bool(R.eq(R.at($.talents, $.i), false, true))) {
-          throw c.create("RuntimeException", [(R.str((R.str((R.str("⟪007366⟫") + R.str($.i))) + R.str("："))) + R.str($.error))]);
+          throw c.create("RuntimeException",[event("anBuildError",{index:$.i,reason:$.error})]);
         }
       }
       $.config = R.copy(c.f.another_config());
@@ -909,7 +910,7 @@ export default function run(c, $) {
       R.alias(R.slot($, "gtablepre"), R.slot(c.globals, "gtablepre"));
       R.alias(R.slot($, "gamenum"), R.slot(c.globals, "gamenum"));
       $.db.array_update((R.str($.gtablepre) + R.str("users")), R.dict(["lastgame", R.copy($.gamenum)]), (R.str("uid=") + R.str(R.int(R.at($.user, "uid")))));
-      c.f.another_notice(R.slot($, "room"), (R.str((R.str(R.at($.user, "username")) + R.str((R.bool(R.eq($.count, 2, true)) ? "⟪007368⟫" : "")))) + R.str("⟪007369⟫")), $.now);
+      c.f.another_notice(R.slot($,"room"),event($.count===2?"anDualEntry":"anSoloEntry",{actor:$.user.username}),$.now);
       return null;
     } finally { R.release($); }
   });
@@ -921,7 +922,7 @@ export default function run(c, $) {
       }
       $.cfg = R.copy(c.f.another_config());
       $.place = R.copy((R.bool((R.lookup(R.lookup(R.lookup($.cfg, "maps", true), R.at(R.at($.players, $.to), "pls"), true), "name") != null)) ? R.at(R.at(R.at($.cfg, "maps"), R.at(R.at($.players, $.to), "pls")), "name") : "⟪007155⟫"));
-      $.msg = R.copy((R.bool((R.cmp(R.at(R.at($.players, $.to), "hp"), 0) > 0)) ? (R.str((R.str((R.str((R.str("⟪007370⟫") + R.str($.place))) + R.str("⟪007371⟫"))) + R.str(c.f.another_name(R.at($.players, $.to))))) + R.str("⟪007372⟫")) : (R.str((R.str((R.str((R.str("⟪007373⟫") + R.str($.place))) + R.str("⟪007374⟫"))) + R.str(c.f.another_name(R.at($.players, $.to))))) + R.str("⟪007375⟫"))));
+      $.msg=event($.players[$.to].hp>0?"anTwinSwitch":"anLostSwitch",{place:$.place,actor:c.f.another_name($.players[$.to])});
       c.f.another_personal_notice(R.child(R.slot($, "players"), $.to), $.msg, $.now);
       return null;
     } finally { R.release($); }

@@ -1,3 +1,4 @@
+import {event} from "../../engine/events.mjs"
 // BUFFALO · include/roommng.func.php · f9b507c
 import * as R from "../../engine/values.mjs"
 
@@ -202,7 +203,7 @@ export default function run(c, $) {
         $.new_gamenum = R.copy(R.at($.db.fetch_array($.result), "max_value"));
         $.starttime = R.add($.now, (R.num($.startmin) * R.num(5)));
         $.ruleset_sql = R.copy((R.bool(!R.bool(!R.bool($.ruleset_id))) ? (",'" + R.str($.ruleset_id) + "'") : ",''"));
-        $.db.query(("INSERT INTO " + R.str($.gtablepre) + "game (gamenum,groomid,groomownid,gamestate,starttime,gruleset) VALUES ('" + R.str($.new_gamenum) + "','" + R.str($.new_room_id) + "','" + R.str(R.at($.udata, "username")) + "','0','" + R.str($.starttime) + "'" + R.str($.ruleset_sql) + ")"));
+        $.db.query(("INSERT INTO " + R.str($.gtablepre) + "game (gamenum,groomid,groomownid,gamestate,starttime,gruleset,roominstance) VALUES ('" + R.str($.new_gamenum) + "','" + R.str($.new_room_id) + "','" + R.str(R.at($.udata, "username")) + "','0','" + R.str($.starttime) + "'" + R.str($.ruleset_sql) + ",'" + c.f.bin2hex(c.f.random_bytes(16)) + "')"));
         if (R.bool((R.cmp($.ruleset_cost, 0) > 0))) {
           $.db.query(("UPDATE " + R.str($.gtablepre) + "users SET credits2=credits2-'" + R.str($.ruleset_cost) + "' WHERE username=" + R.str($.username_literal) + " AND credits2>='" + R.str($.ruleset_cost) + "'"));
           if (R.bool(!R.eq($.db.affected_rows(), 1))) {
@@ -335,7 +336,7 @@ export default function run(c, $) {
           $.db.query(("UPDATE " + R.str($.gtablepre) + "users SET roomid=0 WHERE roomid='" + R.str($.rkey) + "'"));
         }
         $.db.query(("DELETE FROM " + R.str($.gtablepre) + "game WHERE groomid='" + R.str($.rkey) + "'"));
-        R.modify(R.slot($, "cmd_info"), ".", ("⟪024601⟫ " + R.str($.rkey) + " ⟪000055⟫<br>"));
+        R.modify(R.slot($, "cmd_info"), ".", event("closedRoomNo",{id:$.rkey})+"<br>");
         if (R.bool($.adminlog)) {
           c.f.adminlog("closeroom", $.rkey);
         }

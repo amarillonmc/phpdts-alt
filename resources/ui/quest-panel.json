@@ -1,0 +1,22 @@
+{
+  "update": [
+    "更新信息",
+    "更新資訊",
+    "Refresh"
+  ],
+  "busy": [
+    "正在更新…",
+    "更新中…",
+    "Refreshing…"
+  ],
+  "done": [
+    "信息已更新",
+    "資訊已更新",
+    "Panel updated"
+  ],
+  "error": [
+    "更新失败，请重试。",
+    "更新失敗，請重試。",
+    "Couldn’t refresh the panel. Please try again."
+  ]
+}

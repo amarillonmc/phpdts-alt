@@ -418,5 +418,55 @@
     "角色死亡时显示",
     "角色死亡時顯示",
     "When you die"
+  ],
+  "siteMenu": [
+    "导航",
+    "導覽",
+    "Menu"
+  ],
+  "displaySettings": [
+    "语言和界面",
+    "語言與介面",
+    "Language and layout"
+  ],
+  "displayError": [
+    "设置未保存，请重试。",
+    "設定未儲存，請重試。",
+    "Couldn’t save your settings. Try again."
+  ],
+  "registrationIntro": [
+    "用这个账号参加所有房间。头像和角色台词可以随时修改。",
+    "用這個帳號參加所有房間。頭像和角色台詞可以隨時修改。",
+    "One account lets you play in every room. You can change your portrait and battle lines later."
+  ],
+  "registrationDetails": [
+    "登录信息",
+    "登入資訊",
+    "Sign-in details"
+  ],
+  "registrationConfirm": [
+    "再次输入密码",
+    "再次輸入密碼",
+    "Confirm password"
+  ],
+  "registrationPasswordHint": [
+    "至少 8 个字符，最多 256 字节。",
+    "至少 8 個字元，最多 256 位元組。",
+    "Use at least 8 characters and no more than 256 bytes."
+  ],
+  "registrationRepeatHint": [
+    "请再次输入同一密码。",
+    "請再次輸入同一密碼。",
+    "Enter the same password again."
+  ],
+  "registrationBack": [
+    "已有账号？登录",
+    "已有帳號？登入",
+    "Already registered? Sign in"
+  ],
+  "registrationError": [
+    "无法创建账号，请稍后重试。",
+    "無法建立帳號，請稍後再試。",
+    "Couldn’t create your account. Please try again."
   ]
 }

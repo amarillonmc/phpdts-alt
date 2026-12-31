@@ -16,7 +16,10 @@ hotkey_ok = true;
 refchat_ok = true;
 function hotkey(evt)
 {
-	if(hotkey_ok && document.activeElement.tagName != 'INPUT'){
+	if(hotkey_ok){
+    const focus=document.activeElement;
+    if(evt?.defaultPrevented||evt?.isComposing||evt?.metaKey||
+      focus?.isContentEditable||focus?.closest('input,textarea,select,[role=textbox],[role=combobox],[popover]:popover-open'))return;
 		evt = (evt) ? evt : ((window.event) ? window.event : '');
 		var ky = evt.keyCode ? evt.keyCode : evt.which;
 		flag=1;//是否完成冷却
@@ -70,11 +73,13 @@ function hotkey(evt)
 }
 
 function hotkey_click(hkid){
-	var hk = $(hkid);
+	const modal=document.querySelector('dialog:modal');
+  const lookup=id=>modal?modal.querySelector('[id="'+id+'"]'):$(id);
+  var hk=lookup(hkid);
 	if (hk) hk.click();
-	else if ((hkid == 'zz' || hkid == 'z' || hkid == 'x') && $('zx')) $('zx').click();
+	else if ((hkid == 'zz' || hkid == 'z' || hkid == 'x') && lookup('zx')) lookup('zx').click();
 	else if (hkid.length > 1) {
-		hk = $(hkid.substr(0,1));
+		hk = lookup(hkid.substr(0,1));
 		if (hk) hk.click();
 	}
 }
@@ -332,6 +337,7 @@ function postCmd(formName,sendto,options){
 	}
 
 	var formElement = document.forms[formName];
+  const restoreChecks=recipeSelection(formElement);
 	if(!formElement) {
 		finishError('form', '找不到指令表单。');
 		return false;
@@ -371,7 +377,8 @@ function postCmd(formName,sendto,options){
 					if(showData(oXmlHttp.responseText) === false) {
 						finishError('response', '服务器返回了无效的指令结果。');
 					} else {
-						finishSuccess();
+						restoreChecks?.();
+          finishSuccess();
 					}
 				} catch(responseError) {
 					finishError('parse', '无法处理服务器响应：' + responseError.message);
@@ -611,47 +618,96 @@ function showData(sdata){
 	return true;
 }
 
-var refchat = null;
-
-function chat(mode,reftime) {
-	clearTimeout(refchat);
-	var oXmlHttp = zXmlHttp.createRequest();
-	var sBody = getRequestBody(document.forms['sendchat']);
-	if(mode == 'news') oXmlHttp.open("post", "news.php", true);
-	else oXmlHttp.open("post", "chat.php", true);
-	oXmlHttp.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
-	oXmlHttp.onreadystatechange = function () {
-		if (oXmlHttp.readyState == 4) {
-			if (oXmlHttp.status == 200) {
-				showChatdata(oXmlHttp.responseText);
-			} else {
-				showNotice(oXmlHttp.statusText);
-			}
-		}
-	};
-	oXmlHttp.send(sBody);
-	if(mode == 'send'){$('chatmsg').value = '';$('sendmode').value = 'ref';}
-	rtime = reftime;
-	if(mode == 'news') refchat = setTimeout(function(){chat('news',rtime)},rtime);
-	else refchat = setTimeout(function(){chat('ref',rtime)},rtime);
-}
-
-
-function showChatdata(jsonchat) {
-	chatdata = jsonchat.parseJSON();
-	if(chatdata['msg']) {
-		$('lastcid').value=chatdata['lastcid'];
-		newchat = '';
-		for(var cid in chatdata['msg']) {
-			if(cid == 'toJSONString') {continue;}
-			newchat += chatdata['msg'][cid];
-		}
-		$('chatlist').innerHTML = newchat + $('chatlist').innerHTML;
-	}else{
-		$('newslist').innerHTML = jsonchat;
-	}
-}
-
+// Public entry point used by the shared chat form in all four layouts.
+// Refreshes post only a cursor. Never transmit a draft on a polling request.
+var refchat=null
+var chat=(function(){
+  'use strict'
+  let timerDelay=15000,newsSequence=0,refreshing=false,again=false,sending=false,retry
+  const byId=id=>document.getElementById(id)
+  function operation(){
+    return Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('')
+  }
+  function schedule(){
+    clearTimeout(refchat)
+    refchat=setTimeout(()=>{
+      const mode=byId('sendmode')
+      if(mode)update(mode.value==='news'?'news':'ref',timerDelay)
+    },timerDelay)
+  }
+  function append(result,cursor){
+    const floor=Number(cursor.value)||0
+    const list=byId('chatlist')
+    if(!list||!result.msg)return
+    // Administrative feedback has no ID. Real chat entries have positive
+    // IDs and appear newest-first, including when two replies overlap.
+    const rows=result.msg
+    const data=Array.isArray(rows)?rows.join(''):Object.keys(rows)
+      .map(Number).filter(n=>Number.isSafeInteger(n)&&n>floor)
+      .sort((a,b)=>b-a).map(n=>rows[n]).join('')
+    if(data)list.insertAdjacentHTML('afterbegin',data)
+    if(Number(result.lastcid)>floor)cursor.value=String(result.lastcid)
+  }
+  async function update(mode,delay){
+    const selected=byId('sendmode'),cursor=byId('lastcid')
+    if(!cursor||!selected)return
+    const news=mode==='news',send=mode==='send'
+    const field=byId('chatmsg'),button=byId('send')
+    if(send)selected.value='ref'
+    if(!news&&!send&&selected.value==='news')return
+    if(send&&(sending||!field.value))return
+    if(!news&&!send&&(refreshing||sending)){again=true;return}
+    const panel=news?byId('newslist'):byId('chatlist')
+    const warning=byId(send?'chat-send-issue':'chat-read-issue')
+    const turn=news?++newsSequence:0
+    clearTimeout(refchat)
+    if(Number(delay)>0)timerDelay=Math.max(1000,Number(delay))
+    const init={method:'POST',signal:AbortSignal.timeout(20000)}
+    if(send){
+      const text=field.value,type=document.forms.sendchat.elements.chattype.value
+      if(!retry||retry.text!==text||retry.type!==type){
+        retry={text,type,id:operation(),body:new URLSearchParams({
+          sendmode:'send',lastcid:cursor.value,chattype:type,chatmsg:text
+        })}
+      }
+      sending=button.disabled=true
+      init.headers={'X-DTS-Request':retry.id}
+      init.body=retry.body
+    }else if(news){
+      init.body=new URLSearchParams({sendmode:'news'})
+    }else{
+      refreshing=true
+      init.body=new URLSearchParams({sendmode:'ref',lastcid:cursor.value})
+    }
+    try{
+      const response=await fetch(news?'/news.php':'/chat.php',init)
+      if(!response.ok)throw Error('Request failed')
+      if(news){
+        const html=await response.text()
+        if(turn!==newsSequence)return
+        panel.innerHTML=html
+      }else{
+        const result=await response.json()
+        append(result,cursor)
+        if(send){
+          if(field.value===retry.text)field.value=''
+          retry=undefined
+        }
+      }
+      if(warning)warning.hidden=true
+    }catch{
+      if(warning&&(!news||turn===newsSequence))warning.hidden=false
+    }finally{
+      if(send)sending=button.disabled=false
+      else if(!news)refreshing=false
+      if(!sending&&!refreshing&&again&&selected.value==='ref'){
+        again=false
+        update('ref',timerDelay)
+      }else schedule()
+    }
+  }
+  return update
+})()
 
 function openShutManager(oSourceObj,oTargetObj,shutAble,oOpenTip,oShutTip){
 	var sourceObj = typeof oSourceObj == "string" ? document.getElementById(oSourceObj) : oSourceObj;
@@ -673,90 +729,92 @@ function openShutManager(oSourceObj,oTargetObj,shutAble,oOpenTip,oShutTip){
 }
 
 //元素合成界面的ajax效果 仅作美化使用
-function getEmitmeR(type=0) {
-	if(type == 1)
-	{
-		var r = document.getElementById("emitme_max_r").value;
-		var e = document.getElementById("emax").value;
-		$('s_emitme_max').innerHTML = Math.round(e*(r/100));
-	}
-	else
-	{
-		var r = document.getElementById("emitme_r").value;
-		$('s_emitme_r').innerHTML = r;
-		$('s_emitms_r').innerHTML = 100-r;
-		$('sr_warning').innerHTML = '';
-		if(r>79 || r<21)
-		{
-			$('sr_warning').innerHTML = '警告：过度干预可能引发灾难性的后果！<br>';
-		}
-	}
+// A lookup returns both the notebook and a new command form. Keep the
+// checked slots in memory for that request only, if the inventory, actor,
+// menu and round still have the same server-provided tag.
+function recipeSelection(form){
+  if(form?.id!=='maincmd'||!form.querySelector('[name=itemindex]'))return
+  const tag=document.getElementById('bf-draft')?.value
+  if(!tag?.includes(':itemmix.'))return
+  const selected=[]
+  for(let i=1;i<=6;i++){
+    const slot=document.getElementById('mitm'+i)
+    if(slot?.checked)selected.push(slot.id)
+  }
+  return ()=>{
+    if(document.getElementById('bf-draft')?.value!==tag)return
+    for(const id of selected){
+      const slot=document.getElementById(id)
+      if(slot?.type==='checkbox'&&!slot.disabled)slot.checked=true
+    }
+  }
 }
 
-function AddElementsToList(ekey,enums)
-{
-	var list = $('emixlist').value;
-	var nums = $('emixnums').value ;
-	var desc = $('emixinfo').innerHTML;
-	var keyarr = list.length>0 ? list.split('+') : [];
-	var numsarr = nums.length>0 ? nums.split('+') : [];
-	var descarr = desc.length>0 ? desc.split('、') : [];
-	if(enums <= 0)
-	{
-		window.alert("至少要投入1份元素！");
-		return;
-	}
-	if(($('maxe' + ekey + 'num').value - enums) < 0)
-	{
-		window.alert("输入了超过了库存的数量。");
-		return;
-	}
-	if(keyarr.length >= 6)
-	{
-		window.alert("最多可分六次投入");
-		return;
-	}
-	$('maxe' + ekey + 'num').value -= enums;
-	$('e' + ekey + 'num').value = $('maxe' + ekey + 'num').value;
-	keyarr.push(ekey);
-	numsarr.push(enums);
-	descarr.push(enums + ' 份 ' + $('edesc' + ekey).innerHTML);
-	$('emixlist').value = keyarr.join('+');
-	$('emixnums').value = numsarr.join('+');
-	$('emixinfo').innerHTML = descarr.join('、');
-	$('emixinfotop').style.display = 'block';
+// Stored rows use IDs and numeric amounts. The wording and punctuation of
+// the summary never feed into the next selection or into the request.
+function getEmitmeR(which){
+  if(which===1){
+    const limit=Number($('emitme_max_r').value)
+    $('s_emitme_max').textContent=Math.ceil(Number($('emax').value)*limit/100)
+  }else{
+    const ratio=Number($('emitme_r').value)
+    $('s_emitme_r').textContent=ratio
+    $('s_emitms_r').textContent=100-ratio
+    $('sr_warning').hidden=ratio>=21&&ratio<=79
+  }
+}
+function selectedElements(){
+  const raw=$('emixlist').value
+  if(!raw)return []
+  const amounts=$('emixnums').value.split('+')
+  return raw.split('+').map((id,i)=>[Number(id),Number(amounts[i])])
+}
+function showElementError(key){
+  const msg=$('element-alert')
+  msg.textContent=key?msg.closest('.element-plan').dataset[key]:''
+  return false
+}
+function replaceElements(rows,quick=false){
+  if(!Array.isArray(rows)||rows.length>6)return showElementError('limit')
+  const stock=Array.from({length:6},(_,i)=>Number($('maxe'+i+'num')?.defaultValue||0))
+  const summary=[]
+  for(const entry of rows){
+    if(!Array.isArray(entry)||entry.length!==2)return showElementError('invalid')
+    const [id,n]=entry
+    if(!Number.isInteger(id)||id<0||id>=6||!Number.isSafeInteger(n)||n<=0)return showElementError('invalid')
+    stock[id]-=n
+    if(stock[id]<0)return showElementError(quick?'quick':'stock')
+    summary.push($('edesc'+id).textContent+' × '+n)
+  }
+  for(const [id,n] of stock.entries()){
+    const input=$('e'+id+'num')
+    if(!input)continue
+    input.max=String(n)
+    input.value=String(n)
+    $('estock'+id).textContent='/ '+n
+  }
+  $('emixlist').value=rows.map(row=>row[0]).join('+')
+  $('emixnums').value=rows.map(row=>row[1]).join('+')
+  $('emixinfo').textContent=summary.join(' › ')
+  $('emixinfotop').hidden=rows.length===0
+  showElementError('')
+  return true
+}
+function AddElementsToList(id,value){
+  const rows=selectedElements()
+  rows.push([id,Number(value)])
+  replaceElements(rows)
+}
+function AddMixElements(recipe){
+  replaceElements(recipe,true)
+}
+function removeElements(all){
+  replaceElements(all?[]:selectedElements().slice(0,-1))
+}
+function validateElements(){
+  return $('emixlist').value!==''||showElementError('invalid')
 }
 
-function AddMixElements(emix_arr) {
-	var list = $('emixlist').value;
-	var nums = $('emixnums').value;
-	var desc = $('emixinfo').innerHTML;
-	var keyarr = [];
-	var numsarr = [];
-	var descarr = [];
-	const esum = [];
-
-	for (let i = 0; i < emix_arr.length; i++) {
-		esum[emix_arr[i][0]] = (esum[emix_arr[i][0]] || 0) + emix_arr[i][1];
-	}
-	for (let i = 0; i < emix_arr.length; i++) {
-		if($('maxe' + emix_arr[i][0] + 'num') === null || ($('maxe' + emix_arr[i][0] + 'num').value - esum[emix_arr[i][0]]) < 0) {
-			window.alert("合成所需的元素数量不足。");
-			return;
-		}
-	}
-	for (let i = 0; i < emix_arr.length; i++) {
-		$('maxe' + emix_arr[i][0] + 'num').value -= emix_arr[i][1];
-		$('e' + emix_arr[i][0] + 'num').value = $('maxe' + emix_arr[i][0] + 'num').value;
-		keyarr.push(emix_arr[i][0]);
-		numsarr.push(emix_arr[i][1]);
-		descarr.push(emix_arr[i][1] + ' 份 ' + $('edesc' + emix_arr[i][0]).innerHTML);
-	}
-	$('emixlist').value = keyarr.join('+');
-	$('emixnums').value = numsarr.join('+');
-	$('emixinfo').innerHTML = descarr.join('、');
-	$('emixinfotop').style.display = 'block';
-}
 
 function refreshBGMControls() {
 	var terminal = $('terminal');
@@ -807,7 +865,7 @@ function changeBGM(mode=1){
 	if ($('bgmname')) $('bgmname').textContent = bgmlist[nowbgm].name;
 	$('gamebgm').load();
 	$('gamebgm').volume = Number($('nowbgmvolume').textContent);
-	$('gamebgm').play();
+	$('gamebgm').play().catch(function(){});
 }
 
 function changePages(mode,cPages)

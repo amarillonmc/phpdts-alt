@@ -427,12 +427,12 @@
         "wf": "⟪005546⟫"
     },
     "descs": {
-        "action_sp": "⟪005548⟫ %d ⟪005549⟫ 1 ⟪005550⟫",
-        "supply_food": "⟪005551⟫ %d ⟪005552⟫",
-        "supply_drink": "⟪005551⟫ %d ⟪005553⟫",
-        "weapon_care": "⟪005554⟫ %d%% ⟪005555⟫ 1 ⟪005556⟫ 1 ⟪005557⟫",
-        "kill_sp": "⟪005558⟫ NPC ⟪005559⟫ %d%%",
-        "corpse_money": "⟪005560⟫ NPC ⟪005561⟫ %d%%",
-        "rest_recovery": "⟪005562⟫ %d%%"
+        "action_sp": "talentMove",
+        "supply_food": "talentFood",
+        "supply_drink": "talentDrink",
+        "weapon_care": "talentCare",
+        "kill_sp": "talentKill",
+        "corpse_money": "talentLoot",
+        "rest_recovery": "talentRest"
     }
 }

@@ -1,3 +1,4 @@
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · include/game/item.weapon_mod.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -35,18 +36,18 @@ export default function run(c, $) {
             if (R.bool((R.bool((R.cmp($.wepe, $.before) > 0)) && R.bool(c.f.function_exists("daily_bingo_event"))))) {
               c.f.daily_bingo_event(R.slot($, "data"), 705);
             }
-            R.modify(R.slot($, "log"), ".", ("⟪021941⟫<span class=\"yellow\">" + R.str($.itm) + "</span>⟪025707⟫<span class=\"yellow\">" + R.str($.wep) + "</span>⟪022185⟫<span class=\"yellow\">" + R.str($.wepe) + "</span>⟪025703⟫<br>"));
+            R.modify(R.slot($,"log"),".",event("improveWeapon",{tool:'<span class="yellow">'+R.str($.itm)+'</span>',weapon:'<span class="yellow">'+R.str($.wep)+'</span>',power:'<span class="yellow">'+R.str($.wepe)+'</span>'})+"<br>");
             if (R.bool(R.eq(c.objects.position($.wep, "sharpened"), false, true))) {
               $.wep = (R.str("⟦m00002⟧") + R.str($.wep));
             }
           } else {
             R.modify(R.slot($, "wepe"), "-", c.f.ceil(R.arithmetic($.itme, "/", 2)));
             if (R.bool((R.cmp($.wepe, 0) <= 0))) {
-              R.modify(R.slot($, "log"), ".", ("<span class=\"red\">" + R.str($.itm) + "</span>⟪022186⟫<span class=\"red\">" + R.str($.wep) + "</span>⟪022187⟫<br>"));
+              R.modify(R.slot($,"log"),".",event("improveBreak",{tool:'<span class="red">'+R.str($.itm)+'</span>',weapon:'<span class="red">'+R.str($.wep)+'</span>'})+"<br>");
               $.wep = R.copy(($.wepk = R.copy(($.wepsk = ""))));
               $.wepe = R.copy(($.weps = 0));
             } else {
-              R.modify(R.slot($, "log"), ".", ("<span class=\"red\">" + R.str($.itm) + "</span>⟪022186⟫<span class=\"red\">" + R.str($.wep) + "</span>⟪022185⟫<span class=\"red\">" + R.str($.wepe) + "</span>⟪025703⟫<br>"));
+              R.modify(R.slot($,"log"),".",event("improveFail",{tool:'<span class="red">'+R.str($.itm)+'</span>',weapon:'<span class="red">'+R.str($.wep)+'</span>',power:'<span class="red">'+R.str($.wepe)+'</span>'})+"<br>");
             }
           }
           R.increment(R.slot($, "itms"), -1, true);
@@ -80,18 +81,18 @@ export default function run(c, $) {
             if (R.bool((R.bool((R.cmp($.wepe, $.before) > 0)) && R.bool(c.f.function_exists("daily_bingo_event"))))) {
               c.f.daily_bingo_event(R.slot($, "data"), 705);
             }
-            R.modify(R.slot($, "log"), ".", ("⟪021941⟫<span class=\"yellow\">" + R.str($.itm) + "</span>⟪025707⟫<span class=\"yellow\">" + R.str($.wep) + "</span>⟪022185⟫<span class=\"yellow\">" + R.str($.wepe) + "</span>⟪025703⟫<br>"));
+            R.modify(R.slot($,"log"),".",event("improveWeapon",{tool:'<span class="yellow">'+R.str($.itm)+'</span>',weapon:'<span class="yellow">'+R.str($.wep)+'</span>',power:'<span class="yellow">'+R.str($.wepe)+'</span>'})+"<br>");
             if (R.bool(R.eq(c.objects.position($.wep, "nail"), false, true))) {
               $.wep = R.copy(c.objects.spike($.wep));
             }
           } else {
             R.modify(R.slot($, "wepe"), "-", c.f.ceil(R.arithmetic($.itme, "/", 2)));
             if (R.bool((R.cmp($.wepe, 0) <= 0))) {
-              R.modify(R.slot($, "log"), ".", ("<span class=\"red\">" + R.str($.itm) + "</span>⟪022186⟫<span class=\"red\">" + R.str($.wep) + "</span>⟪022187⟫<br>"));
+              R.modify(R.slot($,"log"),".",event("improveBreak",{tool:'<span class="red">'+R.str($.itm)+'</span>',weapon:'<span class="red">'+R.str($.wep)+'</span>'})+"<br>");
               $.wep = R.copy(($.wepk = R.copy(($.wepsk = ""))));
               $.wepe = R.copy(($.weps = 0));
             } else {
-              R.modify(R.slot($, "log"), ".", ("<span class=\"red\">" + R.str($.itm) + "</span>⟪022186⟫<span class=\"red\">" + R.str($.wep) + "</span>⟪022185⟫<span class=\"red\">" + R.str($.wepe) + "</span>⟪025703⟫<br>"));
+              R.modify(R.slot($,"log"),".",event("improveFail",{tool:'<span class="red">'+R.str($.itm)+'</span>',weapon:'<span class="red">'+R.str($.wep)+'</span>',power:'<span class="red">'+R.str($.wepe)+'</span>'})+"<br>");
             }
           }
           R.increment(R.slot($, "itms"), -1, true);
@@ -124,7 +125,7 @@ export default function run(c, $) {
           if (R.bool((R.bool((R.cmp($.arbe, $.before) > 0)) && R.bool(c.f.function_exists("daily_bingo_event"))))) {
             c.f.daily_bingo_event(R.slot($, "data"), 705);
           }
-          R.modify(R.slot($, "log"), ".", ("⟪011625⟫<span class=\"yellow\">" + R.str($.itm) + "</span>⟪022210⟫<span class=\"yellow\">" + R.str($.arb) + "</span>⟪022211⟫<span class=\"yellow\">" + R.str($.arbe) + "</span>⟪025703⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("patchBody",{tool:'<span class="yellow">'+R.str($.itm)+'</span>',armor:'<span class="yellow">'+R.str($.arb)+'</span>',value:'<span class="yellow">'+R.str($.arbe)+'</span>'})+"<br>");
           R.increment(R.slot($, "itms"), -1, true);
         }
       } else if (R.bool(R.eq($.itm, "⟦i02743⟧"))) {
@@ -230,17 +231,17 @@ export default function run(c, $) {
         $.maxsk = R.copy(R.at($.skill_keys, 0));
         if (R.bool((R.bool((R.bool((R.bool((R.bool(!R.bool(c.f.in_array($.nowsk, $.skill_advanced_keys))) && R.bool(!R.eq(R.at($.skill, $.nowsk), R.at($.skill, $.maxsk))))) && R.bool((R.bool(!R.bool($.subsk)) || R.bool((R.bool((R.bool(!R.bool(!R.bool($.subsk))) && R.bool(!R.bool(c.f.in_array($.subsk, $.skill_advanced_keys))))) && R.bool(!R.eq(R.at($.skill, $.subsk), R.at($.skill, $.maxsk))))))))) || R.bool((R.bool(c.f.in_array($.nowsk, $.skill_advanced_keys)) && R.bool((R.cmp(R.at($.skill_advanced, $.nowsk), 1200) < 0)))))) && R.bool((R.cmp($.dice, 30) < 0))))) {
           $.wepk = R.copy(c.f.substr_replace($.wepk, $.maxsk, 0, 2));
-          $.kind = ("⟪022234⟫" + R.str($.wep) + "⟪001824⟫<span class=\"yellow\">⟪016418⟫</span>！");
+          $.kind=event("modType",{tool:'<span class="yellow">'+R.str($.itm)+'</span>',weapon:$.wep,stat:'<span class="yellow">'+R.str("⟪016418⟫")+'</span>'});
         } else if (R.bool((R.bool(!R.eq($.weps, $.nosta)) && R.bool((R.cmp($.dice2, 70) < 0))))) {
           $.gain = R.copy(c.f.ceil(R.arithmetic($.wepe, "/", 2)));
           R.modify(R.slot($, "weps"), "+", (R.bool(R.eq($.club, 24)) ? c.f.diceroll(c.f.max(0, R.int($.gain))) : $.gain));
-          $.kind = ("⟪022235⟫" + R.str($.wep) + "⟪001824⟫<span class=\"yellow\">⟪007659⟫</span>！");
+          $.kind=event("modDurable",{tool:'<span class="yellow">'+R.str($.itm)+'</span>',weapon:$.wep,stat:'<span class="yellow">'+R.str("⟪007659⟫")+'</span>'});
         } else {
           $.gain = R.copy(c.f.ceil(R.arithmetic($.wepe, "/", 2)));
           R.modify(R.slot($, "wepe"), "+", (R.bool(R.eq($.club, 24)) ? c.f.diceroll(c.f.max(0, R.int($.gain))) : $.gain));
-          $.kind = ("⟪021578⟫" + R.str($.wep) + "⟪001824⟫<span class=\"yellow\">⟪002956⟫</span>！");
+          $.kind=event("modAttack",{tool:'<span class="yellow">'+R.str($.itm)+'</span>',weapon:$.wep,stat:'<span class="yellow">'+R.str("⟪002956⟫")+'</span>'});
         }
-        R.modify(R.slot($, "log"), ".", ("⟪021727⟫<span class=\"yellow\">" + R.str($.itm) + "</span>⟪025707⟫" + R.str($.kind)));
+        R.modify(R.slot($,"log"),".",$.kind+"<br>");
         c.f.addnews($.now, "newwep", $.name, $.itm, $.wep, $.nick);
         if (R.bool(R.eq(c.objects.position($.wep, "modified"), false, true))) {
           $.wep = (R.str($.wep) + R.str("⟦m00005⟧"));
@@ -276,7 +277,7 @@ export default function run(c, $) {
           c.tick();
           if (R.bool(!R.eq(c.f.strpos($[R.str((R.str("itmsk") + R.str($.i)))], "🍎"), false, true))) {
             if (R.bool((R.cmp($.wk, 120) >= 0))) {
-              R.modify(R.slot($, "log"), ".", ("⟪022246⟫<br><span class=\"yellow\">" + R.str($[R.str((R.str("itm") + R.str($.i)))]) + "</span>⟪022247⟫<span class=\"yellow\">⟪022248⟫</span>⟪025704⟫<br>⟪022249⟫<br>"));
+              R.modify(R.slot($,"log"),".","⟪022246⟫<br>"+event("peelExpert",{fruit:'<span class="yellow">'+R.str($["itm"+R.str($.i)])+'</span>',result:'<span class="yellow">'+R.str("⟪022248⟫")+'</span>'})+"<br>⟪022249⟫"+"<br>");
               $[R.str((R.str("itm") + R.str($.i)))] = "⟪022248⟫";
               R.modify(R.slot($, R.str((R.str("itme") + R.str($.i)))), "*", c.f.rand(2, 4));
               R.modify(R.slot($, R.str((R.str("itms") + R.str($.i)))), "*", c.f.rand(3, 5));
@@ -284,7 +285,7 @@ export default function run(c, $) {
               $.flag = true;
               R.increment(R.slot($, "wk"), 1, true);
             } else {
-              R.modify(R.slot($, "log"), ".", ("⟪022250⟫<span class=\"yellow\">" + R.str($[R.str((R.str("itm") + R.str($.i)))]) + "</span>⟪022251⟫<br>⟪022252⟫<br>"));
+              R.modify(R.slot($,"log"),".",event("peelWaste",{fruit:'<span class="yellow">'+R.str($["itm"+R.str($.i)])+'</span>'})+"<br>⟪022252⟫"+"<br>");
               $.brackets_arr = R.list(["☆☆", "★★", "〖〗", "【】", "『』", "「」", "✦✦", "☾☽", "☼☼", "■■"]);
               $.if_brackets = 0;
               const _loop3Source = $.brackets_arr;
@@ -317,7 +318,7 @@ export default function run(c, $) {
         } else {
           $.dice = R.copy(c.f.rand(1, 5));
           if (R.bool(R.eq($.dice, 1))) {
-            R.modify(R.slot($, "log"), ".", ("<span class=\"red\">" + R.str($.itm) + "</span>⟪022255⟫<br>"));
+            R.modify(R.slot($,"log"),".",event("bladeDull",{tool:'<span class="red">'+R.str($.itm)+'</span>'})+"<br>");
             $.itm = R.copy(($.itmk = R.copy(($.itmsk = ""))));
             $.itme = R.copy(($.itms = 0));
           }

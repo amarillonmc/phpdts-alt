@@ -1,3 +1,4 @@
+import {possessive} from "../../../engine/combat-text.mjs"
 import {event} from "../../../engine/events.mjs"
 // BUFFALO · include/game/revattr.calc.php · f9b507c
 import * as R from "../../../engine/values.mjs"
@@ -25,7 +26,7 @@ export default function run(c, $) {
           $.sk_fix = R.copy(c.f.min(R.add(R.at($.pa, "rage"), R.arithmetic(R.at($.pa, "lvl"), "/", 6)), c.f.get_skillvars("c6_godpow", "skmax")));
           if (R.bool(!R.bool(!R.bool($.sk_fix)))) {
             R.modify(R.slot($, "wep_skill"), "+", $.sk_fix);
-            R.modify(R.child(R.slot($, "pa"), "bskilllog2"), ".", (R.str((R.str((R.str((R.str("<span class=\"yellow\">⟪022978⟫") + R.str(R.at($.pa, "nm")))) + R.str("⟪022979⟫"))) + R.str(c.f.ceil($.sk_fix)))) + R.str("⟪010352⟫</span><br>")));
+            R.modify(R.child(R.slot($,"pa"),"bskilllog2"),".",'<span class="yellow">'+R.str(event("battleMastery",{skill:"⟪001549⟫",whose:possessive(R.at($.pa,"nm")),amount:c.f.ceil($.sk_fix)}))+'</span>'+"<br>");
           }
         }
         $.weppara = R.copy(c.f.get_itmpara((R.lookup($.pa, "weppara", true) ?? "")));
@@ -241,7 +242,7 @@ export default function run(c, $) {
         R.alias(R.slot($, "exdmgname"), R.slot(c.globals, "exdmgname"));
         R.alias(R.slot($, "log"), R.slot(c.globals, "log"));
         if (R.bool((R.bool((R.lookup($.pa, "bskill_c5_higheg") != null)) && R.bool(R.eq($.ex, "d"))))) {
-          R.modify(R.slot($, "log"), ".", ("<span class='yellow'>⟪022980⟫" + R.str(R.at($.pa, "nm")) + "⟪022981⟫</span><br>"));
+          R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("battleHighYield",{skill:"⟪001485⟫",whose:possessive(R.at($.pa,"nm"))}))+'</span>'+"<br>");
           return $.ex_dmg;
         }
         if (R.bool((R.bool((R.lookup($.pd, "skill_c8_deadheal") != null)) && R.bool(R.eq($.ex, "p"))))) {

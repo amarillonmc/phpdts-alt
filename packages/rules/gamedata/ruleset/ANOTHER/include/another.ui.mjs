@@ -1,3 +1,4 @@
+import {anotherView} from "../../../../../engine/replay-view.mjs"
 import {event} from "../../../../../engine/events.mjs"
 // BUFFALO · gamedata/ruleset/ANOTHER/include/another.ui.php · f9b507c
 import * as R from "../../../../../engine/values.mjs"
@@ -429,6 +430,7 @@ export default function run(c, $) {
       c.emit("</section></aside><main class=\"an-main\">");
       c.emit((R.str((R.str((R.str((R.str((R.str((R.str((R.str((R.str("<section class=\"an-panel an-location\"><div class=\"an-kicker\">⟪007770⟫ · ") + R.str((R.bool(R.at(R.at(R.at($.cfg, "maps"), R.at($.actor, "pls")), "indoor")) ? "⟪007771⟫" : "⟪007772⟫")))) + R.str("</div><div class=\"an-panel-heading\"><h1>"))) + R.str(c.f.another_html(R.at(R.at(R.at($.cfg, "maps"), R.at($.actor, "pls")), "name"))))) + R.str("</h1>"))) + R.str(c.f.another_ui_action("search", "⟪007773⟫", R.record(), "an-primary", !R.bool($.alive))))) + R.str("</div><p>"))) + R.str(c.f.another_html(R.at(R.at(R.at($.cfg, "maps"), R.at($.actor, "pls")), "description"))))) + R.str("</p>")));
       $.weather = R.copy((R.bool((R.lookup($.room, "weather") != null)) ? R.at($.room, "weather") : 0));
+      anotherView(c, $);
       c.emit((R.str((R.str((R.str((R.str("<p class=\"an-muted\">⟪007774⟫") + R.str(c.f.another_html((R.bool((R.lookup(R.lookup($.cfg, "weather_effects", true), $.weather) != null)) ? R.at(R.at(R.at($.cfg, "weather_effects"), $.weather), "name") : "⟪003275⟫"))))) + R.str(" · "))) + R.str((R.bool((R.cmp(R.at(R.at(R.at($.cfg, "maps"), R.at($.actor, "pls")), "cover"), 1) < 0)) ? "⟪007775⟫" : (R.bool((R.cmp(R.at(R.at(R.at($.cfg, "maps"), R.at($.actor, "pls")), "cover"), 1) > 0)) ? "⟪007776⟫" : "⟪007777⟫"))))) + R.str("</p>")));
       if (R.bool(!R.bool($.ended))) {
         const _loop22Source = R.at($.cfg, "zones");

@@ -47,7 +47,7 @@
   const pilePanel=document.createElement('section'); pilePanel.id='fcg-pile-log'; pilePanel.className='fcg-tbl-panel'; pilePanel.hidden=true; pilePanel.setAttribute('aria-label','本回合出牌记录'); app.append(pilePanel);
   const logPanel=document.createElement('section'); logPanel.id='fcg-log-panel'; logPanel.className='fcg-tbl-panel'; logPanel.hidden=true; logPanel.setAttribute('aria-label','牌桌记事'); app.append(logPanel);
   const stickerPanel=document.createElement('div');stickerPanel.id='fcg-sticker-menu';stickerPanel.hidden=true;app.append(stickerPanel);
-  stickerPanel.innerHTML=Object.keys(boot.stickers).map(id=>'<button data-action="sticker" data-sticker="'+id+'" title="'+esc(boot.stickers[id])+'"><img src="img/fcg/stickers/'+String(id).padStart(2,'0')+'.png" alt="'+esc(boot.stickers[id])+'"></button>').join('');
+  stickerPanel.innerHTML=Object.keys(boot.stickers).map(id=>'<button data-action="sticker" data-sticker="'+id+'" title="'+esc(boot.stickers[id])+'"><img loading="lazy" decoding="async" src="img/fcg/stickers/'+String(id).padStart(2,'0')+'.png" alt="'+esc(boot.stickers[id])+'"></button>').join('');
   for(const panel of [settingsPanel,pilePanel,logPanel,stickerPanel]) if('showPopover' in panel) panel.setAttribute('popover','manual');
   function raisePanel(panel) {
     panel.style.zIndex=String(++overlayOrder);
@@ -344,7 +344,7 @@
       html+='<div class="fcg-section-head"><h3>'+title+'</h3></div><div class="fcg-opponents">';
       for(const o of boot.opponents.slice(lo,hi)) {
         const disabled=!state.in_room||playing?'disabled':'', hardWins=(state.hard_wins||{})[o.id]||0;
-        html+='<article class="fcg-opponent'+(o.adaptive?' fcg-adaptive':'')+'">'+(state.wins[o.id]?'<span class="fcg-won">已胜 '+state.wins[o.id]+' 次</span>':'')+'<img src="'+esc(o.portrait)+'" alt="'+esc(o.name)+'"><div><h3>'+esc(o.name)+'</h3><span class="fcg-muted">Lv.'+o.level+' · '+o.hp+' 生命</span></div>';
+        html+='<article class="fcg-opponent'+(o.adaptive?' fcg-adaptive':'')+'">'+(state.wins[o.id]?'<span class="fcg-won">已胜 '+state.wins[o.id]+' 次</span>':'')+'<img width="64" height="80" style="visibility:hidden" loading="lazy" decoding="async" data-foe-src="'+esc(o.portrait)+'" alt="'+esc(o.name)+'"><div><h3>'+esc(o.name)+'</h3><span class="fcg-muted">Lv.'+o.level+' · '+o.hp+' 生命</span></div>';
         if(o.adaptive) html+='<p class="fcg-opponent-note">'+esc(o.intro||'')+' 每色打满 12 局有效对局后学习双方用牌表现、演化世代；开局可查看颜色、世代与上轮换牌。</p>';
         else if(o.intro) html+='<p class="fcg-opponent-note">'+esc(o.intro)+'</p>';
         html+='<button data-action="start" data-opponent="'+o.id+'" '+disabled+'>'+(o.adaptive?'与炉火一同推演':'坐下来打一局')+'</button>';
@@ -714,6 +714,27 @@
     }
     html+='</div><div class="fcg-note"><h3>'+line('shop',{stamps:state.embers})+'</h3><p>非能量卡持有超过 7 张时，溢出卡自动换为 1 枚印花。能量卡不回收；印花与卡片都不兑换切糕。</p><button data-action="embers" data-kind="upgraded" '+(state.embers<20?'disabled':'')+'>20 枚 · 深潜重构包</button> <button data-action="embers" data-kind="rare" '+(state.embers<50?'disabled':'')+'>50 枚 · 核心残响包</button></div><p><a href="user_profile.php">前往个人资料装备头衔</a></p>';return html;
   }
+  const showPortrait=img=>{
+    if(!img.dataset.foeSrc||!img.isConnected)return;
+    img.src=img.dataset.foeSrc;
+    delete img.dataset.foeSrc;
+    img.style.visibility='';
+  };
+  const portraits=window.IntersectionObserver&&new IntersectionObserver(rows=>{
+    for(const entry of rows)if(entry.isIntersecting){
+      portraits.unobserve(entry.target);
+      if(!dialog.open)showPortrait(entry.target);
+    }
+  },{rootMargin:'140px 0px'});
+  function queuePortraits(){
+    if(portraits)portraits.disconnect();
+    if(dialog.open)return;
+    for(const image of content.querySelectorAll('img[data-foe-src]')){
+      if(portraits)portraits.observe(image);
+      else showPortrait(image);
+    }
+  }
+  dialog.addEventListener('close',queuePortraits);
   function render() {
     const oldRects=tableRects();
     const oldHand=content.querySelector('.fcg-tbl-hand'), handScroll=oldHand?oldHand.scrollLeft:0;
@@ -738,6 +759,7 @@
     lastRun=JSON.stringify(state.run);
     renderWallet(); renderSocial(); renderRun(); app.querySelectorAll('.fcg-nav [data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
     content.innerHTML=({lobby,battle:()=>uiMode==='table'?battleTable():battleClassic(),deck,shop,draft:expedition}[tab]||lobby)();
+    requestAnimationFrame(queuePortraits);
     const hand=content.querySelector('.fcg-tbl-hand');if(hand)hand.scrollLeft=handScroll;
     if(tab==='deck') {content.querySelector('h2').insertAdjacentHTML('afterend',deckSlots());renderDeckGrid();}
     if(tab==='battle'&&inspectId!==null&&!inTblBattle)inspect(inspectId);

@@ -1,3 +1,5 @@
+import {elevatorView} from "../../../../../engine/replay-view.mjs"
+import {liftControls} from "../../../../../engine/lift.mjs"
 import {event} from "../../../../../engine/events.mjs"
 // BUFFALO · gamedata/ruleset/ELEVATOR/include/elevator.ui.php · f9b507c
 import * as R from "../../../../../engine/values.mjs"
@@ -56,6 +58,7 @@ export default function run(c, $) {
       $.s = R.copy(R.at(R.at($.p, "clbpara"), "elevator"));
       $.floor = R.copy((R.bool(R.at($.s, "in")) ? R.at($.e, "floor") : R.at($.s, "floor")));
       $.state = R.copy(R.at(R.dict(["idle", "⟪008512⟫", "doors", "⟪008513⟫", "closing", "⟪008514⟫", "travel", "⟪008515⟫", "hold", "⟪008516⟫", "ended", "⟪008517⟫"]), R.at($.e, "state")));
+      elevatorView(c, $);
       $.deadline = R.copy((R.bool(R.eq(R.at($.e, "state"), "travel", true)) ? R.at($.e, "travel_end") : (R.bool(c.f.in_array(R.at($.e, "state"), R.list(["doors", "closing"]), true)) ? R.at($.e, "door_deadline") : 0)));
       $.players = R.copy(c.f.elevator_read_players());
       $.active = R.copy(c.f.array_filter($.players, "elevator_active"));
@@ -173,7 +176,7 @@ export default function run(c, $) {
         R.modify(R.slot($, "html"), ".", c.f.elevator_fireseed_panel($.p));
       }
       if (R.bool((R.bool((R.bool(R.eq(R.at($.e, "phase"), "finite", true)) && R.bool((R.bool(R.at($.s, "in")) || R.bool(R.eq(R.int(R.at($.p, "pls")), c.f.elevator_pls($.floor), true)))))) && R.bool((R.bool(R.at($.e, "endless_vote")) || R.bool(c.f.in_array($.floor, R.list([3, 5, 7, (-R.num(3)), (-R.num(5)), (-R.num(7)), (-R.num(8))]), true))))))) {
-        R.modify(R.slot($, "html"), ".", "<div class=\"el-card\">");
+        R.modify(R.slot($, "html"), ".", "<div class=\"el-card el-recap\">");
         if (R.bool(c.f.in_array($.floor, R.list([3, 5, 7, (-R.num(3)), (-R.num(5)), (-R.num(7)), (-R.num(8))]), true))) {
           R.modify(R.slot($, "html"), ".", c.f.elevator_button("⟪008562⟫", "elevator_escape"));
         }
@@ -187,7 +190,7 @@ export default function run(c, $) {
         }
         R.modify(R.slot($, "html"), ".", "</div>");
       } else if (R.bool(R.at($.e, "endless_vote"))) {
-        R.modify(R.slot($, "html"), ".", (R.str((R.str((R.str("<div class=\"el-card\"><h3>⟪008573⟫</h3><p>⟪008574⟫</p>") + R.str(c.f.elevator_button("⟪008569⟫", "elevator_vote", R.dict(["value", 1]))))) + R.str(c.f.elevator_button("⟪008570⟫", "elevator_vote", R.dict(["value", (-R.num(1))]))))) + R.str("</div>")));
+        R.modify(R.slot($, "html"), ".", (R.str((R.str((R.str("<div class=\"el-card el-recap\"><h3>⟪008573⟫</h3><p>⟪008574⟫</p>") + R.str(c.f.elevator_button("⟪008569⟫", "elevator_vote", R.dict(["value", 1]))))) + R.str(c.f.elevator_button("⟪008570⟫", "elevator_vote", R.dict(["value", (-R.num(1))]))))) + R.str("</div>")));
       }
       R.modify(R.slot($, "html"), ".", c.f.elevator_recipe_panel($.p, $.e));
       if (R.bool((R.bool(R.at($.s, "in")) && R.bool(!R.eq(R.at($.e, "state"), "hold", true))))) {
@@ -218,6 +221,7 @@ export default function run(c, $) {
         R.modify(R.slot($, "html"), ".", (R.str((R.str("<details id=\"el-dictionary\"><summary>⟪008579⟫</summary><p class=\"el-cipher\">a b c d e f g h i j k l m n o p q r s t u v w x y z é è œ<br>") + R.str(c.f.elevator_html(c.f.elevator_cipher("a b c d e f g h i j k l m n o p q r s t u v w x y z é è œ"))))) + R.str("</p></details>")));
       }
       R.modify(R.slot($, "html"), ".", (R.str((R.str((R.str((R.str("<details id=\"el-help\"><summary>⟪008580⟫</summary>") + R.str(c.f.elevator_help()))) + R.str("<p><a href=\"end.php\">⟪008581⟫</a> · "))) + R.str(c.f.elevator_button("⟪008582⟫", "elevator_quit")))) + R.str("</p></details>")));
+      $.html = liftControls($.html, $.e, $.s, $.floor);
       return (R.str($.html) + R.str("</div>"));
       return null;
     } finally { R.release($); }
@@ -295,7 +299,7 @@ export default function run(c, $) {
     const $ = R.bindArgs(R.scope(), _args, ["p","e","at"]);
     $.v = R.copy(R.at($.e, "event"));
     $.type = R.copy(R.at($.v, "type"));
-    $.html = (R.str((R.str((R.str((R.str((R.str((R.str((R.str((R.str("<section class=\"el-card el-event\"><h3>") + R.str(c.f.elevator_html(R.at(c.f.elevator_intrusion_names(), $.type))))) + R.str("</h3><p>"))) + R.str((R.bool(R.eq(R.at($.v, "stage"), "announce", true)) ? "⟪008618⟫" : "⟪008619⟫")))) + R.str(" · <b data-el-countdown=\""))) + R.str(c.f.max(0, (R.num(R.at($.v, "deadline")) - R.num($.at)))))) + R.str("\">"))) + R.str(c.f.max(0, (R.num(R.at($.v, "deadline")) - R.num($.at)))))) + R.str(" ⟪000091⟫</b></p>"));
+    $.html = (R.str((R.str((R.str((R.str((R.str((R.str((R.str((R.str("<section class=\"el-card el-recap el-event\"><h3>") + R.str(c.f.elevator_html(R.at(c.f.elevator_intrusion_names(), $.type))))) + R.str("</h3><p>"))) + R.str((R.bool(R.eq(R.at($.v, "stage"), "announce", true)) ? "⟪008618⟫" : "⟪008619⟫")))) + R.str(" · <b data-el-countdown=\""))) + R.str(c.f.max(0, (R.num(R.at($.v, "deadline")) - R.num($.at)))))) + R.str("\">"))) + R.str(c.f.max(0, (R.num(R.at($.v, "deadline")) - R.num($.at)))))) + R.str(" ⟪000091⟫</b></p>"));
     if (R.bool(!R.bool(R.at(R.at(R.at($.p, "clbpara"), "elevator"), "in")))) {
       return (R.str($.html) + R.str("<p>⟪008620⟫</p></section>"));
     }
@@ -339,7 +343,7 @@ export default function run(c, $) {
     $.s = R.copy(R.at(R.at($.p, "clbpara"), "elevator"));
     $.step = R.int((R.lookup($.s, "riddle_step", true) ?? 0));
     $.dictionary = !R.bool(!R.bool(R.lookup($.s, "dictionary")));
-    $.html = "<section class=\"el-card\"><h3>⟪000284⟫</h3>";
+    $.html = "<section class=\"el-card el-recap\"><h3>⟪000284⟫</h3>";
     if (R.bool((R.cmp($.step, 3) >= 0))) {
       return (R.str($.html) + R.str("<p>⟪008641⟫</p></section>"));
     }
@@ -618,7 +622,9 @@ export default function run(c, $) {
           $.heading = R.copy(R.at(R.dict(["dead", "⟪008723⟫", "quit", "⟪008724⟫"]), R.at($.result, "result")));
           $.afterglow = R.copy((R.bool(R.eq(R.at($.result, "phase"), "endless", true)) ? (R.str((R.str("<p>") + R.str(c.f.elevator_html((R.bool((R.cmp(R.int(R.at($.result, "direction")), 0) > 0)) ? "⟪008725⟫" : "⟪008726⟫"))))) + R.str("</p>")) : ""));
         }
-        c.emit((R.str((R.str((R.str((R.str((R.str((R.str((R.str((R.str((R.str((R.str((R.str((R.str((R.str((R.str("<section class=\"el-card\"><h2>") + R.str(c.f.elevator_html($.heading)))) + R.str("</h2>"))) + R.str($.afterglow))) + R.str("<p>⟪008727⟫ "))) + R.str(R.int(R.at($.result, "depth"))))) + R.str(" ⟪008728⟫ "))) + R.str((R.bool(R.eq(R.at($.result, "phase"), "endless", true)) ? "⟪008729⟫" : "⟪008730⟫")))) + R.str(" ⟪008731⟫ "))) + R.str(R.int(R.at($.result, "reward"))))) + R.str(" ⟪008732⟫"))) + R.str((R.bool(R.at($.result, "paid")) ? "⟪008733⟫" : "⟪008734⟫")))) + R.str("</p><p>⟪008735⟫"))) + R.str(c.f.elevator_html(c.f.date("Y-m-d H:i:s", R.at($.result, "finished_at")))))) + R.str("</p></section>")));
+        const report = (R.str((R.str((R.str((R.str((R.str((R.str((R.str((R.str((R.str((R.str((R.str((R.str((R.str((R.str("<section class=\"el-card\"><h2>") + R.str(c.f.elevator_html($.heading)))) + R.str("</h2>"))) + R.str($.afterglow))) + R.str("<p>⟪008727⟫ "))) + R.str(R.int(R.at($.result, "depth"))))) + R.str(" ⟪008728⟫ "))) + R.str((R.bool(R.eq(R.at($.result, "phase"), "endless", true)) ? "⟪008729⟫" : "⟪008730⟫")))) + R.str(" ⟪008731⟫ "))) + R.str(R.int(R.at($.result, "reward"))))) + R.str(" ⟪008732⟫"))) + R.str((R.bool(R.at($.result, "paid")) ? "⟪008733⟫" : "⟪008734⟫")))) + R.str("</p><p>⟪008735⟫"))) + R.str(c.f.elevator_html(c.f.date("Y-m-d H:i:s", R.at($.result, "finished_at")))))) + R.str("</p></section>"));
+        if ($.result.round_id && $.result.round_id === $.gamevars.elevator?.round) c.replayEnding = report;
+        c.emit(report);
       } else {
         c.emit("<p>⟪008736⟫<a href=\"game.php\">⟪008737⟫</a></p>");
       }

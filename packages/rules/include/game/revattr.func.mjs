@@ -1,4 +1,6 @@
-import {asActor,duelOpening,target,defeated} from "../../../engine/combat-text.mjs"
+import {npcCaption} from "../../../engine/combat-text.mjs"
+import {asActor,duelOpening,target,defeated,duelDamage,possessive} from "../../../engine/combat-text.mjs"
+import {canAssist} from "../../../engine/mercenaries.mjs"
 import {event} from "../../../engine/events.mjs"
 // BUFFALO · include/game/revattr.func.php · f9b507c
 import * as R from "../../../engine/values.mjs"
@@ -155,9 +157,9 @@ export default function run(c, $) {
             }
             c.f.addnews($.now, (R.str("bsk_") + R.str($.bsk)), R.at($.pa, "name"), R.at($.pd, "name"));
             if (R.bool((R.bool(!R.bool(R.at($.pd, "type"))) && R.bool(!R.eq(R.at($.pd, "nm"), "⟦v00003⟧"))))) {
-              R.modify(R.child(R.slot($,"pd"),"logsave"),".",event("duelSkillIn",{name:'<span class="yellow">'+R.str(R.at($.pa,"name"))+'</span>',skill:'<span class="red">'+R.str($.bsk_name)+'</span>'}));
+              R.modify(R.child(R.slot($,"pd"),"logsave"),".",event("duelSkillIn",{name:'<span class="yellow">'+R.str(npcCaption($.pa))+'</span>',skill:'<span class="red">'+R.str($.bsk_name)+'</span>'})+"<br>");
             } else if (R.bool((R.bool(!R.bool(R.at($.pa, "type"))) && R.bool(!R.eq(R.at($.pa, "nm"), "⟦v00003⟧"))))) {
-              R.modify(R.child(R.slot($,"pa"),"logsave"),".",event("duelSkillOut",{name:'<span class="yellow">'+R.str(R.at($.pd,"name"))+'</span>',skill:'<span class="red">'+R.str($.bsk_name)+'</span>'}));
+              R.modify(R.child(R.slot($,"pa"),"logsave"),".",event("duelSkillOut",{name:'<span class="yellow">'+R.str(npcCaption($.pd))+'</span>',skill:'<span class="red">'+R.str($.bsk_name)+'</span>'})+"<br>");
             }
           } else {
             R.remove($.pa, "bskill");
@@ -194,15 +196,15 @@ export default function run(c, $) {
                   c.f.getclubskill("buff_shield", R.child(R.slot($, "pa"), "clbpara"));
                   c.f.set_skillpara("buff_shield", "svar", c.f.get_skillvars("c7_shield", "svar", $.sk_lvl), R.child(R.slot($, "pa"), "clbpara"));
                   R.child(R.slot($, "pa"), "skill_buff_shield").value = 1;
-                  R.modify(R.slot($, "log"), ".", ("<span class='lime'>⟪022989⟫" + R.str(R.at($.pa, "nm")) + "⟪022990⟫<br></span>"));
+                  R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str(event("fieldAlert",{who:target(R.at($.pa,"nm"))}))+'</span>'+"<br>");
                 }
               } else if (R.bool(R.eq($.sk, "buff_assassin"))) {
                 R.child(R.slot($, "pa"), "skill_buff_assassin").value = 1;
-                R.modify(R.child(R.slot($, "pa"), "skilllog"), ".", ("<span class='yellow'>" + R.str(R.at($.pa, "nm")) + "⟪022991⟫" + R.str(R.at($.pd, "nm")) + "⟪022992⟫</span><br>"));
+                R.modify(R.child(R.slot($,"pa"),"skilllog"),".",'<span class="yellow">'+R.str(asActor("strikeAmbush",R.at($.pa,"nm"),{target:target(R.at($.pd,"nm"))}))+'</span>'+"<br>");
                 c.f.lostclubskill("buff_assassin", R.child(R.slot($, "pa"), "clbpara"));
               } else if (R.bool((R.bool(R.eq($.sk, "c10_insight")) && R.bool((R.cmp(c.f["revattr\\get_wep_skill"](R.slot($, "pa")), c.f["revattr\\get_wep_skill"](R.slot($, "pd"))) > 0))))) {
                 R.child(R.slot($, "pa"), "skill_c10_insight").value = 1;
-                R.modify(R.child(R.slot($, "pa"), "skilllog"), ".", ("<span class='yellow'>" + R.str(R.at($.pa, "nm")) + "⟪022993⟫" + R.str(R.at($.pd, "nm")) + "⟪022994⟫</span><br>"));
+                R.modify(R.child(R.slot($,"pa"),"skilllog"),".",'<span class="yellow">'+R.str(asActor("strikeOpening",R.at($.pa,"nm"),{whose:possessive(R.at($.pd,"nm"),false)}))+'</span>'+"<br>");
               } else if (R.bool(R.eq($.sk, "c12_swell"))) {
                 $.sk_var = (R.num(c.f.get_skillvars("c12_swell", "swellr")) * R.num(c.f["revattr\\calc_enmity_losshpr"](R.slot($, "pa"), R.slot($, "pd"))));
                 $.dice = R.copy(c.f.diceroll(99));
@@ -326,7 +328,7 @@ export default function run(c, $) {
         if (R.bool((R.bool(c.f.in_array("X", R.at($.pa, "ex_keys"))) && R.bool(!R.bool(R.at($.pa, "type")))))) {
           $.xdice = R.copy(c.f.diceroll(99));
           if (R.bool((R.cmp($.xdice, 14) <= 0))) {
-            R.modify(R.slot($, "log"), ".", ("<span class=\"red\">" + R.str(R.at($.pa, "nm")) + "⟪022995⟫" + R.str(R.at($.pa, "nm")) + "⟪022996⟫</span><br>"));
+            R.modify(R.slot($,"log"),".",'<span class="red">'+R.str(event("weaponLifeline",{whose:possessive(R.at($.pa,"nm"),true),line:possessive(R.at($.pa,"nm"),false)}))+'</span>'+"<br>");
             R.child(R.slot($, "pa"), "gg_flag").value = 39;
             R.child(R.slot($, "pa"), "hp").value = 0;
             return (-R.num(1));
@@ -345,31 +347,31 @@ export default function run(c, $) {
           c.f["revattr\\attr_extra_89_bookworm"](R.slot($, "pa"), R.slot($, "pd"), $.active, "rp");
         }
         if (R.bool(R.eq(R.at($.pa, "wep"), "⟦i00217⟧"))) {
-          R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">" + R.str(R.at($.pa, "nm")) + "⟪022997⟫" + R.str(R.at($.pd, "nm")) + "⟪022998⟫</span><br>"));
+          R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(asActor("traceTry",R.at($.pa,"nm"),{tracer:"⟦i00217⟧",whose:possessive(R.at($.pd,"nm"),false)}))+'</span>'+"<br>");
           $.dice1 = R.copy(c.f.diceroll(20));
           if (R.bool((R.cmp($.dice1, 1) > 0))) {
             $.dice2 = R.copy(c.f.diceroll(20));
             if (R.bool((R.bool((R.cmp(R.at($.pd, "wepe"), 17777) > 0)) && R.bool((R.cmp($.dice2, 4) <= 0))))) {
-              R.modify(R.slot($, "log"), ".", ("<span class=\"red\">⟪022999⟫" + R.str(R.at($.pd, "nm")) + "⟪023000⟫" + R.str(R.at($.pa, "nm")) + "⟪023001⟫</span><br>"));
+              R.modify(R.slot($,"log"),".",'<span class="red">'+R.str(event("traceBurst",{tracer:"⟦i00217⟧",whose:possessive(R.at($.pd,"nm"),true),hands:possessive(R.at($.pa,"nm"),false)}))+'</span>'+"<br>");
               if (R.bool((R.cmp($.dice2, 2) <= 0))) {
-                R.modify(R.slot($, "log"), ".", ("<span class=\"red\">" + R.str(R.at($.pa, "nm")) + "⟪023002⟫</span><br>"));
+                R.modify(R.slot($,"log"),".",'<span class="red">'+R.str(event("traceBlack",{who:target(R.at($.pa,"nm"))}))+'</span>'+"<br>");
                 R.child(R.slot($, "pa"), "hp").value = 1;
               } else {
-                R.modify(R.slot($, "log"), ".", ("<span class=\"red\">" + R.str(R.at($.pa, "nm")) + "⟪023003⟫</span><br>"));
+                R.modify(R.slot($,"log"),".",'<span class="red">'+R.str(asActor("traceHurt",R.at($.pa,"nm"),{}))+'</span>'+"<br>");
                 R.child(R.slot($, "pa"), "hp").value = R.copy(c.f.round((R.num(R.at($.pa, "hp")) * R.num(0.3))));
               }
             } else if (R.bool((R.bool((R.cmp(R.at($.pd, "wepe"), 999999) > 0)) && R.bool((R.cmp($.dice2, 4) >= 0))))) {
-              R.modify(R.slot($, "log"), ".", ("<span class=\"red\">⟪022999⟫" + R.str(R.at($.pd, "nm")) + "⟪023000⟫" + R.str(R.at($.pa, "nm")) + "⟪023001⟫</span><br>"));
+              R.modify(R.slot($,"log"),".",'<span class="red">'+R.str(event("traceBurst",{tracer:"⟦i00217⟧",whose:possessive(R.at($.pd,"nm"),true),hands:possessive(R.at($.pa,"nm"),false)}))+'</span>'+"<br>");
               if (R.bool((R.cmp($.dice2, 4) <= 0))) {
-                R.modify(R.slot($, "log"), ".", ("<span class=\"red\">" + R.str(R.at($.pa, "nm")) + "⟪023002⟫</span><br>"));
+                R.modify(R.slot($,"log"),".",'<span class="red">'+R.str(event("traceBlack",{who:target(R.at($.pa,"nm"))}))+'</span>'+"<br>");
                 R.child(R.slot($, "pa"), "hp").value = 1;
               } else {
-                R.modify(R.slot($, "log"), ".", ("<span class=\"red\">" + R.str(R.at($.pa, "nm")) + "⟪023004⟫</span><br>"));
+                R.modify(R.slot($,"log"),".",'<span class="red">'+R.str(asActor("traceHuge",R.at($.pa,"nm"),{}))+'</span>'+"<br>");
                 R.child(R.slot($, "pa"), "hp").value = R.copy(c.f.round((R.num(R.at($.pa, "hp")) * R.num(0.1))));
               }
             } else {
-              R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">" + R.str(R.at($.pa, "nm")) + "⟪023005⟫</span><br>"));
-              R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">⟪019522⟫<span class=\"red\">" + R.str(R.at($.pd, "wep")) + "</span>⟪025704⟫</span><br><br>"));
+              R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(asActor("traceSuccess",R.at($.pa,"nm"),{}))+'</span>'+"<br>");
+              R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("traceChange",{tracer:"⟦i00217⟧",weapon:'<span class="red">'+R.str(R.at($.pd,"wep"))+'</span>'})+"<br>")+'</span>'+"<br>");
               if (R.bool(!R.bool(!R.bool(R.lookup($.pa, "wepsk"))))) {
                 c.f.unset_ex_from_array(R.slot($, "pa"), c.f.get_itmsk_array(R.at($.pa, "wepsk")));
               }
@@ -530,24 +532,24 @@ export default function run(c, $) {
           if (R.bool(!R.bool($.is_target))) {
             $.npc_name = R.copy((R.bool(R.at($.pa, "type")) ? R.at($.pa, "nm") : R.at($.pd, "nm")));
             $.player_name = R.copy((R.bool(R.at($.pa, "type")) ? R.at($.pd, "nm") : R.at($.pa, "nm")));
-            R.modify(R.slot($, "log"), ".", ("<span class='yellow'>⟪023006⟫" + R.str($.player_name) + "⟪023007⟫" + R.str($.npc_name) + "⟪023008⟫0⟪025704⟫</span><br>"));
+            R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(asActor("designatedIgnore",$.player_name,{skill:"⟪001253⟫",whose:possessive($.npc_name,false),number:0}))+'</span>'+"<br>");
             return 0;
           }
         }
         if (R.bool((R.bool((R.bool((R.bool(!R.bool(!R.bool(R.lookup(R.lookup($.pa, "clbpara", true), "skill")))) && R.bool(c.f.in_array("npc_mecstasy", R.at(R.at($.pa, "clbpara"), "skill"))))) && R.bool(!R.bool(!R.bool(R.lookup(R.lookup(R.lookup(R.lookup($.pa, "clbpara", true), "skillpara", true), "npc_mecstasy", true), "active")))))) || R.bool((R.bool((R.bool(!R.bool(!R.bool(R.lookup(R.lookup($.pd, "clbpara", true), "skill")))) && R.bool(c.f.in_array("npc_mecstasy", R.at(R.at($.pd, "clbpara"), "skill"))))) && R.bool(!R.bool(!R.bool(R.lookup(R.lookup(R.lookup(R.lookup($.pd, "clbpara", true), "skillpara", true), "npc_mecstasy", true), "active"))))))))) {
           $.mec_owner_nm = R.copy((R.bool((R.bool((R.bool(!R.bool(!R.bool(R.lookup(R.lookup($.pa, "clbpara", true), "skill")))) && R.bool(c.f.in_array("npc_mecstasy", R.at(R.at($.pa, "clbpara"), "skill"))))) && R.bool(!R.bool(!R.bool(R.lookup(R.lookup(R.lookup(R.lookup($.pa, "clbpara", true), "skillpara", true), "npc_mecstasy", true), "active")))))) ? R.at($.pa, "nm") : R.at($.pd, "nm")));
           if (R.bool((R.bool((R.bool(!R.bool(!R.bool(R.lookup(R.lookup($.pd, "clbpara", true), "skill")))) && R.bool((R.bool(c.f.in_array("fireseed3", R.at(R.at($.pd, "clbpara"), "skill"))) || R.bool(c.f.in_array("fireseed4", R.at(R.at($.pd, "clbpara"), "skill"))))))) || R.bool((R.cmp(R.at($.pd, "def"), 10000) > 0))))) {
-            R.modify(R.slot($, "log"), ".", ("<span class='red'>" + R.str($.mec_owner_nm) + "⟪023009⟫Ecstasy Mode⟪023010⟫" + R.str(R.at($.pd, "nm")) + "⟪023011⟫</span><br>"));
+            R.modify(R.slot($,"log"),".",'<span class="red">'+R.str(asActor("fieldEcstasy",$.mec_owner_nm,{})+" "+asActor("fieldImmune",R.at($.pd,"nm"),{}))+'</span>'+"<br>");
             return 0;
           }
           if (R.bool((R.bool((R.bool((R.bool(!R.bool(!R.bool(R.lookup(R.lookup($.pd, "clbpara", true), "skill")))) && R.bool(c.f.in_array("npc_perfectspy", R.at(R.at($.pd, "clbpara"), "skill"))))) && R.bool((R.cmp(R.at($.pd, "hp"), 200) > 0)))) && R.bool((R.cmp((R.num(R.at($.pd, "hp")) - R.num(R.at($.pa, "wepe"))), 200) < 0))))) {
-            R.modify(R.slot($, "log"), ".", ("<span class='red'>" + R.str($.mec_owner_nm) + "⟪023009⟫Ecstasy Mode⟪023012⟫</span><br>"));
+            R.modify(R.slot($,"log"),".",'<span class="red">'+R.str(asActor("fieldEcstasy",$.mec_owner_nm,{})+" "+event("fieldFixed",{}))+'</span>'+"<br>");
             $.damage = (R.num(R.at($.pd, "hp")) - R.num(200));
-            R.modify(R.slot($, "log"), ".", ("<span class='yellow'>⟪023013⟫" + R.str(R.at($.pd, "nm")) + "⟪023014⟫200⟪025704⟫</span><br>"));
+            R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("fieldLimit",{skill:"⟪001251⟫",whose:possessive(R.at($.pd,"nm"),true),number:200}))+'</span>'+"<br>");
             return $.damage;
           }
           $.damage = R.copy(R.at($.pa, "wepe"));
-          R.modify(R.slot($, "log"), ".", ("<span class='red'>" + R.str($.mec_owner_nm) + "⟪023009⟫Ecstasy Mode⟪023012⟫</span><br>"));
+          R.modify(R.slot($,"log"),".",'<span class="red">'+R.str(asActor("fieldEcstasy",$.mec_owner_nm,{})+" "+event("fieldFixed",{}))+'</span>'+"<br>");
           return $.damage;
         }
         if (R.bool((R.bool(R.at($.pa, "type")) && R.bool(c.f.in_array("X", R.at($.pa, "ex_keys")))))) {
@@ -558,7 +560,7 @@ export default function run(c, $) {
             }
             $.damage = 999983;
             R.child(R.slot($, "pd"), "sp_death_flag").value = 1;
-            R.modify(R.slot($, "log"), ".", ("⟪018917⟫<span class=\"red\">" + R.str($.damage) + "</span>⟪006864⟫<br>"));
+            R.modify(R.slot($,"log"),".",duelDamage("duelPhysical",R.at($.pa,"nm"),R.at($.pd,"nm"),'<span class="red">'+R.str($.damage)+'</span>')+"<br>");
             return $.damage;
           }
         }
@@ -571,9 +573,9 @@ export default function run(c, $) {
         if (R.bool((R.lookup($.pd, "skill_buff_godbless") != null))) {
           $.no_type = R.copy(c.f.get_skillvars("buff_godbless", "no_type"));
           if (R.bool(c.f.in_array(R.at($.pa, "type"), $.no_type))) {
-            R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">" + R.str(R.at($.pa, "nm")) + "⟪023015⟫</span><br>"));
+            R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("graceBypass",{whose:possessive(R.at($.pa,"nm"),true),skill:"⟪001540⟫"}))+'</span>'+"<br>");
           } else {
-            R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">⟪023016⟫" + R.str(R.at($.pa, "nm")) + "⟪023017⟫</span><br>"));
+            R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("graceBlock",{whose:possessive(R.at($.pa,"nm"),false),skill:"⟪001540⟫"}))+'</span>'+"<br>");
             return 0;
           }
         }
@@ -581,33 +583,33 @@ export default function run(c, $) {
           if (R.bool(R.at($.pd, "type"))) {
             if (R.bool((R.cmp(R.at($.pd, "arte"), 100) < 0))) {
               R.child(R.slot($, "pd"), "arte").value = R.copy(c.f.min(100, R.add(R.at($.pd, "arte"), R.at($.pd, "arts"))));
-              R.modify(R.slot($, "log"), ".", ("<span class=\"red\">" + R.str(R.at($.pd, "nm")) + "⟪023018⟫" + R.str(R.at($.pa, "nm")) + "⟪023019⟫</span><br>"));
+              R.modify(R.slot($,"log"),".",'<span class="red">'+R.str(event("shieldBlock",{whose:possessive(R.at($.pd,"nm"),true),shield:"⟪004311⟫",attacker:possessive(R.at($.pa,"nm"),false)}))+'</span>'+"<br>");
               return 0;
             }
           } else {
             if (R.bool((R.cmp(R.at($.pd, "arte"), 1) > 0))) {
               R.child(R.slot($, "pd"), "arte").value = R.copy(c.f.max(1, (R.num(R.at($.pd, "arte")) - R.num(R.at($.pd, "arts")))));
-              R.modify(R.slot($, "log"), ".", ("<span class=\"red\">" + R.str(R.at($.pd, "nm")) + "⟪023018⟫" + R.str(R.at($.pa, "nm")) + "⟪023019⟫</span><br>"));
+              R.modify(R.slot($,"log"),".",'<span class="red">'+R.str(event("shieldBlock",{whose:possessive(R.at($.pd,"nm"),true),shield:"⟪004311⟫",attacker:possessive(R.at($.pa,"nm"),false)}))+'</span>'+"<br>");
               return 0;
             }
           }
-          R.modify(R.slot($, "log"), ".", ("<span class=\"red\">" + R.str(R.at($.pd, "nm")) + "⟪023020⟫</span><br>"));
+          R.modify(R.slot($,"log"),".",'<span class="red">'+R.str(event("shieldFades",{whose:possessive(R.at($.pd,"nm"),true),shield:"⟪004311⟫"}))+'</span>'+"<br>");
         }
         if (R.bool((R.bool(R.eq(R.at($.pa, "type"), 89)) && R.bool(R.eq(R.at($.pa, "name"), "⟦n00039⟧"))))) {
           $.damage = R.copy(c.f["revattr\\attr_extra_89_minibee"](R.slot($, "pa"), R.slot($, "pd"), $.active));
           return $.damage;
         }
         if (R.bool(R.eq(R.at($.pa, "wep"), "⟦i00239⟧"))) {
-          R.modify(R.slot($, "log"), ".", ("<span class=\"red\">" + R.str(R.at($.pa, "nm")) + "⟪023021⟫" + R.str(R.at($.pd, "nm")) + "⟪025704⟫</span><br>"));
+          R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(asActor("stingAttack",R.at($.pa,"nm"),{weapon:"⟦i00239⟧",target:target(R.at($.pd,"nm"))}))+'</span>'+"<br>");
           $.damage = R.copy((R.bool((R.cmp(R.at($.pd, "def"), 65000) > 0)) ? 1 : 350));
           if (R.bool((R.cmp($.damage, 1) > 0))) {
-            R.modify(R.slot($, "log"), ".", ("<span class=\"lime\">⟪023022⟫" + R.str(R.at($.pd, "nm")) + "⟪023023⟫350⟪023024⟫</span><br>"));
+            R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str(event("stingHit",{target:target(R.at($.pd,"nm")),number:350}))+'</span>'+"<br>");
           } else {
-            R.modify(R.slot($, "log"), ".", ("<span class=\"lime\">⟪023025⟫" + R.str(R.at($.pd, "nm")) + "⟪023026⟫" + R.str(R.at($.pa, "nm")) + "⟪023027⟫</span><br>"));
+            R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str(event("stingGuard",{whose:possessive(R.at($.pd,"nm"),false),attacker:target(R.at($.pa,"nm"))}))+'</span>'+"<br>");
           }
           if (R.bool(R.eq(c.f.strpos(R.at($.pd, "inf"), "p"), false, true))) {
             R.modify(R.child(R.slot($, "pd"), "inf"), ".", "p");
-            R.modify(R.slot($, "log"), ".", ("<span class=\"lime\">⟪023028⟫" + R.str(R.at($.pd, "nm")) + "⟪023029⟫</span><br>"));
+            R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str(event("stingPoison",{target:target(R.at($.pd,"nm"))}))+'</span>'+"<br>");
           }
           return $.damage;
         }
@@ -640,9 +642,9 @@ export default function run(c, $) {
             }
           }
           if (R.bool((R.cmp($.damage, 0) > 0))) {
-            R.modify(R.slot($, "log"), ".", ("⟪019524⟫<span class=\"red\">" + R.str($.damage) + "</span>⟪006864⟫<br>"));
+            R.modify(R.slot($,"log"),".",event("randomHarm",{number:'<span class="red">'+R.str($.damage)+'</span>'})+"<br>");
           } else {
-            R.modify(R.slot($, "log"), ".", (R.str((R.str(("⟪023031⟫" + R.str(R.at($.pd, "nm")) + "⟪019619⟫<span class=\"lime\">")) + R.str(c.f.abs($.damage)))) + R.str("</span>⟪010345⟫<br>")));
+            R.modify(R.slot($,"log"),".",event("randomHeal",{target:target(R.at($.pd,"nm")),number:'<span class="lime">'+R.str(c.f.abs($.damage))+'</span>'})+"<br>");
           }
           if (R.bool(R.eq($.damage, $.maxdmg))) {
             R.child(R.child(R.child(R.slot($, "pa"), "clbpara"), "achvars"), "full_chaosdmg").value = 1;
@@ -730,7 +732,7 @@ export default function run(c, $) {
           $.level = R.copy((R.bool((R.lookup(R.lookup(R.lookup(R.lookup($.pa, "clbpara", true), "skillpara", true), "npc_wrelease", true), "level") != null)) ? R.at(R.at(R.at(R.at($.pa, "clbpara"), "skillpara"), "npc_wrelease"), "level") : 2));
           R.modify(R.slot($, "base_att"), "*", $.level);
           if (R.bool(!R.bool($.tooltip))) {
-            R.modify(R.slot($, "log"), ".", ("<span class='yellow'>" + R.str(R.at($.pa, "nm")) + "⟪023033⟫" + R.str($.level) + "⟪019295⟫</span><br>"));
+            R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(asActor("releaseAtk",R.at($.pa,"nm"),{level:$.level}))+'</span>'+"<br>");
           }
         }
         $.inf_atk_per = 100;
@@ -752,7 +754,7 @@ export default function run(c, $) {
           $.fireseed_buff = R.copy(c.f.fireseedbuffbonus($.base_att, null, $.pa));
           $.fireseed_bonus = R.copy(R.at($.fireseed_buff, "att"));
           if (R.bool((R.bool(!R.bool($.tooltip)) && R.bool((R.cmp($.fireseed_bonus, 0) > 0))))) {
-            R.modify(R.slot($, "log"), ".", ("<span class='yellow'>" + R.str(R.at($.pa, "nm")) + "⟪023034⟫" + R.str($.fireseed_bonus) + "⟪023035⟫</span><br>"));
+            R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(asActor("seedAtk",R.at($.pa,"nm"),{bonus:$.fireseed_bonus}))+'</span>'+"<br>");
           }
         }
         $.base_att = R.add(c.f.round((R.num((R.num($.base_att) * R.num(R.arithmetic($.base_atk_per, "/", 100)))) * R.num(R.arithmetic($.inf_atk_per, "/", 100)))), $.fireseed_bonus);
@@ -788,7 +790,7 @@ export default function run(c, $) {
           $.level = R.copy((R.bool((R.lookup(R.lookup(R.lookup(R.lookup($.pd, "clbpara", true), "skillpara", true), "npc_wrelease", true), "level") != null)) ? R.at(R.at(R.at(R.at($.pd, "clbpara"), "skillpara"), "npc_wrelease"), "level") : 2));
           R.modify(R.slot($, "base_def"), "*", $.level);
           if (R.bool(!R.bool($.tooltip))) {
-            R.modify(R.slot($, "log"), ".", ("<span class='yellow'>" + R.str(R.at($.pa, "nm")) + "⟪023042⟫" + R.str($.level) + "⟪019295⟫</span><br>"));
+            R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(asActor("releaseDef",R.at($.pd,"nm"),{level:$.level}))+'</span>'+"<br>");
           }
         }
         $.equip_def = R.add(R.add(R.add(R.at($.pd, "arbe"), R.at($.pd, "arhe")), R.at($.pd, "arae")), R.at($.pd, "arfe"));
@@ -888,7 +890,7 @@ export default function run(c, $) {
           $.fireseed_buff = R.copy(c.f.fireseedbuffbonus(null, $.total_def, $.pd));
           $.fireseed_bonus = R.copy(R.at($.fireseed_buff, "def"));
           if (R.bool((R.bool(!R.bool($.tooltip)) && R.bool((R.cmp($.fireseed_bonus, 0) > 0))))) {
-            R.modify(R.slot($, "log"), ".", ("<span class='yellow'>" + R.str(R.at($.pd, "nm")) + "⟪023034⟫" + R.str($.fireseed_bonus) + "⟪023045⟫</span><br>"));
+            R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(asActor("seedDef",R.at($.pd,"nm"),{bonus:$.fireseed_bonus}))+'</span>'+"<br>");
           }
         }
         $.total_def = R.copy(c.f.round((R.num((R.num($.total_def) * R.num(R.arithmetic($.base_def_per, "/", 100)))) * R.num(R.arithmetic($.inf_def_per, "/", 100)))));
@@ -962,7 +964,7 @@ export default function run(c, $) {
         if (R.bool((R.lookup($.pa, "bskill_c13_wingchun") != null))) {
           $.sk_p = R.copy(c.f.get_skillvars("c13_wingchun", "phydmgr", c.f.get_skilllvl("c13_wingchun", $.pa)));
           $.sk_dmg = R.copy(c.f.round((R.num(R.at($.pa, "wep_skill")) * R.num(R.arithmetic($.sk_p, "/", 100)))));
-          R.modify(R.slot($, "log"), ".", ("<span class='yellow'>" + R.str(R.at($.pa, "nm")) + "⟪023047⟫" + R.str($.sk_dmg) + "⟪006864⟫</span><br>"));
+          R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(asActor("strikeFlurry",R.at($.pa,"nm"),{number:$.sk_dmg}))+'</span>'+"<br>");
           R.modify(R.slot($, "damage"), "+", $.sk_dmg);
         }
         R.modify(R.child(R.slot($, "pa"), "original_dmg"), "+", $.damage);
@@ -991,7 +993,7 @@ export default function run(c, $) {
             $.sp_cost_max = (R.num($.sp_cost_r) * R.num(R.at($.pa, "wepe")));
             $.sp_cost = R.copy(c.f.min($.sp_cost_max, (R.num(R.at($.pa, "sp")) - R.num(1))));
             $.log_sp_cost = R.copy(c.f.ceil($.sp_cost));
-            R.modify(R.slot($, "log"), ".", ("⟪000600⟫" + R.str($.log_sp_cost) + "⟪023048⟫"));
+
           } else {
             $.sp_cost = 0;
           }
@@ -1001,7 +1003,7 @@ export default function run(c, $) {
             R.modify(R.child(R.slot($, "pa"), "sp"), "-", $.log_sp_cost);
           }
           $.f = R.copy(c.f.round((R.num(100) * R.num($.factor))));
-          R.modify(R.slot($, "log"), ".", ("⟪023049⟫" + R.str($.f) + "⟪019691⟫<br>"));
+          R.modify(R.slot($,"log"),".",($.log_sp_cost!=null?asActor("spiritCost",R.at($.pa,"nm"),{cost:$.log_sp_cost,power:$.f}):event("spiritPower",{power:$.f}))+"<br>");
         }
         if (R.bool((R.lookup($.pa, "bskill_c9_lb") != null))) {
           $.sk_r = R.copy(c.f.get_skillvars("c9_lb", "phydmgr"));
@@ -1023,63 +1025,63 @@ export default function run(c, $) {
           $.sk_lvl = R.copy(c.f.get_skilllvl("c1_crit", $.pa));
           $.sk_p = R.add(1, R.arithmetic(c.f.get_skillvars("c1_crit", "attgain", $.sk_lvl), "/", 100));
           R.child(R.slot($, "dmg_p")).value = R.copy($.sk_p);
-          R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">" + R.str(R.at($.pa, "nm")) + "⟪023051⟫" + R.str(R.at($.pd, "nm")) + "⟪023052⟫<span class=\"clan\">" + R.str(R.at($.pd, "nm")) + "⟪023053⟫</span></span><br>"));
+          R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(asActor("strikeBlow",R.at($.pa,"nm"),{target:target(R.at($.pd,"nm"))})+'<span class="clan">'+R.str(asActor("strikeStun",R.at($.pd,"nm"),{}))+'</span>')+'</span>'+"<br>");
         }
         if (R.bool((R.lookup($.pa, "bskill_c3_potential") != null))) {
           $.sk_p = R.copy(c.f.get_skillvars("c3_potential", "phydmgr"));
           $.p = R.add(1, R.arithmetic($.sk_p, "/", 100));
           R.child(R.slot($, "dmg_p")).value = R.copy($.p);
-          R.modify(R.slot($, "log"), ".", ("<span class='yellow'>" + R.str(R.at($.pa, "nm")) + "⟪023054⟫</span><br>"));
+          R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(asActor("strikePotential",R.at($.pa,"nm"),{}))+'</span>'+"<br>");
         }
         if (R.bool((R.lookup($.pa, "skill_c3_numerous") != null))) {
           $.sk_p = (R.num(c.f.get_skillvars("c3_numerous", "dmgr")) * R.num(c.f.get_skillpara("c3_enchant", "active_t", R.at($.pa, "clbpara"))));
           $.p = R.add(1, R.arithmetic($.sk_p, "/", 100));
           R.child(R.slot($, "dmg_p")).value = R.copy($.p);
-          R.modify(R.slot($, "log"), ".", ("<span class='yellow'>" + R.str(R.at($.pa, "nm")) + "⟪023055⟫" + R.str(R.at($.pd, "nm")) + "⟪023056⟫" + R.str($.sk_p) + "%⟪025704⟫</span><br>"));
+          R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(asActor("strikePummel",R.at($.pa,"nm"),{target:target(R.at($.pd,"nm")),percent:$.sk_p}))+'</span>'+"<br>");
         }
         if (R.bool((R.lookup($.pa, "bskill_c4_aiming") != null))) {
           $.sk_p = R.copy(c.f.get_skillvars("c4_aiming", "phydmgr"));
           $.p = R.add(1, R.arithmetic($.sk_p, "/", 100));
           R.child(R.slot($, "dmg_p")).value = R.copy($.p);
-          R.modify(R.slot($, "log"), ".", ("<span class='yellow'>⟪023057⟫" + R.str(R.at($.pa, "nm")) + "⟪023058⟫" + R.str($.sk_p) + "%⟪025704⟫</span><br>"));
+          R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("strikeBoost",{whose:possessive(R.at($.pa,"nm"),false),skill:"⟪001438⟫",percent:$.sk_p}))+'</span>'+"<br>");
         }
         if (R.bool((R.lookup($.pa, "bskill_c4_roar") != null))) {
           $.sk_p = R.copy(c.f.get_skillvars("c4_roar", "phydmgr"));
           $.p = R.add(1, R.arithmetic($.sk_p, "/", 100));
           R.child(R.slot($, "dmg_p")).value = R.copy($.p);
-          R.modify(R.slot($, "log"), ".", ("<span class='yellow'>⟪023059⟫" + R.str(R.at($.pa, "nm")) + "⟪023058⟫" + R.str($.sk_p) + "%⟪025704⟫</span><br>"));
+          R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("strikeBoost",{whose:possessive(R.at($.pa,"nm"),false),skill:"⟪001447⟫",percent:$.sk_p}))+'</span>'+"<br>");
         }
         if (R.bool((R.lookup($.pa, "bskill_c4_sniper") != null))) {
           $.sk_p = R.copy(c.f.get_skillvars("c4_sniper", "phydmgr"));
           $.p = R.add(1, R.arithmetic($.sk_p, "/", 100));
           R.child(R.slot($, "dmg_p")).value = R.copy($.p);
-          R.modify(R.slot($, "log"), ".", ("<span class='yellow'>⟪023060⟫" + R.str(R.at($.pa, "nm")) + "⟪023058⟫" + R.str($.sk_p) + "%⟪025704⟫</span><br>"));
+          R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("strikeBoost",{whose:possessive(R.at($.pa,"nm"),false),skill:"⟪001456⟫",percent:$.sk_p}))+'</span>'+"<br>");
         }
         if (R.bool((R.lookup($.pa, "bskill_c10_decons") != null))) {
           $.sk_p = R.copy(c.f.get_skillvars("c10_decons", "phydmgr"));
           $.p = R.add(1, R.arithmetic($.sk_p, "/", 100));
           R.child(R.slot($, "dmg_p")).value = R.copy($.p);
-          R.modify(R.slot($, "log"), ".", ("<span class='yellow'>⟪023061⟫" + R.str(R.at($.pa, "nm")) + "⟪023058⟫" + R.str($.sk_p) + "%⟪025704⟫</span><br>"));
+          R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("strikeBoost",{whose:possessive(R.at($.pa,"nm"),false),skill:"⟪001666⟫",percent:$.sk_p}))+'</span>'+"<br>");
         }
         if (R.bool((R.lookup($.pa, "bskill_tl_pickpocket") != null))) {
           R.child(R.slot($, "dmg_p")).value = 0;
-          R.modify(R.slot($, "log"), ".", ("<span class='yellow'>⟪023062⟫" + R.str(R.at($.pa, "nm")) + "⟪023063⟫</span><br>"));
+          R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("strikeReduced",{skill:"⟪001958⟫",whose:possessive(R.at($.pa,"nm"),false)}))+'</span>'+"<br>");
         }
         if (R.bool((R.bool((R.lookup($.pa, "skill_c13_master") != null)) && R.bool(!R.eq(R.at($.pa, "wep_kind"), "N"))))) {
           $.sk_p = R.copy((R.bool((R.bool(!R.eq(c.objects.position(R.at($.pa, "wep_name"), "fist"), false, true)) && R.bool(R.eq(R.at($.pa, "wep_kind"), "P")))) ? c.f.get_skillvars("c13_master", "phydmgloss_2") : c.f.get_skillvars("c13_master", "phydmgloss")));
           $.p = (R.num(1) - R.num(R.arithmetic($.sk_p, "/", 100)));
           R.child(R.slot($, "dmg_p")).value = R.copy($.p);
-          R.modify(R.slot($, "log"), ".", ("<span class='yellow'>" + R.str(R.at($.pa, "nm")) + "⟪023065⟫" + R.str($.sk_p) + "%⟪025704⟫</span><br>"));
+          R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(asActor("strikeShame",R.at($.pa,"nm"),{percent:$.sk_p}))+'</span>'+"<br>");
         }
         if (R.bool((R.bool((R.lookup(R.lookup($.pa, "weppara", true), "AddDamagePercentage") != null)) && R.bool((R.cmp(R.at(R.at($.pa, "weppara"), "AddDamagePercentage"), 0) > 0))))) {
           $.p = R.add(1, R.arithmetic(R.at(R.at($.pa, "weppara"), "AddDamagePercentage"), "/", 100));
           R.child(R.slot($, "dmg_p")).value = R.copy($.p);
-          R.modify(R.slot($, "log"), ".", ("<span class='yellow'>" + R.str(R.at($.pa, "nm")) + "⟪023066⟫" + R.str($.p) + "⟪019295⟫</span><br>"));
+          R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("weaponScale",{whose:possessive(R.at($.pa,"nm"),true),factor:$.p}))+'</span>'+"<br>");
         }
         if (R.bool((R.bool((R.lookup(R.lookup($.pa, "artpara", true), "AddDamagePercentage") != null)) && R.bool((R.cmp(R.at(R.at($.pa, "artpara"), "AddDamagePercentage"), 0) > 0))))) {
           $.p = R.add(1, R.arithmetic(R.at(R.at($.pa, "artpara"), "AddDamagePercentage"), "/", 100));
           R.child(R.slot($, "dmg_p")).value = R.copy($.p);
-          R.modify(R.slot($, "log"), ".", ("<span class='yellow'>" + R.str(R.at($.pa, "nm")) + "⟪023067⟫" + R.str($.p) + "⟪019295⟫</span><br>"));
+          R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("accessoryScale",{whose:possessive(R.at($.pa,"nm"),true),factor:$.p}))+'</span>'+"<br>");
         }
         if (R.bool(c.f.function_exists("elevator_skill_physical"))) {
           R.child(R.slot($, "dmg_p")).value = R.copy(c.f.elevator_skill_physical($.pa, $.pd));
@@ -1096,7 +1098,7 @@ export default function run(c, $) {
         R.alias(R.slot($, "specialrate"), R.slot(c.globals, "specialrate"));
         R.alias(R.slot($, "itemspkinfo"), R.slot(c.globals, "itemspkinfo"));
         if (R.bool(!R.bool(!R.bool(R.lookup($.pa, "charge_flag"))))) {
-          R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">" + R.str(R.at($.pa, "nm")) + "⟪023068⟫" + R.str(R.at($.pd, "nm")) + "⟪019656⟫</span><br>"));
+          R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("strikeThrough",{whose:possessive(R.at($.pa,"nm"),true),enemy:possessive(R.at($.pd,"nm"),false)}))+'</span>'+"<br>");
         }
         if (R.bool(c.f.in_array("B", R.at($.pd, "ex_keys")))) {
           $.dice = R.copy(c.f.diceroll(99));
@@ -1115,7 +1117,7 @@ export default function run(c, $) {
               R.remove($.pd, "phy_def_flag");
             }
           } else {
-            R.modify(R.slot($, "log"), ".", ("⟪019665⟫" + R.str(R.at($.pd, "nm")) + "⟪019666⟫<br>"));
+            R.modify(R.slot($,"log"),".",event("guardFailed",{whose:possessive(R.at($.pd,"nm"),true)})+"<br>");
           }
         }
         if (R.bool((R.bool(!R.bool((R.lookup($.pd, "phy_def_flag") != null))) && R.bool(c.f.in_array("A", R.at($.pd, "ex_keys")))))) {
@@ -1130,7 +1132,7 @@ export default function run(c, $) {
           if (R.bool((R.cmp($.dice, $.obbs) > 0))) {
             R.child(R.slot($, "pd"), "phy_def_flag").value = 1;
           } else {
-            R.modify(R.slot($, "log"), ".", (R.str(R.at($.pd, "nm")) + "⟪019670⟫<br>"));
+            R.modify(R.slot($,"log"),".",event("guardHalf",{whose:possessive(R.at($.pd,"nm"),true)})+"<br>");
           }
         }
         if (R.bool((R.bool(!R.bool((R.lookup($.pd, "phy_def_flag") != null))) && R.bool(c.f.in_array(R.at($.def_kind, R.at($.pa, "wep_kind")), R.at($.pd, "ex_keys")))))) {
@@ -1145,7 +1147,7 @@ export default function run(c, $) {
           if (R.bool((R.cmp($.dice, $.obbs) > 0))) {
             R.child(R.slot($, "pd"), "phy_def_flag").value = R.copy(R.at($.def_kind, R.at($.pa, "wep_kind")));
           } else {
-            R.modify(R.slot($, "log"), ".", (R.str(R.at($.pd, "nm")) + "⟪001824⟫" + R.str(R.at($.itemspkinfo, R.at($.def_kind, R.at($.pa, "wep_kind")))) + "⟪023070⟫<br>"));
+            R.modify(R.slot($,"log"),".",event("guardKind",{whose:possessive(R.at($.pd,"nm"),true),effect:R.str(R.at($.itemspkinfo,R.at($.def_kind,R.at($.pa,"wep_kind"))))})+"<br>");
           }
         }
         if (R.bool(c.f.in_array("n", R.at($.pa, "ex_keys")))) {
@@ -1164,7 +1166,7 @@ export default function run(c, $) {
         }
         if (R.bool((R.bool((R.bool((R.lookup($.pa, "bskill_c2_raiding") != null)) && R.bool((R.lookup($.pd, "phy_def_flag") != null)))) && R.bool(!R.eq(R.at($.pd, "phy_def_flag"), 2))))) {
           R.child(R.slot($, "pd"), "phy_def_flag").value = 0;
-          R.modify(R.slot($, "log"), ".", (R.str(R.at($.pa, "nm")) + "⟪023072⟫" + R.str(R.at($.pd, "nm")) + "⟪023073⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("guardBroken",{whose:possessive(R.at($.pa,"nm"),true),enemy:possessive(R.at($.pd,"nm"),false)})+"<br>");
         }
         if (R.bool((R.bool((R.bool((R.lookup($.pa, "bskill_c4_sniper") != null)) && R.bool(!R.bool((R.lookup($.pa, "pierce_flag") != null))))) && R.bool(!R.bool(!R.bool(R.lookup($.pd, "phy_def_flag"))))))) {
           $.dice = R.copy(c.f.diceroll(99));
@@ -1195,11 +1197,11 @@ export default function run(c, $) {
             if (R.bool(!R.eq(R.at($.pa, "gd"), R.at($.pd, "gd")))) {
               $.p = 0;
               R.child(R.slot($, "dmg_p")).value = R.copy($.p);
-              R.modify(R.slot($, "log"), ".", ("<span class=\"red\">" + R.str(R.at($.pa, "nm")) + "⟪015927⟫" + R.str(R.at($.pd, "nm")) + "⟪019703⟫</span>"));
+              R.modify(R.slot($,"log"),".",'<span class="red">'+R.str(asActor("strikeConfused",R.at($.pa,"nm"),{target:target(R.at($.pd,"nm"))}))+'</span>');
             } else {
               $.p = 2;
               R.child(R.slot($, "dmg_p")).value = R.copy($.p);
-              R.modify(R.slot($, "log"), ".", ("<span class=\"red\">" + R.str(R.at($.pa, "nm")) + "⟪015927⟫" + R.str(R.at($.pd, "nm")) + "⟪019704⟫</span>"));
+              R.modify(R.slot($,"log"),".",'<span class="red">'+R.str(asActor("strikeAngry",R.at($.pa,"nm"),{target:target(R.at($.pd,"nm"))}))+'</span>');
             }
           }
         }
@@ -1209,18 +1211,18 @@ export default function run(c, $) {
             if (R.bool(R.eq(R.at($.pa, "gd"), R.at($.pd, "gd")))) {
               $.p = 0;
               R.child(R.slot($, "dmg_p")).value = R.copy($.p);
-              R.modify(R.slot($, "log"), ".", ("<span class=\"red\">" + R.str(R.at($.pa, "nm")) + "⟪015927⟫" + R.str(R.at($.pd, "nm")) + "⟪019703⟫</span>"));
+              R.modify(R.slot($,"log"),".",'<span class="red">'+R.str(asActor("strikeConfused",R.at($.pa,"nm"),{target:target(R.at($.pd,"nm"))}))+'</span>');
             } else {
               $.p = 2;
               R.child(R.slot($, "dmg_p")).value = R.copy($.p);
-              R.modify(R.slot($, "log"), ".", ("<span class=\"red\">" + R.str(R.at($.pa, "nm")) + "⟪015927⟫" + R.str(R.at($.pd, "nm")) + "⟪019704⟫</span>"));
+              R.modify(R.slot($,"log"),".",'<span class="red">'+R.str(asActor("strikeAngry",R.at($.pa,"nm"),{target:target(R.at($.pd,"nm"))}))+'</span>');
             }
           }
         }
         if (R.bool(!R.bool(!R.bool(R.lookup($.pd, "phy_def_flag"))))) {
           if (R.bool(R.eq(R.at($.pd, "phy_def_flag"), 2))) {
             $.p = 0;
-            R.modify(R.slot($, "log"), ".", ("<span class=\"red\">" + R.str(R.at($.pa, "nm")) + "⟪023074⟫" + R.str(R.at($.pd, "nm")) + "⟪019662⟫</span><br>"));
+            R.modify(R.slot($,"log"),".",'<span class="red">'+R.str(event("guardAbsorb",{whose:possessive(R.at($.pa,"nm"),true),enemy:possessive(R.at($.pd,"nm"),false)}))+'</span>'+"<br>");
           } else {
             $.p = 0.5;
             R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(asActor("halveDamage",R.at($.pd,"nm"),{attacker:target(R.at($.pa,"nm"))}))+'</span>'+"<br>");
@@ -1296,7 +1298,7 @@ export default function run(c, $) {
           if (R.bool((R.bool(!R.bool($.ex_keys)) || R.bool(!R.bool(c.f.array_intersect($.ex_keys, $.flip_exdmgarr)))))) {
             R.child(R.slot($, "pa"), "skill_c3_enchant_ex").value = R.copy(c.f.array_rand($.exarr));
             R.child(R.slot($, "ex_keys")).value = R.copy(R.at($.pa, "skill_c3_enchant_ex"));
-            R.modify(R.slot($, "log"), ".", ("<span class='lime'>⟪023076⟫<span class='yellow'>" + R.str(R.at($.itemspkinfo, R.at($.pa, "skill_c3_enchant_ex"))) + "</span>⟪022281⟫</span><br>"));
+            R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str(event("attrEnchant",{trait:'<span class="yellow">'+R.str(R.at($.itemspkinfo,R.at($.pa,"skill_c3_enchant_ex")))+'</span>'}))+'</span>'+"<br>");
           }
           if (R.bool(!R.bool((R.lookup($.pa, "skill_c3_enchant_ex") != null)))) {
             R.child(R.slot($, "pa"), "skill_c3_enchant_ex").value = R.copy(c.f.array_rand($.exarr));
@@ -1306,7 +1308,7 @@ export default function run(c, $) {
           $.now_exr = R.copy(c.f.get_skillpara("c3_enchant", R.at($.exdmgarr, R.at($.pa, "skill_c3_enchant_ex")), R.at($.pa, "clbpara")));
           if (R.bool((R.cmp(R.add($.now_exr, $.exr_gain), $.exr_gain_max) < 0))) {
             c.f.set_skillpara("c3_enchant", R.at($.exdmgarr, R.at($.pa, "skill_c3_enchant_ex")), R.add($.now_exr, $.exr_gain), R.child(R.slot($, "pa"), "clbpara"));
-            R.modify(R.slot($, "log"), ".", ("<span class='lime'>" + R.str(R.at($.pa, "nm")) + "⟪001824⟫<span class='yellow'>" + R.str(R.at($.exarr, R.at($.pa, "skill_c3_enchant_ex"))) + "</span>⟪023077⟫" + R.str($.exr_gain) + "%⟪025704⟫</span><br>"));
+            R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str(event("strikeEnchant",{whose:possessive(R.at($.pa,"nm"),true),element:'<span class="yellow">'+R.str(R.at($.exarr,R.at($.pa,"skill_c3_enchant_ex")))+'</span>',percent:$.exr_gain}))+'</span>'+"<br>");
           }
           c.f.set_skillpara("c3_enchant", "active_t", R.add(c.f.get_skillpara("c3_enchant", "active_t", R.at($.pa, "clbpara")), 1), R.child(R.slot($, "pa"), "clbpara"));
         }
@@ -1322,7 +1324,7 @@ export default function run(c, $) {
               R.child(R.slot($, "ex_keys")).value = "p";
               R.increment(R.slot($, "sk_keys"), -1, true);
             } while (R.bool($.sk_keys));
-            R.modify(R.slot($, "log"), ".", ("<span class='purple'>⟪023078⟫" + R.str(R.at($.pa, "nm")) + "⟪023079⟫</span><br>"));
+            R.modify(R.slot($,"log"),".",'<span class="purple">'+R.str(event("strikeMist",{target:target(R.at($.pa,"nm"))}))+'</span>'+"<br>");
           }
         }
         if (R.bool((R.lookup($.pa, "bskill_c20_lighting") != null))) {
@@ -1395,7 +1397,7 @@ export default function run(c, $) {
               R.remove($.pd, "ex_def_flag");
             }
           } else {
-            R.modify(R.slot($, "log"), ".", ("⟪019665⟫" + R.str(R.at($.pd, "nm")) + "⟪023083⟫<br>"));
+            R.modify(R.slot($,"log"),".",event("elementFailed",{whose:possessive(R.at($.pd,"nm"),true)})+"<br>");
           }
         }
         if (R.bool((R.bool(!R.bool((R.lookup($.pd, "ex_def_flag") != null))) && R.bool(c.f.in_array("a", R.at($.pd, "ex_keys")))))) {
@@ -1434,12 +1436,12 @@ export default function run(c, $) {
               c.tick();
               $.ivex = R.copy(_loop19Source[_loop19Key]);
               if (R.bool(!R.bool(!R.bool($.ivlog)))) {
-                R.modify(R.slot($, "ivlog"), ".", (R.str("、") + R.str(R.at($.itemspkinfo, R.at($.ex_def_kind, $.ivex)))));
+                R.modify(R.slot($, "ivlog"), ".", (R.str(event("list")) + R.str(R.at($.itemspkinfo, R.at($.ex_def_kind, $.ivex)))));
               } else {
                 $.ivlog = R.copy(R.at($.itemspkinfo, R.at($.ex_def_kind, $.ivex)));
               }
             }
-            R.modify(R.slot($, "log"), ".", (R.str($.ivlog) + R.str("⟪023084⟫<br>")));
+            R.modify(R.slot($,"log"),".",event("attrFail",{traits:R.str($.ivlog)})+"<br>");
           }
         }
         if (R.bool(c.f.in_array("y", R.at($.pa, "ex_keys")))) {
@@ -1451,14 +1453,14 @@ export default function run(c, $) {
           if (R.bool((R.cmp($.dice, $.obbs) > 0))) {
             if (R.bool(!R.bool(!R.bool(R.lookup($.pd, "ex_def_flag"))))) {
               R.child(R.slot($, "pd"), "ex_def_flag").value = 0;
-              R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">" + R.str(R.at($.pa, "nm")) + "⟪023085⟫" + R.str(R.at($.pd, "nm")) + "⟪023086⟫</span><br>"));
+              R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("strikeElementBreak",{whose:possessive(R.at($.pa,"nm"),true),enemy:possessive(R.at($.pd,"nm"),false)}))+'</span>'+"<br>");
             }
             R.child(R.slot($, "pa"), "ex_pierce_flag").value = 1;
           }
         }
         if (R.bool((R.bool((R.bool((R.lookup($.pa, "bskill_c2_raiding") != null)) && R.bool((R.lookup($.pd, "ex_def_flag") != null)))) && R.bool(!R.eq(R.at($.pd, "ex_def_flag"), 2))))) {
           R.child(R.slot($, "pd"), "ex_def_flag").value = 0;
-          R.modify(R.slot($, "log"), ".", (R.str(R.at($.pa, "nm")) + "⟪023072⟫" + R.str(R.at($.pd, "nm")) + "⟪023087⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("elementPass",{whose:possessive(R.at($.pa,"nm"),true),enemy:possessive(R.at($.pd,"nm"),false)})+"<br>");
         }
         return null;
         return null;
@@ -1585,7 +1587,7 @@ export default function run(c, $) {
           $.sk_p = R.copy(c.f.get_skillvars("c4_roar", "exdmgr"));
           $.p = R.add(1, R.arithmetic($.sk_p, "/", 100));
           R.child(R.slot($, "ex_dmg_p")).value = R.copy($.p);
-          R.modify(R.slot($, "log"), ".", ("<span class='yellow'>⟪023059⟫" + R.str(R.at($.pa, "nm")) + "⟪023096⟫" + R.str($.sk_p) + "%⟪025704⟫</span><br>"));
+          R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("strikeElement",{whose:possessive(R.at($.pa,"nm"),false),skill:"⟪001447⟫",percent:$.sk_p}))+'</span>'+"<br>");
         }
         if (R.bool((R.lookup($.pa, "skill_c8_expert") != null))) {
           $.sk_lvl = R.copy(c.f.get_skilllvl("c8_expert", $.pa));
@@ -1601,7 +1603,7 @@ export default function run(c, $) {
             $.sk_p = (R.num(c.f.get_skillvars("c8_catalyst", "exdmgr")) * R.num($.sk_nums));
             $.p = R.add(1, R.arithmetic($.sk_p, "/", 100));
             R.child(R.slot($, "ex_dmg_p")).value = R.copy($.p);
-            R.modify(R.slot($, "log"), ".", ("<span class='yellow'>⟪023097⟫" + R.str(R.at($.pa, "nm")) + "⟪023096⟫" + R.str($.sk_p) + "%⟪025704⟫</span><br>"));
+            R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("strikeElement",{whose:possessive(R.at($.pa,"nm"),false),skill:"⟪001625⟫",percent:$.sk_p}))+'</span>'+"<br>");
           }
         }
         return $.ex_dmg_p;
@@ -1628,26 +1630,26 @@ export default function run(c, $) {
         }
         if (R.bool((R.lookup($.pd, "skill_fireseed1") != null))) {
           $.p = 0.75;
-          R.modify(R.slot($, "log"), ".", ("<span class='yellow'>⟪021897⟫I⟪021898⟫" + R.str(R.at($.pd, "nm")) + "⟪023099⟫75%⟪025704⟫</span><br>"));
+          R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("guardSeedScale",{seed:"⟪000120⟫",tier:"I",whose:possessive(R.at($.pd,"nm"),false),percent:75}))+'</span>'+"<br>");
           R.child(R.slot($, "fin_dmg_p")).value = R.copy($.p);
         }
         if (R.bool((R.lookup($.pd, "skill_fireseed2") != null))) {
           $.p = 0.5;
-          R.modify(R.slot($, "log"), ".", ("<span class='yellow'>⟪021897⟫II⟪021898⟫" + R.str(R.at($.pd, "nm")) + "⟪023099⟫50%⟪025704⟫</span><br>"));
+          R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("guardSeedScale",{seed:"⟪000120⟫",tier:"II",whose:possessive(R.at($.pd,"nm"),false),percent:50}))+'</span>'+"<br>");
           R.child(R.slot($, "fin_dmg_p")).value = R.copy($.p);
         }
         if (R.bool((R.lookup($.pd, "skill_fireseed4") != null))) {
           R.child(R.slot($, "pd"), "fireseed4_flag").value = 1;
-          R.modify(R.slot($, "log"), ".", ("<span class='yellow'>⟪021897⟫IV⟪021898⟫" + R.str(R.at($.pd, "nm")) + "⟪021899⟫0⟪025704⟫</span><br>"));
+          R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("guardSeedZero",{seed:"⟪000120⟫",tier:"IV",whose:possessive(R.at($.pd,"nm"),false),number:0}))+'</span>'+"<br>");
         } else if (R.bool((R.lookup($.pd, "skill_fireseed3") != null))) {
           R.child(R.slot($, "pd"), "fireseed3_flag").value = 1;
-          R.modify(R.slot($, "log"), ".", ("<span class='yellow'>⟪021897⟫III⟪021898⟫" + R.str(R.at($.pd, "nm")) + "⟪023100⟫1⟪025704⟫</span><br>"));
+          R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("guardSeedOne",{seed:"⟪000120⟫",tier:"III",whose:possessive(R.at($.pd,"nm"),false),number:1}))+'</span>'+"<br>");
         }
         if (R.bool((R.bool(!R.bool(R.lookup($.pa, "fcg_packet"))) && R.bool((R.lookup($.pa, "bskill_c2_raiding") != null))))) {
           $.sk_p = R.copy(c.f.get_skillvars("c2_raiding", "findmgr"));
           if (R.bool($.sk_p)) {
             $.p = R.add(1, R.arithmetic($.sk_p, "/", 100));
-            R.modify(R.slot($, "log"), ".", ("<span class='yellow'>⟪023101⟫" + R.str(R.at($.pa, "nm")) + "⟪023102⟫" + R.str($.sk_p) + "%⟪025704⟫</span><br>"));
+            R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("strikeFinal",{whose:possessive(R.at($.pa,"nm"),false),skill:"⟪001348⟫",percent:$.sk_p}))+'</span>'+"<br>");
             R.child(R.slot($, "fin_dmg_p")).value = R.copy($.p);
           }
         }
@@ -1659,7 +1661,7 @@ export default function run(c, $) {
             if (R.bool($.sk_p)) {
               $.p = R.arithmetic($.sk_p, "/", 100);
               R.child(R.slot($, "pa"), "fcg_critical").value = 1;
-              R.modify(R.slot($, "log"), ".", ("<span class='red'>⟪023103⟫</span><span class='lime'>⟪023104⟫" + R.str(R.at($.pa, "nm")) + "⟪023102⟫" + R.str($.sk_p) + "%⟪025704⟫</span><br>"));
+              R.modify(R.slot($,"log"),".",'<span class="red">'+R.str("⟪023103⟫")+'</span>'+" "+'<span class="lime">'+R.str(event("strikeFinal",{skill:"⟪001355⟫",whose:possessive(R.at($.pa,"nm"),false),percent:$.sk_p}))+'</span>'+"<br>");
               R.child(R.slot($, "fin_dmg_p")).value = R.copy($.p);
             }
           }
@@ -1671,14 +1673,14 @@ export default function run(c, $) {
           R.modify(R.slot($, "sk_p"), "*", $.inf_p);
           if (R.bool($.sk_p)) {
             $.p = R.add(1, R.arithmetic($.sk_p, "/", 100));
-            R.modify(R.slot($, "log"), ".", ("<span class='yellow'>⟪023105⟫" + R.str(R.at($.pa, "nm")) + "⟪023102⟫" + R.str($.sk_p) + "%⟪025704⟫</span><br>"));
+            R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("strikeFinal",{whose:possessive(R.at($.pa,"nm"),false),skill:"⟪001433⟫",percent:$.sk_p}))+'</span>'+"<br>");
             R.child(R.slot($, "fin_dmg_p")).value = R.copy($.p);
           }
         }
         if (R.bool((R.bool(!R.bool(R.lookup($.pa, "fcg_packet"))) && R.bool((R.lookup($.pa, "bskill_c9_heartfire") != null))))) {
           $.sk_p = R.copy(c.f.get_skillvars("c9_heartfire", "findmgr"));
           if (R.bool($.sk_p)) {
-            R.modify(R.slot($, "log"), ".", ("<span class='lime'>" + R.str(R.at($.pa, "nm")) + "⟪023106⟫</span><br>"));
+            R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str(asActor("strikeFocus",R.at($.pa,"nm"),{}))+'</span>'+"<br>");
             R.child(R.slot($, "fin_dmg_p")).value = R.copy($.sk_p);
           }
         }
@@ -1687,7 +1689,7 @@ export default function run(c, $) {
           $.sk_p = R.copy(c.f.round((R.num(c.f.get_skillvars("c12_enmity", "findmgr", $.sk_lvl)) * R.num(c.f["revattr\\calc_enmity_losshpr"](R.slot($, "pa"), R.slot($, "pd"))))));
           if (R.bool((R.cmp($.sk_p, 5) > 0))) {
             $.p = R.add(1, R.arithmetic($.sk_p, "/", 100));
-            R.modify(R.slot($, "log"), ".", ("<span class='yellow'>⟪023107⟫" + R.str(R.at($.pa, "nm")) + "⟪023102⟫" + R.str($.sk_p) + "%⟪025704⟫</span><br>"));
+            R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("strikeFinal",{whose:possessive(R.at($.pa,"nm"),false),skill:"⟪001710⟫",percent:$.sk_p}))+'</span>'+"<br>");
             R.child(R.slot($, "fin_dmg_p")).value = R.copy($.p);
           }
         }
@@ -1703,7 +1705,7 @@ export default function run(c, $) {
           $.sk_p = R.copy(c.f.get_skillvars($.sk, "findmgr", $.sk_lvl));
           if (R.bool($.sk_p)) {
             $.p = (R.num(1) - R.num(R.arithmetic($.sk_p, "/", 100)));
-            R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">⟪023108⟫" + R.str(R.at($.pa, "nm")) + "⟪023109⟫" + R.str($.sk_p) + "%⟪025704⟫</span><br>"));
+            R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("strikeWeaken",{skill:"⟪001796⟫",whose:possessive(R.at($.pa,"nm"),false),percent:$.sk_p}))+'</span>'+"<br>");
             R.child(R.slot($, "fin_dmg_p")).value = R.copy($.p);
           }
         }
@@ -1713,33 +1715,33 @@ export default function run(c, $) {
           $.sk_p = R.copy(c.f.get_skillvars($.sk, "findmgdefr", $.sk_lvl));
           if (R.bool($.sk_p)) {
             $.p = (R.num(1) - R.num(R.arithmetic($.sk_p, "/", 100)));
-            R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">⟪023108⟫" + R.str(R.at($.pa, "nm")) + "⟪023109⟫" + R.str($.sk_p) + "%⟪025704⟫</span><br>"));
+            R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("strikeWeaken",{skill:"⟪001796⟫",whose:possessive(R.at($.pa,"nm"),false),percent:$.sk_p}))+'</span>'+"<br>");
             R.child(R.slot($, "fin_dmg_p")).value = R.copy($.p);
           }
         }
         if (R.bool((R.bool((R.lookup(R.lookup($.pd, "arbpara", true), "DecreaseDamagePercentage") != null)) && R.bool((R.cmp(R.at(R.at($.pd, "arbpara"), "DecreaseDamagePercentage"), 0) > 0))))) {
           $.p = (R.num(1) - R.num(R.arithmetic(R.at(R.at($.pd, "arbpara"), "DecreaseDamagePercentage"), "/", 100)));
-          R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">⟪023110⟫" + R.str(R.at($.pa, "nm")) + "⟪023109⟫" + R.str(R.at(R.at($.pd, "arbpara"), "DecreaseDamagePercentage")) + "%! </span><br>"));
+          R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("armorReduce",{slot:event("armorBody",{}),whose:possessive(R.at($.pa,"nm"),false),percent:R.str(R.at(R.at($.pd,"arbpara"),"DecreaseDamagePercentage"))}))+'</span>'+"<br>");
           R.child(R.slot($, "fin_dmg_p")).value = R.copy($.p);
         }
         if (R.bool((R.bool((R.lookup(R.lookup($.pd, "arhpara", true), "DecreaseDamagePercentage") != null)) && R.bool((R.cmp(R.at(R.at($.pd, "arhpara"), "DecreaseDamagePercentage"), 0) > 0))))) {
           $.p = (R.num(1) - R.num(R.arithmetic(R.at(R.at($.pd, "arhpara"), "DecreaseDamagePercentage"), "/", 100)));
-          R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">⟪023111⟫" + R.str(R.at($.pa, "nm")) + "⟪023109⟫" + R.str(R.at(R.at($.pd, "arhpara"), "DecreaseDamagePercentage")) + "%! </span><br>"));
+          R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("armorReduce",{slot:event("armorHead",{}),whose:possessive(R.at($.pa,"nm"),false),percent:R.str(R.at(R.at($.pd,"arhpara"),"DecreaseDamagePercentage"))}))+'</span>'+"<br>");
           R.child(R.slot($, "fin_dmg_p")).value = R.copy($.p);
         }
         if (R.bool((R.bool((R.lookup(R.lookup($.pd, "arapara", true), "DecreaseDamagePercentage") != null)) && R.bool((R.cmp(R.at(R.at($.pd, "arapara"), "DecreaseDamagePercentage"), 0) > 0))))) {
           $.p = (R.num(1) - R.num(R.arithmetic(R.at(R.at($.pd, "arapara"), "DecreaseDamagePercentage"), "/", 100)));
-          R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">⟪023112⟫" + R.str(R.at($.pa, "nm")) + "⟪023109⟫" + R.str(R.at(R.at($.pd, "arapara"), "DecreaseDamagePercentage")) + "%! </span><br>"));
+          R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("armorReduce",{slot:event("armorArm",{}),whose:possessive(R.at($.pa,"nm"),false),percent:R.str(R.at(R.at($.pd,"arapara"),"DecreaseDamagePercentage"))}))+'</span>'+"<br>");
           R.child(R.slot($, "fin_dmg_p")).value = R.copy($.p);
         }
         if (R.bool((R.bool((R.lookup(R.lookup($.pd, "arfpara", true), "DecreaseDamagePercentage") != null)) && R.bool((R.cmp(R.at(R.at($.pd, "arfpara"), "DecreaseDamagePercentage"), 0) > 0))))) {
           $.p = (R.num(1) - R.num(R.arithmetic(R.at(R.at($.pd, "arfpara"), "DecreaseDamagePercentage"), "/", 100)));
-          R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">⟪023113⟫" + R.str(R.at($.pa, "nm")) + "⟪023109⟫" + R.str(R.at(R.at($.pd, "arfpara"), "DecreaseDamagePercentage")) + "%! </span><br>"));
+          R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("armorReduce",{slot:event("armorFeet",{}),whose:possessive(R.at($.pa,"nm"),false),percent:R.str(R.at(R.at($.pd,"arfpara"),"DecreaseDamagePercentage"))}))+'</span>'+"<br>");
           R.child(R.slot($, "fin_dmg_p")).value = R.copy($.p);
         }
         if (R.bool((R.bool((R.lookup(R.lookup($.pd, "artpara", true), "DecreaseDamagePercentage") != null)) && R.bool((R.cmp(R.at(R.at($.pd, "artpara"), "DecreaseDamagePercentage"), 0) > 0))))) {
           $.p = (R.num(1) - R.num(R.arithmetic(R.at(R.at($.pd, "artpara"), "DecreaseDamagePercentage"), "/", 100)));
-          R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">⟪023114⟫" + R.str(R.at($.pa, "nm")) + "⟪023109⟫" + R.str(R.at(R.at($.pd, "artpara"), "DecreaseDamagePercentage")) + "%! </span><br>"));
+          R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("armorReduce",{slot:event("armorCharm",{}),whose:possessive(R.at($.pa,"nm"),false),percent:R.str(R.at(R.at($.pd,"artpara"),"DecreaseDamagePercentage"))}))+'</span>'+"<br>");
           R.child(R.slot($, "fin_dmg_p")).value = R.copy($.p);
         }
         return $.fin_dmg_p;
@@ -1773,24 +1775,24 @@ export default function run(c, $) {
             }
             if (R.bool((R.bool((R.bool((R.bool(!R.bool(!R.bool(R.lookup(R.lookup($.pd, "clbpara", true), "skill")))) && R.bool(c.f.in_array("npc_perfectspy", R.at(R.at($.pd, "clbpara"), "skill"))))) && R.bool((R.cmp(R.at($.pd, "hp"), 200) > 0)))) && R.bool((R.cmp((R.num(R.at($.pd, "hp")) - R.num($.fin_dmg)), 200) < 0))))) {
               $.fin_dmg = (R.num(R.at($.pd, "hp")) - R.num(200));
-              R.modify(R.slot($, "log"), ".", ("<span class='yellow'>" + R.str(R.at($.pd, "nm")) + "⟪023115⟫</span><br>"));
+              R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(asActor("guardSurvive",R.at($.pd,"nm"),{}))+'</span>'+"<br>");
               return $.fin_dmg;
             }
             if (R.bool((R.bool((R.bool((R.lookup($.pd, "skill_tl_2ndchance") != null)) && R.bool((R.cmp($.fin_dmg, R.at($.pd, "hp")) > 0)))) && R.bool((R.cmp(R.at($.pd, "hp"), 1) > 0))))) {
               $.fin_dmg = (R.num(R.at($.pd, "hp")) - R.num(1));
-              R.modify(R.slot($, "log"), ".", ("<span class='yellow'>⟪023116⟫" + R.str(R.at($.pd, "nm")) + "⟪023117⟫1⟪023118⟫</span><br>"));
+              R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("guardLast",{skill:"⟪001234⟫",target:target(R.at($.pd,"nm")),hp:1}))+'</span>'+"<br>");
               return $.fin_dmg;
             }
             if (R.bool((R.bool((R.bool((R.lookup($.pd, "skill_tl_oncemore") != null)) && R.bool(R.eq(R.at($.pd, "hp"), 1)))) && R.bool(!R.bool((R.lookup(R.lookup($.pd, "clbpara", true), "tl_oncemore_used") != null)))))) {
               R.child(R.child(R.slot($, "pd"), "clbpara"), "tl_oncemore_used").value = 1;
               $.fin_dmg = 0;
-              R.modify(R.slot($, "log"), ".", ("<span class='yellow'>⟪023119⟫" + R.str(R.at($.pd, "nm")) + "⟪023120⟫1⟪023121⟫</span><br>"));
+              R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("guardMiracle",{skill:"⟪001236⟫",target:target(R.at($.pd,"nm")),hp:1}))+'</span>'+"<br>");
               return $.fin_dmg;
             }
             if (R.bool((R.bool((R.lookup($.pa, "askill_c19_dispel") != null)) && R.bool((R.cmp($.fin_dmg, R.at($.pd, "hp")) >= 0))))) {
               $.fin_dmg = (R.num(R.at($.pd, "hp")) - R.num(1));
               R.child(R.slot($, "pa"), "askill_c19_dispel").value = 2;
-              R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">" + R.str(R.at($.pa, "nm")) + "⟪023122⟫</span><br>"));
+              R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(asActor("strikeHold",R.at($.pa,"nm"),{}))+'</span>'+"<br>");
               return $.fin_dmg;
             }
             if (R.bool($.pure)) {
@@ -1799,15 +1801,15 @@ export default function run(c, $) {
             if (R.bool((R.bool(!R.bool(R.lookup($.pa, "fcg_packet"))) && R.bool((R.lookup($.pa, "bskill_c1_bjack") != null))))) {
               if (R.bool((R.cmp(R.at($.pd, "sp"), R.at($.pd, "msp")) < 0))) {
                 $.sk_dmg = (R.num(R.at($.pd, "msp")) - R.num(R.at($.pd, "sp")));
-                R.modify(R.slot($, "log"), ".", ("⟪023123⟫" + R.str(R.at($.pd, "nm")) + "⟪019685⟫<span class=\"yellow\">" + R.str($.sk_dmg) + "</span>⟪019686⟫<br>"));
+                R.modify(R.slot($,"log"),".",asActor("strikeBlackjack",R.at($.pd,"nm"),{skill:"⟪001321⟫",number:'<span class="yellow">'+R.str($.sk_dmg)+'</span>'})+"<br>");
                 R.modify(R.slot($, "fin_dmg"), "+", $.sk_dmg);
               } else {
-                R.modify(R.slot($, "log"), ".", "⟪023124⟫<br>");
+                R.modify(R.slot($,"log"),".",event("blackjackNone",{skill:"⟪001321⟫"})+"<br>");
               }
             }
             if (R.bool((R.bool(!R.bool(R.lookup($.pa, "fcg_packet"))) && R.bool((R.lookup($.pa, "bskill_c2_butcher") != null))))) {
               $.sk_dmg = R.add(c.f.get_skillvars("c2_butcher", "fixdmg"), R.at($.pa, "lvl"));
-              R.modify(R.slot($, "log"), ".", (R.str((R.str("<span class=\"yellow\">⟪023125⟫") + R.str($.sk_dmg))) + R.str("⟪006864⟫</span><br>")));
+              R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("carveDamage",{skill:"⟪001332⟫",number:$.sk_dmg}))+'</span>'+"<br>");
               R.modify(R.slot($, "fin_dmg"), "+", $.sk_dmg);
             }
             if (R.bool((R.lookup($.pd, "askill_c3_offset") != null))) {
@@ -1816,7 +1818,7 @@ export default function run(c, $) {
               if (R.bool((R.cmp($.dice, $.obbs) < 0))) {
                 $.offset_dmg = R.copy(c.f.min(c.f.round((R.num(c.f.sqrt(R.at($.pd, "wepe"))) * R.num(c.f.get_skillvars("c3_offset", "wepeffectr")))), c.f.get_skillvars("c3_offset", "maxeffect")));
                 $.offset_dmg = R.copy(c.f.min($.fin_dmg, $.offset_dmg));
-                R.modify(R.slot($, "log"), ".", ("<span class='yellow'>⟪001462⟫" + R.str(R.at($.pd, "nm")) + "⟪023126⟫" + R.str(R.at($.pd, "wep")) + "⟪023127⟫<span class='red'>" + R.str($.offset_dmg) + "</span>⟪006864⟫</span><br>"));
+                R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(asActor("guardThrow",R.at($.pd,"nm"),{weapon:R.at($.pd,"wep"),number:'<span class="red">'+R.str($.offset_dmg)+'</span>'}))+'</span>'+"<br>");
                 if (R.bool(!R.bool(!R.bool(c.f.get_skillvars("c3_offset", "wepsloss"))))) {
                   $.weploss = R.copy(c.f.round((R.num(R.at($.pd, "wepe")) * R.num(R.arithmetic(c.f.get_skillvars("c3_offset", "wepsloss"), "/", 100)))));
                   c.f.weapon_loss(R.slot($, "pd"), $.weploss, 1);
@@ -1834,7 +1836,7 @@ export default function run(c, $) {
                 R.alias(R.slot($, "data"), R.slot($, "pdata"));
               }
               R.extract($, $.data, c.constant("EXTR_REFS"));
-              R.modify(R.slot($, "log"), ".", (R.str(R.at($.pa, "nm")) + "⟪023128⟫<br>"));
+              R.modify(R.slot($,"log"),".",asActor("strikeFragments",R.at($.pa,"nm"),{})+"<br>");
               const _loop21Source = R.list([1, 2, 3, 4, 5, 6]);
               _loop21: for (const _loop21Key of R.keys(_loop21Source)) {
                 c.tick();
@@ -1862,7 +1864,7 @@ export default function run(c, $) {
                   R.modify(R.slot($, "ex_inf_arr"), ".", R.at($.ex_inf, R.at($.sk_tot, $.i)));
                   c.f["revattr\\get_inf_rev"](R.slot($, "pa"), R.at($.ex_inf, R.at($.sk_tot, $.i)));
                   c.f["revattr\\get_inf_rev"](R.slot($, "pd"), R.at($.ex_inf, R.at($.sk_tot, $.i)));
-                  R.modify(R.slot($, "log"), ".", ("<span class='yellow'>⟪023129⟫" + R.str(R.at($.exdmginf, R.at($.ex_inf, R.at($.sk_tot, $.i)))) + "⟪007048⟫</span><br>"));
+                  R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("fragmentsBoth",{effect:R.str(R.at($.exdmginf,R.at($.ex_inf,R.at($.sk_tot,$.i))))}))+'</span>'+"<br>");
                 }
               }
               if (R.bool((R.cmp($.ssum, 100) < 0))) {
@@ -1894,17 +1896,17 @@ export default function run(c, $) {
               $.rand_hurt_key = R.copy(c.f.array_rand($.hurts, $.hurt_times));
               if (R.bool(R.eq($.hurt_times, 1))) {
                 c.f["revattr\\get_inf_rev"](R.slot($, "pd"), R.at($.hurts, $.rand_hurt_key));
-                R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">⟪023130⟫" + R.str(R.at($.pd, "nm")) + R.str(R.at($.exdmginf, R.at($.hurts, $.rand_hurt_key))) + "⟪007048⟫</span><br>"));
+                R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("fragmentsTarget",{target:target(R.at($.pd,"nm")),effect:R.str(R.at($.exdmginf,R.at($.hurts,$.rand_hurt_key)))}))+'</span>'+"<br>");
               } else {
                 const _loop23Source = $.rand_hurt_key;
                 _loop23: for (const _loop23Key of R.keys(_loop23Source)) {
                   c.tick();
                   $.key = R.copy(_loop23Source[_loop23Key]);
                   c.f["revattr\\get_inf_rev"](R.slot($, "pd"), R.at($.hurts, $.key));
-                  R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">⟪023130⟫" + R.str(R.at($.pd, "nm")) + R.str(R.at($.exdmginf, R.at($.hurts, $.key))) + "⟪007048⟫</span><br>"));
+                  R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("fragmentsTarget",{target:target(R.at($.pd,"nm")),effect:R.str(R.at($.exdmginf,R.at($.hurts,$.key)))}))+'</span>'+"<br>");
                 }
               }
-              R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">⟪023131⟫<span class=\"red\">" + R.str($.blaster_dmg) + "</span>⟪019686⟫</span><br>"));
+              R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("fragmentsDamage",{number:'<span class="red">'+R.str($.blaster_dmg)+'</span>'}))+'</span>'+"<br>");
               R.modify(R.slot($, "fin_dmg"), "+", $.blaster_dmg);
             }
             if (R.bool((R.bool(c.f.in_array("h", R.at($.pd, "ex_keys"))) && R.bool((R.cmp($.fin_dmg, 1950) >= 0))))) {
@@ -1915,31 +1917,31 @@ export default function run(c, $) {
               }
               if (R.bool((R.cmp($.dice, $.obbs) > 0))) {
                 if (R.bool((R.bool((R.lookup($.pa, "ex_pierce_flag") != null)) && R.bool((R.lookup($.pa, "pierce_flag") != null))))) {
-                  R.modify(R.slot($, "log"), ".", ("<span class='gold'>" + R.str(R.at($.pa, "nm")) + "⟪023132⟫" + R.str(R.at($.pd, "nm")) + "⟪023133⟫</span><br>"));
+                  R.modify(R.slot($,"log"),".",'<span class="gold">'+R.str(event("strikeCap",{whose:possessive(R.at($.pa,"nm"),true),enemy:possessive(R.at($.pd,"nm"),false)}))+'</span>'+"<br>");
                 } else {
                   if (R.bool((R.bool((R.lookup($.pa, "bskill_c7_emp") != null)) || R.bool((R.lookup($.pd, "bskill_c7_emp") != null))))) {
                     R.modify(R.slot($, "log"), ".", "<span class='yellow'>⟪023134⟫</span><br>");
                     R.child(R.slot($, "pa"), "bskill_c7_emp").value = 2;
                   } else {
                     $.fin_dmg = R.add(1950, $.dice);
-                    R.modify(R.slot($, "log"), ".", ("⟪000323⟫" + R.str(R.at($.pd, "nm")) + "⟪019672⟫<br>"));
+                    R.modify(R.slot($,"log"),".",event("guardCap",{whose:possessive(R.at($.pd,"nm"),true)})+"<br>");
                   }
                 }
               } else {
-                R.modify(R.slot($, "log"), ".", (R.str(R.at($.pd, "nm")) + "⟪019673⟫<br>"));
+                R.modify(R.slot($,"log"),".",event("guardCapFail",{whose:possessive(R.at($.pd,"nm"),true)})+"<br>");
               }
             }
             if (R.bool((R.bool(!R.bool(R.lookup($.pa, "fcg_packet"))) && R.bool((R.lookup($.pa, "bskill_c19_redeem") != null))))) {
               if (R.bool((R.cmp(R.at($.pd, "rp"), R.at($.pa, "rp")) > 0))) {
                 $.rp_dmg = (R.num(R.at($.pd, "rp")) - R.num(R.at($.pa, "rp")));
                 R.modify(R.slot($, "fin_dmg"), "+", $.rp_dmg);
-                R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">⟪023135⟫" + R.str(R.at($.pd, "nm")) + "⟪019441⟫<span class=\"red\">" + R.str($.rp_dmg) + "</span>⟪019544⟫</span><br>"));
+                R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("redeemHit",{skill:"⟪001812⟫",target:target(R.at($.pd,"nm")),number:'<span class="red">'+R.str($.rp_dmg)+'</span>'}))+'</span>'+"<br>");
               } else {
                 $.min_rp = R.copy(c.f.get_skillvars("c19_redeem", "rpmin"));
                 $.move_rp = R.copy(c.f.max($.min_rp, R.at($.pd, "rp")));
                 R.modify(R.child(R.slot($, "pd"), "rp"), "+", $.move_rp);
                 R.modify(R.child(R.slot($, "pa"), "rp"), "-", $.move_rp);
-                R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">⟪023135⟫" + R.str(R.at($.pa, "nm")) + "⟪023136⟫" + R.str(R.at($.pd, "nm")) + "⟪025704⟫<br>"));
+                R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(asActor("redeemMove",R.at($.pa,"nm"),{skill:"⟪001812⟫",target:target(R.at($.pd,"nm"))}))+'</span>'+"<br>");
               }
             }
             if (R.bool((R.bool(!R.bool(R.lookup($.pa, "fcg_packet"))) && R.bool((R.lookup($.pa, "bskill_c12_rage") != null))))) {
@@ -1951,19 +1953,19 @@ export default function run(c, $) {
               }
               if (R.bool((R.cmp($.sk_dmg, 0) > 0))) {
                 R.modify(R.slot($, "fin_dmg"), "+", $.sk_dmg);
-                R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">" + R.str(R.at($.pa, "nm")) + "⟪023137⟫<span class=\"red\">" + R.str($.sk_dmg) + "</span>⟪019686⟫</span><br>"));
+                R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(asActor("strikeBurn",R.at($.pa,"nm"),{number:'<span class="red">'+R.str($.sk_dmg)+'</span>'}))+'</span>'+"<br>");
               }
             }
             if (R.bool((R.bool(!R.bool(R.lookup($.pa, "fcg_packet"))) && R.bool((R.lookup($.pa, "bskill_c20_lighting_white_dmg") != null))))) {
               R.alias(R.slot($, "elements_info"), R.slot(c.globals, "elements_info"));
               R.modify(R.slot($, "fin_dmg"), "+", R.at($.pa, "bskill_c20_lighting_white_dmg"));
-              R.modify(R.slot($, "log"), ".", ("<span class='mtgcolorless'>" + R.str(R.at($.elements_info, 0)) + "⟪023138⟫" + R.str(R.at($.pa, "nm")) + "⟪023139⟫" + R.str(R.at($.pa, "bskill_c20_lighting_white_dmg")) + "⟪019686⟫</span><br>"));
+              R.modify(R.slot($,"log"),".",'<span class="mtgcolorless">'+R.str(event("strikeWhite",{element:R.str(R.at($.elements_info,0)),whose:possessive(R.at($.pa,"nm"),false),number:R.at($.pa,"bskill_c20_lighting_white_dmg")}))+'</span>'+"<br>");
               R.remove($.pa, "bskill_c20_lighting_white_dmg");
             }
             if (R.bool((R.lookup($.pd, "skill_buff_shield") != null))) {
               $.sk_var = R.copy(c.f.get_skillpara("buff_shield", "svar", R.at($.pd, "clbpara")));
               $.fin_dmg = R.copy(c.f.max(0, (R.num($.fin_dmg) - R.num($.sk_var))));
-              R.modify(R.slot($, "log"), ".", ("<span class=\"lime\">⟪023140⟫" + R.str(R.at($.pd, "nm")) + "⟪023141⟫" + R.str($.sk_var) + "⟪010352⟫</span><br>"));
+              R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str(event("guardShield",{skill:"⟪001184⟫",whose:possessive(R.at($.pd,"nm"),false),number:$.sk_var}))+'</span>'+"<br>");
             }
             if (R.bool((R.lookup($.pd, "skill_c13_parry") != null))) {
               $.sk_dice = R.copy(c.f.diceroll(99));
@@ -1976,7 +1978,7 @@ export default function run(c, $) {
                 if (R.bool($.sk_var)) {
                   $.sk_var = R.copy(c.f.min($.fin_dmg, $.sk_var));
                   R.modify(R.slot($, "fin_dmg"), "-", $.sk_var);
-                  R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">" + R.str(R.at($.pd, "nm")) + "⟪023142⟫" + R.str($.sk_var) + "⟪006864⟫</span><br>"));
+                  R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(asActor("guardDeflect",R.at($.pd,"nm"),{number:$.sk_var}))+'</span>'+"<br>");
                 }
               }
             }
@@ -1988,7 +1990,7 @@ export default function run(c, $) {
                 c.tick();
                 $.mid = R.copy(_loop24Source[_loop24Key]);
                 $.mdata = R.copy(c.f.fetch_playerdata_by_pid($.mid));
-                if (R.bool((R.bool(!R.eq(R.at($.mdata, "pls"), R.at($.pd, "pls"))) || R.bool((R.cmp(R.at($.mdata, "hp"), 10) < 0))))) {
+                if (!canAssist($.pd,$.mdata) || R.int($.mdata.hp)<10) {
                   continue _loop24;
                 }
                 $.max_cover_dmg = R.copy(c.f.min($.fin_dmg, c.f.round(R.arithmetic(R.at($.mdata, "hp"), "/", 2))));
@@ -1996,7 +1998,7 @@ export default function run(c, $) {
                   R.modify(R.child(R.slot($, "mdata"), "hp"), "-", $.max_cover_dmg);
                   c.f.player_save($.mdata);
                   R.modify(R.slot($, "fin_dmg"), "-", $.max_cover_dmg);
-                  R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">⟪023143⟫" + R.str(R.at($.mdata, "name")) + "⟪018136⟫" + R.str(R.at($.pd, "nm")) + "⟪023144⟫" + R.str($.max_cover_dmg) + "⟪006864⟫</span><br>"));
+                  R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("guardMerc",{merc:R.at($.mdata,"name"),target:target(R.at($.pd,"nm")),number:$.max_cover_dmg}))+'</span>'+"<br>");
                   break _loop24;
                 }
               }
@@ -2013,9 +2015,9 @@ export default function run(c, $) {
               c.f.set_skillpara($.sk, "active_t", 1, R.child(R.slot($, "pd"), "clbpara"));
               R.child(R.slot($, "pd"), "pls").value = R.copy($.sp_pls);
               R.child(R.slot($, "pd"), "tp_by_sparkle").value = R.copy($.sp_pls);
-              R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">⟪023145⟫" + R.str(R.at($.pd, "nm")) + "⟪023146⟫</span><br>"));
+              R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(asActor("guardSpark",R.at($.pd,"nm"),{}))+'</span>'+"<br>");
               if (R.bool(!R.bool(R.at($.pa, "type")))) {
-                R.modify(R.child(R.slot($, "pa"), "log_save"), ".", (R.str(R.at($.pd, "name")) + "⟪023147⟫"));
+                R.modify(R.child(R.slot($,"pa"),"log_save"),".",event("attrSpark",{actor:R.at($.pd,"name")}));
               }
               c.f.addnews($.now, "sparklerevival", R.at($.pd, "name"), R.at($.pa, "name"), c.f.erc_place_name($.pd, $.sp_pls));
               return 0;
@@ -2025,39 +2027,39 @@ export default function run(c, $) {
             }
             if (R.bool((R.bool((R.bool((R.lookup($.pa, "skill_c4_headshot") != null)) && R.bool((R.cmp($.fin_dmg, (R.num(R.at($.pd, "hp")) * R.num(0.85))) > 0)))) && R.bool((R.cmp($.fin_dmg, R.at($.pd, "hp")) < 0))))) {
               $.fin_dmg = R.copy(R.at($.pd, "hp"));
-              R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">" + R.str(R.at($.pa, "nm")) + "⟪023148⟫" + R.str(R.at($.pd, "nm")) + "⟪023149⟫</span><br>"));
+              R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(asActor("strikeHead",R.at($.pa,"nm"),{target:target(R.at($.pd,"nm"))}))+'</span>'+"<br>");
             }
             if (R.bool((R.bool((R.lookup(R.lookup($.pa, "weppara", true), "AddDamageRaw") != null)) && R.bool((R.cmp(R.at(R.at($.pa, "weppara"), "AddDamageRaw"), 0) > 0))))) {
               R.modify(R.slot($, "fin_dmg"), "+", R.at(R.at($.pa, "weppara"), "AddDamageRaw"));
-              R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">" + R.str(R.at($.pa, "nm")) + "⟪023066⟫" + R.str(R.at(R.at($.pa, "weppara"), "AddDamageRaw")) + "⟪010352⟫</span><br>"));
+              R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("weaponFlat",{whose:possessive(R.at($.pa,"nm"),true),number:R.at(R.at($.pa,"weppara"),"AddDamageRaw")}))+'</span>'+"<br>");
             }
             if (R.bool((R.bool((R.lookup(R.lookup($.pa, "artpara", true), "AddDamageRaw") != null)) && R.bool((R.cmp(R.at(R.at($.pa, "artpara"), "AddDamageRaw"), 0) > 0))))) {
               R.modify(R.slot($, "fin_dmg"), "+", R.at(R.at($.pa, "artpara"), "AddDamageRaw"));
-              R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">" + R.str(R.at($.pa, "nm")) + "⟪023067⟫" + R.str(R.at(R.at($.pa, "artpara"), "AddDamageRaw")) + "⟪010352⟫</span><br>"));
+              R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("accessoryFlat",{whose:possessive(R.at($.pa,"nm"),true),number:R.at(R.at($.pa,"artpara"),"AddDamageRaw")}))+'</span>'+"<br>");
             }
             if (R.bool((R.bool((R.lookup(R.lookup($.pd, "arbpara", true), "DecreaseDamageRaw") != null)) && R.bool((R.cmp(R.at(R.at($.pd, "arbpara"), "DecreaseDamageRaw"), 0) > 0))))) {
               R.modify(R.slot($, "fin_dmg"), "-", R.at(R.at($.pd, "arbpara"), "DecreaseDamageRaw"));
-              R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">⟪023110⟫" + R.str(R.at($.pa, "nm")) + "⟪023109⟫" + R.str(R.at(R.at($.pd, "arbpara"), "DecreaseDamageRaw")) + "! </span><br>"));
+              R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("armorFlat",{slot:event("armorBody",{}),whose:possessive(R.at($.pa,"nm"),false),amount:R.str(R.at(R.at($.pd,"arbpara"),"DecreaseDamageRaw"))}))+'</span>'+"<br>");
               R.child(R.slot($, "fin_dmg_p")).value = R.copy($.p);
             }
             if (R.bool((R.bool((R.lookup(R.lookup($.pd, "arhpara", true), "DecreaseDamageRaw") != null)) && R.bool((R.cmp(R.at(R.at($.pd, "arhpara"), "DecreaseDamageRaw"), 0) > 0))))) {
               R.modify(R.slot($, "fin_dmg"), "-", R.at(R.at($.pd, "arhpara"), "DecreaseDamageRaw"));
-              R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">⟪023111⟫" + R.str(R.at($.pa, "nm")) + "⟪023109⟫" + R.str(R.at(R.at($.pd, "arhpara"), "DecreaseDamageRaw")) + "! </span><br>"));
+              R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("armorFlat",{slot:event("armorHead",{}),whose:possessive(R.at($.pa,"nm"),false),amount:R.str(R.at(R.at($.pd,"arhpara"),"DecreaseDamageRaw"))}))+'</span>'+"<br>");
               R.child(R.slot($, "fin_dmg_p")).value = R.copy($.p);
             }
             if (R.bool((R.bool((R.lookup(R.lookup($.pd, "arapara", true), "DecreaseDamageRaw") != null)) && R.bool((R.cmp(R.at(R.at($.pd, "arapara"), "DecreaseDamageRaw"), 0) > 0))))) {
               R.modify(R.slot($, "fin_dmg"), "-", R.at(R.at($.pd, "arapara"), "DecreaseDamageRaw"));
-              R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">⟪023112⟫" + R.str(R.at($.pa, "nm")) + "⟪023109⟫" + R.str(R.at(R.at($.pd, "arapara"), "DecreaseDamageRaw")) + "! </span><br>"));
+              R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("armorFlat",{slot:event("armorArm",{}),whose:possessive(R.at($.pa,"nm"),false),amount:R.str(R.at(R.at($.pd,"arapara"),"DecreaseDamageRaw"))}))+'</span>'+"<br>");
               R.child(R.slot($, "fin_dmg_p")).value = R.copy($.p);
             }
             if (R.bool((R.bool((R.lookup(R.lookup($.pd, "arfpara", true), "DecreaseDamageRaw") != null)) && R.bool((R.cmp(R.at(R.at($.pd, "arfpara"), "DecreaseDamageRaw"), 0) > 0))))) {
               R.modify(R.slot($, "fin_dmg"), "-", R.at(R.at($.pd, "arfpara"), "DecreaseDamageRaw"));
-              R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">⟪023113⟫" + R.str(R.at($.pa, "nm")) + "⟪023109⟫" + R.str(R.at(R.at($.pd, "arfpara"), "DecreaseDamageRaw")) + "! </span><br>"));
+              R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("armorFlat",{slot:event("armorFeet",{}),whose:possessive(R.at($.pa,"nm"),false),amount:R.str(R.at(R.at($.pd,"arfpara"),"DecreaseDamageRaw"))}))+'</span>'+"<br>");
               R.child(R.slot($, "fin_dmg_p")).value = R.copy($.p);
             }
             if (R.bool((R.bool((R.lookup(R.lookup($.pd, "artpara", true), "DecreaseDamageRaw") != null)) && R.bool((R.cmp(R.at(R.at($.pd, "artpara"), "DecreaseDamageRaw"), 0) > 0))))) {
               R.modify(R.slot($, "fin_dmg"), "-", R.at(R.at($.pd, "artpara"), "DecreaseDamageRaw"));
-              R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">⟪023114⟫" + R.str(R.at($.pa, "nm")) + "⟪023109⟫" + R.str(R.at(R.at($.pd, "artpara"), "DecreaseDamageRaw")) + "! </span><br>"));
+              R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("armorFlat",{slot:event("armorCharm",{}),whose:possessive(R.at($.pa,"nm"),false),amount:R.str(R.at(R.at($.pd,"artpara"),"DecreaseDamageRaw"))}))+'</span>'+"<br>");
               R.child(R.slot($, "fin_dmg_p")).value = R.copy($.p);
             }
             if (R.bool(c.f.function_exists("elevator_final_damage"))) {
@@ -2093,12 +2095,12 @@ export default function run(c, $) {
           }
           if (R.bool((R.bool($.hp_d) && R.bool((R.lookup($.pa, "skill_buff_shield") != null))))) {
             $.hp_d = 0;
-            R.modify(R.slot($, "log"), ".", ("<span class='yellow'>⟪023140⟫" + R.str(R.at($.pa, "nm")) + "⟪023151⟫</span><br>"));
+            R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("shieldBacklash",{skill:"⟪001184⟫",target:target(R.at($.pa,"nm"))}))+'</span>'+"<br>");
           }
           if (R.bool((R.bool($.hp_d) && R.bool((R.lookup($.pa, "skill_c9_iceheart") != null))))) {
             $.sk_r = (R.num(1) - R.num(R.arithmetic(c.f.get_skillvars("c9_iceheart", "hpshloss"), "/", 100)));
             $.hp_d = R.copy(c.f.floor((R.num($.hp_d) * R.num($.sk_r))));
-            R.modify(R.slot($, "log"), ".", ("<span class='yellow'>⟪023152⟫" + R.str(R.at($.pa, "nm")) + "⟪023153⟫</span><br>"));
+            R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("iceBacklash",{skill:"⟪001511⟫",whose:possessive(R.at($.pa,"nm"),false)}))+'</span>'+"<br>");
           }
           if (R.bool((R.bool((R.cmp($.hp_d, 0) > 0)) && R.bool(c.f.function_exists("ruleset_backlash_damage_hook"))))) {
             $.hp_d = R.copy(c.f.ruleset_backlash_damage_hook(R.slot($, "pa"), R.slot($, "pd"), $.hp_d));
@@ -2115,7 +2117,7 @@ export default function run(c, $) {
         if (R.bool((R.bool((R.bool((R.bool((R.bool(R.eq(R.at($.pa, "wep_name"), "⟦i00444⟧", true)) && R.bool(R.eq(R.at($.pa, "wep"), "⟦i00444⟧", true)))) && R.bool((R.cmp(R.at($.pa, "final_damage"), 7230) >= 0)))) && R.bool(c.f.title_reward_has($.pa, 101)))) && R.bool(!R.bool(R.lookup(R.lookup($.pa, "clbpara", true), "tr_101")))))) {
           R.child(R.child(R.slot($, "pa"), "clbpara"), "tr_101").value = 1;
           R.modify(R.child(R.slot($, "pa"), "wepe"), "+", 72);
-          R.modify(R.slot($, "log"), ".", ("⟪023154⟫" + R.str(R.at($.pa, "nm")) + "⟪023155⟫72⟪025704⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("skyFeather",{skill:"⟪005756⟫",whose:possessive(R.at($.pa,"nm"),false),item:"⟦i00444⟧",number:72})+"<br>");
         }
         if (R.bool((R.bool((R.bool((R.bool((R.lookup($.pa, "skill_tl_finalloot") != null)) && R.bool((R.cmp(R.at($.pd, "type"), 0) > 0)))) && R.bool((R.cmp(R.at($.pd, "money"), 0) > 0)))) && R.bool((R.cmp(R.at($.pa, "hitrate_times"), 0) > 0))))) {
           if (R.bool((R.cmp(c.f.diceroll(99), c.f.get_skillvars("tl_finalloot", "obbs")) < 0))) {
@@ -2158,7 +2160,7 @@ export default function run(c, $) {
             $.times = R.copy(_loop26Source[_loop26Key]);
             $.flag = R.copy(c.f["revattr\\get_inf_rev"](R.slot($, "pd"), $.which));
             if (R.bool($.flag)) {
-              R.modify(R.slot($,"log"),".",asActor("duelWound",R.at($.pd,"nm"),{injury:R.at($.exdmginf,$.which)})+"<br>");
+              if (R.bool(R.lookup($.exdmginf,$.which))) R.modify(R.slot($,"log"),".",asActor("duelWound",R.at($.pd,"nm"),{injury:R.at($.exdmginf,$.which)})+"<br>");
             }
           }
         }
@@ -2171,10 +2173,10 @@ export default function run(c, $) {
           }
           $.dice_result = R.copy(c.f.diceroll(20));
           if (R.bool(R.eq($.dice_result, 20))) {
-            R.modify(R.slot($, "log"), ".", ("<span class='minirainbow'>" + R.str(R.at($.pd, "nm")) + "⟪023160⟫Over The Rainbow」⟪025704⟫<br>⟪023159⟫</span><br>"));
+            R.modify(R.slot($,"log"),".",'<span class="minirainbow">'+R.str(asActor("reflectRainbow",R.at($.pd,"nm"),{})+"<br>⟪023159⟫")+'</span>'+"<br>");
             R.modify(R.slot($, "log"), ".", "<span class='yellow'>⟪023161⟫</span><br>");
           } else if (R.bool(R.eq($.dice_result, 1))) {
-            R.modify(R.slot($, "log"), ".", ("<span class='minirainbow'>" + R.str(R.at($.pd, "nm")) + "⟪023160⟫Over The Rainbow」⟪025704⟫<br>⟪023159⟫</span><br>"));
+            R.modify(R.slot($,"log"),".",'<span class="minirainbow">'+R.str(asActor("reflectRainbow",R.at($.pd,"nm"),{})+"<br>⟪023159⟫")+'</span>'+"<br>");
             R.modify(R.slot($, "log"), ".", "<span class='minirainbow'>⟪023162⟫</span><br>");
             $.reflected_damage = R.copy(c.f.round((R.num(R.at($.pa, "final_damage")) * R.num(777.77))));
             $.reflected_damage = R.copy(c.f.binglai_absorb(R.slot($, "pa"), $.reflected_damage));
@@ -2187,10 +2189,10 @@ export default function run(c, $) {
               }
             }
             R.child(R.slot($, "pa"), "overrainbow_damage").value = R.add((R.lookup($.pa, "overrainbow_damage", true) ?? 0), $.reflected_damage);
-            R.modify(R.slot($, "log"), ".", ("<span class='minirainbow'>" + R.str(R.at($.pa, "nm")) + "⟪023165⟫" + R.str($.reflected_damage) + "⟪006864⟫</span><br>"));
+            R.modify(R.slot($,"log"),".",'<span class="minirainbow">'+R.str(asActor("reflectHit",R.at($.pa,"nm"),{number:$.reflected_damage}))+'</span>'+"<br>");
           } else {
-            R.modify(R.slot($, "log"), ".", ("<span class='minirainbow'>" + R.str(R.at($.pd, "nm")) + "⟪023160⟫Over The Rainbow」⟪025704⟫<br>⟪023159⟫</span><br>"));
-            R.modify(R.slot($, "log"), ".", ("<span class='minirainbow'>" + R.str(R.at($.pa, "nm")) + "⟪023166⟫" + R.str(R.at($.pd, "nm")) + "⟪023167⟫</span><br>"));
+            R.modify(R.slot($,"log"),".",'<span class="minirainbow">'+R.str(asActor("reflectRainbow",R.at($.pd,"nm"),{})+"<br>⟪023159⟫")+'</span>'+"<br>");
+            R.modify(R.slot($,"log"),".",'<span class="minirainbow">'+R.str(asActor("reflectCaught",R.at($.pa,"nm"),{whose:possessive(R.at($.pd,"nm"),false)}))+'</span>'+"<br>");
             $.reflected_damage = R.copy(c.f.binglai_absorb(R.slot($, "pa"), R.at($.pa, "final_damage")));
             if (R.bool((R.bool(R.eq(R.int((R.lookup($.pa, "type", true) ?? 0)), 19, true)) && R.bool(R.eq((R.lookup($.pa, "name", true) ?? ""), "⟦n00032⟧", true))))) {
               if (R.bool((R.cmp($.reflected_damage, 30000) > 0))) {
@@ -2201,7 +2203,7 @@ export default function run(c, $) {
               }
             }
             R.child(R.slot($, "pa"), "overrainbow_damage").value = R.add((R.lookup($.pa, "overrainbow_damage", true) ?? 0), $.reflected_damage);
-            R.modify(R.slot($, "log"), ".", ("<span class='yellow'>" + R.str(R.at($.pa, "nm")) + "⟪023170⟫" + R.str($.reflected_damage) + "⟪006864⟫</span><br>"));
+            R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(asActor("reflectHurt",R.at($.pa,"nm"),{number:$.reflected_damage}))+'</span>'+"<br>");
           }
         }
         if (R.bool((R.bool(!R.bool(!R.bool(R.lookup(R.lookup($.pa, "weppara", true), "isNuclearWeapon")))) && R.bool(!R.bool(R.lookup(R.lookup($.pa, "binglai_roll", true), "aoe")))))) {
@@ -2230,7 +2232,7 @@ export default function run(c, $) {
           c.f.shuffle(R.slot($, "players"));
           $.players = R.copy(c.f.array_slice($.players, 0, c.f.min($.player_count, c.f.count($.players))));
           $.damage_per_player = R.copy(c.f.ceil(R.arithmetic($.damage_pool, "/", c.f.count($.players))));
-          R.modify(R.slot($, "log"), ".", ("<span class='red'>" + R.str(R.at($.pa, "nm")) + "⟪023171⟫</span><br>"));
+          R.modify(R.slot($,"log"),".",'<span class="red">'+R.str(event("strikeNuclear",{whose:possessive(R.at($.pa,"nm"),true)}))+'</span>'+"<br>");
           const _loop28Source = $.players;
           _loop28: for (const _loop28Key of R.keys(_loop28Source)) {
             c.tick();
@@ -2247,7 +2249,7 @@ export default function run(c, $) {
             $.new_hp = R.copy(c.f.max(1, (R.num(R.at($.player, "hp")) - R.num($.actual_damage))));
             $.actual_damage = (R.num(R.at($.player, "hp")) - R.num($.new_hp));
             R.child(R.slot($, "player"), "hp").value = R.copy($.new_hp);
-            R.modify(R.slot($, "log"), ".", (R.str(R.at($.player, "name")) + "⟪019441⟫<span class='yellow'>" + R.str($.actual_damage) + "</span>⟪006864⟫<br>"));
+            R.modify(R.slot($,"log"),".",event("attrSplash",{target:R.at($.player,"name"),amount:'<span class="yellow">'+R.str($.actual_damage)+'</span>'})+"<br>");
             if (R.bool(R.eq(R.at($.player, "pid"), R.at($.pa, "pid")))) {
               R.child(R.slot($, "pa"), "hp").value = R.copy(R.at($.player, "hp"));
               R.child(R.slot($, "pa"), "clbpara").value = R.copy(R.at($.player, "clbpara"));
@@ -2258,7 +2260,7 @@ export default function run(c, $) {
               c.f.title_battle_save_splash($.player, R.add($.new_hp, $.actual_damage));
               if (R.bool((R.bool((R.bool(!R.bool(R.lookup($.player, "type"))) && R.bool((R.cmp($.actual_damage, 0) > 0)))) && R.bool(c.f.function_exists("logsave"))))) {
                 R.alias(R.slot($, "now"), R.slot(c.globals, "now"));
-                c.f.logsave(R.at($.player, "pid"), $.now, ("<span class='red'>" + R.str(R.at($.pa, "name")) + "⟪023172⟫<span class='yellow'>" + R.str($.actual_damage) + "</span>⟪006864⟫</span><br>"), "c");
+                c.f.logsave(R.at($.player,"pid"),$.now,'<span class="red">'+R.str(event("attrSurge",{actor:R.at($.pa,"name"),amount:'<span class="yellow">'+R.str($.actual_damage)+'</span>'}))+'</span>'+"<br>","c");
               }
             }
           }

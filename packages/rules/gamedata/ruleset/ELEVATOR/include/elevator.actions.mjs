@@ -112,6 +112,7 @@ export default function run(c, $) {
         c.f.elevator_environment(R.slot($, "e"), R.slot($, "p"), $.arg, $.at);
       } else if (R.bool(R.eq($.command, "elevator_riddle", true))) {
         c.f.elevator_fireseed(R.slot($, "e"), R.slot($, "p"), $.arg, $.at);
+        c.liftChoice = {step:R.int($.s.riddle_step),letter:"ABCD"[R.int($.arg)]};
       } else if (R.bool(R.eq($.command, "elevator_recipe", true))) {
         R.child(R.slot($, "s"), "view").value = R.dict(["kind", "recipes", "key", R.int($.arg), "slot", R.copy($.slot)]);
       } else if (R.bool(R.eq($.command, "elevator_craft", true))) {
@@ -119,7 +120,7 @@ export default function run(c, $) {
       } else if (R.bool(R.eq($.command, "elevator_quest", true))) {
         c.f.elevator_quest_action(R.slot($, "p"), R.str((R.lookup($.a, "qid", true) ?? "")), $.arg, R.str((R.lookup($.a, "answer", true) ?? "")), $.e, $.at);
       } else if (R.bool(R.eq($.command, "elevator_endless_skill", true))) {
-        c.f.elevator_choose_endless_skill(R.slot($, "p"), R.int($.arg), $.token, $.e);
+        c.f.elevator_choose_endless_skill(R.slot($, "p"), /^(?:0|[1-9][0-9]*)$/.test($.arg)?R.int($.arg):-1, $.token, $.e);
       } else if (R.bool(R.eq($.command, "elevator_skill", true))) {
         c.f.elevator_skill_action(R.slot($, "p"), R.int($.arg), $.a, $.e, $.at);
       } else if (R.bool(R.eq($.command, "elevator_relic", true))) {

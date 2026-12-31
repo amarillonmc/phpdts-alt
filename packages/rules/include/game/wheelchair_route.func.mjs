@@ -1,3 +1,4 @@
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · include/game/wheelchair_route.func.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -44,7 +45,7 @@ export default function run(c, $) {
         if (R.bool(R.eq(c.searchItem(R.at(R.at($.recipe, "result"), 0),$.input), false, true))) {
           continue _loop2;
         }
-        $.label = (R.str((R.str((R.str((R.str(R.at(R.at($.recipe, "result"), 0)) + R.str("〔"))) + R.str((R.lookup(R.lookup($.recipe, "result", true), 4, true) ?? "⟪024277⟫")))) + R.str("〕："))) + R.str(c.f.implode("＋", R.at($.recipe, "stuff"))));
+        $.label = event("routeOption",{item:$.recipe.result[0],traits:$.recipe.result[4]??"⟪024277⟫",parts:c.f.implode(event("routePlus"),R.at($.recipe,"stuff"))});
         R.modify(R.slot($, "log"), ".", (R.str(c.f.wheelchair_button((R.str("wc_route_pick_") + R.str($.id)), $.label)) + R.str("<br>")));
         if (R.bool((R.cmp(R.increment(R.slot($, "found"), 1, false), 30) >= 0))) {
           c.f.wheelchair_log("⟪006497⟫", "⟪024278⟫");
@@ -74,7 +75,7 @@ export default function run(c, $) {
       R.child(R.child(R.child(R.slot($, "data"), "clbpara"), "wheelchair"), "target").value = R.copy(R.at(R.at(R.at($.recipes, $.id), "result"), 0));
       R.remove(R.at(R.at($.data, "clbpara"), "wheelchair"), "funding");
       R.remove(R.at(R.at($.data, "clbpara"), "wheelchair"), "route_tries");
-      c.f.wheelchair_log("⟪006497⟫", (R.str((R.str((R.str((R.str("⟪024273⟫ ") + R.str(R.at(R.at(R.at($.recipes, $.id), "result"), 0)))) + R.str("⟪024282⟫"))) + R.str(c.f.implode("＋", R.at(R.at($.recipes, $.id), "stuff"))))) + R.str("⟪024283⟫")));
+      c.f.wheelchair_log("⟪006497⟫",event("routeChosen",{item:$.recipes[$.id].result[0],parts:c.f.implode(event("routePlus"),R.at($.recipes[$.id],"stuff"))}));
       return null;
     } finally { R.release($); }
   });
@@ -307,7 +308,7 @@ export default function run(c, $) {
       $.before = R.copy(R.at($.data, "money"));
       c.f.itembuy(R.int(R.at($.row, "sid")), R.int(R.at($.row, "kind")), 1, R.slot($, "data"));
       if (R.bool((R.cmp(R.at($.data, "money"), $.before) < 0))) {
-        c.f.wheelchair_log("⟪024287⟫", (R.str((R.str((R.str((R.str((R.str($.reason) + R.str("⟪024288⟫ "))) + R.str((R.num($.before) - R.num(R.at($.data, "money")))))) + R.str(" ⟪024289⟫ "))) + R.str(R.at($.row, "item")))) + R.str("。")));
+        c.f.wheelchair_log("⟪024287⟫",event("assistPurchase",{reason:$.reason,amount:R.num($.before)-R.num($.data.money),item:$.row.item}));
         return true;
       }
       return false;
@@ -332,7 +333,7 @@ export default function run(c, $) {
         return false;
       }
       if (R.bool(R.eq(R.at($.node, "kind"), "have", true))) {
-        c.f.wheelchair_log("⟪006497⟫", (R.str((R.str("⟪024291⟫ ") + R.str(R.at($.node, "name")))) + R.str("⟪024292⟫")));
+        c.f.wheelchair_log("⟪006497⟫",event("assistFinished",{item:$.node.name}));
         R.remove(R.at(R.at($.data, "clbpara"), "wheelchair"), "recipe");
         R.remove(R.at(R.at($.data, "clbpara"), "wheelchair"), "funding");
         return false;
@@ -357,7 +358,7 @@ export default function run(c, $) {
             } else {
               c.f.itemoff(R.at($.child, "slot"));
             }
-            c.f.wheelchair_log("⟪006497⟫", (R.str((R.str((R.str((R.str("⟪024293⟫ ") + R.str(R.at($.next, "name")))) + R.str("⟪024294⟫ "))) + R.str(R.at($.child, "name")))) + R.str("。")));
+            c.f.wheelchair_log("⟪006497⟫",event("assistUnequip",{result:$.next.name,part:$.child.name}));
             return true;
           }
           R.child(R.slot($, "slots")).value = R.int(c.f.substr(R.at($.child, "slot"), 3));
@@ -370,7 +371,7 @@ export default function run(c, $) {
           $.r = R.copy(_loop14Source[_loop14Key]);
           if (R.bool(R.eq(R.at($.r, "result"), R.at(R.at($.next, "recipe"), "result")))) {
             c.f.itemmix_rev($.slots, $.index, R.slot($, "data"));
-            c.f.wheelchair_log("⟪006497⟫", (R.str((R.str("⟪024295⟫ ") + R.str(R.at($.next, "name")))) + R.str("⟪024296⟫")));
+            c.f.wheelchair_log("⟪006497⟫",event("routeDone",{item:$.next.name}));
             return true;
           }
         }
@@ -386,7 +387,7 @@ export default function run(c, $) {
           $.price = R.copy(c.f.wheelchair_price($.data, $.row));
           if (R.bool((R.cmp(R.at($.data, "money"), R.add($.price, 50)) < 0))) {
             R.child(R.child(R.child(R.slot($, "data"), "clbpara"), "wheelchair"), "funding").value = R.add($.price, 50);
-            c.f.wheelchair_log("⟪006497⟫", (R.str((R.str((R.str((R.str("⟪024298⟫ ") + R.str($.name))) + R.str(" ⟪018299⟫ "))) + R.str($.price))) + R.str(" ⟪024299⟫")));
+            c.f.wheelchair_log("⟪006497⟫",event("assistFunds",{item:$.name,price:$.price}));
             return c.f.wheelchair_hunt_step(R.slot($, "data"), R.dict(["kind", "minion", "target", "90", "label", "⟪024300⟫"]));
           }
           R.remove(R.at(R.at($.data, "clbpara"), "wheelchair"), "funding");
@@ -409,9 +410,9 @@ export default function run(c, $) {
         $.destination = R.copy(R.at($.places, R.arithmetic(R.int(c.f.floor(R.arithmetic(R.at($.tries, "n"), "/", 15))), "%", c.f.count($.places))));
         R.increment(R.child(R.slot($, "tries"), "n"), 1, true);
         if (R.bool(!R.eq(R.at($.data, "pls"), $.destination))) {
-          return c.f.wheelchair_move_choice(R.slot($, "data"), R.list([R.copy($.destination)]), "⟪006497⟫", (R.str((R.str("⟪024303⟫ ") + R.str($.name))) + R.str(" ⟪024304⟫")));
+          return c.f.wheelchair_move_choice(R.slot($,"data"),R.list([R.copy($.destination)]),"⟪006497⟫",event("assistSource",{item:$.name}));
         }
-        c.f.wheelchair_log("⟪006497⟫", (R.str((R.str("⟪024305⟫ ") + R.str($.name))) + R.str("⟪024306⟫")));
+        c.f.wheelchair_log("⟪006497⟫",event("assistExplore",{item:$.name}));
         return false;
       }
       R.alias(R.slot($, "gamecfg"), R.slot(c.globals, "gamecfg"));
@@ -436,7 +437,7 @@ export default function run(c, $) {
           }
         }
       }
-      c.f.wheelchair_log("⟪006497⟫", (R.str((R.str((R.str("⟪024308⟫") + R.str($.name))) + R.str("。"))) + R.str(c.f.str_replace("\r", " ", c.f.strip_tags(c.f.get_item_place($.name))))));
+      c.f.wheelchair_log("⟪006497⟫",event("assistNoSource",{item:$.name,places:c.f.str_replace("\r"," ",c.f.strip_tags(c.f.get_item_place($.name)))}));
       return false;
       return null;
     } finally { R.release($); }

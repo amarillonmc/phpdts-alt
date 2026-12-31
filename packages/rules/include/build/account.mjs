@@ -1,3 +1,4 @@
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · include/build/account.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -720,7 +721,7 @@ export default function run(c, $) {
         if (R.bool(!R.bool(c.f.in_array(R.at($.rule, "title"), R.at($.nicks, "nicks"), false)))) {
           R.child(R.child(R.slot($, "nicks"), "nicks")).value = R.copy(R.at($.rule, "title"));
         }
-        R.child(R.slot($, "notices")).value = (R.str((R.str((R.str((R.str((R.str((R.str("⟪018258⟫") + R.str($.aname))) + R.str("⟪018259⟫"))) + R.str($.tname))) + R.str("】（+"))) + R.str($.c2))) + R.str(" ⟪018260⟫"));
+        R.child(R.slot($,"notices")).value=event("cityAchieve",{achievement:$.aname,title:$.tname,amount:$.c2});
       }
       R.child(R.slot($, "user"), "achrev").value = R.copy(c.f.build_json($.ach));
       R.child(R.slot($, "user"), "nicksrev").value = R.copy(c.f.build_json($.nicks));
@@ -779,7 +780,7 @@ export default function run(c, $) {
         R.child(R.slot($, "state"), "pending_event").value = null;
         R.child(R.slot($, "state"), "last_event_ts").value = R.int($.now);
         return R.dict([
-          "notices", R.list([(R.str((R.str((R.str((R.str((R.str(R.at($.ev, "speaker")) + R.str("："))) + R.str(R.at($.ev, "text")))) + R.str("⟪018267⟫ "))) + R.str($.gain))) + R.str(" ⟪018268⟫"))])
+          "notices", R.list([event("cityEvent",{speaker:$.ev.speaker,speech:$.ev.text,power:$.gain})])
         ]);
       }
       if (R.bool((R.bool(R.eq($.action, "claim_all", true)) || R.bool(R.eq($.action, "claim", true))))) {
@@ -811,7 +812,7 @@ export default function run(c, $) {
             c.tick();
             if (R.bool((R.cmp($.wh_cap, 0) > 0))) {
               if (R.bool((R.cmp(c.f.count(R.at($.state, "warehouse_boons")), $.wh_cap) >= 0))) {
-                R.child(R.slot($, "notices")).value = (R.str((R.str("⟪018270⟫") + R.str($.wh_cap))) + R.str(" ⟪018271⟫"));
+                R.child(R.slot($,"notices")).value=event("cityDepotFull",{cap:$.wh_cap});
                 break _loop29;
               }
               R.child(R.child(R.slot($, "state"), "warehouse_boons")).value = R.copy(c.f.array_shift(R.child(R.slot($, "state"), "ready_boons")));
@@ -828,7 +829,7 @@ export default function run(c, $) {
           if (R.bool((R.cmp($.moved, 0) > 0))) {
             R.child(R.slot($, "user"), "boons").value = R.copy(c.f.build_json($.account_queue));
             R.child(R.child(R.slot($, "state"), "stats"), "claimed_boons").value = R.add(R.int((R.lookup(R.lookup($.state, "stats", true), "claimed_boons", true) ?? 0)), $.moved);
-            R.child(R.slot($, "got")).value = (R.str((R.str($.moved) + R.str(" ⟪018273⟫"))) + R.str((R.bool((R.cmp($.wh_cap, 0) > 0)) ? "⟪018274⟫" : "⟪018275⟫")));
+            R.child(R.slot($,"got")).value=event(($.wh_cap>0?"cityStored":"cityQueued")+($.moved===1?"One":"Many"),{count:$.moved});
           }
         }
         if (R.bool((R.cmp((R.lookup($.state, "paperdoll_prog", true) ?? 0.0), 100.0) >= 0))) {
@@ -845,7 +846,7 @@ export default function run(c, $) {
               $.missing = R.copy(c.f.array_values(c.f.array_diff($.missing, R.list([R.copy($.pick)]))));
               R.child(R.slot($, "pd_state"), "unlocked").value = R.copy(c.f.array_values(c.f.array_unique($.unlocked)));
               R.child(R.slot($, "user"), "paperdoll").value = R.copy(c.f.paperdoll_json($.pd_state));
-              R.child(R.slot($, "got")).value = (R.str((R.str("⟪018276⟫") + R.str(R.at($.pool, $.pick)))) + R.str("」"));
+              R.child(R.slot($,"got")).value=event("cityUnlockPart",{part:$.pool[$.pick]});
             } else {
               R.child(R.slot($, "state"), "budget").value = R.copy(c.f.round(R.add(R.at($.state, "budget"), 180), 2));
               R.child(R.slot($, "got")).value = "⟪018277⟫";
@@ -864,7 +865,7 @@ export default function run(c, $) {
               $.fs = R.copy((R.lookup(R.lookup($.state, "fireseeds", true), $.fid, true) ?? null));
               if (R.bool((R.bool((R.bool($.fs) && R.bool(R.eq(R.at($.fs, "color"), "B", true)))) && R.bool((R.cmp(c.f.random_int(1, 100), 3) <= 0))))) {
                 $.wild = R.copy(c.f.build_create_fireseed(R.slot($, "state"), (R.bool((R.cmp(c.f.random_int(1, 100), 25) <= 0)) ? "R" : "N")));
-                R.child(R.slot($, "got")).value = (R.str((R.str((R.str("⟪018278⟫ ") + R.str(R.at($.wild, "serial")))) + R.str(" "))) + R.str(R.at($.wild, "name")));
+                R.child(R.slot($,"got")).value=event("cityStray",{seed:$.wild.serial+" "+$.wild.name});
                 break _loop31;
               }
             }
@@ -873,7 +874,7 @@ export default function run(c, $) {
         if (R.bool((R.bool(!R.bool($.got)) && R.bool(!R.bool($.notices))))) {
           R.child(R.slot($, "notices")).value = "⟪018279⟫";
         } else if (R.bool($.got)) {
-          c.f.array_unshift(R.slot($, "notices"), (R.str((R.str("⟪018280⟫") + R.str(c.f.implode("、", $.got)))) + R.str("。")));
+          c.f.array_unshift(R.slot($,"notices"),event("cityClaim",{income:c.f.implode(event("list"),$.got)}));
         }
         return R.dict(["notices", R.copy($.notices)]);
       }
@@ -950,11 +951,11 @@ export default function run(c, $) {
           R.child(R.slot($, "pulled")).value = R.dict(["building_id", R.copy(R.at($.new_b, "id")), "fireseed_id", R.copy(R.at($.new_fs, "id"))]);
         }
         R.child(R.child(R.slot($, "state"), "stats"), "pulls").value = R.add(R.int((R.lookup(R.lookup($.state, "stats", true), "pulls", true) ?? 0)), $.count);
-        R.child(R.slot($, "notices")).value = (R.str((R.str("⟪018290⟫ ") + R.str($.count))) + R.str(" ⟪018291⟫"));
+        R.child(R.slot($,"notices")).value=event($.count===1?"cityDrillOne":"cityDrillMany",{count:$.count});
         $.ssr_dialogue = null;
         if (R.bool($.pulled_ssr_names)) {
-          $.joined_ssr = R.copy(c.f.implode("、", c.f.array_values(c.f.array_unique($.pulled_ssr_names))));
-          $.ssr_dialogue = R.dict(["snow", (R.str((R.str("⟪018292⟫") + R.str($.joined_ssr))) + R.str("⟪018293⟫")), "ruby", "⟪018294⟫"]);
+          $.joined_ssr = R.copy(c.f.implode(event("list"), c.f.array_values(c.f.array_unique($.pulled_ssr_names))));
+          $.ssr_dialogue = R.dict(["snow",event("cityTrueFlame",{names:$.joined_ssr}),"ruby","⟪018294⟫"]);
           R.child(R.slot($, "notices")).value = (R.str("⟪018295⟫") + R.str(R.at($.ssr_dialogue, "snow")));
           R.child(R.slot($, "notices")).value = (R.str("⟪018296⟫") + R.str(R.at($.ssr_dialogue, "ruby")));
         }
@@ -968,7 +969,7 @@ export default function run(c, $) {
         }
         $.cost = R.int(R.at($.costs, $.next_size));
         if (R.bool((R.cmp(R.at($.state, "budget"), $.cost) < 0))) {
-          throw c.create("InvalidArgumentException", [(R.str((R.str((R.str((R.str((R.str((R.str("⟪018298⟫ ") + R.str($.next_size))) + R.str("×"))) + R.str($.next_size))) + R.str(" ⟪018299⟫ "))) + R.str($.cost))) + R.str(" ⟪018287⟫"))]);
+          throw c.create("InvalidArgumentException",[event("cityExpandCost",{size:$.next_size+"×"+$.next_size,cost:$.cost})]);
         }
         R.child(R.slot($, "state"), "budget").value = R.copy(c.f.round((R.num(R.at($.state, "budget")) - R.num($.cost)), 2));
         R.child(R.slot($, "state"), "grid_size").value = R.copy($.next_size);
@@ -985,7 +986,7 @@ export default function run(c, $) {
         }
         R.remove($, "b");
         $.layout_dirty = true;
-        R.child(R.slot($, "notices")).value = (R.str((R.str((R.str((R.str((R.str((R.str("⟪018300⟫ ") + R.str($.next_size))) + R.str("×"))) + R.str($.next_size))) + R.str("（"))) + R.str(c.f.build_version_label($.next_size)))) + R.str("）。"));
+        R.child(R.slot($,"notices")).value=event("cityExpand",{size:$.next_size+"×"+$.next_size,version:c.f.build_version_label($.next_size)});
         $.ms = R.copy(c.f.build_expand_milestone_dialogue($.next_size));
         if (R.bool($.ms)) {
           R.child(R.slot($, "notices")).value = (R.str("⟪018295⟫") + R.str(R.at($.ms, "snow")));
@@ -1009,9 +1010,9 @@ export default function run(c, $) {
         $.layout_dirty = true;
         if (R.bool((R.bool(!R.bool(!R.bool(R.lookup($.b, "is_wonder")))) && R.bool($.was_unplaced)))) {
           $.wname = R.copy((R.lookup(R.lookup(c.f.build_wonders_catalog(), R.at($.b, "type"), true), "name", true) ?? R.at($.b, "type")));
-          R.child(R.slot($, "notices")).value = (R.str((R.str((R.str((R.str((R.str((R.str("⟪018302⟫") + R.str($.wname))) + R.str("⟪018303⟫"))) + R.str(R.add($.row, 1)))) + R.str(", "))) + R.str(R.add($.col, 1)))) + R.str("⟪018304⟫"));
+          R.child(R.slot($,"notices")).value=event("cityPlaceWonder",{name:$.wname,row:R.add($.row,1),col:R.add($.col,1)});
         } else {
-          R.child(R.slot($, "notices")).value = (R.str((R.str((R.str((R.str("⟪018305⟫") + R.str(R.add($.row, 1)))) + R.str(", "))) + R.str(R.add($.col, 1)))) + R.str(")。"));
+          R.child(R.slot($,"notices")).value=event("cityPlace",{row:R.add($.row,1),col:R.add($.col,1)});
         }
         return R.dict(["notices", R.copy($.notices)]);
       }
@@ -1066,7 +1067,7 @@ export default function run(c, $) {
         R.remove($, "target");
         $.whistles = R.dict(["W", "⟪018311⟫", "R", "⟪018312⟫", "Y", "⟪018313⟫", "G", "⟪018314⟫", "B", "⟪018315⟫"]);
         $.chirp = R.copy((R.lookup($.whistles, R.at($.fs_item, "color"), true) ?? R.at($.whistles, "W")));
-        R.child(R.slot($, "notices")).value = (R.str((R.str((R.str((R.str((R.str((R.str((R.str($.chirp) + R.str("⟪018316⟫ "))) + R.str(R.at($.fs_item, "serial")))) + R.str(" "))) + R.str(R.at($.fs_item, "name")))) + R.str(" ⟪018317⟫"))) + R.str($.b_label))) + R.str("】。"));
+        R.child(R.slot($,"notices")).value=event("cityAssign",{chirp:$.chirp,seed:$.fs_item.serial+" "+$.fs_item.name,building:$.b_label});
         return R.dict(["notices", R.copy($.notices)]);
       }
       if (R.bool(R.eq($.action, "unassign_fireseed", true))) {
@@ -1080,7 +1081,7 @@ export default function run(c, $) {
         }
         R.child(R.child(R.child(R.slot($, "state"), "fireseeds"), $.fid), "building_id").value = null;
         $.fs_item = R.copy(R.at(R.at($.state, "fireseeds"), $.fid));
-        R.child(R.slot($, "notices")).value = (R.str((R.str((R.str((R.str("⟪018319⟫") + R.str(R.at($.fs_item, "serial")))) + R.str(" "))) + R.str(R.at($.fs_item, "name")))) + R.str(" ⟪018320⟫"));
+        R.child(R.slot($,"notices")).value=event("cityLeave",{seed:$.fs_item.serial+" "+$.fs_item.name});
         return R.dict(["notices", R.copy($.notices)]);
       }
       if (R.bool(R.eq($.action, "memo_fireseed", true))) {
@@ -1102,7 +1103,7 @@ export default function run(c, $) {
           throw c.create("InvalidArgumentException", ["⟪018318⟫"]);
         }
         R.child(R.slot($, "state"), "secretary_fid").value = R.copy($.fid);
-        R.child(R.slot($, "notices")).value = (R.str((R.str((R.str((R.str("⟪018323⟫ ") + R.str(R.at(R.at(R.at($.state, "fireseeds"), $.fid), "serial")))) + R.str(" "))) + R.str(R.at(R.at(R.at($.state, "fireseeds"), $.fid), "name")))) + R.str(" ⟪018324⟫"));
+        R.child(R.slot($,"notices")).value=event("citySecretary",{seed:$.state.fireseeds[$.fid].serial+" "+$.state.fireseeds[$.fid].name,title:"⟦t00138⟧"});
         return R.dict(["notices", R.copy($.notices)]);
       }
       if (R.bool(R.eq($.action, "set_resonance_color", true))) {
@@ -1118,7 +1119,7 @@ export default function run(c, $) {
           throw c.create("InvalidArgumentException", ["⟪018326⟫"]);
         }
         R.child(R.child(R.child(R.slot($, "state"), "fireseeds"), $.fid), "sub_color").value = R.copy($.sub);
-        R.child(R.slot($, "notices")).value = (R.str((R.str("⟪018327⟫ ") + R.str(R.at(c.f.build_color_labels(), $.sub)))) + R.str("。"));
+        R.child(R.slot($,"notices")).value=event("citySecondary",{color:c.f.build_color_labels()[$.sub]});
         return R.dict(["notices", R.copy($.notices)]);
       }
       if (R.bool(R.eq($.action, "merge_buildings", true))) {
@@ -1135,7 +1136,7 @@ export default function run(c, $) {
         $.fams = R.copy(c.f.build_building_families());
         $.lvl = R.int(R.at($.b1, "level"));
         if (R.bool((R.cmp($.lvl, R.at(R.at($.fams, R.at($.b1, "type")), "max_level")) >= 0))) {
-          throw c.create("InvalidArgumentException", [(R.str((R.str("⟪018330⟫") + R.str($.lvl))) + R.str("。"))]);
+          throw c.create("InvalidArgumentException",[event("cityMaxLevel",{level:$.lvl})]);
         }
         $.cost = R.int((R.lookup(R.lookup($.cfg, "merge_building_costs", true), $.lvl, true) ?? 200));
         const _loop37Source = (R.lookup($.b1, "fireseeds", true) ?? R.record());
@@ -1171,7 +1172,7 @@ export default function run(c, $) {
         }
         R.child(R.slot($, "state"), "budget").value = R.copy(c.f.round((R.num(R.at($.state, "budget")) - R.num($.cost)), 2));
         R.child(R.child(R.slot($, "state"), "stats"), "merges").value = R.add(R.int((R.lookup(R.lookup($.state, "stats", true), "merges", true) ?? 0)), 1);
-        R.child(R.slot($, "notices")).value = (R.str((R.str((R.str(R.at(R.at($.fams, R.at($.b1, "type")), "name")) + R.str(" ⟪018332⟫"))) + R.str($.new_lvl))) + R.str("！"));
+        R.child(R.slot($,"notices")).value=event("cityDensity",{building:$.fams[$.b1.type].name,level:$.new_lvl});
         return R.dict(["notices", R.copy($.notices)]);
       }
       if (R.bool(R.eq($.action, "fuse_wonder", true))) {
@@ -1185,12 +1186,12 @@ export default function run(c, $) {
           c.tick();
           $.eb = R.copy(_loop39Source[_loop39Key]);
           if (R.bool(R.eq(R.at($.eb, "type"), $.wtype, true))) {
-            throw c.create("InvalidArgumentException", [(R.str((R.str("⟪018334⟫") + R.str(R.at(R.at($.wonders, $.wtype), "name")))) + R.str("】。"))]);
+            throw c.create("InvalidArgumentException",[event("cityNoDuplicate",{name:$.wonders[$.wtype].name})]);
           }
         }
         $.wc = R.copy(R.at($.wonders, $.wtype));
         if (R.bool((R.cmp(R.int(R.at($.state, "grid_size")), R.at($.wc, "min_grid")) < 0))) {
-          throw c.create("InvalidArgumentException", [(R.str((R.str((R.str((R.str("⟪018335⟫ ") + R.str(R.at($.wc, "min_grid")))) + R.str("×"))) + R.str(R.at($.wc, "min_grid")))) + R.str(" ⟪018336⟫"))]);
+          throw c.create("InvalidArgumentException",[event("cityFusionSpace",{size:$.wc.min_grid+"×"+$.wc.min_grid})]);
         }
         if (R.bool((R.cmp(R.at($.state, "budget"), R.at($.wc, "cost_budget")) < 0))) {
           throw c.create("InvalidArgumentException", [(R.str((R.str("⟪018337⟫ ") + R.str(R.at($.wc, "cost_budget")))) + R.str(" ⟪018287⟫"))]);
@@ -1218,7 +1219,7 @@ export default function run(c, $) {
           }
           if (R.bool(R.eq($.found, null, true))) {
             $.fam_name = R.copy((R.lookup(R.lookup(c.f.build_building_families(), $.req_type, true), "name", true) ?? $.req_type));
-            throw c.create("InvalidArgumentException", [(R.str((R.str((R.str((R.str("⟪018338⟫") + R.str($.req_lvl))) + R.str(" ⟪018339⟫"))) + R.str($.fam_name))) + R.str("】。"))]);
+            throw c.create("InvalidArgumentException",[event("cityMaterial",{level:$.req_lvl,type:$.fam_name})]);
           }
           R.child(R.slot($, "consume_bids")).value = R.copy($.found);
         }
@@ -1248,9 +1249,9 @@ export default function run(c, $) {
           R.child(R.child(R.child(R.slot($, "state"), "buildings"), R.at($.wonder_b, "id")), "row").value = R.copy($.r);
           R.child(R.child(R.child(R.slot($, "state"), "buildings"), R.at($.wonder_b, "id")), "col").value = R.copy($.c);
           $.layout_dirty = true;
-          R.child(R.slot($, "notices")).value = (R.str((R.str("⟪018340⟫") + R.str(R.at($.wc, "name")))) + R.str("⟪018341⟫"));
+          R.child(R.slot($,"notices")).value=event("cityFinished",{name:$.wc.name});
         } else {
-          R.child(R.slot($, "notices")).value = (R.str((R.str((R.str((R.str((R.str((R.str("⟪018342⟫") + R.str(R.at($.wc, "name")))) + R.str("⟪018343⟫ "))) + R.str(R.at($.wc, "w")))) + R.str("×"))) + R.str(R.at($.wc, "h")))) + R.str(" ⟪018344⟫"));
+          R.child(R.slot($,"notices")).value=event("cityFused",{name:$.wc.name,size:$.wc.w+"×"+$.wc.h});
         }
         $.ms = R.copy(c.f.build_wonder_milestone_dialogue($.wtype));
         if (R.bool($.ms)) {
@@ -1376,9 +1377,9 @@ export default function run(c, $) {
         R.child(R.slot($, "state"), "budget").value = R.copy(c.f.round((R.num(R.at($.state, "budget")) - R.num($.lock_cost)), 2));
         R.child(R.child(R.slot($, "state"), "stats"), "breeds").value = R.add(R.int((R.lookup(R.lookup($.state, "stats", true), "breeds", true) ?? 0)), 1);
         if (R.bool(R.eq($.child_rarity, "SSR", true))) {
-          R.child(R.slot($, "notices")).value = (R.str((R.str((R.str((R.str((R.str((R.str("⟪018351⟫ ") + R.str($.new_gen))) + R.str(" ⟪018352⟫ "))) + R.str(R.at($.child, "serial")))) + R.str(" "))) + R.str(R.at($.child, "name")))) + R.str("⟪018353⟫"));
+          R.child(R.slot($,"notices")).value=event("cityBreedTrue",{gen:$.new_gen,seed:$.child.serial+" "+$.child.name});
         } else {
-          R.child(R.slot($, "notices")).value = (R.str((R.str((R.str((R.str((R.str((R.str((R.str((R.str("⟪018354⟫ ") + R.str($.new_gen))) + R.str(" ⟪018355⟫ "))) + R.str(R.at($.child, "serial")))) + R.str(" "))) + R.str(R.at($.child, "name")))) + R.str("（"))) + R.str($.child_rarity))) + R.str("⟪018356⟫"));
+          R.child(R.slot($,"notices")).value=event("cityBreed",{gen:$.new_gen,seed:$.child.serial+" "+$.child.name,rarity:$.child_rarity});
         }
         return R.dict(["notices", R.copy($.notices), "child_id", R.copy($.fid)]);
       }
@@ -1445,7 +1446,7 @@ export default function run(c, $) {
         c.f.array_splice(R.child(R.slot($, "state"), "warehouse_boons"), $.idx, 1);
         c.f.array_unshift(R.slot($, "queue"), $.boon);
         R.child(R.slot($, "user"), "boons").value = R.copy(c.f.build_json($.queue));
-        R.child(R.slot($, "notices")).value = (R.str((R.str("⟪018365⟫") + R.str(R.at($.boon, "name")))) + R.str("⟪018366⟫"));
+        R.child(R.slot($,"notices")).value=event("cityQueue",{blessing:$.boon.name});
         return R.dict(["notices", R.copy($.notices)]);
       }
       if (R.bool(R.eq($.action, "unarm_boon", true))) {
@@ -1465,7 +1466,7 @@ export default function run(c, $) {
         c.f.array_splice(R.slot($, "queue"), $.idx, 1);
         R.child(R.child(R.slot($, "state"), "warehouse_boons")).value = R.copy($.boon);
         R.child(R.slot($, "user"), "boons").value = R.copy(c.f.build_json($.queue));
-        R.child(R.slot($, "notices")).value = (R.str((R.str("⟪018365⟫") + R.str(R.at($.boon, "name")))) + R.str("⟪018371⟫"));
+        R.child(R.slot($,"notices")).value=event("cityStore",{blessing:$.boon.name});
         return R.dict(["notices", R.copy($.notices)]);
       }
       if (R.bool(R.eq($.action, "scrap_boon", true))) {
@@ -1478,7 +1479,7 @@ export default function run(c, $) {
         $.ref_map = R.dict(["N", 50, "R", 120, "SR", 300, "SSR", 800]);
         $.refund = R.copy((R.lookup($.ref_map, (R.lookup($.boon, "rarity", true) ?? "N"), true) ?? 50));
         R.child(R.slot($, "state"), "budget").value = R.copy(c.f.round(R.add(R.at($.state, "budget"), $.refund), 2));
-        R.child(R.slot($, "notices")).value = (R.str((R.str((R.str((R.str("⟪018372⟫") + R.str(R.at($.boon, "name")))) + R.str("⟪018373⟫ "))) + R.str($.refund))) + R.str(" ⟪018350⟫"));
+        R.child(R.slot($,"notices")).value=event("citySalvage",{blessing:$.boon.name,power:$.refund});
         return R.dict(["notices", R.copy($.notices)]);
       }
       throw c.create("InvalidArgumentException", ["⟪018374⟫"]);
@@ -1618,7 +1619,7 @@ export default function run(c, $) {
       $.is_first_init = R.eq($.old_city_raw, "", true);
       $.state = R.copy(c.f.build_load_account($.old_city_raw, $.now));
       $.rates = R.copy(c.f.build_settle_passive(R.slot($, "state"), $.now));
-      $.layout_dirty = (R.bool($.is_first_init) || R.bool(!R.bool(c.f.is_file(c.f.build_city_cache_file($.uid)))));
+      $.layout_dirty = $.is_first_init;
       $.unlinked_sf1 = R.record();
       $.action = R.str((R.lookup($.input, "action", true) ?? "status"));
       $.result_extra = R.copy(c.f.build_apply_action(R.slot($, "state"), R.slot($, "user"), $.input, $.now, R.slot($, "layout_dirty"), R.slot($, "unlinked_sf1")));
@@ -1641,7 +1642,7 @@ export default function run(c, $) {
           throw c.create("InvalidArgumentException", ["⟪018375⟫"]);
         }
         if (R.bool($.layout_dirty)) {
-          c.f.build_render_city_png($.state, $.uid, true);
+          c.f.unlink(c.f.build_city_cache_file($.uid));
         }
         if (R.bool($.unlinked_sf1)) {
           $.keep = R.copy(c.f.build_active_sf1_codes($.state));

@@ -1,32 +1,577 @@
 {
-  "mine": ["我的录像", "我的錄影", "My replays"],
-  "shared": ["公开录像", "公開錄影", "Shared"],
-  "online": ["自动录像", "自動錄影", "Auto-record"],
-  "blurb": ["录像仅自己可见，整局结束后可以选择公开。", "錄影僅自己可見，整局結束後可以選擇公開。", "Replays are private until you choose to share them after a round ends."],
-  "nothing": ["还没有这类录像", "尚無這類錄影", "No replays here yet"],
-  "start": ["进入对局后，系统会自动记录你的视角。", "進入對局後，系統會自動記錄你的視角。", "Enter a match with auto-record on to save your point of view."],
-  "emptyShared": ["有人发布整局录像后，会出现在这里。", "有人發布整局錄影後，會出現在這裡。", "Published replays will appear here."],
-  "play": ["播放", "播放", "Play"],
-  "pause": ["暂停", "暫停", "Pause"],
-  "prevFrame": ["上一帧", "上一格", "Previous frame"],
-  "nextFrame": ["下一帧", "下一格", "Next frame"],
-  "speed": ["倍速", "播放速度", "Playback speed"],
-  "trim": ["跳过长时间停顿", "略過長時間停頓", "Skip idle time"],
-  "jump": ["跳到指定帧", "跳至指定影格", "Seek to frame"],
-  "frame": ["第 {n} 帧", "第 {n} 格", "Frame {n}"],
-  "frames": ["{n} 帧", "{n} 格", "Frames · {n}"],
-  "publish": ["公开", "公開", "Publish"],
-  "private": ["取消公开", "取消公開", "Make private"],
-  "deleteAsk": ["永久删除这份录像？", "永久刪除這段錄影？", "Permanently delete this replay?"],
-  "shareAsk": ["公开后，其他人可查看这局中你看到的对局记录和装备。确认公开？", "公開後，其他人可查看這一局中你看到的對局紀錄和裝備。確定公開？", "Anyone will be able to see the action log and gear from your perspective. Publish this replay?"],
-  "local": ["本地文件", "本機檔案", "Local file"],
-  "openFile": ["打开录像文件", "開啟錄影檔", "Open replay file"],
-  "fileError": ["无法识别这份录像，请选择 BUFFALO 导出的 JSON 文件。", "無法辨識這段錄影，請選擇 BUFFALO 匯出的 JSON 檔案。", "Choose a replay JSON file exported from BUFFALO."],
-  "noLog": ["状态已更新", "狀態已更新", "State updated"],
-  "perspective": ["{player} 的视角", "{player} 的視角", "{player}’s perspective"],
-  "first": ["回到开头", "回到開頭", "Restart"],
-  "emptyGear": ["未携带物品", "未攜帶物品", "Inventory empty"],
-  "sourced": ["位置", "位置", "Location"],
-  "timeline": ["时间轴", "時間軸", "Timeline"],
-  "localOnly": ["仅在此设备上读取", "只在此裝置上讀取", "Read on this device only"]
+  "mine": [
+    "我的录像",
+    "我的錄影",
+    "My replays"
+  ],
+  "shared": [
+    "公开录像",
+    "公開錄影",
+    "Shared"
+  ],
+  "online": [
+    "自动录像",
+    "自動錄影",
+    "Auto-record"
+  ],
+  "blurb": [
+    "录像仅自己可见，整局结束后可以选择公开。",
+    "錄影僅自己可見，整局結束後可以選擇公開。",
+    "Replays are private until you choose to share them after a round ends."
+  ],
+  "nothing": [
+    "还没有这类录像",
+    "尚無這類錄影",
+    "No replays here yet"
+  ],
+  "start": [
+    "进入对局后，系统会自动记录你的视角。",
+    "進入對局後，系統會自動記錄你的視角。",
+    "Enter a match with auto-record on to save your point of view."
+  ],
+  "emptyShared": [
+    "有人发布整局录像后，会出现在这里。",
+    "有人發布整局錄影後，會出現在這裡。",
+    "Published replays will appear here."
+  ],
+  "play": [
+    "播放",
+    "播放",
+    "Play"
+  ],
+  "pause": [
+    "暂停",
+    "暫停",
+    "Pause"
+  ],
+  "prevFrame": [
+    "上一帧",
+    "上一格",
+    "Previous frame"
+  ],
+  "nextFrame": [
+    "下一帧",
+    "下一格",
+    "Next frame"
+  ],
+  "speed": [
+    "倍速",
+    "播放速度",
+    "Playback speed"
+  ],
+  "trim": [
+    "跳过长时间停顿",
+    "略過長時間停頓",
+    "Skip idle time"
+  ],
+  "jump": [
+    "跳到指定帧",
+    "跳至指定影格",
+    "Seek to frame"
+  ],
+  "frame": [
+    "第 {n} 帧",
+    "第 {n} 格",
+    "Frame {n}"
+  ],
+  "frames": [
+    "{n} 帧",
+    "{n} 格",
+    "Frames · {n}"
+  ],
+  "publish": [
+    "公开",
+    "公開",
+    "Publish"
+  ],
+  "private": [
+    "取消公开",
+    "取消公開",
+    "Make private"
+  ],
+  "deleteAsk": [
+    "永久删除这份录像？",
+    "永久刪除這段錄影？",
+    "Permanently delete this replay?"
+  ],
+  "shareAsk": [
+    "公开后，其他人可查看这局中你看到的对局记录和装备。确认公开？",
+    "公開後，其他人可查看這一局中你看到的對局紀錄和裝備。確定公開？",
+    "Anyone will be able to see the action log and gear from your perspective. Publish this replay?"
+  ],
+  "local": [
+    "本地文件",
+    "本機檔案",
+    "Local file"
+  ],
+  "openFile": [
+    "打开录像文件",
+    "開啟錄影檔",
+    "Open replay file"
+  ],
+  "fileError": [
+    "无法识别这份录像，请选择 BUFFALO 导出的 JSON 文件。",
+    "無法辨識這段錄影，請選擇 BUFFALO 匯出的 JSON 檔案。",
+    "Choose a replay JSON file exported from BUFFALO."
+  ],
+  "noLog": [
+    "状态已更新",
+    "狀態已更新",
+    "State updated"
+  ],
+  "perspective": [
+    "{player} 的视角",
+    "{player} 的視角",
+    "{player}’s perspective"
+  ],
+  "first": [
+    "回到开头",
+    "回到開頭",
+    "Restart"
+  ],
+  "emptyGear": [
+    "未携带物品",
+    "未攜帶物品",
+    "Inventory empty"
+  ],
+  "sourced": [
+    "位置",
+    "位置",
+    "Location"
+  ],
+  "timeline": [
+    "时间轴",
+    "時間軸",
+    "Timeline"
+  ],
+  "localOnly": [
+    "仅在此设备上读取",
+    "只在此裝置上讀取",
+    "Read on this device only"
+  ],
+  "rep": [
+    "REP",
+    "REP",
+    "REP"
+  ],
+  "deaths": [
+    "已用复活",
+    "已用復活",
+    "Revives used"
+  ],
+  "tier": [
+    "物资档位",
+    "物資檔位",
+    "Supply tier"
+  ],
+  "revive": [
+    "剩余复活",
+    "剩餘復活",
+    "Revives left"
+  ],
+  "remaining": [
+    "剩余时间",
+    "剩餘時間",
+    "Time left"
+  ],
+  "exposure": [
+    "暴露预算",
+    "暴露預算",
+    "Exposure budget"
+  ],
+  "slotWep": [
+    "武器",
+    "武器",
+    "Weapon"
+  ],
+  "slotWep2": [
+    "副武器",
+    "副武器",
+    "Off hand"
+  ],
+  "slotArb": [
+    "身体",
+    "身體",
+    "Body"
+  ],
+  "slotArh": [
+    "头部",
+    "頭部",
+    "Head"
+  ],
+  "slotAra": [
+    "手部",
+    "手部",
+    "Arms"
+  ],
+  "slotArf": [
+    "足部",
+    "足部",
+    "Feet"
+  ],
+  "slotArt": [
+    "饰物",
+    "飾物",
+    "Accessory"
+  ],
+  "slotItm0": [
+    "手持",
+    "手持",
+    "In hand"
+  ],
+  "bagSlot": [
+    "背包 {n}",
+    "背包 {n}",
+    "Pack {n}"
+  ],
+  "recordSwitch": [
+    "切换角色",
+    "切換角色",
+    "Switch character"
+  ],
+  "recordBody": [
+    "切换机体",
+    "切換機體",
+    "Switch body"
+  ],
+  "recordTravel": [
+    "移动",
+    "移動",
+    "Move"
+  ],
+  "recordSearch": [
+    "探索",
+    "探索",
+    "Search"
+  ],
+  "recordCall": [
+    "呼叫电梯",
+    "呼叫電梯",
+    "Call elevator"
+  ],
+  "recordRide": [
+    "选择楼层",
+    "選擇樓層",
+    "Select floor"
+  ],
+  "recordLeave": [
+    "离开电梯",
+    "離開電梯",
+    "Leave elevator"
+  ],
+  "recordEvent": [
+    "应对异象",
+    "應對異象",
+    "Respond to anomaly"
+  ],
+  "recordPickup": [
+    "拾取物品",
+    "拾取物品",
+    "Pick up item"
+  ],
+  "recordDrop": [
+    "丢弃物品",
+    "丟棄物品",
+    "Drop item"
+  ],
+  "recordUse": [
+    "使用物品",
+    "使用物品",
+    "Use item"
+  ],
+  "recordTrade": [
+    "交易",
+    "交易",
+    "Trade"
+  ],
+  "recordShop": [
+    "商店",
+    "商店",
+    "Shop"
+  ],
+  "recordTalk": [
+    "对话",
+    "對話",
+    "Dialogue"
+  ],
+  "recordInventory": [
+    "整理背包",
+    "整理背包",
+    "Manage inventory"
+  ],
+  "recordFight": [
+    "战斗",
+    "戰鬥",
+    "Combat"
+  ],
+  "recordEquip": [
+    "更换装备",
+    "更換裝備",
+    "Change equipment"
+  ],
+  "recordSkill": [
+    "使用技能",
+    "使用技能",
+    "Use skill"
+  ],
+  "recordCraft": [
+    "合成",
+    "合成",
+    "Craft"
+  ],
+  "recordLoad": [
+    "进入画面",
+    "進入畫面",
+    "View match"
+  ],
+  "recordOverview": [
+    "查看状态",
+    "檢視狀態",
+    "View status"
+  ],
+  "recordResult": [
+    "结局",
+    "結局",
+    "Result"
+  ],
+  "recordStep": [
+    "行动",
+    "行動",
+    "Action"
+  ],
+  "gearCaption": [
+    "效 / 耐",
+    "效 / 耐",
+    "Effect / Uses"
+  ],
+  "tablePractice": [
+    "练习赛",
+    "練習賽",
+    "Practice"
+  ],
+  "tableHard": [
+    "认真模式",
+    "認真模式",
+    "Serious mode"
+  ],
+  "tableMirror": [
+    "残影对战",
+    "殘影對戰",
+    "Phantom duel"
+  ],
+  "tableLive": [
+    "同房切磋",
+    "同房切磋",
+    "Player duel"
+  ],
+  "tableDraft": [
+    "远征",
+    "遠征",
+    "Expedition"
+  ],
+  "tableTurn": [
+    "第 {n} 回合",
+    "第 {n} 回合",
+    "Turn {n}"
+  ],
+  "tableWin": [
+    "胜利",
+    "勝利",
+    "Victory"
+  ],
+  "tableLoss": [
+    "败北",
+    "敗北",
+    "Defeat"
+  ],
+  "tableDraw": [
+    "平局",
+    "平局",
+    "Draw"
+  ],
+  "tableAlly": [
+    "帮手",
+    "幫手",
+    "Ally"
+  ],
+  "tableField": [
+    "场地",
+    "場地",
+    "Field"
+  ],
+  "tableHidden": [
+    "暗置陷阱",
+    "暗置陷阱",
+    "Hidden trap"
+  ],
+  "tableDeck": [
+    "牌库",
+    "牌庫",
+    "Deck"
+  ],
+  "tableHand": [
+    "手牌",
+    "手牌",
+    "Hand"
+  ],
+  "tableEnergy": [
+    "能量与每回合产量",
+    "能量與每回合產量",
+    "Energy and gain per turn"
+  ],
+  "tableEmpty": [
+    "没有手牌",
+    "沒有手牌",
+    "No cards in hand"
+  ],
+  "tableDone": [
+    "已结束回合",
+    "已結束回合",
+    "Turn ended"
+  ],
+  "tableCost": [
+    "费用",
+    "費用",
+    "Cost"
+  ],
+  "tableFace": [
+    "{name} 的手牌",
+    "{name} 的手牌",
+    "{name}’s hand"
+  ],
+  "tableAction": [
+    "牌桌变化",
+    "牌桌變化",
+    "Table update"
+  ],
+  "tableStart": [
+    "开局",
+    "開局",
+    "Opening hand"
+  ],
+  "tablePlay": [
+    "出牌",
+    "出牌",
+    "Play a card"
+  ],
+  "tableDiscard": [
+    "弃牌",
+    "棄牌",
+    "Discard"
+  ],
+  "tableDestroy": [
+    "解散帮手",
+    "解散幫手",
+    "Dismiss ally"
+  ],
+  "tableConcede": [
+    "认输",
+    "認輸",
+    "Concede"
+  ],
+  "tableEndTurn": [
+    "回合结束",
+    "回合結束",
+    "End turn"
+  ],
+  "tableColorW": [
+    "白色",
+    "白色",
+    "White"
+  ],
+  "tableColorR": [
+    "红色",
+    "紅色",
+    "Red"
+  ],
+  "tableColorY": [
+    "黄色",
+    "黃色",
+    "Yellow"
+  ],
+  "tableColorG": [
+    "绿色",
+    "綠色",
+    "Green"
+  ],
+  "tableColorB": [
+    "蓝色",
+    "藍色",
+    "Blue"
+  ],
+  "tableShareAsk": [
+    "公开后，其他人可查看这场对战中你的手牌和出牌记录。确认公开？",
+    "公開後，其他人可查看這場對戰中你的手牌和出牌紀錄。確定公開？",
+    "Anyone will be able to see your hand and plays throughout the match. Publish this replay?"
+  ],
+  "frameLink": [
+    "分享这一帧",
+    "分享這一格",
+    "Share this frame"
+  ],
+  "frameAddress": [
+    "这一帧的链接",
+    "這一格的連結",
+    "Link to this frame"
+  ],
+  "copyAddress": [
+    "复制链接",
+    "複製連結",
+    "Copy link"
+  ],
+  "copiedAddress": [
+    "已复制",
+    "已複製",
+    "Copied"
+  ],
+  "linkError": [
+    "找不到这段公开录像。它可能已被撤回或删除。",
+    "找不到這段公開錄影。它可能已被撤回或刪除。",
+    "This replay is unavailable. It may have been withdrawn or deleted."
+  ],
+  "versus": [
+    "{player} 对 {opponent}",
+    "{player} 對 {opponent}",
+    "{player} vs. {opponent}"
+  ],
+  "recordBoard": [
+    "登上电梯",
+    "登上電梯",
+    "Board elevator"
+  ],
+  "recordTransit": [
+    "电梯动态",
+    "電梯動態",
+    "Elevator update"
+  ],
+  "recordVote": [
+    "无尽表决",
+    "無盡表決",
+    "Endless vote"
+  ],
+  "recordRiddle": [
+    "回答旧梦的问题",
+    "回答舊夢的問題",
+    "Answer an Old Dream"
+  ],
+  "recordEscape": [
+    "脱出",
+    "脫出",
+    "Escape"
+  ],
+  "recordGift": [
+    "接受馈赠",
+    "接受饋贈",
+    "Accept a gift"
+  ],
+  "recordQuit": [
+    "结束行程",
+    "結束行程",
+    "End journey"
+  ],
+  "recordInspect": [
+    "调查场景",
+    "調查場景",
+    "Inspect surroundings"
+  ]
 }

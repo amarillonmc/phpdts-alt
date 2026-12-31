@@ -19,6 +19,17 @@ describe.each(languages)('localized item input (%s)',language=>{
     expect(misses).toEqual([])
     expect(catalog.canonical.size).toBeGreaterThan(3100)
   })
+  it('round-trips both ventriloquism song options separately from fixed signals',()=>{
+    for(const id of ['s00002','s00003']){
+      const ref='⟦'+id+'⟧'
+      const option='<option value="'+ref+'">'+ref+'</option>'
+      const req={language} as Parameters<Catalog['response']>[0]
+      const data={data:option} as Parameters<Catalog['response']>[1]
+      expect(catalog.response(req,data).data).toBe('<option value="'+id+'">'+catalog.title(language,id)+'</option>')
+      expect(catalog.command({tl_v_sound:id},language).tl_v_sound).toBe(ref)
+    }
+    for(const key of ['G','D','F','birdsong','random'])expect(catalog.command({tl_v_sound:key},language).tl_v_sound).toBe(key)
+  })
   it('does not reinterpret ordinary custom names',()=>{
     const rename=catalog.title(language,'i00600')
     expect(catalog.command({usemode:'nametag',rename},language).rename).toBe(rename)
@@ -47,8 +58,23 @@ it('keeps spaces across tooltips, nested inline tags and signed values without e
   const text='⟪001280⟫<span tooltip="⟪001280⟫"><b>⟪001184⟫</b></span><i>+20</i>'
   expect(catalog.render(text,'en')).toBe('Health<span tooltip="Health"><b> Shield </b></span><i>+20</i>')
   expect(catalog.render(text,'zh-Hans')).toBe('生命<span tooltip="生命"><b>护盾</b></span><i>+20</i>')
+  for(const slash of ['/','\\/','\\\\/']){
+    const balance='<span>220<'+slash+'span>⟪000047⟫'
+    expect(catalog.render(balance,'en')).toBe('<span>220<'+slash+'span> Cash')
+    const marked='<i>⟪001280⟫<'+slash+'i>。'
+    expect(catalog.render(marked,'en')).toBe('<i>Health<'+slash+'i>.')
+  }
   expect(catalog.render('我给它起名叫：「盾」！','en')).toBe('我给它起名叫：「盾」！')
   expect(catalog.render('⟪001280⟫+abc-1','en')).toBe('Health+abc-1')
+})
+it('spaces full item names even when both ends are icons or emoji',()=>{
+  for(const id of ['i02120','i00202','i00244','i01542','i01328','i01711','i01881']){
+    const tag='⟦'+id+'⟧',name=catalog.render(tag,'en')
+    expect(catalog.render('Lost'+tag+'today','en')).toBe('Lost '+name+' today')
+    expect(catalog.render('⟪001280⟫<b>'+tag+'</b>⟪001184⟫','en')).toBe('Health<b> '+name+'</b> Shield')
+    expect(catalog.render('I found '+tag+'!','en')).toBe('I found '+name+'!')
+    expect(catalog.render('带上'+tag+'吧','zh-Hans')).toBe('带上'+catalog.render(tag,'zh-Hans')+'吧')
+  }
 })
 it('looks up player creations, equipment with affixes and exact spelling only',()=>{
   const names=['⟦i00600⟧','⟦m00001⟧⟦i00600⟧[+5]','Somnus⟬r104⟭']
@@ -67,7 +93,7 @@ describe('Royal Rose clues',()=>{
     for(const lang of languages){
       const name=catalog.render(material,lang)
       const mask=roseMask(name,lang)
-      const escaped=String.raw`\u27eaq00165\u27eb`
+      const escaped=String.raw`\u27earose00165\u27eb`
       expect(mask).not.toContain(name)
       expect(catalog.render(hint,lang)).toBe(mask)
       expect(catalog.render(escaped,lang)).toBe(mask)
@@ -76,6 +102,21 @@ describe('Royal Rose clues',()=>{
       const nested=event('arrive',{bird:hint+inner})
       expect(catalog.render(nested,lang)).toContain(mask)
       expect(catalog.render(nested,lang)).not.toContain(name)
+    }
+  })
+  it('never applies an item mask to the same number in the handbook',()=>{
+    const captions=JSON.parse(readFileSync('resources/ui/guide.json','utf8'))
+    for(const [index,lang] of languages.entries()){
+      for(const id of Object.keys(captions)){
+        const key='⟪'+id+'⟫',item='⟦i'+id.slice(1)+'⟧'
+        const clue=roseHint(item)
+        const display=catalog.render(item,lang)
+        const label=catalog.render(key,lang)
+        expect(label).toContain(captions[id][index].slice(0,12))
+        expect(label).not.toContain('＊')
+        expect(catalog.render(key+'<br>'+clue,lang)).toBe(label+'<br>'+roseMask(display,lang))
+        expect(catalog.render(encodeURIComponent(key),lang)).toBe(encodeURIComponent(label))
+      }
     }
   })
   it('changes the clue after a name edit without changing the saved material',()=>{
@@ -92,4 +133,32 @@ describe('Royal Rose clues',()=>{
     expect(roseHint(material)).toBe(hint)
     expect(()=>roseHint('Azure Ribbon')).toThrow()
   })
+})
+
+describe.each(languages)('Fireseed names across modes (%s)',language=>{
+  it('uses the same names in the arena, the FCG opponent list and the fortune text',()=>{
+    for(const [actor,opponent,fortune] of [
+      ['n00053','018854','020922'],['n00054','018855','020932'],['n00055','018856','020936'],
+      ['n00056','000470','020942'],['n00057','018857','020945']
+    ] as const){
+      const name=catalog.title(language,opponent)
+      expect(catalog.title(language,actor).replace(/^✦\s*/,''),actor).toBe(name)
+      expect(catalog.title(language,fortune),fortune).toContain(name)
+    }
+  })
+})
+
+it('keeps the identity of all five song rewards after editorial changes',()=>{
+  const file='names/en/items.json'
+  const names=JSON.parse(readFileSync('resources/'+file,'utf8'))
+  const ids=['i03285','i03286','i03287','i03288','i03289']
+  for(const [i,id] of ids.entries())names[id]='Gift from the song '+(i+1)
+  const preview=new Catalog(process.cwd(),{file,body:JSON.stringify(names)})
+  for(const id of ids){
+    const material='⟦'+id+'⟧'
+    expect(preview.render(material,'en')).toBe(names[id])
+    expect(preview.recipe({vsname0:names[id]},'en',[]).vsname0).toBe(material)
+    expect(preview.command({usemode:'supernametag',rename:names[id]},'en').rename).toBe(material)
+    for(const lang of ['zh-Hans','zh-Hant'] as const)expect(preview.title(lang,id)).toBe(catalog.title(lang,id))
+  }
 })

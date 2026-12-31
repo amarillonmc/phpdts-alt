@@ -2,6 +2,7 @@
 // in the test database. Use command.php for the pass, battles and actual exit.
 import {assertEnding} from './ending-history.mjs'
 import {playSolo,inventory,token,contents} from './solo.mjs'
+import {chance} from '../../packages/engine/chance.mjs'
 import {randomBytes} from 'node:crypto'
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
@@ -15,7 +16,13 @@ const gear={p:'i03279',k:'i03280',g:'i03281',c:'i03282',d:'i03283',f:'i03284'}
 
 export async function testDecoupling(database,log=()=>{},sandbox=false,inspect=()=>{}){
   return playSolo(database,async t=>{
-    const {row,initial,advance,cmd,visit,text}=t
+    const {row,initial,advance,visit,text}=t
+    // BUFFALO also uses an independent die for evasion, counters and
+    // status stacks. Seeding rand alone cannot replay an instructor fight.
+    let dice=825
+    const cmd=(post,options={})=>t.cmd(post,{...options,
+      overrides:{random_int:chance({seed:1000+(options.seed??dice++)}).random}})
+    await t.world.store.turn(({view})=>view.write('UPDATE bra_game SET weather=0 WHERE groomid=0'))
     const db=fn=>t.world.store.turn(({view})=>fn(view),t.stamp)
     const update=(pid,data)=>db(view=>{
       const cols=Object.keys(data)
@@ -217,7 +224,7 @@ export async function testDecoupling(database,log=()=>{},sandbox=false,inspect=(
         const state={gear:after.wep,uses:after.weps,spirit:flags.animal_spirit,debuff:flags.animal_debuff,luck:enemy.luck_charge}
         hits.push({attempt,name:foe.name,hero:hero.name,detail:en,zh,raw:actions.at(-1).source,value,state})
         log(foe.type,foe.name,attempt,value,other?.hp,after.action,en.slice(0,141),en.slice(-119))
-        assert.ok(after.hp>0)
+        assert.ok(after.hp>0,foe.name+" state="+after.state+" HP="+after.hp+" "+en.slice(-1370))
         if(other.hp>0){
           if((conf(after).animal_debuff?.[2]??0)>=3){
             for(let locks=3;locks>0;locks--){

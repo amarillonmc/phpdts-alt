@@ -1,3 +1,4 @@
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · include/game/item.tool.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -35,7 +36,7 @@ export default function run(c, $) {
             if (R.bool((R.bool((R.cmp($.itme, 0) > 0)) && R.bool(c.f.function_exists("daily_bingo_event"))))) {
               c.f.daily_bingo_event(R.slot($, "data"), 706);
             }
-            R.modify(R.slot($, "log"), ".", ("⟪018136⟫<span class=\"yellow\">" + R.str($[R.str((R.str("itm") + R.str($.i)))]) + "</span>⟪021949⟫"));
+            R.modify(R.slot($,"log"),".",event("batteryTop",{slot:$.i,device:'<span class="yellow">'+R.str($["itm"+R.str($.i)])+'</span>'}));
             break _loop1;
           }
         }
@@ -62,7 +63,7 @@ export default function run(c, $) {
             }
             R.child(R.slot($, "val"), "pls").value = R.copy($.npls);
             $.npls = R.copy(R.at($.plsinfo, $.npls));
-            R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">" + R.str($.key) + "</span>⟪022151⟫<span class=\"yellow\">" + R.str($.npls) + "</span>⟪025703⟫<br>"));
+            R.modify(R.slot($,"log"),".",event("callNpc",{name:'<span class="yellow">'+R.str($.key)+'</span>',place:'<span class="yellow">'+R.str($.npls)+'</span>'})+"<br>");
             c.f.addnews($.now, "npcmove", $.name, $.key, $.nick);
           }
           $.db.multi_update((R.str($.tablepre) + "players"), $.ndata, "pid");
@@ -129,7 +130,7 @@ export default function run(c, $) {
             if (R.bool((R.bool((R.cmp($.itme, 0) > 0)) && R.bool(c.f.function_exists("daily_bingo_event"))))) {
               c.f.daily_bingo_event(R.slot($, "data"), 706);
             }
-            R.modify(R.slot($, "log"), ".", ("⟪018136⟫<span class=\"yellow\">" + R.str($[R.str((R.str("itm") + R.str($.i)))]) + "</span>⟪021949⟫"));
+            R.modify(R.slot($,"log"),".",event("batteryTop",{slot:$.i,device:'<span class="yellow">'+R.str($["itm"+R.str($.i)])+'</span>'}));
             break _loop10;
           }
         }
@@ -137,7 +138,7 @@ export default function run(c, $) {
           R.modify(R.slot($, "log"), ".", "⟪022152⟫<br>");
         }
       } else if (R.bool(R.eq($.itm, "⟦i00630⟧"))) {
-        R.modify(R.slot($, "log"), ".", ("⟪021941⟫<span class=\"yellow\">" + R.str($.itm) + "</span>⟪025703⟫<br>"));
+        R.modify(R.slot($,"log"),".",event("useTool",{item:'<span class="yellow">'+R.str($.itm)+'</span>'})+"<br>");
         c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/game/item2.func.php")), $, true, false);
         c.f.divining();
         if (R.bool(!R.eq($.itms, $.nosta))) {
@@ -148,7 +149,7 @@ export default function run(c, $) {
         $.db.query(("UPDATE " + R.str($.tablepre) + "players SET weps='0',wep2s='0',arbs='0',arhs='0',aras='0',arfs='0',arts='0',itms0='0',itms1='0',itms2='0',itms3='0',itms4='0',itms5='0',itms6='0',money='0' WHERE hp <= 0 AND endtime <= " + R.str($.tm)));
         $.cnum = R.copy($.db.affected_rows());
         c.f.addnews($.now, "corpseclear", $.name, $.cnum, $.nick);
-        R.modify(R.slot($, "log"), ".", ("⟪021941⟫<span class=\"yellow\">" + R.str($.itm) + "</span>⟪025703⟫<br>⟪022153⟫" + R.str($.cnum) + "⟪022154⟫<br>"));
+        R.modify(R.slot($, "log"), ".", event("dailyUse",{item:'<span class="yellow">'+R.str($.itm)+'</span>'})+"<br>"+(R.int($.cnum)===1?event("sweepBody"):event("sweepBodies",{count:$.cnum}))+"<br>");
         if (R.bool(!R.eq($.itms, $.nosta))) {
           R.increment(R.slot($, "itms"), -1, true);
         }
@@ -160,7 +161,7 @@ export default function run(c, $) {
         $.db.query(("UPDATE " + R.str($.tablepre) + "players SET pls='" + R.str($.pls) + "' WHERE hp <= 0 AND endtime <= " + R.str($.tm)));
         $.cnum = R.copy($.db.affected_rows());
         c.f.addnews($.now, "corpsegather", $.name, $.cnum, $.nick);
-        R.modify(R.slot($, "log"), ".", ("⟪021941⟫<span class=\"yellow\">" + R.str($.itm) + "</span>⟪025703⟫<br>⟪022155⟫" + R.str($.cnum) + "⟪022156⟫<br>"));
+        R.modify(R.slot($, "log"), ".", event("dailyUse",{item:'<span class="yellow">'+R.str($.itm)+'</span>'})+"<br>"+(R.int($.cnum)===1?event("gatherBody"):event("gatherBodies",{count:$.cnum}))+"<br>");
         R.modify(R.slot($, "rp"), "+", c.f.diceroll(1024));
         R.modify(R.slot($, "log"), ".", "<span class=\"lime\">⟪022157⟫</span><br>⟪022158⟫<br>");
         if (R.bool(!R.eq($.itms, $.nosta))) {
@@ -173,7 +174,7 @@ export default function run(c, $) {
           c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/system.func.php")), $, true, false);
           c.f.save_gameinfo();
           c.f.addnews($.now, "wthchange", $.name, $.weather, $.nick);
-          R.modify(R.slot($, "log"), ".", ("⟪022160⟫<br>⟪022159⟫<span class=\"red\">" + R.str(R.at($.wthinfo, $.weather)) + "</span>⟪025704⟫<br>"));
+          R.modify(R.slot($,"log"),".","⟪022160⟫<br>"+event("staffSky",{weather:'<span class="red">'+R.str(R.at($.wthinfo,$.weather))+'</span>'})+"<br>");
         } else {
           c.f.addnews($.now, "wthfail", $.name, $.weather, $.nick);
           R.modify(R.slot($, "log"), ".", "⟪022160⟫<br>⟪022161⟫<br>");
@@ -186,7 +187,7 @@ export default function run(c, $) {
           R.modify(R.slot($, "log"), ".", "⟪022162⟫<br>");
         } else if (R.bool(R.eq(c.f.strpos($.wepsk, "S"), false, true))) {
           R.modify(R.slot($, "wepsk"), ".", "S");
-          R.modify(R.slot($, "log"), ".", ("⟪022163⟫<span class=\"yellow\">" + R.str($.wep) + "</span>⟪022164⟫<span class=\"yellow\">" + R.str($.itm) + "</span>⟪025703⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("fitSuppressor",{weapon:'<span class="yellow">'+R.str($.wep)+'</span>',tool:'<span class="yellow">'+R.str($.itm)+'</span>'})+"<br>");
           if (R.bool(!R.eq($.itms, $.nosta))) {
             R.increment(R.slot($, "itms"), -1, true);
           }

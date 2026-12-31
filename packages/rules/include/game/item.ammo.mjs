@@ -29,7 +29,7 @@ export default function run(c, $) {
           return null;
         }
       } else if (R.bool(!R.eq(c.f.strpos($.wepsk, "o"), false, true))) {
-        R.modify(R.slot($, "log"), ".", ("<span class=\"red\">" + R.str($.wep) + "⟪021475⟫</span><br>"));
+        R.modify(R.slot($,"log"),".",'<span class="red">'+R.str(event("ammoCannot",{weapon:$.wep}))+'</span>'+"<br>");
         $.mode = "command";
         return null;
       } else if (R.bool((R.bool(!R.eq(c.f.strpos($.wepsk, "e"), false, true)) || R.bool(!R.eq(c.f.strpos($.wepsk, "w"), false, true))))) {
@@ -75,7 +75,7 @@ export default function run(c, $) {
       }
       $.bullet = (R.num($.bulletnum) - R.num($.weps));
       if (R.bool((R.cmp($.bullet, 0) <= 0))) {
-        R.modify(R.slot($, "log"), ".", ("<span class=\"red\">" + R.str($.wep) + "⟪021476⟫</span>"));
+        R.modify(R.slot($,"log"),".",'<span class="red">'+R.str(event("ammoAlready",{weapon:$.wep}))+'</span>');
         return null;
       } else if (R.bool((R.cmp($.bullet, $.itms) >= 0))) {
         $.bullet = R.copy($.itms);
@@ -85,7 +85,7 @@ export default function run(c, $) {
         R.modify(R.slot($, "weps"), "+", $.bullet);
         R.modify(R.slot($,"log"),".",event("reloadGun",{weapon:'<span class="red">'+R.str($.wep)+'</span>',ammo:'<span class="red">'+R.str($.itm)+'</span>',again:'<span class="red">'+R.str($.wep)+'</span>',count:'<span class="yellow">'+R.str($.bullet)+'</span>'})+"<br>");
         if (R.bool((R.cmp($.itms, 0) <= 0))) {
-          R.modify(R.slot($, "log"), ".", ("<span class=\"red\">" + R.str($.itm) + "</span>⟪021479⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("itemSpent",{item:'<span class="red">'+R.str($.itm)+'</span>'})+"<br>");
           $.itm = R.copy(($.itmk = R.copy(($.itmsk = ""))));
           $.itme = R.copy(($.itms = 0));
         }
@@ -111,13 +111,13 @@ export default function run(c, $) {
         R.modify(R.slot($, "log"), ".", "<span class=\"red b\">⟪021480⟫</span><br>");
         $.mode = "command";
         return null;
-      } else if (R.bool((R.bool(R.eq(0, $.itmn, true)) && R.bool(!R.bool(!R.bool($.weps)))))) {
+      } else if (R.bool((R.bool(R.int($.itmn)===0) && R.bool(!R.bool(!R.bool($.weps)))))) {
         R.modify(R.slot($, "log"), ".", "⟪021482⟫<span class=\"red b\">⟪021481⟫</span><br>");
         $.mode = "command";
         return null;
       } else {
         c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/game/item2.func.php")), $, true, false);
-        c.f.itemuse_ugb(R.slot($, "pdata"), $.itmn);
+        c.f.itemuse_ugb(R.slot($,"data"),$.itmn);
       }
       return null;
     } finally { R.release($); }

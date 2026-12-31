@@ -1,4 +1,5 @@
 import {event} from "../../../engine/events.mjs"
+import {possessive} from "../../../engine/combat-text.mjs"
 // BUFFALO · include/game/raid_skills.func.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -189,7 +190,7 @@ export default function run(c, $) {
           return null;
         }
         if (R.bool((R.cmp(c.f.count($.pouch), $.cap) >= 0))) {
-          R.modify(R.slot($, "log"), ".", (R.str((R.str("⟪022958⟫ ") + R.str($.cap))) + R.str(" ⟪018369⟫<br>")));
+          R.modify(R.slot($,"log"),".",($.cap===1?event("pouchSingleLimit"):event("pouchLimit",{cap:$.cap}))+"<br>");
           return null;
         }
         $.item = R.dict([
@@ -298,7 +299,7 @@ export default function run(c, $) {
       }
       if (R.bool((R.cmp($.dropped, 0) > 0))) {
         $.who = R.copy(c.f.htmlspecialchars(R.str((R.lookup($.pd, "nm", true) ?? (R.lookup($.pd, "name", true) ?? "⟪022965⟫"))), c.constant("ENT_QUOTES"), "UTF-8"));
-        R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("pouchDrop",{who:$.who,count:$.dropped}))+'</span>'+"<br>");
+        R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("battlePouch",{whose:possessive($.who),count:$.dropped}))+'</span>'+"<br>");
       }
       return null;
     } finally { R.release($); }
@@ -361,12 +362,13 @@ export default function run(c, $) {
         return null;
       }
       R.child(R.slot($, "looted")).value = R.copy($.cpid);
+      const beforeStamina=R.int($.p.sp);
       $.sp_gain = R.copy(c.f.max(1, R.int(c.f.round((R.num(R.int((R.lookup($.p, "msp", true) ?? 0))) * R.num(0.08))))));
       if (R.bool((R.cmp(R.int((R.lookup($.p, "sp", true) ?? 0)), R.int((R.lookup($.p, "msp", true) ?? 0))) < 0))) {
         R.child(R.slot($, "p"), "sp").value = R.copy(c.f.min(R.int(R.at($.p, "msp")), R.add(R.int(R.at($.p, "sp")), $.sp_gain)));
       }
       R.child(R.slot($, "p"), "money").value = R.add(R.int((R.lookup($.p, "money", true) ?? 0)), 40);
-      R.modify(R.slot($, "log"), ".", (R.str((R.str("<span class=\"lime\">⟪022969⟫ 40 ⟪022970⟫ ") + R.str($.sp_gain))) + R.str(" ⟪019202⟫</span><br>")));
+      R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str(R.int($.p.sp)>beforeStamina?event("salvageBonus",{stamina:R.int($.p.sp)-beforeStamina}):event("salvageFull"))+'</span>'+"<br>");
       return null;
     } finally { R.release($); }
   });

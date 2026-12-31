@@ -1,3 +1,4 @@
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · include/game/quest_sendo.func.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -677,12 +678,12 @@ export default function run(c, $) {
         $.progress = "";
         $.index = (R.num(R.int(c.f.substr($.qid, 2))) - R.num(1));
         if (R.bool((R.cmp($.index, 5) < 0))) {
-          R.modify(R.slot($, "desc"), ".", (R.str((R.str(" ⟪022923⟫") + R.str((R.lookup($.plsinfo, R.at(R.at($.w, "points"), $.index), true) ?? "⟪019139⟫")))) + R.str("。")));
+          R.modify(R.slot($,"desc"),"."," "+event("sendoPlace",{place:(R.lookup($.plsinfo,R.at(R.at($.w,"points"),$.index),true)??"⟪019139⟫")}));
         }
         if (R.bool(R.eq($.qid, "QD2", true))) {
           $.same_cycle = (R.bool(R.eq((R.lookup($.s, "guard_cycle", true) ?? 0), R.at($.w, "cycle"), true)) && R.bool(!R.bool($.waiting)));
           $.seconds = R.copy((R.bool((R.bool($.same_cycle) && R.bool((R.lookup($.s, "guard_start") != null)))) ? c.f.max(0, (R.num(c.f.min($.now, R.at($.w, "end"))) - R.num(R.at($.s, "guard_start")))) : 0));
-          $.progress = (R.str((R.str((R.str((R.str("⟪022924⟫ ") + R.str(c.f.min(150, $.seconds)))) + R.str("/150 ⟪022925⟫ "))) + R.str((R.bool($.same_cycle) ? R.int((R.lookup($.s, "guard_kills", true) ?? 0)) : 0)))) + R.str("/2"));
+          $.progress = event("sendoGuard",{seconds:c.f.min(150,$.seconds),count:R.bool($.same_cycle)?R.int(R.lookup($.s,"guard_kills",true)??0):0});
           if (R.bool(!R.bool(!R.bool(R.lookup($.w, "dante_lost"))))) {
             R.modify(R.slot($, "desc"), ".", " ⟪022926⟫");
           }
@@ -690,17 +691,17 @@ export default function run(c, $) {
           $.progress = R.copy((R.bool(!R.bool(!R.bool(R.lookup($.s, "bait")))) ? "⟪022927⟫" : (R.bool(!R.bool(!R.bool(R.lookup($.s, "located")))) ? "⟪022928⟫" : "⟪022929⟫")));
         } else if (R.bool((R.bool(R.eq($.qid, "QD5", true)) && R.bool(!R.bool(!R.bool(R.lookup($.s, "lantern_route"))))))) {
           $.step = R.int((R.lookup($.s, "lantern_step", true) ?? 0));
-          $.progress = (R.str((R.str((R.str("⟪022930⟫ ") + R.str($.step))) + R.str("/"))) + R.str(c.f.count(R.at($.s, "lantern_route"))));
+          $.progress = event("sendoEscort",{step:$.step,total:c.f.count(R.at($.s,"lantern_route"))});
           if (R.bool((R.lookup(R.lookup($.s, "lantern_route", true), $.step) != null))) {
-            R.modify(R.slot($, "desc"), ".", (R.str((R.str(" ⟪022931⟫") + R.str((R.lookup($.plsinfo, R.at(R.at($.s, "lantern_route"), $.step), true) ?? "⟪019139⟫")))) + R.str("。")));
+            R.modify(R.slot($,"desc"),"."," "+event("sendoNext",{place:(R.lookup($.plsinfo,R.at(R.at($.s,"lantern_route"),$.step),true)??"⟪019139⟫")}));
           }
           if (R.bool(!R.bool(!R.bool(R.lookup($.s, "lantern_broken"))))) {
             R.modify(R.slot($, "desc"), ".", " ⟪022932⟫");
           }
         } else if (R.bool(R.eq($.qid, "QD6", true))) {
-          $.progress = R.copy((R.bool(!R.bool(!R.bool(R.lookup($.s, "batteries")))) ? (R.str("⟪014651⟫ 3/3；") + R.str((R.bool(!R.bool(!R.bool(R.lookup(R.lookup($.s, "gentle", true), $.qid)))) ? "⟪022933⟫" : "⟪022934⟫"))) : "⟪014651⟫ 0/3"));
+          $.progress = R.bool(R.lookup($.s,"batteries"))?event("sendoBattery",{status:R.bool(R.lookup(R.lookup($.s,"gentle",true),$.qid))?"⟪022933⟫":"⟪022934⟫"}):event("sendoNoBattery");
         } else if (R.bool(R.eq($.qid, "QD7", true))) {
-          R.modify(R.slot($, "desc"), ".", (R.str((R.str((R.str((R.str(" ⟪016582⟫") + R.str((R.lookup($.plsinfo, R.at($.w, "bye"), true) ?? "⟪019139⟫")))) + R.str("⟪022935⟫ "))) + R.str(c.f.max(0, (R.num(R.at($.w, "bye_end")) - R.num($.now)))))) + R.str(" ⟪022936⟫")));
+          R.modify(R.slot($,"desc"),"."," "+event("sendoBye",{place:(R.lookup($.plsinfo,R.at($.w,"bye"),true)??"⟪019139⟫"),seconds:c.f.max(0,R.num(R.at($.w,"bye_end"))-R.num($.now))}));
         }
         R.child(R.slot($, "tasks"), $.qid).value = R.dict(["title", R.copy(R.at($.cfg, "title")), "status", R.copy($.status), "step_desc", R.copy($.desc), "progress", R.copy($.progress)]);
       }

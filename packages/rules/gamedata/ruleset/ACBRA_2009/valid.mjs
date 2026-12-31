@@ -1,3 +1,4 @@
+import {event} from "../../../../engine/events.mjs"
 // BUFFALO · gamedata/ruleset/ACBRA_2009/valid.php · f9b507c
 import * as R from "../../../../engine/values.mjs"
 
@@ -124,7 +125,7 @@ export default function run(c, $) {
     $.tactic = 0;
     $.icon = R.copy((R.bool($.icon) ? $.icon : c.f.rand(1, $.iconlimit)));
     $.club = R.copy(c.f.makeclub());
-    $.arb = R.copy((R.bool(R.eq($.gd, "m")) ? "⟪006880⟫" : "⟪006881⟫"));
+    $.arb = R.copy((R.bool(R.eq($.gd, "m")) ? "⟦i03290⟧" : "⟦i03291⟧"));
     $.arbk = "DB";
     $.arbe = 5;
     $.arbs = 30;
@@ -191,7 +192,7 @@ export default function run(c, $) {
     $.inf = R.copy(($.teamID = R.copy(($.teamPass = ""))));
     $.db.query(("INSERT INTO " + R.str($.tablepre) + "players (name,pass,type,endtime,gd,sNo,icon,club,hp,mhp,sp,msp,att,def,pls,lvl,`exp`,money,bid,inf,rage,pose,tactic,killnum,state,wp,wk,wg,wc,wd,teamID,teamPass,wep,wepk,wepe,weps,arb,arbk,arbe,arbs,arh,arhk,arhe,arhs,ara,arak,arae,aras,arf,arfk,arfe,arfs,art,artk,arte,arts,itm0,itmk0,itme0,itms0,itm1,itmk1,itme1,itms1,itm2,itmk2,itme2,itms2,itm3,itmk3,itme3,itms3,itm4,itmk4,itme4,itms4,itm5,itmk5,itme5,itms5) VALUES ('" + R.str($.name) + "','" + R.str($.pass) + "','" + R.str($.type) + "','" + R.str($.endtime) + "','" + R.str($.gd) + "','" + R.str($.sNo) + "','" + R.str($.icon) + "','" + R.str($.club) + "','" + R.str($.hp) + "','" + R.str($.mhp) + "','" + R.str($.sp) + "','" + R.str($.msp) + "','" + R.str($.att) + "','" + R.str($.def) + "','" + R.str($.pls) + "','" + R.str($.lvl) + "','" + R.str($.exp) + "','" + R.str($.money) + "','" + R.str($.bid) + "','" + R.str($.inf) + "','" + R.str($.rage) + "','" + R.str($.pose) + "','" + R.str($.tactic) + "','" + R.str($.state) + "','" + R.str($.killnum) + "','" + R.str($.wp) + "','" + R.str($.wk) + "','" + R.str($.wg) + "','" + R.str($.wc) + "','" + R.str($.wd) + "','" + R.str($.teamID) + "','" + R.str($.teamPass) + "','" + R.str($.wep) + "','" + R.str($.wepk) + "','" + R.str($.wepe) + "','" + R.str($.weps) + "','" + R.str($.arb) + "','" + R.str($.arbk) + "','" + R.str($.arbe) + "','" + R.str($.arbs) + "','" + R.str($.arh) + "','" + R.str($.arhk) + "','" + R.str($.arhe) + "','" + R.str($.arhs) + "','" + R.str($.ara) + "','" + R.str($.arak) + "','" + R.str($.arae) + "','" + R.str($.aras) + "','" + R.str($.arf) + "','" + R.str($.arfk) + "','" + R.str($.arfe) + "','" + R.str($.arfs) + "','" + R.str($.art) + "','" + R.str($.artk) + "','" + R.str($.arte) + "','" + R.str($.arts) + "','" + R.str(R.at($.itm, 0)) + "','" + R.str(R.at($.itmk, 0)) + "','" + R.str(R.at($.itme, 0)) + "','" + R.str(R.at($.itms, 0)) + "','" + R.str(R.at($.itm, 1)) + "','" + R.str(R.at($.itmk, 1)) + "','" + R.str(R.at($.itme, 1)) + "','" + R.str(R.at($.itms, 1)) + "','" + R.str(R.at($.itm, 2)) + "','" + R.str(R.at($.itmk, 2)) + "','" + R.str(R.at($.itme, 2)) + "','" + R.str(R.at($.itms, 2)) + "','" + R.str(R.at($.itm, 3)) + "','" + R.str(R.at($.itmk, 3)) + "','" + R.str(R.at($.itme, 3)) + "','" + R.str(R.at($.itms, 3)) + "','" + R.str(R.at($.itm, 4)) + "','" + R.str(R.at($.itmk, 4)) + "','" + R.str(R.at($.itme, 4)) + "','" + R.str(R.at($.itms, 4)) + "','" + R.str(R.at($.itm, 5)) + "','" + R.str(R.at($.itmk, 5)) + "','" + R.str(R.at($.itme, 5)) + "','" + R.str(R.at($.itms, 5)) + "')"));
     $.db.query(("UPDATE " + R.str($.tablepre) + "users SET lastgame='" + R.str($.gamenum) + "' WHERE username='" + R.str($.name) + "'"));
-    c.f.addnews($.now, "newpc", $.name, (R.str(R.at($.sexinfo, $.gd)) + " " + R.str($.sNo) + " ⟪000055⟫"), $.ip);
+    c.f.addnews($.now, "newpc", $.name, event("newsBadge",{gender:R.str(R.at($.sexinfo,$.gd)),number:R.str($.sNo)}), $.ip);
     $.gamestate = R.copy((R.bool((R.cmp($.validnum, $.validlimit) < 0)) ? 20 : 30));
     c.f.save_gameinfo();
     c.include(c.f.template("validover"), $, false, false);

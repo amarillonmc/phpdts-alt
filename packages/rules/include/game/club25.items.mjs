@@ -1,3 +1,4 @@
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · include/game/club25.items.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -69,15 +70,15 @@ export default function run(c, $) {
       $.safe_maker = R.copy(c.f.htmlspecialchars($.maker, c.constant("ENT_QUOTES"), "UTF-8"));
       $.safe_item = R.copy(c.f.htmlspecialchars($.item, c.constant("ENT_QUOTES"), "UTF-8"));
       if (R.bool(R.eq($.cause, "c25_hide"))) {
-        R.modify(R.slot($, "log"), ".", ("⟪019444⟫<span class='yellow'>" + R.str($.safe_item) + "</span>⟪019445⟫<span class='yellow'>" + R.str($.safe_maker) + "</span>⟪019446⟫<br>⟪019447⟫<span class='dmg'>" + R.str($.damage) + "</span>⟪006864⟫<br>"));
+        R.modify(R.slot($,"log"),".",event("snareBite",{item:'<span class="yellow">'+R.str($.safe_item)+'</span>',maker:'<span class="yellow">'+R.str($.safe_maker)+'</span>'})+"<br>"+event("snareBitten",{damage:'<span class="dmg">'+R.str($.damage)+'</span>'})+"<br>");
         c.f.addnews($.now, "c25_hide", R.at($.victim, "name"), $.maker, $.item, $.damage);
       } else if (R.bool(R.eq($.cause, "poison"))) {
-        R.modify(R.slot($, "log"), ".", ("⟪019448⟫<span class='yellow'>" + R.str($.safe_item) + "</span>⟪019449⟫<span class='dmg'>" + R.str($.damage) + "</span>⟪006864⟫<br>"));
+        R.modify(R.slot($,"log"),".",event("snarePoison",{item:'<span class="yellow">'+R.str($.safe_item)+'</span>',damage:'<span class="dmg">'+R.str($.damage)+'</span>'})+"<br>");
         c.f.addnews($.now, "poison", R.at($.victim, "name"), $.maker, $.item, R.at($.victim, "nick"));
       } else if (R.bool(!R.bool(!R.bool(R.lookup($.victim, "c25_net_active"))))) {
-        R.modify(R.slot($, "log"), ".", ("⟪019448⟫<span class='yellow'>" + R.str($.safe_item) + "</span>⟪019450⟫<span class='dmg'>" + R.str($.damage) + "</span>⟪006864⟫<br>"));
+        R.modify(R.slot($,"log"),".",event("snareBlast",{item:'<span class="yellow">'+R.str($.safe_item)+'</span>',damage:'<span class="dmg">'+R.str($.damage)+'</span>'})+"<br>");
       } else {
-        R.modify(R.slot($, "log"), ".", ("⟪019451⟫<span class='yellow'>" + R.str($.safe_item) + "</span>⟪019452⟫<span class='dmg'>" + R.str($.damage) + "</span>⟪006864⟫<br>"));
+        R.modify(R.slot($,"log"),".",event("snareClick",{item:'<span class="yellow">'+R.str($.safe_item)+'</span>',damage:'<span class="dmg">'+R.str($.damage)+'</span>'})+"<br>");
         c.f.addnews($.now, "c25_trip", R.at($.victim, "name"), $.maker, $.item, $.damage);
       }
       c.f.club25_effect_reward(R.slot($, "victim"), $.owner, $.kind, $.damage, false, $.item, R.slot($, "owner_data"));
@@ -228,7 +229,7 @@ export default function run(c, $) {
           R.child(R.child(R.slot($, "data"), "clbpara"), "c25_poison_owner").value = R.copy($.owner);
         }
       }
-      R.modify(R.slot($, "log"), ".", (R.str((R.str("⟪019455⟫") + R.str((R.bool($.new_poison) ? "⟪018914⟫<span class='purple'>⟪001616⟫</span>⟪007048⟫" : "⟪019456⟫")))) + R.str("<br>")));
+      R.modify(R.slot($,"log"),".",(R.bool($.new_poison)?event("snareMist",{effect:'<span class="purple">'+R.str(event("snareEffect"))+'</span>'}):event("snareResist"))+"<br>");
       c.f.addnews($.now, "c25_trip", R.at($.data, "name"), (R.lookup($.mark, "name", true) ?? "⟪003273⟫"), $.item, 0);
       c.f.club25_effect_reward(R.slot($, "data"), $.owner, "trip", 0, R.bool($.new_poison), $.item);
       return null;

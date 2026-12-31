@@ -65,8 +65,30 @@ function elevator(view,sql,params){
     return view.write('UPDATE bra_elevator_results SET paid=1 WHERE round_id=? AND username=? AND paid=0',round,name).changes
   })
 }
+// MySQL allowed the original to compare both snapshots and replace two
+// players in one UPDATE JOIN. Preserve the compare-and-swap semantics even
+// when the second predicate fails: the corpse keeps its complete ledger.
+function ledger(view,sql,params){
+  const bucket=/^UPDATE (bra_(?:s[1-9]\d{0,6}_)?players) AS corpse /.exec(sql)?.[1]
+  const shape='UPDATE '+bucket+' AS corpse INNER JOIN '+bucket+' AS finder ON finder.pid=? '+
+    'SET corpse.clbpara=?, finder.clbpara=? WHERE corpse.pid=? AND corpse.hp<=0 AND corpse.state<>63 AND corpse.pls=? '+
+    'AND COALESCE(corpse.clbpara,?)=? AND finder.type=0 AND finder.hp>0 AND finder.state<10 AND finder.pls=? '+
+    'AND COALESCE(finder.clbpara,?)=?'
+  if(!bucket||sql!==shape||params.length!==10)throw Error('Unexpected RAID ledger transfer')
+  const [finder,spent,received,owner,where,empty,old,at,blank,previous]=params
+  if(where!==at||finder===owner||empty!==''||blank!=='')return false
+  return paired(view,()=>{
+    const take=view.write('UPDATE '+bucket+' SET clbpara=? WHERE pid=? AND hp<=0 AND state<>63 AND pls=? '+
+      'AND COALESCE(clbpara,?)=?',spent,owner,where,empty,old)
+    if(take.changes!==1)return false
+    const grant=view.write('UPDATE '+bucket+' SET clbpara=? WHERE pid=? AND type=0 AND hp>0 AND state<10 AND pls=? '+
+      'AND COALESCE(clbpara,?)=?',received,finder,at,blank,previous)
+    return grant.changes===1
+  })
+}
 export function settlement(view,statement,params){
   const sql=statement.replace(/\s+/g,' ')
+  if(sql.includes(' AS corpse INNER JOIN '))return ledger(view,sql,params)
   if(sql.startsWith('UPDATE bra_users, bra_messages '))return claim(view,sql,params)
   if(sql.startsWith('UPDATE bra_users, bra_players '))return boon(view,sql,params)
   if(sql.startsWith('UPDATE bra_users u JOIN bra_elevator_results '))return elevator(view,sql,params)

@@ -14,40 +14,51 @@ const byLanguage=<T>(fn:(lang:Language)=>T)=>Object.fromEntries(languages.map(l=
 const load=<T>(file:string)=>JSON.parse(fs.readFileSync(file,'utf8').replace(/^\uFEFF/,'')) as T
 const idPattern=/^(?:[a-z]\d{5}|\d{6})$/
 const markers=/[⟦⟧⟪⟫⟬⟭]|\\+u27e[67abcd]|%e2%9f%a[67abcd]/iu
-const roseCodes=/(?:⟪|\\+u27ea|%e2%9f%aa)q(\d{5})(?:⟫|\\+u27eb|%e2%9f%ab)/giu
+const roseCodes=/(?:⟪|\\+u27ea|%e2%9f%aa)rose(\d{5})(?:⟫|\\+u27eb|%e2%9f%ab)/giu
 const dateValues=/(?:⟪|\\+u27ea|%e2%9f%aa)(\d{6})(?:⟫|\\+u27eb|%e2%9f%ab)~(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)(\d\d)~/giu
 const submitted=/(?:⟬|\\+u27ec|%e2%9f%ac)r\d{1,15}(?:⟭|\\+u27ed|%e2%9f%ad)/giu
 const tokens=/(?:⟦|⟪|\\+u27e[6a]|%e2%9f%a[6a])([a-z]\d{5}|\d{6})(?:⟧|⟫|\\+u27e[7b]|%e2%9f%a[7b])/giu
 // English needs spaces across interpolation boundaries, including an inline
 // colour change. Never walk across block tags, alter player input or split IDs.
-const englishTokens=new RegExp(tokens.source+'((?:</(?:span|b|i|em|strong|a)>)*)([。？！：，；]?)','giu')
+// Command JSON may encode the slash in a closing tag (e.g. <\/b>).
+const englishTokens=new RegExp(tokens.source+String.raw`((?:<\\*/(?:span|b|i|em|strong|a|kbd)>)*)([。？！：，；]?)`,'giu')
 const punctuation:Record<string,string>={'。':'.','？':'?','！':'!', '：':': ', '，':', ', '；':'. '}
-const leftInline=/(?:<\/?(?:span|b|i|em|strong|a)(?:\s+[^>]{0,192})?>)+$/i
-const rightInline=/^(?:<\/?(?:span|b|i|em|strong|a)(?:\s+[^>]{0,192})?>)+/i
+const leftInline=/(?:<(?:\\*\/)?(?:span|b|i|em|strong|a|kbd)(?:\s+[^>]{0,192})?>)+$/i
+const rightInline=/^(?:<(?:\\*\/)?(?:span|b|i|em|strong|a|kbd)(?:\s+[^>]{0,192})?>)+/i
 const wordOrPunctuation=/[\p{Letter}\p{Number}\])!?:;,.%·—】》」』”’☆★×]/u
 const wordOrSymbol=/[\p{Letter}\p{Number}(“‘·—【「《『☆★■◎✦◆×]/u
 function english(s:string,labels:Labels){
-  let last=-1,tail=''
+  let last=-1,tail='',lastItem=false
   return s.replace(englishTokens,(full:string,id:string,tags:string,mark:string,offset:number)=>{
     const text=labels[id]
     if(text===undefined)throw Error('Missing translation '+id)
     const end=offset+full.length
     if(full.startsWith('%'))return encodeURIComponent(text)+tags+mark
-    if(id.startsWith('g')||id.startsWith('h'))return text+tags+mark
+    // m00008 is the paired frame around an Echo Weapon name. Do not
+    // insert a space between the player's final letter and the closing mark.
+    if(id==='m00008'||id.startsWith('g')||id.startsWith('h'))return text+tags+mark
     let a=offset,b=end
     if(s[a-1]==='>')a-=leftInline.exec(s.slice(Math.max(0,a-256),a))?.[0].length??0
     if(s[b]==='<')b+=rightInline.exec(s.slice(b,b+256))?.[0].length??0
-    let before=(offset===last||a===last)?tail:(s[a-1]??'')
+    const adjacent=offset===last||a===last
+    let before=adjacent?tail:(s[a-1]??'')
+    // Item labels are whole names, even when framed by custom glyphs or
+    // emoji. Treat them as words without splitting UTF-16 surrogate pairs.
+    const item=id[0]==='i'
+    let previousItem=adjacent&&lastItem
     const after=s[b]??''
     // A translated tooltip between consecutive words has its own token.
     // Read the preceding label outside the tag, not the tooltip’s last word.
-    if(a>=8 && (before==='⟫'||before==='⟧') && (s[a-8]==='⟪'||s[a-8]==='⟦'))
+    if(a>=8 && (before==='⟫'||before==='⟧') && (s[a-8]==='⟪'||s[a-8]==='⟦')){
+      previousItem=s[a-7]==='i'
       before=labels[s.slice(a-7,a-1)]?.at(-1)??before
-    const pre=wordOrSymbol.test(text[0]!)&&wordOrPunctuation.test(before)?' ':''
+    }
+    const pre=(item||wordOrSymbol.test(text[0]!))&&(previousItem||wordOrPunctuation.test(before))?' ':''
     const signedValue=(after==='+'||after==='-'||after==='−')&&/[0-9]/.test(s[b+1]??'')&&b!==end
-    const post=!mark&&wordOrPunctuation.test(text.at(-1)!)&&(signedValue||wordOrSymbol.test(after)||text.endsWith(':')&&s[end]==='<'&&s[end+1]!=='/')?' ':''
+    const post=!mark&&(item||wordOrPunctuation.test(text.at(-1)!))&&(signedValue||wordOrSymbol.test(after)||text.endsWith(':')&&b!==end&&s[end]==='<'&&s[end+1]!=='/'&&s[end+1]!=='\\')?' ':''
     const suffix=punctuation[mark]??mark
     last=end
+    lastItem=item&&!suffix&&!post
     tail=(suffix||post||text).at(-1)!
     return pre+text+post+tags+suffix
   })
@@ -58,7 +69,7 @@ const hanRun=/[\p{Script=Han}々ー・「」『』，。？！：、；“”《
 const dropLine=/(?:(\d{1,5})⟪010133⟫|⟪022781⟫)(?:(⟪014713⟫)|⟪019728⟫(⟪\d{6}⟫|⟦[a-z]\d{5}⟧))?⟪011871⟫(\d{1,9})⟪007061⟫/g
 const shopLine=/(\d{1,5})⟪015858⟫\((\d{1,14})⟪000047⟫\)/g
 const normalize=(s:string)=>s.normalize('NFKC').toLowerCase().trim().replace(/[\u2018\u2019]/g,"'").replace(/\s+/g,' ')
-const quotes=(s:string)=>s.replace(/'/g,'’').replace(/"/g,'”')
+const quotes=(s:string)=>s.replaceAll("'∞'","‘∞’").replace(/'/g,'’').replace(/"/g,'”')
 const refs=(id:string)=>'⟦'+id+'⟧'
 export const labelFile=(group:string,language:Language)=>group.replace('/','/'+language+'/')+'.json'
 export function assertLabel(id:string,caption:unknown):asserts caption is string{
@@ -80,7 +91,8 @@ function safeAliases(){
       addTo(exact,name,token)
       addTo(folded,normalize(name),token)
     },
-    get(name:string){return exact.get(name)??exact.get(name.trim())??folded.get(normalize(name))??''}
+    get(name:string){return exact.get(name)??exact.get(name.trim())??folded.get(normalize(name))??''},
+    ambiguous(name:string){return (exact.get(name)??exact.get(name.trim())??folded.get(normalize(name)))===''}
   }
 }
 function checkInput(data:unknown,level=0):void{
@@ -107,6 +119,8 @@ export class Catalog{
   readonly duels:LangMap<string>
   readonly city:LangMap<string>
   readonly songPanel:LangMap<string>
+  readonly fireseedPanel:LangMap<string>
+  readonly questPanel:LangMap<string>
   readonly typing:LangMap<string>
   readonly appearance:LangMap<string>
   readonly eventText:EventText
@@ -175,7 +189,9 @@ export class Catalog{
       }
     }
     const guide:Record<string,string[]>=change?.file==='ui/guide.json'?JSON.parse(change.body):load(path.join(base,'ui/guide.json'))
-    for(let i=1;i<=10;i++){
+    const captions=Object.keys(guide).length
+    if(captions<24)throw Error('Incomplete guide captions')
+    for(let i=1;i<=captions;i++){
       const id='q'+String(i).padStart(5,'0')
       const row=guide[id]
       if(!Array.isArray(row)||row.length!==languages.length)throw Error('Missing guide caption '+id)
@@ -204,6 +220,8 @@ export class Catalog{
     this.duels=browserTemplates('ui/duels.json')
     this.city=browserTemplates('ui/city.json')
     this.songPanel=browserTemplates('ui/song-panel.json')
+    this.fireseedPanel=browserTemplates('ui/fireseeds.json')
+    this.questPanel=browserTemplates('ui/quest-panel.json')
     this.typing=byLanguage(lang=>typewriter(typing,languages.indexOf(lang)))
     this.appearance=byLanguage(lang=>{
       const text=this.render(wardrobe,lang)
@@ -238,7 +256,7 @@ export class Catalog{
   }
   render(s:string,lang:Language){
     if(!markers.test(s))return s
-    if(/q\d{5}/i.test(s))s=s.replace(roseCodes,(all,id)=>{
+    if(/rose\d{5}/i.test(s))s=s.replace(roseCodes,(all,id)=>{
       const mask=roseMask(this.title(lang,'i'+id),lang)
       return all.startsWith('%')?encodeURIComponent(mask):mask
     })
@@ -277,13 +295,23 @@ export class Catalog{
   recipe(post:Fields,lang:Language,approved:{iid:unknown,itm:unknown}[]):Fields{
     const result={...post}
     const aliases=safeAliases()
-    for(const row of approved)aliases.add(String(row.itm),String(row.itm)+'⟬r'+row.iid+'⟭')
+    const products=new Map<string,string>()
+    for(const row of approved){
+      const label=String(row.itm)
+      const canonical=label+'⟬r'+row.iid+'⟭'
+      products.set('@r'+row.iid,canonical)
+      aliases.add(label,canonical)
+    }
     for(let i=0;i<5;i++){
       const name='vsname'+i
       const raw=value(post,name)
       if(!raw.trim())continue
       const direct=raw.trim().replace(/^@/,'')
-      result[name]=this.canonical.get(direct)||this.items[lang].get(raw)||aliases.get(raw)||raw.trim()
+      const selected=products.get(raw.trim())
+      if(!selected&&/^@r\d+$/u.test(raw.trim()))throw new Notice('recipe_unknown')
+      const builtin=this.canonical.get(direct)||this.items[lang].get(raw)
+      if(!selected&&!builtin&&aliases.ambiguous(raw))throw new Notice('recipe_ambiguous')
+      result[name]=selected||builtin||aliases.get(raw)||raw.trim()
     }
     return result
   }
@@ -295,6 +323,10 @@ export class Catalog{
       if(!id)throw new Notice('field_value')
       out.songkind=id
     }
+    // A Ventriloquism menu mixes song IDs with fixed signals (G, D, F,
+    // birdsong and random). Only song IDs need an internal reference.
+    const sound=value(post,'tl_v_sound')
+    if(/^s\d{5}$/.test(sound)&&this.labels[lang][sound])out.tl_v_sound=refs(sound)
     if(value(post,'usemode')==='supernametag'){
       const input=value(post,'rename')
       if(input){
@@ -332,7 +364,9 @@ export class Catalog{
       cache.set(key,body.replaceAll('/* buffalo:typewriter */',()=>this.typing[lang])
         .replaceAll('/* buffalo:duels */{}',()=>this.duels[lang])
         .replaceAll('/* buffalo:city */{}',()=>this.city[lang])
-        .replaceAll('__BUFFALO_SIS_TEXT__',()=>this.songPanel[lang]))
+        .replaceAll('__BUFFALO_SIS_TEXT__',()=>this.songPanel[lang])
+        .replaceAll('__BUFFALO_SEED_TEXT__',()=>this.fireseedPanel[lang])
+        .replaceAll('__BUFFALO_PANEL_TEXT__',()=>this.questPanel[lang]))
     }
     return cache.get(key)!
   }

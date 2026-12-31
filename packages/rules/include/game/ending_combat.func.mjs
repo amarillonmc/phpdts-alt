@@ -1,3 +1,4 @@
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · include/game/ending_combat.func.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -246,7 +247,7 @@ export default function run(c, $) {
       }
       if (R.bool((R.bool((R.bool((R.bool(c.f.erc_has($.source, "npc_steam_guard")) && R.bool(!R.bool(!R.bool(R.lookup($.source, "type")))))) && R.bool((R.cmp(R.at($.source, "hp"), 0) > 0)))) && R.bool((R.cmp(R.at($.source, "hp"), R.at($.source, "mhp")) < 0))))) {
         R.child(R.slot($, "source"), "hp").value = R.copy(R.at($.source, "mhp"));
-        R.modify(R.slot($, "log"), ".", ("<span class=\"clan\">" + R.str(R.at($.source, "name")) + "⟪019904⟫100%⟪025703⟫」</span><br>"));
+        R.modify(R.slot($,"log"),".",'<span class="clan">'+R.str(event("ercBoiler",{actor:R.at($.source,"name")}))+'</span>'+"<br>");
       }
       if (R.bool((R.bool(c.f.erc_has($.source, "npc_talisman")) && R.bool(!R.bool(!R.bool(R.lookup($.source, "type"))))))) {
         if (R.bool((R.bool(!R.bool((R.lookup(R.lookup($.source, "clbpara", true), "talisman_layers") != null))) || R.bool((R.bool(!R.bool(!R.bool(R.lookup(R.lookup($.source, "clbpara", true), "talisman_ready")))) && R.bool((R.cmp(R.at(R.at($.source, "clbpara"), "talisman_ready"), $.now) <= 0))))))) {
@@ -276,7 +277,7 @@ export default function run(c, $) {
           R.child(R.child(R.slot($, "target"), "clbpara"), "nightmare_layers").value = 0;
           R.modify(R.slot($, "log"), ".", "<span class=\"purple\">⟪019906⟫</span><br>");
         } else if (R.bool((R.bool(R.eq($.nl, 5)) || R.bool(R.eq($.nl, 8))))) {
-          R.modify(R.slot($, "log"), ".", ("<span class=\"purple\">⟪019907⟫ " + R.str($.nl) + "/10⟪019908⟫</span><br>"));
+          R.modify(R.slot($,"log"),".",'<span class="purple">'+R.str(event("ercWhisper",{level:$.nl}))+'</span>'+"<br>");
         }
       }
       if (R.bool((R.bool(!R.bool(R.lookup($.target, "type"))) && R.bool(!R.bool(!R.bool(R.lookup($.source, "type"))))))) {
@@ -294,12 +295,12 @@ export default function run(c, $) {
           R.child(R.child(R.child(R.slot($, "target"), "clbpara"), "animal_debuff"), $.i).value = R.copy(c.f.min(20, R.add(R.at(R.at(R.at($.target, "clbpara"), "animal_debuff"), $.i), 1)));
           $.lv = R.int(R.at(R.at(R.at($.target, "clbpara"), "animal_debuff"), $.i));
           if (R.bool((R.bool(R.eq($.i, 1, true)) && R.bool(c.f.in_array($.lv, R.list([1, 4, 8]), true))))) {
-            R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">" + R.str(R.at($.source, "name")) + "⟪019909⟫</span><br>"));
+            R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("ercStall",{actor:R.at($.source,"name")}))+'</span>'+"<br>");
           } else if (R.bool((R.bool(R.eq($.i, 2, true)) && R.bool((R.cmp($.lv, 3) <= 0))))) {
             $.jwords = R.dict([1, "⟪019910⟫", 2, "⟪019911⟫", 3, "⟪019912⟫"]);
-            R.modify(R.slot($, "log"), ".", (R.str((R.str((R.str((R.str("<span class=\"") + R.str((R.bool((R.cmp($.lv, 3) >= 0)) ? "red" : "yellow")))) + R.str(("\">" + R.str(R.at($.source, "name")) + "⟪019913⟫")))) + R.str(R.at($.jwords, $.lv)))) + R.str("</span><br>")));
+            R.modify(R.slot($,"log"),".",(R.cmp($.lv,3)>=0?'<span class="red">'+R.str(event("ercLock",{actor:R.at($.source,"name"),words:R.at($.jwords,$.lv)}))+'</span>':'<span class="yellow">'+R.str(event("ercLock",{actor:R.at($.source,"name"),words:R.at($.jwords,$.lv)}))+'</span>')+"<br>");
           } else if (R.bool((R.bool(R.eq($.i, 4, true)) && R.bool(c.f.in_array($.lv, R.list([1, 3, 6]), true))))) {
-            R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">" + R.str(R.at($.source, "name")) + "⟪019914⟫</span><br>"));
+            R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("ercFan",{actor:R.at($.source,"name")}))+'</span>'+"<br>");
           }
         }
         if (R.bool((R.bool(c.f.erc_has($.source, "npc_fighting_spirit")) && R.bool(!R.bool((R.lookup(R.lookup($.target, "clbpara", true), "animal_spirit") != null)))))) {
@@ -825,11 +826,11 @@ export default function run(c, $) {
             $.capped = R.copy(c.f.max(1, (R.num(R.at($.pd, "hp")) - R.num(R.int(c.f.ceil((R.num(R.at($.pd, "mhp")) * R.num($.floor))))))));
             if (R.bool((R.cmp($.damage, $.capped) > 0))) {
               $.damage = R.copy($.capped);
-              R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">" + R.str(R.at($.pa, "name")) + "⟪019946⟫</span><br>"));
+              R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("ercPunchHeld",{actor:R.at($.pa,"name")}))+'</span>'+"<br>");
             }
           } else if (R.bool((R.cmp(c.f.diceroll(99), 70) < 0))) {
             $.damage = R.copy(c.f.max($.damage, R.at($.pd, "hp")));
-            R.modify(R.slot($, "log"), ".", ("<span class=\"red\">" + R.str(R.at($.pa, "name")) + "⟪019947⟫</span><br>"));
+            R.modify(R.slot($,"log"),".",'<span class="red">'+R.str(event("ercGauntlets",{actor:R.at($.pa,"name")}))+'</span>'+"<br>");
           }
         } else if (R.bool(c.f.erc_pay(R.slot($, "pa"), 30, 30))) {
           R.modify(R.slot($, "damage"), "*", 1.25);
@@ -856,7 +857,7 @@ export default function run(c, $) {
           R.child(R.child(R.slot($, "pd"), "clbpara"), "talisman_ready").value = R.add($.now, c.f.erc_config("shield_cooldown", 120));
         }
         if (R.bool((R.bool(!R.bool(!R.bool(R.lookup($.pd, "type")))) && R.bool(R.eq((R.lookup($.pd, "name", true) ?? ""), "⟦n00219⟧", true))))) {
-          R.modify(R.slot($, "log"), ".", ("<span class=\"clan\">⟪019949⟫ " + R.str($.rem_talisman) + " ⟪019950⟫</span><br>"));
+          R.modify(R.slot($,"log"),".",'<span class="clan">'+R.str(event("ercTalisman",{count:$.rem_talisman}))+'</span>'+"<br>");
         } else {
           R.modify(R.slot($, "log"), ".", "⟪019951⟫<br>");
         }
@@ -1019,7 +1020,7 @@ export default function run(c, $) {
           if (R.bool(R.eq(R.int(R.at($.pa, "type")), 39))) {
             R.child(R.child(R.slot($, "pd"), "clbpara"), "blood_poison").value = R.copy(c.f.min(4, R.add((R.lookup(R.lookup($.pd, "clbpara", true), "blood_poison", true) ?? 0), 1)));
             $.bp = R.int(R.at(R.at($.pd, "clbpara"), "blood_poison"));
-            R.modify(R.slot($, "log"), ".", ("<span class=\"purple\">⟪019970⟫ " + R.str($.bp) + " ⟪019971⟫</span><br>"));
+            R.modify(R.slot($,"log"),".",'<span class="purple">'+R.str(event("ercBlood",{level:$.bp}))+'</span>'+"<br>");
           } else if (R.bool(R.eq((R.lookup($.pa, "name", true) ?? ""), "⟦n00220⟧", true))) {
             R.modify(R.slot($, "log"), ".", "<span class=\"ltcrimson\">⟪019972⟫</span><br>");
           }
@@ -1052,7 +1053,7 @@ export default function run(c, $) {
         $.before_sp_val = R.int((R.lookup(R.lookup($.pd, "clbpara", true), "animal_spirit", true) ?? 100));
         R.child(R.child(R.slot($, "pd"), "clbpara"), "animal_spirit").value = R.copy(c.f.max(0, (R.num($.before_sp_val) - R.num(c.f.erc_config("spirit_loss", 8)))));
         if (R.bool((R.bool((R.bool(!R.bool(!R.bool(R.lookup($.pa, "type")))) && R.bool(!R.bool(R.lookup($.pd, "type"))))) && R.bool((R.bool((R.bool((R.cmp($.before_sp_val, 50) > 0)) && R.bool((R.cmp(R.at(R.at($.pd, "clbpara"), "animal_spirit"), 50) <= 0)))) || R.bool((R.bool((R.cmp($.before_sp_val, 0) > 0)) && R.bool((R.cmp(R.at(R.at($.pd, "clbpara"), "animal_spirit"), 0) <= 0))))))))) {
-          R.modify(R.slot($, "log"), ".", ("<span class=\"clan\">" + R.str(R.at($.pa, "name")) + "⟪019974⟫ " + R.str(R.at(R.at($.pd, "clbpara"), "animal_spirit")) + "%⟪026051⟫</span><br>"));
+          R.modify(R.slot($,"log"),".",'<span class="clan">'+R.str(event("ercSpirit",{actor:R.at($.pa,"name"),spirit:R.at(R.at($.pd,"clbpara"),"animal_spirit")}))+'</span>'+"<br>");
         }
       }
       if (R.bool((R.bool(c.f.erc_has($.pd, "npc_fighting_spirit")) && R.bool((R.lookup(R.lookup($.pa, "clbpara", true), "animal_spirit") != null))))) {
@@ -1075,7 +1076,7 @@ export default function run(c, $) {
         c.f.erc_damage_equipment(R.slot($, "pd"), (R.bool(!R.bool(!R.bool(R.lookup($.pa, "type")))) ? 5 : 2), false);
         R.child(R.child(R.slot($, "pd"), "clbpara"), "gnaw_hits").value = R.add((R.lookup(R.lookup($.pd, "clbpara", true), "gnaw_hits", true) ?? 0), 1);
         if (R.bool((R.bool(!R.bool(!R.bool(R.lookup($.pa, "type")))) && R.bool(!R.bool(R.lookup($.pd, "type")))))) {
-          R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">" + R.str(R.at($.pa, "name")) + "⟪019975⟫</span><br>"));
+          R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("ercWrench",{actor:R.at($.pa,"name")}))+'</span>'+"<br>");
         }
       }
       if (R.bool(c.f.severe_curse($.pd, "betrayal"))) {
@@ -1392,7 +1393,7 @@ export default function run(c, $) {
         R.child(R.slot($, "thief"), "wep_skill").value = R.copy(c.f["revattr\\get_wep_skill"](R.slot($, "thief")));
         R.child(R.slot($, "thief"), "wep_name").value = R.copy(R.at($.thief, "wep"));
       }
-      R.modify(R.slot($, "log"), ".", (R.str((R.str("<span class=\"purple\">OMICRON ⟪019986⟫") + R.str(R.at($.item, "itm")))) + R.str("⟪019987⟫</span><br>")));
+      R.modify(R.slot($,"log"),".",'<span class="purple">'+R.str(event("ercSteal",{item:R.at($.item,"itm")}))+'</span>'+"<br>");
       return null;
     } finally { R.release($); }
   });
@@ -1410,7 +1411,7 @@ export default function run(c, $) {
       _loop23: for (const _loop23Key of R.keys(_loop23Source)) {
         c.tick();
         $.entry = R.copy(_loop23Source[_loop23Key]);
-        $.pid = R.int(R.at($.entry, "owner"));
+        $.pid = R.int(R.at($.entry, "owner")); if (["WN","DN"].includes(R.at(R.at($.entry,"item"),"itmk"))) continue;
         if (R.bool(R.eq($.pid, R.int(R.at($.killer, "pid"))))) {
           R.alias(R.slot($, "owner"), R.slot($, "killer"));
         } else {
@@ -1517,7 +1518,7 @@ export default function run(c, $) {
           }
           $.sk_label = R.copy(c.f.erc_animal_skill_label($.skill));
           if (R.bool($.stripped_any)) {
-            R.modify(R.child(R.temp(c.globals), "log"), ".", (R.str((R.str((R.str((R.str("<span class=\"lime\">⟪019990⟫ ") + R.str(R.at($.victim, "name")))) + R.str(" ⟪019991⟫"))) + R.str($.sk_label))) + R.str("⟪019992⟫</span><br>")));
+            R.modify(R.child(R.temp(c.globals),"log"),".",'<span class="lime">'+R.str(event("ercFormation",{actor:R.at($.victim,"name"),skill:$.sk_label}))+'</span>'+"<br>");
           }
           if (R.bool(!R.bool(R.lookup(R.lookup($.victim, "clbpara", true), "kiko_wander_defeat")))) {
             c.f.addnews((R.lookup(c.globals, "now", true) ?? c.f.time()), "animal_strip", (R.lookup($.killer, "name", true) ?? "⟪010362⟫"), R.at($.victim, "name"), $.sk_label);
@@ -1533,7 +1534,7 @@ export default function run(c, $) {
         R.child(R.slot($, "killer"), "sp").value = R.copy(c.f.min(R.at($.killer, "msp"), R.add(R.at($.killer, "sp"), R.int(c.f.round(R.arithmetic((R.num(R.at($.killer, "msp")) * R.num($.kill_sp)), "/", 100))))));
         c.f.erc_cap_sp(R.slot($, "killer"));
         if (R.bool((R.cmp(R.at($.killer, "sp"), $.before_sp) > 0))) {
-          R.modify(R.child(R.temp(c.globals), "log"), ".", (R.str((R.str("<span class=\"lime\">⟪019993⟫ ") + R.str((R.num(R.at($.killer, "sp")) - R.num($.before_sp))))) + R.str(" ⟪010349⟫</span><br>")));
+          R.modify(R.child(R.temp(c.globals),"log"),".",'<span class="lime">'+R.str(event("ercWind",{sp:R.num(R.at($.killer,"sp"))-R.num($.before_sp)}))+'</span>'+"<br>");
         }
       }
       if (R.bool((R.bool((R.bool(!R.bool(R.lookup($.killer, "type"))) && R.bool(c.f.erc_has($.killer, "npc_dimension_theft")))) && R.bool(c.f.erc_pay(R.slot($, "killer"), 40, 35))))) {
@@ -1550,7 +1551,7 @@ export default function run(c, $) {
         _loop31: for (const _loop31Key of R.keys(_loop31Source)) {
           c.tick();
           $.slot = R.copy(_loop31Source[_loop31Key]);
-          $.item = R.copy(c.f.erc_slot_item($.victim, $.slot));
+          $.item = R.copy(c.f.erc_slot_item($.victim, $.slot)); if (["WN","DN"].includes(R.at($.item,"itmk"))) continue;
           if (R.bool((R.bool((R.bool((R.bool((R.bool(!R.bool(!R.bool(R.lookup($.item, "itms")))) && R.bool(!R.bool(!R.bool(R.lookup($.item, "itm")))))) && R.bool(!R.bool(c.f.preg_match("/^(Q|ZB)/", R.at($.item, "itmk")))))) && R.bool(!R.bool(R.lookup(c.f.get_itmpara(R.at($.item, "itmpara")), "quest"))))) && R.bool(!R.bool((R.bool(R.eq($.slot, "arb")) && R.bool(R.eq(R.int((R.lookup($.victim, "race", true) ?? 0)), 2)))))))) {
             R.child(R.slot($, "slots")).value = R.copy($.slot);
           }

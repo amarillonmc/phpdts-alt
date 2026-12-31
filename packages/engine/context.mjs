@@ -3,6 +3,7 @@ import {Resources,idOf} from './resources.mjs'
 import {constants,primitives} from './primitives.mjs'
 import {objects} from './objects.mjs'
 import {defaults} from './library.mjs'
+import {wageDescription} from './mercenaries.mjs'
 import {chance} from './chance.mjs'
 import {applyEffect,field,condition} from './skills.mjs'
 class Finish extends Error {
@@ -67,7 +68,10 @@ export class RuleContext {
   }
   searchItem(name,query){return this.options.findItem?.(name,query)?0:false}
   hasGrant(key){return this.options.grants?.includes(key)===true}
-  table(id,key){return (this.options.library??defaults()).table(id,key)}
+  table(id,key){
+    const data=(this.options.library??defaults()).table(id,key)
+    return key==='cskills'?wageDescription(this,data):data
+  }
   tick(){if(--this.budget<0)throw RangeError('Rule execution exceeded iteration budget')}
   constant(k){return Object.hasOwn(this.constants,k)?this.constants[k]:k}
   localStatic(fn,name,init){

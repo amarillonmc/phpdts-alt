@@ -118,7 +118,27 @@ export async function inspectCity({base,executablePath,password,username,shots,l
     assert.equal(free.buildings.length,3)
     const {building_id:bid,fireseed_id:fid}=free.pulled[0]
     await close()
+    // Deliver a real paid draw to the server and discard its first reply.
+    // The browser must retry with the same receipt, not buy another bundle.
+    const seen=[]
+    let accepted
+    const lostReply=async route=>{
+      const req=route.request()
+      if(req.method()!=='POST'||req.postDataJSON().action!=='gacha')return route.continue()
+      seen.push(req.headers()['x-dts-request'])
+      if(seen.length>1)return route.continue()
+      const response=await route.fetch()
+      assert.equal(response.status(),200)
+      accepted=(await response.json()).state
+      await route.abort('connectionreset')
+    }
+    await page.route('**/build.php',lostReply)
     const paid=await send('gacha',()=>button('gacha','[data-count="10"][data-pool="deep"]').click())
+    await page.unroute('**/build.php',lostReply)
+    assert.equal(seen.length,2)
+    assert.match(seen[0],/^[a-f0-9]{32}$/)
+    assert.equal(seen[0],seen[1])
+    assert.deepEqual(paid,accepted)
     // Ten deep drills cost 80% of 10×30. Achievement 663 pays 50 once.
     const firstSSR=paid.fireseeds.some(f=>f.rarity==='SSR')&&!free.fireseeds.some(f=>f.rarity==='SSR')
     assert.equal(paid.credits2,free.credits2-240+(firstSSR?50:0))

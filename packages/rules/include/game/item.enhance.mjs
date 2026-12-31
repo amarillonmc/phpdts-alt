@@ -1,3 +1,4 @@
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · include/game/item.enhance.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -14,7 +15,7 @@ export default function run(c, $) {
       R.alias(R.slot($, "itme"), R.slot($, R.str((R.str("itme") + R.str($.itmn)))));
       R.alias(R.slot($, "itms"), R.slot($, R.str((R.str("itms") + R.str($.itmn)))));
       R.alias(R.slot($, "itmsk"), R.slot($, R.str((R.str("itmsk") + R.str($.itmn)))));
-      R.modify(R.slot($, "log"), ".", ("⟪021574⟫<span class=\"red\">" + R.str($.itm) + "</span>⟪025703⟫<br>"));
+      R.modify(R.slot($,"log"),".",event("actionTake",{item:'<span class="red">'+R.str($.itm)+'</span>'})+"<br>");
       if (R.bool(R.eq(c.f.strpos($.itmk, "MA"), 0, true))) {
         $.att_min = 500;
         $.att_limit = 2500;
@@ -92,12 +93,12 @@ export default function run(c, $) {
         $.mdname = "⟪019322⟫";
       }
       if (R.bool((R.cmp($.mefct, 0) > 0))) {
-        R.modify(R.slot($, "log"), ".", ("⟪021577⟫<br>⟪001792⟫" + R.str($.mdname) + "⟪021578⟫<span class=\"yellow\">" + R.str($.mefct) + "</span>⟪010352⟫<br>"));
+        R.modify(R.slot($,"log"),".","⟪021577⟫<br>"+event("actionImprove",{stat:$.mdname,amount:'<span class="yellow">'+R.str($.mefct)+'</span>'})+"<br>");
       } else if (R.bool(R.eq($.mefct, 0))) {
         R.modify(R.slot($, "log"), ".", "⟪021580⟫<br>⟪021579⟫<br>");
       } else {
         $.mefct = (-R.num($.mefct));
-        R.modify(R.slot($, "log"), ".", ("⟪021580⟫<br>⟪021581⟫<br>⟪001792⟫" + R.str($.mdname) + "⟪021582⟫<span class=\"red\">" + R.str($.mefct) + "</span>⟪010352⟫<br>"));
+        R.modify(R.slot($,"log"),".","⟪021580⟫<br>⟪021581⟫<br>"+event("actionWeaken",{stat:$.mdname,amount:'<span class="red">'+R.str($.mefct)+'</span>'})+"<br>");
       }
       if (R.bool(R.eq(c.f.strpos($.itmk, "ME"), 0, true))) {
         if (R.bool((R.cmp($.exp, $.upexp) >= 0))) {
@@ -108,7 +109,7 @@ export default function run(c, $) {
       if (R.bool(!R.eq($.itms, $.nosta))) {
         R.increment(R.slot($, "itms"), -1, true);
         if (R.bool((R.cmp($.itms, 0) <= 0))) {
-          R.modify(R.slot($, "log"), ".", ("<span class=\"red\">" + R.str($.itm) + "</span>⟪021479⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("itemSpent",{item:'<span class="red">'+R.str($.itm)+'</span>'})+"<br>");
           $.itm = R.copy(($.itmk = R.copy(($.itmsk = ""))));
           $.itme = R.copy(($.itms = 0));
         }

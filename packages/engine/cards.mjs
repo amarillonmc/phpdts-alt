@@ -1,6 +1,14 @@
 import * as R from './values.mjs'
 import {jsonStringify} from './codecs.mjs'
 import {paired} from './settlements.mjs'
+import {event} from './events.mjs'
+
+// Single-player matches omit the name list. A live player (or a mirror)
+// whose username is "You" is still a named third-person subject.
+export function cardLine(c,m,side,key,fields={}){
+  return R.int(side)===0&&m.names?.[side]==null?event(key+'Self',fields):
+    event(key,{actor:c.f.fcg_side_name(m,side),...fields})
+}
 
 // Worlds start empty. A live catalogue belongs to its operators and does
 // not need old MySQL schema upgrades or display-name based replacements.

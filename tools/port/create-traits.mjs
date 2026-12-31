@@ -8,7 +8,20 @@ import {originals,banks,traits,patterns,selectors,csvData,elevatorItems,ref,item
 function save(rel,content){
   const filename=path.join('resources',rel)
   fs.mkdirSync(path.dirname(filename),{recursive:true})
-  if(textCheck(content)&&(!fs.existsSync(filename)||process.argv.includes('--replace')))fs.writeFileSync(filename,content)
+  textCheck(content)
+  if(process.argv.includes('--append')){
+    // A follow-up extraction must never revert the operator's edited names,
+    // rule traits, loot tables or recipe rows.
+    if(!/^(?:traits|names\/zh-Hans)\/[\w-]+\.json$/.test(rel))return
+    const base=fs.readFileSync(filename,'utf8').trimEnd()
+    const previous=JSON.parse(base)
+    const additions=Object.entries(JSON.parse(content)).filter(([key])=>!Object.hasOwn(previous,key))
+    if(additions.length){
+      const extra=additions.map(([k,v])=>'  '+JSON.stringify(k)+': '+JSON.stringify(v)).join(',\n')
+      fs.writeFileSync(filename,base.slice(0,-1).trimEnd()+(Object.keys(previous).length?',':'')+'\n'+extra+'\n}\n')
+      console.log('Appended',rel,additions.length)
+    }
+  }else if(!fs.existsSync(filename)||process.argv.includes('--replace'))fs.writeFileSync(filename,content)
 }
 function textCheck(s){if(s.includes('\0'))throw Error('Binary input');return true}
 const database={},content={}

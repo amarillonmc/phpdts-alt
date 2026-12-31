@@ -1,0 +1,90 @@
+/* This file is loaded only for the recipe, construct and projection pages. */
+body :is(.subtitle,.title,.bf-page,#footer,center,#vnlogs,details,form,.ach_box){
+  box-sizing:border-box;min-width:0;max-width:100%;margin-inline:auto;overflow-wrap:anywhere
+}
+body center{width:100%;max-width:1360px;padding-inline:clamp(8px,2.4vw,36px);line-height:1.55}
+body center .ach_box{width:min(100%,560px)!important;max-width:100%!important}
+body center :is(.ach_box table,.ach_box td,.ach-cont){max-width:100%;box-sizing:border-box;white-space:normal}
+body center img{max-width:100%}
+body center :is(#vmixtips,#vmixc2,#vmixlog,#vmixprint,#vlog){max-width:75ch;margin:5px auto;line-height:1.55}
+body center :is(#vmixtips,#vlog){text-wrap:pretty}
+body center details{margin-block:14px!important;padding:7px;max-width:980px}
+body center details[open]{background:#060d167d;border:1px solid #53677d55}
+body center summary{padding:4px}
+body center form :is(button,input,select),body center #vnlogs input{max-width:100%;box-sizing:border-box;min-width:0}
+body center :is(button,input[type=button],input[type=submit]){cursor:pointer;min-height:34px;white-space:normal;padding:5px 11px;margin-block:3px}
+body center form :is(input[type=number],input[type=text],select){width:100%!important;min-height:34px;max-width:100%}
+body center .bf-submission{box-sizing:border-box;max-width:100%;margin-inline:auto}
+body center .bf-submission td{overflow-wrap:anywhere;white-space:normal;line-height:1.45}
+body center .bf-ingredient:not(:empty){display:block;font-size:.95em;color:var(--bf-mint,#8fefc5);padding-top:2px}
+html:is([data-theme=universal],[data-theme=nouveau]) .bf-page>.subtitle{margin:18px auto 10px}
+html[data-theme=universal] center :is(#vmixc2,#vmixtips){font-size:15px}
+html[data-theme=universal] center :is(#vmixc2,.yellow){color:var(--bf-fire)}
+html[data-theme=universal] center :is(.grey,#vmixtips){color:var(--bf-soft)}
+html[data-theme=universal] center :is(button[name=action][value=save],input[data-publish]){background:#145447;border-color:#339379;padding-inline:20px}
+body center .bf-entry-grid{
+  display:block;max-width:1210px;width:100%;margin-block:12px;border-spacing:0
+}
+body center .bf-entry-grid:has(input[name=vsname0]) tr{grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr))}
+body center .bf-entry-grid tbody{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+body center .bf-entry-grid tr{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,218px),1fr));align-items:start;
+  background:var(--bf-card,#070e18af);padding:12px;gap:12px;border:1px solid var(--bf-line,#8a699375);border-radius:7px
+}
+body center .bf-entry-grid tr:first-child,body center .bf-entry-grid td.b3.bf-flow,body center .bf-entry-grid+br{display:none}
+body center .bf-entry-grid td.b3{
+  display:block;padding:0;text-align:start;min-width:0!important;max-width:none!important;width:auto;height:auto;
+  color:inherit;background:transparent;border:0;box-sizing:border-box
+}
+body center .bf-entry-grid td.b3[data-column]::before{
+  content:attr(data-column);display:block;text-align:start;font-weight:600;line-height:1.35;
+  color:var(--bf-soft,#e9c6eb);margin-bottom:5px;grid-column:1/-1
+}
+body center .bf-entry-grid td.b3.bf-attributes{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:4px
+}
+body center .bf-attributes input[type=button]{margin:0;min-width:32px}
+body center .bf-entry-grid [id^=tmpsk]{line-height:1.5;overflow-wrap:anywhere}
+body center .bf-entry-grid [id^=tmpsk]:empty::after{content:"—"}
+html[data-theme=universal] body :is(.subtitle,center,#vmixtips,#vmixc2,summary,details){font-family:var(--bf-font)}
+html[data-theme=universal] body .subtitle{font-size:clamp(21px,2.1vw,28px);font-weight:650;line-height:1.35}
+@media(min-width:990px){
+  body center .bf-entry-grid:has([name=vrk]) tr{grid-template-columns:repeat(12,minmax(0,1fr))}
+  body center .bf-entry-grid:has([name=vrk]) td.b3{grid-column:span 3}
+  body center .bf-entry-grid:has([name=vrk]) td.b3:has([name=vre],[name=vrs]){grid-column:span 2}
+  body center .bf-entry-grid:has([name=vrk]) td.b3:has([name=vrname]){grid-column:span 4}
+  body center .bf-entry-grid:has([name=vrk]) td.b3:is(.bf-attributes,:has(#tmpsk)){grid-column:span 5}
+  body center .bf-entry-grid:has([name=vrk]) td.b3:has([name=vrk]){grid-column:span 3}
+  body center .bf-entry-grid:has(#vn_npc_level) tr{grid-template-columns:1.5fr 1.6fr repeat(4,1fr)}
+}
+@media(max-width:1180px){
+  body center table.bf-submission:not(.bf-entry-grid),
+  body center .bf-submission:not(.bf-entry-grid)>tbody{
+    display:block;width:100%;max-width:100%;box-sizing:border-box
+  }
+  body center .bf-submission:not(.bf-entry-grid) tr{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));
+    background:var(--bf-card,#070e18af);padding:10px;gap:8px;
+    margin-block:10px;border:1px solid var(--bf-line,#8a699375);border-radius:6px;max-width:100%;box-sizing:border-box
+  }
+  body center .bf-submission:not(.bf-entry-grid) tr:first-child,body center .bf-submission:not(.bf-entry-grid) td.b3.bf-flow{display:none}
+  body center .bf-submission:not(.bf-entry-grid) td.b3{
+    display:block;width:auto;max-width:none!important;min-width:0!important;text-align:start;
+    padding:3px;box-sizing:border-box;background:transparent;border:0
+  }
+  body center .bf-submission:not(.bf-entry-grid) td.b3[data-column]::before{
+    content:attr(data-column);display:block;font-weight:600;font-size:.92em;color:var(--bf-soft,#e9c6eb);margin-bottom:3px
+  }
+}
+@media(max-width:810px){
+  body center .bf-entry-grid tbody:has(>tr:nth-child(3)){grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr))}
+  body center .bf-entry-grid tr{grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr))}
+  body #footer :is(table,tbody,tr,td){display:block;max-width:100%;width:auto;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere}
+  body center :is(.ach_box table,.ach_box tbody,.ach_box tr,.ach_box td){display:block;width:auto!important;min-width:0;height:auto!important;margin-inline:auto;padding:5px!important}
+  body center :is(input[type=text],input[type=number],select){font-size:16px!important}
+}
+@media(max-width:450px){
+  body center .bf-submission:not(.bf-entry-grid) tr{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body center .bf-submission:not(.bf-entry-grid) td:has(form){grid-column:1/-1}
+  body center .bf-entry-grid .bf-attributes select{padding-inline:3px}
+}

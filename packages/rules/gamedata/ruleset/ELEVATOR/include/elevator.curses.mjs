@@ -1,3 +1,4 @@
+import {event} from "../../../../../engine/events.mjs"
 // BUFFALO · gamedata/ruleset/ELEVATOR/include/elevator.curses.php · f9b507c
 import * as R from "../../../../../engine/values.mjs"
 
@@ -84,7 +85,7 @@ export default function run(c, $) {
           } else {
             $.flavor = R.copy((R.bool(R.eq($.key, "erosion", true)) ? "⟪008138⟫" : "⟪008139⟫"));
           }
-          c.f.elevator_personal(R.slot($, "p"), (R.str((R.str((R.str((R.str(R.at(c.f.elevator_curse_names(), $.key)) + R.str("⟪008140⟫"))) + R.str(R.at(R.at($.s, "curses"), $.key)))) + R.str("⟪008141⟫"))) + R.str($.flavor)));
+          c.f.elevator_personal(R.slot($,"p"),event("elCurseGain",{name:c.f.elevator_curse_names()[$.key],level:$.s.curses[$.key],story:$.flavor}));
         }
         R.child(R.slot($, "s"), "curse_depth").value = R.copy(c.f.max((R.lookup($.s, "curse_depth", true) ?? 0), $.depth));
         c.f.elevator_endless_offer(R.slot($, "p"));
@@ -107,6 +108,7 @@ export default function run(c, $) {
       }
       R.child(R.slot($, "s"), "curse_claimed").value = R.add((R.lookup($.s, "curse_claimed", true) ?? 0), 1);
       R.remove($.s, "endless_step");
+      c.liftChoice = {depth:R.int($.offer.depth), choice:1+R.int($.choice), text:c.f.elevator_skill_description($.offer.choices[$.choice])};
       if (R.bool(R.eq((R.lookup(R.lookup($.s, "view", true), "kind", true) ?? ""), "endless_step", true))) {
         R.remove($.s, "view");
       }
@@ -170,12 +172,12 @@ export default function run(c, $) {
       c.tick();
       $.key = _loop4Key;
       $.name = R.copy(_loop4Source[_loop4Key]);
-      R.modify(R.slot($, "html"), ".", (R.str((R.str((R.str(c.f.elevator_html($.name)) + R.str(" "))) + R.str((R.bool(R.at(R.at($.s, "curses"), $.key)) ? (R.str(R.at(R.at($.s, "curses"), $.key)) + R.str("⟪008144⟫")) : "⟪008145⟫")))) + R.str("　")));
+      $.html+=($.s.curses[$.key]?event("elCurseLevel",{name:c.f.elevator_html($.name),level:$.s.curses[$.key]}):c.f.elevator_html($.name)+" ⟪008145⟫")+"　";
     }
-    R.modify(R.slot($, "html"), ".", "</p><p class=\"el-muted\">⟪008146⟫10%／20%／35%⟪008147⟫10⟪008148⟫−10⟪008149⟫10%⟪008150⟫</p>");
+    $.html+='</p><p class="el-muted">'+event("elCurseTips")+"</p>";
     if (R.bool(!R.bool(!R.bool(R.lookup($.s, "endless_step"))))) {
       $.offer = R.copy(R.at($.s, "endless_step"));
-      R.modify(R.slot($, "html"), ".", (R.str((R.str((R.str((R.str("<h4>⟪007132⟫") + R.str(R.at($.offer, "depth")))) + R.str("⟪008151⟫ · ⟪008152⟫</h4><p>⟪008153⟫ "))) + R.str((R.num(R.at($.s, "curse_depth")) - R.num((R.lookup($.s, "curse_claimed", true) ?? 0)))))) + R.str(" ⟪008154⟫</p><div class=\"el-goods\">")));
+      $.html+='<h4 class="el-recap">'+event("elGiftHeading",{depth:$.offer.depth})+"</h4><p>"+event("elGiftWaiting",{count:$.s.curse_depth-($.s.curse_claimed??0)})+'</p><div class="el-goods el-recap">';
       const _loop5Source = R.at($.offer, "choices");
       _loop5: for (const _loop5Key of R.keys(_loop5Source)) {
         c.tick();

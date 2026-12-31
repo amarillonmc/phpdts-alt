@@ -1,3 +1,4 @@
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · include/game/item.poison.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -28,7 +29,7 @@ export default function run(c, $) {
         if (R.bool((R.bool(R.eq(c.f.substr($.itmk, 1, 1), "S")) || R.bool(R.eq(c.f.substr($.itmk, 1, 1), "B"))))) {
           $.sp = R.copy(c.f.min($.msp, R.add($.sp, $.itme)));
         }
-        R.modify(R.slot($, "log"), ".", ("⟪021893⟫<span class=\"red\">" + R.str($.itm) + "</span>⟪021894⟫<span class=\"yellow\">" + R.str($.itme) + "</span>⟪021895⟫<br>"));
+        R.modify(R.slot($,"log"),".",event("poisonMeal",{item:'<span class="red">'+R.str($.itm)+'</span>',amount:'<span class="yellow">'+R.str($.itme)+'</span>'})+"<br>");
         if (R.bool(R.eq($.itm, "⟦i01127⟧"))) {
           R.child(R.child(R.slot($, "clbpara"), "achvars"), "eat_weiqi").value = 1;
         }
@@ -38,7 +39,7 @@ export default function run(c, $) {
         if (R.bool(!R.eq($.itms, $.nosta))) {
           R.increment(R.slot($, "itms"), -1, true);
           if (R.bool((R.cmp($.itms, 0) <= 0))) {
-            R.modify(R.slot($, "log"), ".", ("<span class=\"red\">" + R.str($.itm) + "</span>⟪021479⟫<br>"));
+            R.modify(R.slot($,"log"),".",event("itemSpent",{item:'<span class="red">'+R.str($.itm)+'</span>'})+"<br>");
             $.itm = R.copy(($.itmk = R.copy(($.itmsk = R.copy(($.itmpara = ""))))));
             $.itme = R.copy(($.itms = 0));
           }
@@ -69,7 +70,7 @@ export default function run(c, $) {
         }
       }
       if (R.bool((R.bool(!R.bool(!R.bool(R.lookup(R.lookup($.data, "clbpara", true), "skill")))) && R.bool(c.f.in_array("fireseed4", R.at(R.at($.data, "clbpara"), "skill")))))) {
-        R.modify(R.slot($, "log"), ".", ("<span class='yellow'>⟪021897⟫IV⟪021898⟫" + R.str($.name) + "⟪021899⟫0⟪025704⟫</span><br>"));
+        R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("poisonImmune",{name:$.name}))+'</span>'+"<br>");
         $.damage = 0;
       }
       if (R.bool(R.eq(c.f.intval($.club), 25))) {
@@ -93,10 +94,10 @@ export default function run(c, $) {
       if (R.bool((R.bool($.itmsk) && R.bool(c.f.is_numeric($.itmsk))))) {
         $.result = R.copy($.db.query(("SELECT * FROM " + R.str($.tablepre) + "players WHERE pid='" + R.str($.itmsk) + "'")));
         $.wdata = R.copy($.db.fetch_array($.result));
-        R.modify(R.slot($, "log"), ".", ("⟪021900⟫<span class=\"yellow\">" + R.str($.itm) + "</span>⟪021901⟫<span class=\"yellow\">" + R.str(R.at($.wdata, "name")) + "</span>⟪021902⟫<span class=\"dmg\">" + R.str($.damage) + "</span>⟪006864⟫<br>"));
+        R.modify(R.slot($,"log"),".",event("poisonOwner",{owner:'<span class="yellow">'+R.str(R.at($.wdata,"name"))+'</span>',food:'<span class="yellow">'+R.str($.itm)+'</span>',damage:'<span class="dmg">'+R.str($.damage)+'</span>'})+"<br>");
         c.f.addnews($.now, "poison", $.name, R.at($.wdata, "name"), $.itm, $.nick);
       } else {
-        R.modify(R.slot($, "log"), ".", ("⟪021900⟫<span class=\"yellow\">" + R.str($.itm) + "</span>⟪021903⟫<span class=\"dmg\">" + R.str($.damage) + "</span>⟪006864⟫<br>"));
+        R.modify(R.slot($,"log"),".",event("poisonWild",{food:'<span class="yellow">'+R.str($.itm)+'</span>',damage:'<span class="dmg">'+R.str($.damage)+'</span>'})+"<br>");
       }
       if (R.bool((R.cmp($.hp, 0) <= 0))) {
         c.f.club25_item_kill(R.slot($, "data"), (R.bool(c.f.is_numeric($.itmsk)) ? c.f.intval($.itmsk) : 0), $.itm, "poison");
@@ -118,7 +119,7 @@ export default function run(c, $) {
       if (R.bool(!R.eq($.itms, $.nosta))) {
         R.increment(R.slot($, "itms"), -1, true);
         if (R.bool((R.cmp($.itms, 0) <= 0))) {
-          R.modify(R.slot($, "log"), ".", ("<span class=\"red\">" + R.str($.itm) + "</span>⟪021479⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("itemSpent",{item:'<span class="red">'+R.str($.itm)+'</span>'})+"<br>");
           $.itm = R.copy(($.itmk = R.copy(($.itmsk = R.copy(($.itmpara = ""))))));
           $.itme = R.copy(($.itms = 0));
         }

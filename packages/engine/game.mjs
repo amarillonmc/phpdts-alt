@@ -1,9 +1,12 @@
 import fs from 'node:fs'
+import {LocalAudio} from './audio.mjs'
 import {cardAccounts,initializeMarket} from './cards.mjs'
 import path from 'node:path'
 import {approvedFormulas,approveFormula} from './recipes.mjs'
 import {universal} from './universal.mjs'
 import {renderCity} from './city.mjs'
+import {customName} from './nametags.mjs'
+import {battleLine} from './strings.mjs'
 import {itemPlace,itemSources} from './item-sources.mjs'
 import {modules} from '../rules/modules.mjs'
 import {Resources,idOf} from './resources.mjs'
@@ -13,6 +16,7 @@ import {Library} from './library.mjs'
 import {CardGuide} from './card-guide.mjs'
 import {GuideSections} from './guide.mjs'
 import {RoundClock} from './clock.mjs'
+import {sidePanel} from './panel.mjs'
 import {RuleContext} from './context.mjs'
 import {RuleDatabase,playerStructure} from './database.mjs'
 import * as R from './values.mjs'
@@ -22,7 +26,7 @@ const readJson=file=>JSON.parse(fs.readFileSync(file,'utf8').replace(/^\uFEFF/,'
 export const routes=new Set([
   'register','index','game','command','valid','alive','map','help','itemhelp','news','rank','winner','end','chat','announce',
   'api','stat','getmix','gambling','messages','vnworld','vn_create','vn_postitem','user','user_profile',
-  'fireseed_shop','fireseed_data','build','build_avatar','fcg','admin'
+  'fireseed_shop','fireseed_data','v1/panel','v1/terminal','build','build_avatar','fcg','admin'
 ])
 const fieldNames=new Set(`mode sendmode lastcid templateid action page moveto sp_cmd roomact ruleset command cmd subcmd enter start enterroom
   username gender icon nick motto killmsg lastword title club race talent talentid nickname url target
@@ -34,12 +38,12 @@ const fieldNames=new Set(`mode sendmode lastcid templateid action page moveto sp
   message msg send chat chattype chatmsg to recv text voice info query keyword search sort order
   link starttime endtime get pageid offset limit section filter keyword desc page_num
   newpass newpass2 opass npass rnpass hotkeyon volume u_templateid alivemode newsmode gnum gbid gbinum vaction vncmd editid pagecmd pagemode
-  bet buynum c11_merc c11_mercmkey c23_patch_mode c24_reforge_target c25_net_item change_emax change_emr
+  bet buynum c11_merc c23_patch_mode c24_reforge_target c25_net_item change_emax change_emr
   checkmode choice2 choose clubsel controls csc csnm cstype cwth deploy_mode deploy_pls dndeath dngender dnicon
   dnname dropitm0 elementmix emax emixitmemax emixitmer emixlist emixnums enhance_fireseed_id enhance_item
   equip_slot evrsk exmode extracmd fireseed_id fireseed_item_id fireseed_manage fishing from horizon
   item_id item_id_panel itemdrop itemencase itemget itemindex itemmain itemmerge itemmix itemout itemselect itmp
-  merge1 merge2 mixmask newkillmsg newlastword newmotto no nteamID nteamPass ntitm qty questselect quit
+  merge1 merge2 mixmask mixstamp newkillmsg newlastword newmotto no nteamID nteamPass ntitm qty questselect quit
   rename rest rest1 rest2 rest3 sell_slot shoptype skillstable sl slot song songkind sis_order sp_add_trait sp_adtsk
   sp_consume_trait sp_depot sp_extract_trait sp_mercpage sp_pbomb sp_poison sp_shop sp_terminal sp_trapadtsk
   sp_weapon split_itm subcmd2 sw_weapon teamjoin teammake teamquit ticon tl_g_head tl_g_tail tl_sp_slot tl_v_sound
@@ -80,6 +84,21 @@ function settings(c,$){
   Object.assign($,{allowcsscache:1,isLogin:1,gameversion:arena.version,checkstr:'\n'})
   Object.assign(c.constants,{STYLEID:'1',TEMPLATEID:1,TPLDIR:'./templates/default'})
 }
+// An open skill menu sends its other selectors too. Import only the
+// fields owned by the active command, never an arbitrary variable name.
+function skillFields($,post){
+  if(post.mode!=='revskpts'||typeof post.command!=='string')return
+  const forward=name=>{if(typeof post[name]==='string')$[name]=post[name]}
+  const cmd=post.command
+  if(/^upgskill_(?:s_hp|s_ad|tl_allin)$/.test(cmd))forward(cmd+'_nums')
+  if(/^swtskill_(?:c1_veteran|c5_focus|c10_inspire|c21_creation)$/.test(cmd))forward(cmd.slice(9)+'upgpara')
+  if(cmd==='actskill_c11_merc'&&typeof post.c11_mercmkey==='string'&&/^\d{1,6}$/.test(post.c11_mercmkey)){
+    forward('c11_mercmkey')
+    forward('c11_mercfire')
+    forward('c11_mercchase')
+    forward('c11_merc'+post.c11_mercmkey+'moveto')
+  }
+}
 function bootstrap(c,$){
   const {arena,principal,server,db,founder,authKey}=c.options
   Object.assign(c.constants,{IN_GAME:true,GAME_ROOT:'/',GAMENAME:'bra'})
@@ -91,6 +110,30 @@ function bootstrap(c,$){
   c.globals._REQUEST=c.f.gstrfilter(c.globals._REQUEST)
   for(const input of [post,get]){
     for(const k of R.keys(input))if(fieldNames.has(k)||/^(?:itm|item|itms|itmk|mix|itmn|mitm|c22_seed_|vsname|skill|hotkey|command|var|value|cmd)[0-9]{1,2}$/.test(k))$[k]=input[k]
+  }
+  if(server.REQUEST_METHOD==='POST'){
+    const profile=server.PHP_SELF==='/user.php'||server.PHP_SELF==='/valid.php'
+    const command=server.PHP_SELF==='/command.php'
+    if(profile||command)for(const field of ['motto','killmsg','lastword']){
+      const key=profile?field:'new'+field
+      if(typeof c.globals._POST[key]==='string')$[key]=battleLine(c.globals._POST[key],profile?120:60)
+    }
+  }
+  // JS adds these to a command at submission time. Keep them private to
+  // command POSTs. The same names elsewhere can be ordinary room variables.
+  if(server.PHP_SELF==='/command.php'&&server.REQUEST_METHOD==='POST'){
+    skillFields($,post)
+    if(c.options.typedName&&c.options.typedName===c.globals._POST.rename){
+      $.rename=customName(c.options.typedName)
+    }
+    for(const key of ['teamcmd','c24_confirm','c25_target','c25_kind','c25_count']){
+      if(typeof post[key]==='string')$[key]=post[key]
+    }
+    if(['deploy','items','enhance'].includes(post.select_type)&&typeof post.fireseed_id==='string'&&
+      /^[1-9]\d{0,9}$/.test(post.fireseed_id)){
+      $.select_type=post.select_type
+      $.fireseed_id=post.fireseed_id
+    }
   }
   for(const k of cookieNames)if(c.globals._COOKIE[k]!=null)$[k]=c.globals._COOKIE[k]
   // The recipe form takes the author and the payer from the same
@@ -129,11 +172,7 @@ export class Arena {
       this.announcements.set('gamedata/'+name+'.htm',content[name].map(line=>
         Buffer.from(line.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replace(/\r?\n/g,'<br>'))))
     }
-    this.audio=new Set()
-    const audio=path.join(root,'public','audio')
-    if(fs.existsSync(audio))for(const file of fs.readdirSync(audio)){
-      if(/^[A-Z\d_]+-\d{1,5}\.mp3$/.test(file))this.audio.add(file)
-    }
+    this.audio=new LocalAudio(root)
     this.founder=founder
     this.authKey=authKey
   }
@@ -187,14 +226,11 @@ export class Arena {
     }
     const c=new RuleContext({
       guide:page==='help'&&input.cachedGuide!==false?this.guide:undefined,
-      extensions:input.skin==='universal'?this.layouts:undefined,language:input.language??'zh-Hans',
+      extensions:input.skin==='universal'?this.layouts:input.skin?this.layouts.original:undefined,language:input.language??'zh-Hans',
       db,arena,bootstrap,principal,skinIndex:({classic:0,universal:1,nouveau:2,mobile:3})[input.skin]??1,findItem:input.findItem,library:this.library,objects:this.objects,locations:this.locations,grants:principal&&this.grants[principal.uid],systemRoom:input.systemRoom,passwordChanged:input.passwordChanged,founder:this.founder,authKey:this.authKey,
       resources:this.resources,env:{REMOTE_ADDR:server.REMOTE_ADDR},server,
-      get:input.get,post:input.post,cookies,raw:input.raw,session:input.session,
-      track:(pack,id)=>{
-        const file=pack+'-'+id+'.mp3'
-        return this.audio.has(file)?'/audio/'+file:''
-      },
+      get:input.get,post:input.post,cookies,raw:input.raw,session:input.session,typedName:input.typedName,
+      audio:this.audio,
       clock:()=>fixed,seed:input.seed,overrides,strict:input.strict??true,constants:input.constants,
       onMissing:input.onMissing,onLog:input.onLog,onRoll:input.onRoll,
       read:key=>this.announcements.get(key)?.[input.language==='en'?2:input.language==='zh-Hant'?1:0]??(this.assets.has(key)?this.assets.get(key)??false:undefined),
@@ -205,6 +241,8 @@ export class Arena {
     if(internal&&page==='clock'){
       c.constants.CURSCRIPT='index'
       c.run('include/common.inc.php')
+    }else if(page==='v1/panel'||page==='v1/terminal'){
+      sidePanel(c,view,page==='v1/terminal')
     }else if(page==='admin'){
       c.constants.CURSCRIPT='admin'
       c.constants.IN_ADMIN=true
@@ -212,6 +250,9 @@ export class Arena {
       c.globals.mygroup=principal.username===this.founder?10:R.int(principal.groupid)
       input.manage(c)
     }else c.run(page+'.php')
+    if(page==='fcg'&&c.globals.fcg_state?.in_room&&c.globals.fcg_state.match){
+      c.replayMatch=this.cards.replay(c,c.globals.fcg_state.match)
+    }
     return c
   }
 }

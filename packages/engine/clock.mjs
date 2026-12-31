@@ -57,7 +57,7 @@ export class RoundClock{
       const data=decode(row)
       // The bot entry point starts by running the same clock, including
       // any closing zones, before choosing an action.
-      if(Number(data.botplayer)>0||Object.keys(data.botid??{}).length)return 'bot/revbotservice'
+      if(!data.botsPaused&&(Number(data.botplayer)>0||Object.keys(data.botid??{}).length))return 'bot/revbotservice'
     }
     const p=this.profile(mode)
     if(row.areatime>0&&now>row.areatime-(row.areawarn?0:p.warn))return 'clock'

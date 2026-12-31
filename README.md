@@ -36,6 +36,8 @@ pnpm start
 | [移植约定](docs/porting.md) | 技术栈、结算、资源编辑、界面和旧版问题的处理原则 |
 | [三语术语表](docs/glossary.md) | 按编号逐条审订系统词、操作、结局和专有名词 |
 | [本地化与文字玩法](docs/localization.md) | 对照结局台词、梗、字段提取和改名玩法的具体处理 |
+| [战场客户端与个人 BOT](docs/field-client.md) | 登录会话、普通指令、三语数据和重试示例 |
+| [页面载入实测](docs/performance.md) | 13 个页面首次访问和重载的 PHP、默认界面和经典界面对照，含原始数据和复测方法 |
 | [与原版的差异](docs/differences.md) | 已核实的规则、修复和保留问题 |
 
 ## 代码和资源

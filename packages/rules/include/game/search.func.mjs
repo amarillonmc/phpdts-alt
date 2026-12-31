@@ -1,3 +1,5 @@
+import {event} from "../../../engine/events.mjs"
+import {resolveMapEvent} from "../../../engine/map-events.mjs"
 // BUFFALO · include/game/search.func.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -18,7 +20,7 @@ export default function run(c, $) {
       $.plsnum = R.copy(c.f.sizeof($.plsinfo));
       if (R.bool((R.bool(!R.bool((R.lookup($.plsinfo, $.pls) != null))) && R.bool((R.lookup($.hplsinfo, $.pgroup) != null))))) {
         if (R.bool(!R.bool(c.f.array_key_exists($.moveto, R.at($.hplsinfo, $.pgroup))))) {
-          R.modify(R.slot($, "log"), ".", ("⟪023447⟫" + R.str(R.at(R.at($.hplsinfo, $.pgroup), $.moveto)) + "⟪023448⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("moveInvalid")+"<br>");
           return 0;
         }
       } else {
@@ -26,7 +28,7 @@ export default function run(c, $) {
           R.modify(R.slot($, "log"), ".", "⟪023449⟫<br>");
           return 0;
         } else if (R.bool((R.bool((R.cmp(c.f.array_search($.moveto, $.arealist), $.areanum) <= 0)) && R.bool(!R.bool($.hack))))) {
-          R.modify(R.slot($, "log"), ".", (R.str(R.at($.plsinfo, $.moveto)) + R.str("⟪023450⟫<br>")));
+          R.modify(R.slot($,"log"),".",event("moveUnsafe",{place:R.str(R.at($.plsinfo,$.moveto))})+"<br>");
           return 0;
         }
       }
@@ -67,7 +69,7 @@ export default function run(c, $) {
       }
       if (R.bool((R.bool(!R.bool((R.lookup($.plsinfo, $.pls) != null))) && R.bool((R.lookup($.hplsinfo, $.pgroup) != null))))) {
         if (R.bool(!R.bool(c.f.array_key_exists($.moveto, R.at($.hplsinfo, $.pgroup))))) {
-          R.modify(R.slot($, "log"), ".", ("⟪023447⟫" + R.str(R.at(R.at($.hplsinfo, $.pgroup), $.moveto)) + "⟪023448⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("moveInvalid")+"<br>");
           return null;
         }
         $.hpls_flag = true;
@@ -76,7 +78,7 @@ export default function run(c, $) {
           R.modify(R.slot($, "log"), ".", "⟪023449⟫<br>");
           return null;
         } else if (R.bool((R.bool((R.cmp(c.f.array_search($.moveto, $.arealist), $.areanum) <= 0)) && R.bool(!R.bool($.hack))))) {
-          R.modify(R.slot($, "log"), ".", (R.str(R.at($.plsinfo, $.moveto)) + R.str("⟪023450⟫<br>")));
+          R.modify(R.slot($,"log"),".",event("moveUnsafe",{place:R.str(R.at($.plsinfo,$.moveto))})+"<br>");
           return null;
         }
         $.hpls_flag = false;
@@ -113,8 +115,8 @@ export default function run(c, $) {
           R.remove($.clbpara, "dance_step");
         }
         $.dance_place = R.copy((R.bool($.hpls_flag) ? R.at(R.at($.hplsinfo, $.pgroup), $.moveto) : R.at($.plsinfo, $.moveto)));
-        $.dance_msg = R.copy((R.bool(R.eq($.moveto, $.destination)) ? "⟪023454⟫" : (R.str("⟪023455⟫") + R.str($.dance_place))));
-        R.modify(R.slot($, "log"), ".", ("<span class=\"lime\">⟪023456⟫" + R.str($.dance_msg) + "⟪023457⟫" + R.str($.steps) + "⟪010329⟫</span><br>"));
+
+        R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str((R.eq($.moveto,$.destination)?event("stepRight",{steps:$.steps}):event("stepAside",{place:$.dance_place,steps:$.steps})))+'</span>'+"<br>");
         if (R.bool($.moved)) {
           $.pls = R.copy($.moveto);
         }
@@ -135,7 +137,7 @@ export default function run(c, $) {
         }
         $.pls = R.copy($.moveto);
         $.moveto_info = R.copy((R.bool($.hpls_flag) ? R.at(R.at($.hplsinfo, $.pgroup), $.pls) : R.at($.plsinfo, $.pls)));
-        R.modify(R.slot($, "log"), ".", (R.str($.actlog) + "⟪023459⟫<span class=\"yellow\">" + R.str($.moveto_info) + "</span>⟪025703⟫<br>"));
+        R.modify(R.slot($,"log"),".",($.actlog ? event("walkCost",{action:$.actlog,place:'<span class="yellow">'+R.str($.moveto_info)+'</span>'}) : event("walkFree",{place:'<span class="yellow">'+R.str($.moveto_info)+'</span>'}))+"<br>");
       }
       R.modify(R.slot($, "log"), ".", (R.str(R.at($.areainfo, $.pls)) + R.str("<br>")));
       c.f.vanity_show_graffiti($.pls, $.pgroup);
@@ -196,7 +198,7 @@ export default function run(c, $) {
         $.hpls_flag = true;
       } else {
         if (R.bool((R.bool((R.cmp(c.f.array_search($.pls, $.arealist), $.areanum) <= 0)) && R.bool(!R.bool($.hack))))) {
-          R.modify(R.slot($, "log"), ".", (R.str(R.at($.plsinfo, $.pls)) + R.str("⟪023460⟫<br>")));
+          R.modify(R.slot($,"log"),".",event("siteUnsafe",{place:R.str(R.at($.plsinfo,$.pls))})+"<br>");
           return null;
         }
         $.hpls_flag = false;
@@ -217,7 +219,7 @@ export default function run(c, $) {
           c.f.daily_bingo_visit(R.slot($, "data"));
         }
       }
-      R.modify(R.slot($, "log"), ".", (R.str($.actlog) + "⟪023461⟫<br>"));
+      R.modify(R.slot($,"log"),".",($.actlog ? event("searchCost",{action:$.actlog}) : event("searchFree"))+"<br>");
       c.f.vanity_show_graffiti($.pls, $.pgroup);
       if (R.bool((R.bool(($.nick != null)) && R.bool(R.eq($.nick, 1))))) {
         R.alias(R.slot($, "db"), R.slot(c.globals, "db"));
@@ -270,7 +272,7 @@ export default function run(c, $) {
       }
       if (R.bool((R.bool((R.bool((R.bool((R.bool($.empty_search) && R.bool(!R.bool($.moved)))) && R.bool((R.cmp($.burnhp, 0) > 0)))) && R.bool((R.cmp($.hp, 0) > 0)))) && R.bool(c.f.set_skill_equipped($.data, "set_jm"))))) {
         R.modify(R.slot($, "hp"), "+", $.burnhp);
-        R.modify(R.slot($, "log"), ".", ("⟪023463⟫<span class=\"lime\">" + R.str($.burnhp) + "</span>⟪001062⟫<br>"));
+        R.modify(R.slot($,"log"),".",event("emptyHeal",{amount:'<span class="lime">'+R.str($.burnhp)+'</span>'})+"<br>");
       }
       c.f.quest_tick(R.slot($, "data"));
       c.f.quest_try_assign(R.slot($, "data"));
@@ -309,7 +311,7 @@ export default function run(c, $) {
       $.move_base = R.copy($.costsp);
       $.costspr = R.copy($.movehp);
       if (R.bool((R.bool((R.bool((R.bool(R.eq($.act, "move")) && R.bool(!R.bool(!R.bool(R.lookup($.clbpara, "skill")))))) && R.bool(c.f.in_array("npc_flying", R.at($.clbpara, "skill"))))) && R.bool(!R.bool((R.bool(c.f.function_exists("severe_effective")) && R.bool(c.f.severe_effective($.data, "lower")))))))) {
-        $.actlog = "⟪023464⟫";
+        $.actlog = event("travelWings");
         return "sp";
       }
       if (R.bool((R.bool((R.bool(!R.bool(!R.bool(R.lookup($.clbpara, "skill")))) && R.bool(c.f.in_array("npc_wrelease", R.at($.clbpara, "skill"))))) && R.bool(!R.bool(!R.bool(R.lookup(R.lookup(R.lookup($.clbpara, "skillpara", true), "npc_wrelease", true), "active"))))))) {
@@ -388,10 +390,10 @@ export default function run(c, $) {
         R.modify(R.slot($, "log"), ".", "⟪023467⟫<br>⟪023466⟫<br>");
         return $.flag;
       }
-      $.actlog = R.copy((R.bool(R.eq($.flag, "hp")) ? ("⟪023468⟫<span class=\"red\">" + R.str($.costsp) + "</span>⟪010376⟫") : ("⟪001284⟫<span class=\"yellow\">" + R.str($.costsp) + "</span>⟪007017⟫")));
+      $.actlog = !R.str($.costsp)&&!R.bool($.silver) ? "" : R.eq($.flag,"hp") ? event("travelHealth",{points:'<span class="red">'+R.str(($.costsp??0))+'</span>'}) : event("travelStamina",{points:'<span class="yellow">'+R.str(($.costsp??0))+'</span>'});
       if (R.bool($.silver)) {
         R.child(R.slot($, "clbpara"), "tr_109").value = R.add((R.lookup($.clbpara, "tr_109", true) ?? 0), 1);
-        $.actlog = (R.str("⟪023469⟫") + R.str($.actlog));
+        $.actlog = event("travelAhead",{action:$.actlog});
       }
       return $.flag;
       return null;
@@ -442,7 +444,7 @@ export default function run(c, $) {
           }
         }
         R.modify(R.slot($, "hp"), "-", $.damage);
-        R.modify(R.slot($, "log"), ".", ("⟪015927⟫<span class=\"blue\">⟪003288⟫</span>⟪023471⟫<span class=\"red\">" + R.str($.damage) + "</span>⟪010352⟫<br>"));
+        R.modify(R.slot($,"log"),".",event("weatherHail",{weather:'<span class="blue">'+R.str("⟪003288⟫")+'</span>',amount:'<span class="red">'+R.str($.damage)+'</span>'})+"<br>");
         if (R.bool((R.cmp($.hp, 0) <= 0))) {
           c.f.death("hsmove", "", 0, "", R.slot($, "data"));
           return $.moved;
@@ -476,7 +478,7 @@ export default function run(c, $) {
         if (R.bool(R.eq($.dice, 0))) {
           $.mhpdown = R.copy(c.f.rand(4, 8));
           if (R.bool((R.cmp($.mhp, $.mhpdown) > 0))) {
-            R.modify(R.slot($, "log"), ".", ("⟪023477⟫<span class=\"green\">⟪023475⟫</span>⟪023476⟫<span class=\"red\">" + R.str($.mhpdown) + "</span>⟪010352⟫<br>"));
+            R.modify(R.slot($,"log"),".",event("weatherDust",{dust:'<span class="green">'+R.str("⟪023475⟫")+'</span>',amount:'<span class="red">'+R.str($.mhpdown)+'</span>'})+"<br>");
             R.modify(R.slot($, "mhp"), "-", $.mhpdown);
             if (R.bool((R.cmp($.hp, $.mhp) > 0))) {
               $.hp = R.copy($.mhp);
@@ -494,7 +496,7 @@ export default function run(c, $) {
         if (R.bool((R.cmp($.dice, 3) <= 0))) {
           $.defdown = R.copy(c.f.rand(4, 8));
           if (R.bool((R.cmp($.def, $.defdown) > 0))) {
-            R.modify(R.slot($, "log"), ".", ("⟪023481⟫<span class=\"purple\">⟪023479⟫</span>⟪023480⟫<span class=\"red\">" + R.str($.defdown) + "</span>⟪010352⟫<br>"));
+            R.modify(R.slot($,"log"),".",event("weatherUv",{light:'<span class="purple">'+R.str("⟪023479⟫")+'</span>',amount:'<span class="red">'+R.str($.defdown)+'</span>'})+"<br>");
             R.modify(R.slot($, "def"), "-", $.defdown);
           }
         } else if (R.bool((R.bool((R.cmp($.dice, 5) <= 0)) && R.bool(R.eq(c.f.strpos($.inf, "u"), false, true))))) {
@@ -518,8 +520,8 @@ export default function run(c, $) {
             $.moveto_info = R.copy(R.at($.plsinfo, $.pls));
           }
           $.destination_name = R.copy((R.bool($.hpls_flag) ? (R.lookup(R.lookup($.hplsinfo, $.pgroup, true), $.moveto, true) ?? $.moveto_info) : (R.lookup($.plsinfo, $.moveto, true) ?? $.moveto_info)));
-          $.meta_act = R.copy((R.bool(R.eq($.act, "move")) ? ("⟪023483⟫" + R.str($.destination_name) + "⟪023484⟫") : "⟪023485⟫"));
-          R.modify(R.slot($, "log"), ".", ("<span class='red'>⟪023486⟫" + R.str($.meta_act) + "⟪023488⟫<br>⟪023487⟫<span class=\"yellow\">" + R.str($.moveto_info) + "</span>⟪025704⟫</span><br>……<br>"));
+          $.meta_act=R.eq($.act,"move")?event("wanderMove",{destination:$.destination_name}):event("wanderSearch");
+          R.modify(R.slot($,"log"),".",'<span class="red">'+R.str($.meta_act+"<br>"+event("wanderWake",{place:'<span class="yellow">'+R.str($.moveto_info)+'</span>'}))+'</span>'+"<br>……"+"<br>");
           $.moved = true;
         }
       }
@@ -589,7 +591,7 @@ export default function run(c, $) {
         $.rg_sks = R.list(["wp", "wk", "wg", "wc", "wd", "wf"]);
         $.rg_sk = R.copy(R.at($.rg_sks, c.f.array_rand($.rg_sks)));
         R.modify(R.slot($, R.str($.rg_sk)), "+", 2);
-        R.modify(R.slot($, "log"), ".", ("<span class=\"lime\">⟪023489⟫<span class=\"yellow\">" + R.str($.roll) + "</span>⟪023490⟫<span class=\"yellow\">" + R.str($.rg_gain) + "</span>⟪025704⟫</span><br>"));
+        R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str(event("rollSong",{roll:'<span class="yellow">'+R.str($.roll)+'</span>',gain:'<span class="yellow">'+R.str($.rg_gain)+'</span>'}))+'</span>'+"<br>");
         if (R.bool(R.eq(R.arithmetic($.roll, "%", 7), 0))) {
           R.modify(R.slot($, "exp"), "+", 20);
           if (R.bool(!R.bool(R.lookup($.clbpara, "kimi_no_ss")))) {
@@ -612,8 +614,8 @@ export default function run(c, $) {
         }
         $.sp = R.copy(c.f.min($.msp, R.add($.sp, 50)));
         $.db.query(("DELETE FROM " + R.str($.tablepre) + "maptrap WHERE pls='" + R.str($.pls) + "' LIMIT 1"));
-        $.crush_msg = R.copy((R.bool((R.cmp($.db.affected_rows(), 0) > 0)) ? "⟪023493⟫" : ""));
-        R.modify(R.slot($, "log"), ".", ("<span class=\"lime\">⟪023494⟫50⟪023495⟫" + R.str($.crush_msg) + "⟪019214⟫<span class=\"yellow\">" + R.str(R.at($.clbpara, "japari_line")) + "</span>⟪023496⟫</span><br>"));
+        $.crushed=$.db.affected_rows()>0;
+        R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str(event($.crushed?"trainTrap":"trainSong",{stops:'<span class="yellow">'+R.str(R.at($.clbpara,"japari_line"))+'</span>'}))+'</span>'+"<br>");
         if (R.bool((R.cmp(R.at($.clbpara, "japari_line"), 0) <= 0))) {
           R.remove($.clbpara, "japari_line");
         }
@@ -625,7 +627,7 @@ export default function run(c, $) {
         $.add_charge = R.copy(c.f.rand(0, $.rv_max));
         R.child(R.slot($, "clbpara"), "kimi_charge").value = R.add(c.f.intval((R.bool((R.lookup($.clbpara, "kimi_charge") != null)) ? R.at($.clbpara, "kimi_charge") : 0)), $.add_charge);
         $.limit_mss = R.copy(c.f.max(1, c.f.intval((R.bool((R.lookup($.clbpara, "kimi_recorded_mss") != null)) ? R.at($.clbpara, "kimi_recorded_mss") : 1))));
-        R.modify(R.slot($, "log"), ".", ("<span class=\"clan\">⟪023497⟫<span class=\"yellow\">" + R.str($.add_charge) + "</span>⟪023498⟫<span class=\"yellow\">" + R.str(R.at($.clbpara, "kimi_charge")) + "</span> / <span class=\"yellow\">" + R.str($.limit_mss) + "</span>⟪026051⟫⟪025703⟫</span><br>"));
+        R.modify(R.slot($,"log"),".",'<span class="clan">'+R.str(event("journeyCharge",{added:'<span class="yellow">'+R.str($.add_charge)+'</span>',current:'<span class="yellow">'+R.str(R.at($.clbpara,"kimi_charge"))+'</span>',limit:'<span class="yellow">'+R.str($.limit_mss)+'</span>'}))+'</span>'+"<br>");
         if (R.bool((R.cmp(R.at($.clbpara, "kimi_charge"), $.limit_mss) > 0))) {
           R.child(R.slot($, "clbpara"), "kimi_overloaded").value = 1;
           R.modify(R.slot($, "log"), ".", "<span class=\"red\">⟪023499⟫</span><br>");
@@ -668,8 +670,8 @@ export default function run(c, $) {
           $.inf = R.copy(c.f.str_replace($.rm_ch, "", $.inf));
           R.modify(R.slot($, "sis_cleanse"), ".", "⟪023502⟫");
         }
-        $.over_tag = R.copy((R.bool((R.cmp($.sis_extra, 6) >= 0)) ? "⟪001840⟫" : ""));
-        R.modify(R.slot($, "log"), ".", ("<span class=\"lime\">【Sun Is Shining⟪023503⟫" + R.str($.over_tag) + "⟪023504⟫<span class=\"yellow\">" + R.str($.hp_gain) + "</span>⟪010348⟫<span class=\"yellow\">" + R.str($.sp_gain) + "</span>⟪007017⟫" + R.str($.sis_cleanse) + "⟪025704⟫</span><br>"));
+
+        R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str(event($.sis_extra>=6?"sunlightOverflow":"sunlightHeal",{hp:'<span class="yellow">'+R.str($.hp_gain)+'</span>',sp:'<span class="yellow">'+R.str($.sp_gain)+'</span>',extra:$.sis_cleanse}))+'</span>'+"<br>");
       }
       if (R.bool($.inf)) {
         const _loop3Source = $.inf_move_hp;
@@ -695,9 +697,9 @@ export default function run(c, $) {
             }
             R.modify(R.slot($, "hp"), "-", $.damage);
             if (R.bool((R.cmp($.damage, 0) > 0))) {
-              R.modify(R.slot($, "log"), ".", (R.str(R.at($.infwords, $.inf_ky)) + "⟪023505⟫<span class=\"red\">" + R.str($.damage) + "</span>⟪010345⟫<br>"));
+              R.modify(R.slot($,"log"),".",event("statusStepLoss",{condition:R.at($.infwords,$.inf_ky),hp:'<span class="red">'+R.str($.damage)+'</span>'})+"<br>");
             } else if (R.bool((R.cmp($.damage, 0) < 0))) {
-              R.modify(R.slot($, "log"), ".", (R.str((R.str((R.str(R.at($.infwords, $.inf_ky)) + "⟪023504⟫<span class=\"lime\">")) + R.str(c.f.abs($.damage)))) + R.str("</span>⟪010345⟫<br>")));
+              R.modify(R.slot($,"log"),".",event("statusStepHeal",{condition:R.at($.infwords,$.inf_ky),hp:'<span class="lime">'+R.str(c.f.abs($.damage))+'</span>'})+"<br>");
             }
             if (R.bool((R.cmp($.hp, 0) <= 0))) {
               if (R.bool((R.bool(R.eq($.inf_ky, "p", true)) && R.bool(!R.bool(!R.bool(R.lookup($.clbpara, "c25_poison_owner"))))))) {
@@ -733,7 +735,7 @@ export default function run(c, $) {
         }
         $.sp = (R.num($.sp) - R.num($.sp_down));
         $.msp = R.add($.msp, c.f.round((R.num($.gain_rate) * R.num($.sp_down))));
-        R.modify(R.slot($, "log"), ".", ("⟪023508⟫<span class=\"glitchb\">⟪002135⟫</span>⟪023507⟫<span class=\"red\">" + R.str($.sp_down) + "</span>⟪019202⟫<br>"));
+        R.modify(R.slot($,"log"),".",event("stormStepSp",{storm:'<span class="glitchb">'+R.str("⟪002135⟫")+'</span>',amount:'<span class="red">'+R.str($.sp_down)+'</span>'})+"<br>");
         if (R.bool(R.eq($.act, "move"))) {
           $.damage = R.copy(c.f.round(R.arithmetic((R.num($.mhp) * R.num((R.num((R.num($.burn_rate) * R.num($.ms))) - R.num((R.num($.consume_rate) * R.num(c.f.sqrt(R.at($.clbpara, "consumpt")))))))), "/", 100)));
           if (R.bool((R.cmp($.hp, $.damage) <= 0))) {
@@ -743,7 +745,7 @@ export default function run(c, $) {
           }
           $.hp = (R.num($.hp) - R.num($.damage));
           $.mhp = R.add($.mhp, c.f.round((R.num($.gain_rate) * R.num($.damage))));
-          R.modify(R.slot($, "log"), ".", ("⟪023508⟫<span class=\"glitchb\">⟪002135⟫</span>⟪023507⟫<span class=\"red\">" + R.str($.damage) + "</span>⟪010345⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("stormStepHp",{storm:'<span class="glitchb">'+R.str("⟪002135⟫")+'</span>',amount:'<span class="red">'+R.str($.damage)+'</span>'})+"<br>");
         }
         c.f.set_skillpara($.sk, "ms", $.ms, R.child(R.slot($, "data"), "clbpara"));
         return null;
@@ -769,14 +771,14 @@ export default function run(c, $) {
           $.hp_up = (R.num(c.f.diceroll($.wthpow)) * R.num(c.f.diceroll($.wthpow)));
           $.sp_up = (R.num(c.f.diceroll($.wthpow)) * R.num(c.f.diceroll($.wthpow)));
           if (R.bool((R.bool($.hp_up) || R.bool($.sp_up)))) {
-            R.modify(R.slot($, "log"), ".", "<span class='minirainbow'>⟪023509⟫</span><br>⟪023510⟫");
+            R.modify(R.slot($,"log"),".",'<span class="minirainbow">'+R.str("⟪023509⟫")+'</span>'+"<br>"+event($.hp_up&&$.sp_up?"orbBoth":$.hp_up?"orbHp":"orbSp",{hp:'<span class="minirainbow">'+R.str($.hp_up)+'</span>',sp:'<span class="minirainbow">'+R.str($.sp_up)+'</span>'}));
             if (R.bool($.hp_up)) {
               R.modify(R.slot($, "hp"), "+", $.hp_up);
-              R.modify(R.slot($, "log"), ".", ("<span class='minirainbow'>" + R.str($.hp_up) + "</span>⟪010345⟫"));
+
             }
             if (R.bool($.sp_up)) {
-              R.modify(R.slot($, "hp"), "+", $.sp_up);
-              R.modify(R.slot($, "log"), ".", ("<span class='minirainbow'>" + R.str($.sp_up) + "</span>⟪019202⟫"));
+              R.modify(R.slot($, "sp"), "+", $.sp_up);
+
             }
             R.modify(R.slot($, "log"), ".", "<br>");
           }
@@ -790,7 +792,7 @@ export default function run(c, $) {
           $.sk_var = R.copy(c.f.get_skillvars($.sk, "earn"));
           $.earn = R.copy(c.f.min(c.f.max(c.f.ceil(R.arithmetic((R.num($.money) * R.num($.sk_var)), "/", 100)), c.f.get_skillvars($.sk, "minmoney")), c.f.get_skillvars($.sk, "maxmoney")));
           R.modify(R.slot($, "money"), "+", $.earn);
-          R.modify(R.slot($, "log"), ".", ("<span class='yellow'>⟪023511⟫" + R.str($.earn) + "⟪023512⟫</span><br>"));
+          R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("stockProfit",{money:$.earn}))+'</span>'+"<br>");
           $.ms = 0;
         }
         c.f.set_skillpara($.sk, "ms", $.ms, R.child(R.slot($, "data"), "clbpara"));
@@ -805,7 +807,7 @@ export default function run(c, $) {
           $.mkey = _loop4Key;
           $.mid = R.copy(_loop4Source[_loop4Key]);
           $.mdata = R.copy(c.f.fetch_playerdata_by_pid($.mid));
-          c.f.skill_merc_paid($.sk, $.mkey, R.slot($, "mdata"));
+          if(c.f.skill_merc_paid($.sk, $.mkey, R.slot($, "mdata"))===false)continue;
           R.child(R.child(R.child(R.child(R.slot($, "clbpara"), "skillpara"), $.sk), "cancover"), $.mkey).value = R.copy((R.bool(R.eq(R.at($.mdata, "pls"), $.pls)) ? 1 : 0));
           if (R.bool((R.bool(!R.bool(!R.bool(R.lookup(R.lookup($.mdata, "clbpara", true), "mercchase")))) && R.bool(R.eq($.act, "move"))))) {
             R.child(R.child(R.slot($, "mdata"), "clbpara"), "mercchase").value = 0;
@@ -908,19 +910,7 @@ export default function run(c, $) {
           }
           if (R.bool((R.bool((R.cmp($.event_dice, $.event_obbs) < 0)) || R.bool((R.bool((R.bool(!R.eq($.art, "⟦i00402⟧")) && R.bool(R.eq($.pls, 34)))) && R.bool(!R.eq($.gamestate, 50))))))) {
             c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/game/event.func.php")), $, true, false);
-            $.event_hp_before = R.copy($.hp);
-            $.event_flag = R.copy(c.f.event());
-            $.event_damage = R.copy(c.f.max(0, (R.num(c.f.intval($.event_hp_before)) - R.num(c.f.intval($.hp)))));
-            if (R.bool((R.bool((R.cmp($.event_damage, 0) > 0)) && R.bool(c.f.function_exists("severe_negative_damage"))))) {
-              $.hp = (R.num($.event_hp_before) - R.num(c.f.severe_negative_damage(R.slot($, "data"), $.event_damage)));
-            }
-            if (R.bool((R.bool((R.cmp($.event_damage, 0) > 0)) && R.bool(c.f.function_exists("ruleset_damage_immunity_hook"))))) {
-              $.ruleset_damage = R.copy(c.f.ruleset_damage_immunity_hook(R.slot($, "data"), "event", $.event_damage));
-              if (R.bool(!R.eq($.ruleset_damage, null, true))) {
-                $.hp = R.copy(c.f.max(0, c.f.min(c.f.intval($.mhp), (R.num(c.f.intval($.event_hp_before)) - R.num(c.f.max(0, c.f.intval($.ruleset_damage)))))));
-              }
-            }
-            if (R.bool($.event_flag)) {
+            if (resolveMapEvent(c,$)) {
               $.mode = "command";
               return null;
             }
@@ -954,7 +944,7 @@ export default function run(c, $) {
                 $.itmk0 = "TN";
                 $.itmsk0 = "";
                 $.mode = "itemfind";
-                R.modify(R.slot($, "log"), ".", ("⟪023515⟫<span class=\"yellow\">" + R.str($.itm0) + "</span>⟪025703⟫<br>"));
+                R.modify(R.slot($,"log"),".",event("ownTrapFound",{item:'<span class="yellow">'+R.str($.itm0)+'</span>'})+"<br>");
                 return null;
               }
               c.f.itemfind(R.slot($, "data"));
@@ -1067,8 +1057,8 @@ export default function run(c, $) {
                       R.child(R.slot($, "edata"), "clbpara").value = R.copy(c.f.get_clbpara(R.at($.edata, "clbpara")));
                     }
                     if (R.bool((R.bool(!R.bool(!R.bool(R.lookup(R.lookup($.edata, "clbpara", true), "owner")))) && R.bool(R.eq(R.at(R.at($.edata, "clbpara"), "owner"), $.pid))))) {
-                      R.modify(R.slot($, "log"), ".", ("<span class='yellow'>⟪023517⟫" + R.str(R.at($.edata, "name")) + "」⟪025703⟫</span><br>"));
-                      R.modify(R.slot($, "log"), ".", ("<span class='lime'>「" + R.str(R.at($.edata, "name")) + "⟪023518⟫</span><br>"));
+                      R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("seedMeeting",{name:R.at($.edata,"name")}))+'</span>'+"<br>");
+                      R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str(event("seedFriendly",{name:R.at($.edata,"name")}))+'</span>'+"<br>");
                       continue _loop7;
                     }
                   }
@@ -1088,7 +1078,7 @@ export default function run(c, $) {
               if (!_jump) {
                 c.f.title_search_meet(R.slot($, "data"), $.edata);
               }
-              if ((!_jump && R.bool((R.bool((R.bool((R.bool($.teamID) && R.bool(!R.bool($.fog)))) && R.bool((R.cmp($.gamestate, 40) < 0)))) && R.bool(R.eq($.teamID, R.at($.edata, "teamID"))))))) {
+              if ((!_jump && R.bool((R.bool((R.bool((R.bool($.teamID) && R.bool(!R.bool($.fog)))) && R.bool((R.cmp($.gamestate, 40) < 0)))) && R.bool(R.str($.teamID)===R.str($.edata.teamID)))))) {
                 $.bid = R.copy(R.at($.edata, "pid"));
                 $.action = "team";
                 c.f.findteam(R.slot($, "edata"));

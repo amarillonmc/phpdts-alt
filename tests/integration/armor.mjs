@@ -103,6 +103,7 @@ export async function testArmor(database,log=()=>{}){
         if(lang==='en'){
           assert.doesNotMatch(body,/\p{Script=Han}|[（）。，！？]|\b(?:Dot|Point)\s*!/u,note+' '+body)
           assert.doesNotMatch(world.catalog.render(result.output,lang),/[⟪⟦⟬]/)
+          assert.doesNotMatch(body,/[.!?][A-Z][a-z]/,note+' '+body)
           if(note)log(note,body)
         }
       }
@@ -161,6 +162,26 @@ export async function testArmor(database,log=()=>{}){
       assert.ok(saved[slot+'para'].includes('x_null'))
       await give(winged?paint:wing)
       await blocked(slot,slot)
+      count++
+    }
+    // The paint formula has a minimum cost of 1, but ATK itself cannot fall
+    // below 1. The confirmation prompt and the result must agree with the save.
+    for(const [attack,cost] of [[1,0],[2,1],[6,2],[171,35]]){
+      await gloss(paint,'ara',800,700)
+      await give(paint,',att=?',[attack])
+      const menu=await use()
+      assert.ok(menu.output.includes('xm_ara'))
+      const after=await fit('ara')
+      assert.equal((await player()).att,attack-cost)
+      for(const lang of ['en','zh-Hans','zh-Hant']){
+        const delta=lang==='en'?cost+' base ATK':cost+' '+(lang==='zh-Hans'?'点基础攻击力':'點基礎攻擊力')
+        const describe=text=>world.catalog.render(text,lang).replace(/<[^>]*?>/g,'').trim()
+        const prompt=describe(menu.globals.cmd)
+        const loss=describe(after.globals.log)
+        assert.ok(prompt.includes(delta),lang+' '+prompt.slice(0,296))
+        assert.ok(loss.includes(lang==='en'?delta:
+          (lang==='zh-Hans'?'基础攻击力永久降低了 ':'基礎攻擊力永久降低了 ')+cost+' '),lang+' '+loss)
+      }
       count++
     }
     const paste='i02022',studded='i02023',arc='i02024',pact='i02025'

@@ -30,3 +30,8 @@ html[data-theme=nouveau] #nv-inventory{scroll-margin-top:8rem}
   #elevator-panel .el-panel .el-buttons button{margin-right:2px}
   #elevator-panel .el-badge{padding:2px 6px}
 }
+#elevator-panel .el-panel button:disabled,
+#elevator-panel .el-panel button:disabled:hover {
+  background:#242c2e;color:#b8c0bb;border-color:#53605e;cursor:not-allowed
+}
+#elevator-panel .el-panel .el-lock{color:#e4c79e;margin:8px 0}

@@ -1,7 +1,14 @@
-import {int,str,from,list} from './values.mjs'
+import {int,str,from,list,at} from './values.mjs'
+import {event} from './events.mjs'
 const weekdays=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']
 const months=['January','February','March','April','May','June','July','August','September','October','November','December']
 const two=n=>(''+n).padStart(2,'0')
+// Both the calendar suffix and Sunday are written 日 in the source.
+// Keep only the weekday as a translatable label inside the date.
+export function arenaDate(data){
+  return event('arenaDate',{month:two(int(data.month)),day:two(int(data.day)),
+    weekday:str(at(data.week,str(data.wday))),hour:two(int(data.hour)),minute:two(int(data.min))})
+}
 function values(ts){
   const d=new Date(int(ts)*1000),year=d.getUTCFullYear(),mon=d.getUTCMonth()+1,wday=d.getUTCDay()
   const day=d.getUTCDate(),hours=d.getUTCHours(),minutes=d.getUTCMinutes(),seconds=d.getUTCSeconds()

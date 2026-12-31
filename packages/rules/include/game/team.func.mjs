@@ -1,3 +1,4 @@
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · include/game/team.func.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -13,13 +14,13 @@ export default function run(c, $) {
       R.alias(R.slot($, "teamj_sp"), R.slot(c.globals, "teamj_sp"));
       R.alias(R.slot($, "teamID"), R.slot(c.globals, "teamID"));
       if (R.bool($.teamID)) {
-        R.modify(R.slot($, "log"), ".", (R.str((R.str("⟪023944⟫<span class=\"yellow\">") + R.str($.teamID))) + R.str("</span>⟪023945⟫<br>")));
+        R.modify(R.slot($,"log"),".",event("partyAlready",{team:'<span class="yellow">'+R.str($.teamID)+'</span>'})+"<br>");
         $.mode = "command";
       } else if (R.bool((R.bool(R.eq($.teamcmd, "teammake")) && R.bool((R.cmp($.sp, $.team_sp) <= 0))))) {
-        R.modify(R.slot($, "log"), ".", (R.str((R.str("⟪023946⟫<span class=\"yellow\">") + R.str($.team_sp))) + R.str("</span>⟪010349⟫<br>")));
+        R.modify(R.slot($,"log"),".",event("partyNeedCreate",{amount:'<span class="yellow">'+R.str($.team_sp)+'</span>'})+"<br>");
         $.mode = "command";
       } else if (R.bool((R.bool(R.eq($.teamcmd, "teamjoin")) && R.bool((R.cmp($.sp, $.teamj_sp) <= 0))))) {
-        R.modify(R.slot($, "log"), ".", (R.str((R.str("⟪023947⟫<span class=\"yellow\">") + R.str($.teamj_sp))) + R.str("</span>⟪010349⟫<br>")));
+        R.modify(R.slot($,"log"),".",event("partyNeedJoin",{amount:'<span class="yellow">'+R.str($.teamj_sp)+'</span>'})+"<br>");
         $.mode = "command";
       } else {
         $.mode = "team";
@@ -68,14 +69,14 @@ export default function run(c, $) {
         return null;
       }
       if (R.bool(R.eq($.tID, $.noitm))) {
-        R.modify(R.slot($, "log"), ".", (R.str((R.str("⟪023952⟫<span class=\"red\">") + R.str($.tID))) + R.str("</span>⟪023953⟫<br>")));
+        R.modify(R.slot($,"log"),".",event("partyReserved",{team:'<span class="red">'+R.str($.tID)+'</span>'})+"<br>");
         $.mode = "command";
         return null;
       }
       if (R.bool($.teamID)) {
-        R.modify(R.slot($, "log"), ".", (R.str((R.str("⟪023944⟫<span class=\"yellow\">") + R.str($.teamID))) + R.str("</span>⟪023945⟫<br>")));
+        R.modify(R.slot($,"log"),".",event("partyAlready",{team:'<span class="yellow">'+R.str($.teamID)+'</span>'})+"<br>");
       } else if (R.bool((R.cmp($.sp, $.team_sp) <= 0))) {
-        R.modify(R.slot($, "log"), ".", (R.str((R.str("⟪023946⟫<span class=\"yellow\">") + R.str($.team_sp))) + R.str("</span>⟪010349⟫<br>")));
+        R.modify(R.slot($,"log"),".",event("partyNeedCreate",{amount:'<span class="yellow">'+R.str($.team_sp)+'</span>'})+"<br>");
       } else {
         if (R.bool(!R.bool(c.f.is_array($.clbpara)))) {
           if (R.bool(c.f.is_string($.clbpara))) {
@@ -93,7 +94,7 @@ export default function run(c, $) {
         }
         $.result = R.copy($.db.query(("SELECT pid FROM " + R.str($.tablepre) + "players WHERE teamID='" + R.str($.tID) + "'")));
         if (R.bool($.db.num_rows($.result))) {
-          R.modify(R.slot($, "log"), ".", (R.str((R.str("⟪000647⟫<span class=\"yellow\">") + R.str($.tID))) + R.str("</span>⟪023954⟫<br>")));
+          R.modify(R.slot($,"log"),".",event("partyExists",{team:'<span class="yellow">'+R.str($.tID)+'</span>'})+"<br>");
         } else {
           if (R.bool(!R.bool(c.f.in_array($.tIcon, c.f.range(0, $.max_tIcon))))) {
             $.tIcon = R.copy(c.f.rand(0, $.max_tIcon));
@@ -102,7 +103,7 @@ export default function run(c, $) {
           $.teamPass = R.copy($.tPass);
           $.teamIcon = R.copy($.tIcon);
           R.modify(R.slot($, "sp"), "-", $.team_sp);
-          R.modify(R.slot($, "log"), ".", (R.str((R.str("⟪023955⟫<span class=\"yellow\">") + R.str($.teamID))) + R.str("</span>⟪025703⟫<br>")));
+          R.modify(R.slot($,"log"),".",event("partyCreated",{team:'<span class="yellow">'+R.str($.teamID)+'</span>'})+"<br>");
           c.f.addnews($.now, "teammake", $.teamID, $.name, $.nick);
         }
         $.mode = "command";
@@ -151,14 +152,14 @@ export default function run(c, $) {
         return null;
       }
       if (R.bool(R.eq($.tID, $.noitm))) {
-        R.modify(R.slot($, "log"), ".", (R.str((R.str("⟪023952⟫<span class=\"red\">") + R.str($.tID))) + R.str("</span>⟪023953⟫<br>")));
+        R.modify(R.slot($,"log"),".",event("partyReserved",{team:'<span class="red">'+R.str($.tID)+'</span>'})+"<br>");
         $.mode = "command";
         return null;
       }
       if (R.bool($.teamID)) {
-        R.modify(R.slot($, "log"), ".", (R.str((R.str("⟪023944⟫<span class=\"yellow\">") + R.str($.teamID))) + R.str("</span>⟪023945⟫<br>")));
+        R.modify(R.slot($,"log"),".",event("partyAlready",{team:'<span class="yellow">'+R.str($.teamID)+'</span>'})+"<br>");
       } else if (R.bool((R.cmp($.sp, $.teamj_sp) <= 0))) {
-        R.modify(R.slot($, "log"), ".", (R.str((R.str("⟪023947⟫<span class=\"yellow\">") + R.str($.teamj_sp))) + R.str("</span>⟪010349⟫<br>")));
+        R.modify(R.slot($,"log"),".",event("partyNeedJoin",{amount:'<span class="yellow">'+R.str($.teamj_sp)+'</span>'})+"<br>");
       } else {
         if (R.bool(!R.bool(c.f.is_array($.clbpara)))) {
           if (R.bool(c.f.is_string($.clbpara))) {
@@ -176,20 +177,20 @@ export default function run(c, $) {
         }
         $.result = R.copy($.db.query(("SELECT teamPass,teamIcon FROM " + R.str($.tablepre) + "players WHERE teamID='" + R.str($.tID) + "'")));
         if (R.bool(!R.bool($.db.num_rows($.result)))) {
-          R.modify(R.slot($, "log"), ".", (R.str((R.str("⟪000647⟫<span class=\"yellow\">") + R.str($.tID))) + R.str("</span>⟪023957⟫<br>")));
+          R.modify(R.slot($,"log"),".",event("partyMissing",{team:'<span class="yellow">'+R.str($.tID)+'</span>'})+"<br>");
         } else if (R.bool((R.cmp($.db.num_rows($.result), $.teamlimit) >= 0))) {
-          R.modify(R.slot($, "log"), ".", (R.str((R.str("⟪000647⟫<span class=\"yellow\">") + R.str($.tID))) + R.str("</span>⟪023958⟫<br>")));
+          R.modify(R.slot($,"log"),".",event("partyAtCap",{team:'<span class="yellow">'+R.str($.tID)+'</span>'})+"<br>");
         } else {
           $.teaminfo = R.copy($.db.fetch_array($.result));
-          if (R.bool(R.eq($.tPass, R.at($.teaminfo, "teamPass")))) {
+          if (R.bool(R.str($.tPass)===R.str($.teaminfo.teamPass))) {
             $.teamID = R.copy($.tID);
             $.teamPass = R.copy($.tPass);
             $.teamIcon = R.copy(R.at($.teaminfo, "teamIcon"));
             R.modify(R.slot($, "sp"), "-", $.teamj_sp);
-            R.modify(R.slot($, "log"), ".", (R.str((R.str("⟪023959⟫<span class=\"yellow\">") + R.str($.teamID))) + R.str("</span>⟪025703⟫<br>")));
+            R.modify(R.slot($,"log"),".",event("partyJoined",{team:'<span class="yellow">'+R.str($.teamID)+'</span>'})+"<br>");
             c.f.addnews($.now, "teamjoin", $.teamID, $.name, $.nick);
           } else {
-            R.modify(R.slot($, "log"), ".", (R.str((R.str("⟪023960⟫<span class=\"yellow\">") + R.str($.tID))) + R.str("</span>⟪025703⟫<br>")));
+            R.modify(R.slot($,"log"),".",event("partyDenied",{team:'<span class="yellow">'+R.str($.tID)+'</span>'})+"<br>");
           }
         }
       }
@@ -210,7 +211,7 @@ export default function run(c, $) {
       R.alias(R.slot($, "gamestate"), R.slot(c.globals, "gamestate"));
       R.alias(R.slot($, "nick"), R.slot(c.globals, "nick"));
       if (R.bool((R.bool($.teamID) && R.bool((R.cmp($.gamestate, 40) < 0))))) {
-        R.modify(R.slot($, "log"), ".", (R.str((R.str("⟪023961⟫<span class=\"yellow\">") + R.str($.teamID))) + R.str("</span>⟪025703⟫<br>")));
+        R.modify(R.slot($,"log"),".",event("partyLeft",{team:'<span class="yellow">'+R.str($.teamID)+'</span>'})+"<br>");
         c.f.addnews($.now, "teamquit", $.teamID, $.name, $.nick);
         $.teamID = R.copy(($.teamPass = ""));
       } else {

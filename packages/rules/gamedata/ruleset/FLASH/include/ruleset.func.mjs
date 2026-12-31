@@ -437,6 +437,7 @@ export default function run(c, $) {
         c.f.header("Cache-Control: no-store");
         R.extract($, c.globals, c.constant("EXTR_SKIP"));
         $.flash_body = (R.str((R.str((R.str((R.str((R.str((R.str("<h2>") + R.str(c.f.flash_html($.etitle)))) + R.str("</h2><p>"))) + R.str(c.f.flash_html($.etext)))) + R.str("</p>"))) + R.str($.extras))) + R.str("<p><a href=\"index.php\">⟪010135⟫</a></p>"));
+        c.replayEnding = $.flash_body.slice(0, $.flash_body.lastIndexOf("<p><a href="));
         c.include(c.f.template("flash"), $, false, false);
         return null;
       }

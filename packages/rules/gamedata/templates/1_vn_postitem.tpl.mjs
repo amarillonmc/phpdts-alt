@@ -1,3 +1,4 @@
+import {submittedOptions,ingredientField,ingredientOption} from "../../../engine/recipes.mjs"
 // BUFFALO · gamedata/templates/1_vn_postitem.tpl.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -12,23 +13,23 @@ export default function run(c, $) {
   c.emit(R.at($.udata, "credits2"));
   c.emit("</div></span>\n<table>\n        <tr>\n            <td class=\"b1\" height=20px><span>⟪011745⟫</span></td>\n            <td class=\"b1\"><span>⟪011746⟫</span></td>\n            <td class=\"b1\"><span>⟪011747⟫</span></td>\n            <td class=\"b1\"><span>⟪011748⟫</span></td>\n            <td class=\"b1\"><span>⟪011749⟫</span></td>\n        </tr>\n        <tr>\n            <td class=\"b3\">\n                <input type=\"text\" name=\"vsname0\" list=\"vsnamelist\" value=\"\n");
   if (R.bool(!R.bool(!R.bool(R.lookup($.carr, "stf0"))))) {
-    c.emit(R.at($.carr, "stf0"));
+    c.emit(ingredientField(c,$.carr.stf0));
   }
   c.emit("\" maxlength=\"256\" onkeydown=\"if(event.keyCode==13){event.preventDefault();}\">\n            </td>\n            <td class=\"b3\">\n                <input type=\"text\" name=\"vsname1\" list=\"vsnamelist\" value=\"\n");
   if (R.bool(!R.bool(!R.bool(R.lookup($.carr, "stf1"))))) {
-    c.emit(R.at($.carr, "stf1"));
+    c.emit(ingredientField(c,$.carr.stf1));
   }
   c.emit("\" maxlength=\"256\" onkeydown=\"if(event.keyCode==13){event.preventDefault();}\">\n            </td>\n            <td class=\"b3\">\n                <input type=\"text\" name=\"vsname2\" list=\"vsnamelist\" value=\"\n");
   if (R.bool(!R.bool(!R.bool(R.lookup($.carr, "stf2"))))) {
-    c.emit(R.at($.carr, "stf2"));
+    c.emit(ingredientField(c,$.carr.stf2));
   }
   c.emit("\" maxlength=\"256\" onkeydown=\"if(event.keyCode==13){event.preventDefault();}\">\n            </td>\n            <td class=\"b3\">\n                <input type=\"text\" name=\"vsname3\" list=\"vsnamelist\" value=\"\n");
   if (R.bool(!R.bool(!R.bool(R.lookup($.carr, "stf3"))))) {
-    c.emit(R.at($.carr, "stf3"));
+    c.emit(ingredientField(c,$.carr.stf3));
   }
   c.emit("\" maxlength=\"256\" onkeydown=\"if(event.keyCode==13){event.preventDefault();}\">\n            </td>\n            <td class=\"b3\">\n                <input type=\"text\" name=\"vsname4\" list=\"vsnamelist\" value=\"\n");
   if (R.bool(!R.bool(!R.bool(R.lookup($.carr, "stf4"))))) {
-    c.emit(R.at($.carr, "stf4"));
+    c.emit(ingredientField(c,$.carr.stf4));
   }
   c.emit("\" maxlength=\"256\" onkeydown=\"if(event.keyCode==13){event.preventDefault();}\">\n            </td>\n        </tr>\n    </table>\n    <br>\n    <table>\n        <tr>\n            <td class=\"b1\" width=20px></td>\n            <td class=\"b1\"><span>⟪017498⟫</span></td>\n            <td class=\"b1\"><span>⟪011750⟫</span></td>\n            <td class=\"b1\"><span>⟪014118⟫</span></td>\n            <td class=\"b1\"><span>⟪017479⟫</span></td>\n            <td class=\"b1\"><span>⟪017480⟫</span></td>\n            <td class=\"b1\"><span>⟪011751⟫</span></td>\n            <td class=\"b1\"><span>⟪017482⟫</span></td>\n        </tr>\n        <tr>\n            <td class=\"b3\" width=20px>↪</td>\n            <td class=\"b3\">\n                <select name=\"vrck\">\n                    \n");
   $.tmpck = R.copy((R.bool(!R.bool(!R.bool(R.lookup($.carr, "class")))) ? R.at($.carr, "class") : "item"));
@@ -49,9 +50,9 @@ export default function run(c, $) {
       c.emit("                    \n");
     }
   }
-  c.emit("                </select>\n            </td>\n            <td class=\"b3\">\n                <input type=\"text\" name=\"vrname\" list=\"vsnamelist\" value=\"\n");
+  c.emit("                </select>\n            </td>\n            <td class=\"b3\">\n                <input type=\"text\" name=\"vrname\" placeholder=\"⟦i02695⟧\" value=\"\n");
   if (R.bool(!R.bool(!R.bool(R.lookup($.carr, "itm"))))) {
-    c.emit(R.at($.carr, "itm"));
+    if($.self_edit_flag)c.emit(c.f.htmlspecialchars($.carr.itm,3));
   } else {
     c.emit("⟪017491⟫\n");
   }
@@ -108,10 +109,11 @@ export default function run(c, $) {
         c.tick();
         $.in = R.copy(_loop4Source[_loop4Key]);
         c.emit("            <option value=\"");
-        c.emit($.in);
+        c.emit(ingredientOption(c,$.in));
         c.emit("\">\n        \n");
       }
     }
+    c.emit(submittedOptions(c));
     c.emit("    </datalist>\n    \n");
   }
   c.emit("    <br>\n    <div id=\"vmixlog\">");
@@ -137,7 +139,7 @@ export default function run(c, $) {
     c.emit($.dp);
     c.emit("\" style=\"margin-left: 10px;\"><a onclick=\"$('dp').click();\" href=\"javascript:void(0);\"><span class=\"red\">⟪017501⟫</span></a>\n        <br>\n    \n");
   }
-  c.emit("    <br>\n    <input type=\"button\" value=\"⟪011508⟫\" onClick=\"$('vnmode').value='postmode';postCmd('vn_postitem','vn_postitem.php');disabled=true;setTimeout(function(){disabled=false;},1000);\">\n    <a href=\"vnworld.php\"><input type=\"button\" value=\"⟪000046⟫\"></a>\n    <br>\n</form> \n<script>\nfunction changeVrskResult(mode=0)\n{\n    var sk = $('vrsk').value;\n    var tsk = sk ? $('tmpsk').innerHTML : '';\n    var key = $('evrsk').selectedIndex;\n    var arr = $('evrsk').options;\n    if(!mode && sk.length>=7)\n    {\n        window.alert(\"⟪017487⟫7⟪017488⟫\");\n        return;\n    }\n    if(key || mode<0)\n    {\n        var skarr = sk.length>0 ? sk.split('') : [];\n        var tarr = tsk.length>0 ? tsk.split('+') : [];\n        if(!mode)\n        {\n            skarr.push(arr[key].value);\n            tarr.push(arr[key].text);\n        }\n        else\n        {\n            skarr.pop(); tarr.pop();\n        }\n        $('vrsk').value = skarr.join('');\n        $('tmpsk').innerHTML = tarr.join('+');\n    }\n}\n</script>\n</center>\n");
+  c.emit("    <br>\n    <input type=\"button\" value=\"⟪011508⟫\" data-publish>\n    <a href=\"vnworld.php\"><input type=\"button\" value=\"⟪000046⟫\"></a>\n    <br>\n</form> \n<script>\nfunction changeVrskResult(mode=0)\n{\n    var sk = $('vrsk').value;\n    var tsk = sk ? $('tmpsk').innerHTML : '';\n    var key = $('evrsk').selectedIndex;\n    var arr = $('evrsk').options;\n    if(!mode && sk.length>=7)\n    {\n        window.alert(\"⟪017487⟫7⟪017488⟫\");\n        return;\n    }\n    if(key || mode<0)\n    {\n        var skarr = sk.length>0 ? sk.split('') : [];\n        var tarr = tsk.length>0 ? tsk.split('+') : [];\n        if(!mode)\n        {\n            skarr.push(arr[key].value);\n            tarr.push(arr[key].text);\n        }\n        else\n        {\n            skarr.pop(); tarr.pop();\n        }\n        $('vrsk').value = skarr.join('');\n        $('tmpsk').innerHTML = tarr.join('+');\n    }\n}\n</script>\n</center>\n");
   c.include(c.f.template("footer"), $, false, false);
   return 1;
 }

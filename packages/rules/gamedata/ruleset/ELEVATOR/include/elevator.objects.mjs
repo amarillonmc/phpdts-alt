@@ -294,7 +294,7 @@ export default function run(c, $) {
           R.child(R.slot($, "state"), "fails").value = R.add((R.lookup($.state, "fails", true) ?? 0), 1);
           R.child(R.slot($, "state"), "locked").value = (R.cmp(R.at($.state, "fails"), c.f.elevator_config("armory_fails")) >= 0);
           c.f.elevator_floor_save($.floor, $.data);
-          throw c.create("RuntimeException", [(R.bool(R.at($.state, "locked")) ? "⟪008271⟫" : (R.str((R.str("⟪008272⟫") + R.str((R.num(c.f.elevator_config("armory_fails")) - R.num(R.at($.state, "fails")))))) + R.str("⟪008273⟫")))]);
+          throw c.create("RuntimeException",[$.state.locked?"⟪008271⟫":event("elWordFail",{count:c.f.elevator_config("armory_fails")-$.state.fails})]);
         }
       } else if (R.bool(R.eq($.choice, "pay", true))) {
         $.slot = R.copy(c.f.elevator_find_named($.p, "⟦i02591⟧"));
@@ -303,7 +303,7 @@ export default function run(c, $) {
         } else if (R.bool((R.cmp(R.at($.p, "money"), c.f.elevator_config("armory_price")) >= 0))) {
           R.modify(R.child(R.slot($, "p"), "money"), "-", c.f.elevator_config("armory_price"));
         } else {
-          throw c.create("RuntimeException", [(R.str((R.str("⟪008274⟫") + R.str(c.f.elevator_config("armory_price")))) + R.str("⟪008275⟫"))]);
+          throw c.create("RuntimeException",[event("elArmoryCost",{price:c.f.elevator_config("armory_price")})]);
         }
       } else if (R.bool(R.eq($.choice, "key", true))) {
         $.slot = (-R.num(1));
@@ -415,7 +415,7 @@ export default function run(c, $) {
         $.word = R.copy(c.f.rr_pick(c.f.array_slice($.words, $.level, 3)));
         if (R.bool(!R.bool(R.lookup($.progress, "word")))) {
           R.child(R.slot($, "progress"), "word").value = R.copy($.word);
-          c.f.elevator_personal(R.slot($, "p"), (R.str((R.str("⟪008285⟫") + R.str(c.f.elevator_cipher($.word)))) + R.str("⟪008286⟫")));
+          c.f.elevator_personal(R.slot($,"p"),event("elWordClue",{cipher:c.f.elevator_cipher($.word)}));
           return null;
         }
         if (R.bool(!R.eq(c.f.strtolower(c.f.trim($.choice)), R.at($.progress, "word"), true))) {

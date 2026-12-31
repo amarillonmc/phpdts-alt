@@ -1,3 +1,5 @@
+import {event} from "../../../engine/events.mjs"
+import {asActor,possessive,target} from "../../../engine/combat-text.mjs"
 // BUFFALO · include/game/revcombat.calc.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -144,9 +146,9 @@ export default function run(c, $) {
               R.child(R.slot($, "pd"), "bid").value = R.copy(R.at($.pa, "pid"));
             }
             $.chase_flag = 1;
-            R.modify(R.slot($, "log"), ".", ("<span class='red'>" + R.str(R.at($.pa, "nm")) + "⟪001951⟫" + R.str(R.at($.pd, "nm")) + "⟪023222⟫</span><br>"));
+            R.modify(R.slot($,"log"),".",'<span class="red">'+R.str(event("battleStandoff",{first:R.at($.pa,"nm"),second:target(R.at($.pd,"nm"))}))+'</span>'+"<br>");
           } else {
-            R.modify(R.slot($, "log"), ".", ("<span class='grey'>" + R.str(R.at($.pd, "nm")) + "⟪016814⟫" + R.str(R.at($.pa, "nm")) + "⟪023338⟫</span><br>"));
+            R.modify(R.slot($,"log"),".",'<span class="grey">'+R.str(asActor("battleDisappear",R.at($.pd,"nm"),{whose:possessive(R.at($.pa,"nm"))}))+'</span>'+"<br>");
           }
         }
         if (R.bool((R.bool((R.bool(!R.bool($.chase_flag)) && R.bool(!R.bool(!R.bool(R.lookup($.pa, "wep_range")))))) && R.bool((R.lookup($.pd, "cannot_counter") != null))))) {
@@ -159,9 +161,9 @@ export default function run(c, $) {
               R.child(R.slot($, "pd"), "bid").value = R.copy(R.at($.pa, "pid"));
             }
             $.chase_flag = 1;
-            R.modify(R.slot($, "log"), ".", ("<span class='red'>⟪023143⟫" + R.str(R.at($.pa, "nm")) + "⟪023339⟫" + R.str(R.at($.pd, "nm")) + "⟪023340⟫</span><br>"));
+            R.modify(R.slot($,"log"),".",'<span class="red">'+R.str(asActor("battlePursue",R.at($.pa,"nm"),{target:target(R.at($.pd,"nm"))}))+'</span>'+"<br>");
           } else {
-            R.modify(R.slot($, "log"), ".", ("<span class='grey'>" + R.str(R.at($.pd, "nm")) + "⟪016814⟫" + R.str(R.at($.pa, "nm")) + "⟪023338⟫</span><br>"));
+            R.modify(R.slot($,"log"),".",'<span class="grey">'+R.str(asActor("battleDisappear",R.at($.pd,"nm"),{whose:possessive(R.at($.pa,"nm"))}))+'</span>'+"<br>");
           }
         }
         if (R.bool($.chase_flag)) {

@@ -1,3 +1,5 @@
+import {event} from "../../engine/events.mjs"
+import {asActor,target} from "../../engine/combat-text.mjs"
 // BUFFALO · include/game.func.php · f9b507c
 import * as R from "../../engine/values.mjs"
 
@@ -744,7 +746,7 @@ export default function run(c, $) {
           R.child(R.slot($, "pa"), "wep_range").value = R.copy(c.f["revattr\\get_wep_range"](R.slot($, "pa")));
           R.child(R.slot($, "pa"), "wep_skill").value = R.copy(c.f["revattr\\get_wep_skill"](R.slot($, "pa")));
           R.child(R.slot($, "pa"), "wep_name").value = R.copy(R.at($.pa, "wep"));
-          R.child(R.slot($, "pa"), "change_wep_log").value = ("<span class=\"yellow\">" + R.str(R.at($.pa, "nm")) + "</span>⟪018976⟫<span class=\"yellow\">" + R.str($.oldwep) + "</span>⟪018977⟫<span class=\"yellow\">" + R.str(R.at($.pa, "wep")) + "</span>！<br>");
+          R.child(R.slot($,"pa"),"change_wep_log").value=asActor("battleSwap",R.at($.pa,"nm"),{old:'<span class="yellow">'+R.str($.oldwep)+'</span>',weapon:'<span class="yellow">'+R.str(R.at($.pa,"wep"))+'</span>'})+"<br>";
         }
       }
       return null;
@@ -805,7 +807,7 @@ export default function run(c, $) {
             break _loop18;
           }
           case R.eq(_loop18Test, "kill"): {
-            R.modify(R.slot($, "npcwords"), ".", (R.str(R.at($.pa, "nm")) + "⟪018978⟫" + R.str(R.at($.pd, "nm")) + "⟪018979⟫" + R.str(R.at($.nchat, 13))));
+            R.modify(R.slot($,"npcwords"),".",event("npcSays",{actor:R.at($.pa,"nm"),target:target(R.at($.pd,"nm")),words:R.str(R.at($.nchat,13))}));
             break _loop18;
           }
         }

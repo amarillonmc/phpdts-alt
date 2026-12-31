@@ -1,3 +1,4 @@
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · include/game/vanity_skills.func.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -12,7 +13,7 @@ export default function run(c, $) {
   });
   c.declare("vanity_ventrilo_sounds", function rule_vanity_ventrilo_sounds(..._args) {
     const $ = R.bindArgs(R.scope(), _args, []);
-    return R.dict(["G", "⟪024017⟫", "D", "⟪024018⟫", "F", "⟪024019⟫", "⟦s00002⟧", "⟪024020⟫", "⟦s00003⟧", "⟪024021⟫", "birdsong", "⟪024022⟫"]);
+    return R.dict(["G", "⟪024017⟫", "D", "⟪024018⟫", "F", "⟪024019⟫", "⟦s00002⟧", event("ventRiff",{song:"⟦s00002⟧"}), "⟦s00003⟧", event("ventTune",{song:"⟦s00003⟧"}), "birdsong", "⟪024022⟫"]);
     return null;
   });
   c.declare("vanity_sponsor_slots", function rule_vanity_sponsor_slots(..._args) {
@@ -34,7 +35,7 @@ export default function run(c, $) {
       $.live_pool = R.record();
       $.money = R.copy((R.bool((R.lookup($.pd, "money") != null)) ? R.int(R.at($.pd, "money")) : 0));
       if (R.bool((R.cmp($.money, 3000) >= 0))) {
-        R.child(R.slot($, "live_pool")).value = ("⟪024024⟫ " + R.str($.money) + " ⟪024025⟫");
+        R.child(R.slot($,"live_pool")).value=event("truthCash",{cash:$.money});
       } else if (R.bool(R.eq($.money, 0, true))) {
         R.child(R.slot($, "live_pool")).value = "⟪024026⟫";
       }
@@ -53,41 +54,41 @@ export default function run(c, $) {
       }
       if (R.bool(!R.bool(!R.bool($.hazard_items)))) {
         $.h_itm = R.copy(R.at($.hazard_items, c.f.array_rand($.hazard_items)));
-        R.child(R.slot($, "live_pool")).value = ("⟪024027⟫" + R.str($.h_itm) + "⟪024028⟫");
+        R.child(R.slot($,"live_pool")).value=event("truthHazard",{item:$.h_itm});
       }
       if (R.bool(!R.bool(!R.bool($.bag_items)))) {
         $.b_itm = R.copy(R.at($.bag_items, c.f.array_rand($.bag_items)));
-        R.child(R.slot($, "live_pool")).value = ("⟪024029⟫" + R.str($.b_itm) + "】！");
-        R.child(R.slot($, "live_pool")).value = ("⟪024030⟫" + R.str($.b_itm) + "⟪024031⟫");
+        R.child(R.slot($,"live_pool")).value=event("truthBag",{item:$.b_itm});
+        R.child(R.slot($,"live_pool")).value=event("truthClutter",{item:$.b_itm});
       }
       if (R.bool((R.bool((R.bool(!R.bool(!R.bool(R.lookup($.pd, "weps")))) && R.bool(!R.bool(!R.bool(R.lookup($.pd, "wep")))))) && R.bool(!R.eq((R.bool((R.lookup($.pd, "wepk") != null)) ? R.at($.pd, "wepk") : ""), "WN", true))))) {
-        R.child(R.slot($, "live_pool")).value = ("⟪024032⟫" + R.str(R.at($.pd, "wep")) + "⟪024033⟫");
+        R.child(R.slot($,"live_pool")).value=event("truthWeapon",{item:R.at($.pd,"wep")});
       }
       if (R.bool((R.bool(!R.bool(R.lookup($.pd, "arbs"))) || R.bool((R.bool((R.lookup($.pd, "arbk") != null)) && R.bool(R.eq(R.at($.pd, "arbk"), "DN", true))))))) {
         R.child(R.slot($, "live_pool")).value = "⟪024034⟫";
       } else if (R.bool(!R.bool(!R.bool(R.lookup($.pd, "arb"))))) {
-        R.child(R.slot($, "live_pool")).value = ("⟪024035⟫" + R.str(R.at($.pd, "arb")) + "⟪024036⟫");
+        R.child(R.slot($,"live_pool")).value=event("truthArmor",{item:R.at($.pd,"arb")});
       }
       $.hp = R.copy((R.bool((R.lookup($.pd, "hp") != null)) ? R.int(R.at($.pd, "hp")) : 0));
       $.mhp = R.copy((R.bool((R.lookup($.pd, "mhp") != null)) ? R.int(R.at($.pd, "mhp")) : 1));
       if (R.bool((R.bool((R.bool((R.cmp($.hp, 0) > 0)) && R.bool((R.cmp($.mhp, 0) > 0)))) && R.bool((R.cmp($.hp, (R.num($.mhp) * R.num(0.3))) <= 0))))) {
-        R.child(R.slot($, "live_pool")).value = ("⟪024037⟫ " + R.str($.hp) + " ⟪024038⟫");
+        R.child(R.slot($,"live_pool")).value=event("truthHealth",{hp:$.hp});
       }
       if (R.bool((R.bool((R.bool(!R.bool(R.lookup($.pd, "type"))) && R.bool((R.lookup($.pd, "sp") != null)))) && R.bool((R.cmp(R.int(R.at($.pd, "sp")), 50) < 0))))) {
         R.child(R.slot($, "live_pool")).value = "⟪024039⟫";
       }
       if (R.bool((R.bool((R.lookup($.pd, "rage") != null)) && R.bool((R.cmp(R.int(R.at($.pd, "rage")), 100) >= 0))))) {
-        R.child(R.slot($, "live_pool")).value = ("⟪024040⟫ " + R.str(R.at($.pd, "rage")) + "⟪024041⟫");
+        R.child(R.slot($,"live_pool")).value=event("truthRage",{rage:R.at($.pd,"rage")});
       }
       $.kills = R.copy((R.bool((R.lookup($.pd, "killnum") != null)) ? R.int(R.at($.pd, "killnum")) : 0));
       if (R.bool((R.cmp($.kills, 5) >= 0))) {
-        R.child(R.slot($, "live_pool")).value = ("⟪024042⟫ " + R.str($.kills) + " ⟪024043⟫");
+        R.child(R.slot($,"live_pool")).value=event("truthKills",{count:$.kills});
       } else if (R.bool((R.bool(R.eq($.kills, 0, true)) && R.bool(!R.bool(R.lookup($.pd, "type")))))) {
         R.child(R.slot($, "live_pool")).value = "⟪024044⟫";
       }
       if (R.bool((R.bool(!R.bool(!R.bool(R.lookup($.pd, "pose")))) && R.bool((R.lookup($.poseinfo, R.at($.pd, "pose")) != null))))) {
         $.pose_clean = R.copy(c.f.strip_tags(R.at($.poseinfo, R.at($.pd, "pose"))));
-        R.child(R.slot($, "live_pool")).value = ("⟪024045⟫" + R.str($.pose_clean) + "⟪024046⟫");
+        R.child(R.slot($,"live_pool")).value=event("truthPose",{stance:$.pose_clean});
       }
       if (R.bool(!R.bool(!R.bool(R.lookup($.pd, "inf"))))) {
         R.child(R.slot($, "live_pool")).value = "⟪024047⟫";
@@ -175,9 +176,9 @@ export default function run(c, $) {
       $.send_name = (R.str($.prefix) + R.str(R.at($.pd, "name")));
       $.db.array_insert((R.str($.tablepre) + "chat"), R.dict(["type", "3", "time", R.copy($.now), "send", R.copy($.send_name), "recv", R.str(R.int(R.at($.pd, "pls"))), "msg", R.copy($.line)]));
       $.safe_line = R.copy(c.f.htmlspecialchars($.line, c.constant("ENT_QUOTES"), "UTF-8"));
-      R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">⟪024138⟫" + R.str(R.at($.pd, "nm")) + "⟪024139⟫" + R.str($.safe_line) + "」</span><br>"));
+      R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("truthHeard",{who:R.at($.pd,"nm"),line:$.safe_line}))+'</span>'+"<br>");
       if (R.bool((R.bool(!R.bool($.ptype)) && R.bool(!R.eq((R.bool((R.lookup($.pd, "nm") != null)) ? R.at($.pd, "nm") : ""), "⟦v00003⟧", true))))) {
-        R.child(R.slot($, "pd"), "logsave").value = (R.str((R.bool((R.lookup($.pd, "logsave") != null)) ? R.at($.pd, "logsave") : "")) + R.str(("<span class=\"yellow\">" + R.str(R.at($.pa, "name")) + "⟪024140⟫</span><br>")));
+        R.child(R.slot($,"pd"),"logsave").value=R.str(R.at($.pd,"logsave"))+'<span class="yellow">'+R.str(event("truthReport",{who:R.at($.pa,"name")}))+'</span>'+"<br>";
       }
       return null;
     } finally { R.release($); }
@@ -199,7 +200,7 @@ export default function run(c, $) {
       }
       $.ragecost = R.int(c.f.get_skillvars("tl_fakedeath", "ragecost"));
       if (R.bool((R.cmp(R.at($.data, "rage"), $.ragecost) < 0))) {
-        R.modify(R.slot($, "log"), ".", ("⟪019380⟫<span class=\"yellow\">" + R.str($.ragecost) + "</span>⟪019381⟫<br>"));
+        R.modify(R.slot($,"log"),".",event("ragePrice",{amount:'<span class="yellow">'+R.str($.ragecost)+'</span>'})+"<br>");
         return 0;
       }
       R.modify(R.child(R.slot($, "data"), "rage"), "-", $.ragecost);
@@ -222,7 +223,7 @@ export default function run(c, $) {
       $.fake_cases = R.list([R.list(["death12", ""]), R.list(["death13", ""]), R.list(["death18", ""]), R.list(["death27", "⟦i00892⟧"])]);
       $.picked = R.copy(R.at($.fake_cases, c.f.array_rand($.fake_cases)));
       c.f.addnews($.now, R.at($.picked, 0), $.dname, 0, "", R.at($.picked, 1), $.lastword);
-      R.modify(R.slot($, "log"), ".", ("⟪024143⟫<br><span class=\"lime\">⟪024142⟫<span class=\"yellow\">" + R.str($.left) + "</span>⟪010329⟫</span><br>"));
+      R.modify(R.slot($,"log"),".","⟪024143⟫<br>"+'<span class="lime">'+R.str(event("playDead",{count:'<span class="yellow">'+R.str($.left)+'</span>'}))+'</span>'+"<br>");
       return 1;
       return null;
     } finally { R.release($); }
@@ -236,7 +237,7 @@ export default function run(c, $) {
       R.alias(R.slot($, "gamevars"), R.slot(c.globals, "gamevars"));
       $.ragecost = R.int(c.f.get_skillvars("tl_graffiti", "ragecost"));
       if (R.bool((R.cmp(R.at($.data, "rage"), $.ragecost) < 0))) {
-        R.modify(R.slot($, "log"), ".", ("⟪019380⟫<span class=\"yellow\">" + R.str($.ragecost) + "</span>⟪019381⟫<br>"));
+        R.modify(R.slot($,"log"),".",event("ragePrice",{amount:'<span class="yellow">'+R.str($.ragecost)+'</span>'})+"<br>");
         return 0;
       }
       $.words = R.copy(c.f.vanity_graffiti_words());
@@ -255,7 +256,7 @@ export default function run(c, $) {
       R.child(R.child(R.slot($, "gamevars"), "graffiti"), $.gkey).value = R.dict(["by", R.str(R.at($.data, "name")), "h", R.copy($.h_idx), "t", R.copy($.t_idx)]);
       c.f.save_gameinfo();
       $.full_msg = (R.str(R.at(R.at($.words, "heads"), $.h_idx)) + R.str(R.at(R.at($.words, "tails"), $.t_idx)));
-      R.modify(R.slot($, "log"), ".", ("<span class=\"lime\">⟪024144⟫<span class=\"yellow\">" + R.str($.full_msg) + "</span>」</span><br>"));
+      R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str(event("graffitiWrite",{line:'<span class="yellow">'+R.str($.full_msg)+'</span>'}))+'</span>'+"<br>");
       return 1;
       return null;
     } finally { R.release($); }
@@ -279,7 +280,7 @@ export default function run(c, $) {
       }
       $.by = R.copy(c.f.htmlspecialchars((R.bool((R.lookup($.entry, "by") != null)) ? R.str(R.at($.entry, "by")) : "⟪024145⟫"), c.constant("ENT_QUOTES"), "UTF-8"));
       $.msg = (R.str(R.at(R.at($.words, "heads"), $.h_idx)) + R.str(R.at(R.at($.words, "tails"), $.t_idx)));
-      R.modify(R.slot($, "log"), ".", ("<span class=\"clan\">⟪024146⟫ <span class=\"yellow\">" + R.str($.by) + "</span> ⟪024147⟫" + R.str($.msg) + "」</span><br>"));
+      R.modify(R.slot($,"log"),".",'<span class="clan">'+R.str(event("graffitiRead",{author:'<span class="yellow">'+R.str($.by)+'</span>',line:$.msg}))+'</span>'+"<br>");
       return null;
     } finally { R.release($); }
   });
@@ -296,7 +297,7 @@ export default function run(c, $) {
       R.alias(R.slot($, "hack"), R.slot(c.globals, "hack"));
       $.ragecost = R.int(c.f.get_skillvars("tl_ventrilo", "ragecost"));
       if (R.bool((R.cmp(R.at($.data, "rage"), $.ragecost) < 0))) {
-        R.modify(R.slot($, "log"), ".", ("⟪019380⟫<span class=\"yellow\">" + R.str($.ragecost) + "</span>⟪019381⟫<br>"));
+        R.modify(R.slot($,"log"),".",event("ragePrice",{amount:'<span class="yellow">'+R.str($.ragecost)+'</span>'})+"<br>");
         return 0;
       }
       $.pls = R.int(R.at($.data, "pls"));
@@ -348,11 +349,11 @@ export default function run(c, $) {
       $.target_pls = R.copy(R.at($.candidates, c.f.array_rand($.candidates)));
       $.target_name = R.copy((R.bool((R.lookup($.place_names, $.target_pls) != null)) ? R.at($.place_names, $.target_pls) : "⟪024149⟫"));
       R.modify(R.child(R.slot($, "data"), "rage"), "-", $.ragecost);
-      c.f.addnoise($.nmode, "__", $.now, $.target_pls, 0, 0, $.nmode);
+      c.f.addnoise($.nmode, $.nmode==="D"?"d":"__", $.now, $.target_pls, 0, 0, $.nmode);
       if (R.bool((R.bool($.glitch) && R.bool(!R.eq($.sound_in, "birdsong", true))))) {
-        R.modify(R.slot($, "log"), ".", ("<span class=\"lime\">⟪024150⟫<span class=\"yellow\">" + R.str($.target_name) + "</span>⟪024151⟫</span><br>"));
+        R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str(event("ventGlitch",{place:'<span class="yellow">'+R.str($.target_name)+'</span>'}))+'</span>'+"<br>");
       } else {
-        R.modify(R.slot($, "log"), ".", ("<span class=\"lime\">⟪024152⟫<span class=\"yellow\">" + R.str(R.at($.sounds, $.nmode)) + "</span>⟪024153⟫<span class=\"yellow\">" + R.str($.target_name) + "</span>】⟪025704⟫</span><br>"));
+        R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str(event("ventSend",{sound:'<span class="yellow">'+R.str(R.at($.sounds,$.nmode))+'</span>',place:'<span class="yellow">'+R.str($.target_name)+'</span>'}))+'</span>'+"<br>");
       }
       return 1;
       return null;
@@ -375,7 +376,7 @@ export default function run(c, $) {
       }
       $.ragecost = R.int(c.f.get_skillvars("tl_corpsebox", "ragecost"));
       if (R.bool((R.cmp(R.at($.pdata, "rage"), $.ragecost) < 0))) {
-        R.modify(R.slot($, "log"), ".", ("⟪019380⟫<span class=\"yellow\">" + R.str($.ragecost) + "</span>⟪019381⟫<br>"));
+        R.modify(R.slot($,"log"),".",event("ragePrice",{amount:'<span class="yellow">'+R.str($.ragecost)+'</span>'})+"<br>");
         return null;
       }
       $.epara = R.copy(c.f.get_clbpara(R.at($.edata, "clbpara")));
@@ -401,8 +402,8 @@ export default function run(c, $) {
         }
       }
       c.f.player_save($.edata);
-      $.note_tip = R.copy((R.bool($.note_added) ? "⟪024156⟫" : ""));
-      R.modify(R.slot($, "log"), ".", ("<span class=\"lime\">⟪019689⟫" + R.str($.ragecost) + "⟪024157⟫<span class=\"red\">" + R.str(R.at($.edata, "name")) + "</span>⟪024158⟫" + R.str($.note_tip) + "⟪025703⟫<br>⟪024159⟫</span><br>"));
+      $.note_tip = R.bool($.note_added)?event("prankNote"):"";
+      R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str(event("prankSet",{rage:$.ragecost,body:'<span class="red">'+R.str(R.at($.edata,"name"))+'</span>',extra:$.note_tip})+"<br>⟪024159⟫")+'</span>'+"<br>");
       return null;
     } finally { R.release($); }
   });
@@ -434,9 +435,9 @@ export default function run(c, $) {
       R.child(R.slot($, "w_pdata"), "clbpara").value = R.copy($.wpara);
       c.f.player_save($.w_pdata);
       $.safe_pranker = R.copy(c.f.htmlspecialchars($.pranker_name, c.constant("ENT_QUOTES"), "UTF-8"));
-      R.modify(R.slot($, "log"), ".", ("<span class=\"red b\">⟪024161⟫" + R.str(R.at($.w_pdata, "name")) + "⟪024162⟫</span><br>"));
-      R.modify(R.slot($, "log"), ".", ("<span class=\"yellow\">⟪024163⟫ " + R.str($.safe_pranker) + " ⟪024164⟫</span><br>"));
-      $.scream = ("⟪024165⟫" + R.str(R.at($.w_pdata, "name")) + "⟪024166⟫");
+      R.modify(R.slot($,"log"),".",'<span class="red b">'+R.str(event("prankPop",{body:R.at($.w_pdata,"name")}))+'</span>'+"<br>");
+      R.modify(R.slot($,"log"),".",'<span class="yellow">'+R.str(event("prankWho",{name:$.safe_pranker}))+'</span>'+"<br>");
+      $.scream = event("prankShriek",{body:R.at($.w_pdata,"name")});
       $.send_name = (R.str((R.bool((R.lookup($.typeinfo, 0) != null)) ? (R.str(R.at($.typeinfo, 0)) + R.str(" ")) : "")) + R.str(R.at($.finder, "name")));
       $.db.array_insert((R.str($.tablepre) + "chat"), R.dict(["type", "3", "time", R.copy($.now), "send", R.copy($.send_name), "recv", R.str(R.int(R.at($.finder, "pls"))), "msg", R.copy($.scream)]));
       if (R.bool((R.cmp($.pranker_pid, 0) > 0))) {
@@ -451,7 +452,7 @@ export default function run(c, $) {
           }
         }
         $.p_name = R.copy((R.bool((R.lookup($.tpls, R.at($.finder, "pls")) != null)) ? R.at($.tpls, R.at($.finder, "pls")) : "⟪024167⟫"));
-        $.w_log = ("<span class=\"lime\">⟪024168⟫" + R.str(R.at($.finder, "name")) + "⟪019194⟫" + R.str($.p_name) + "⟪024169⟫" + R.str(R.at($.w_pdata, "name")) + "⟪024170⟫</span><br>");
+        $.w_log = '<span class="lime">'+R.str(event("prankNotice",{player:R.at($.finder,"name"),place:$.p_name,body:R.at($.w_pdata,"name")}))+'</span>'+"<br>";
         c.f.logsave($.pranker_pid, $.now, $.w_log, "c");
       }
       return null;
@@ -489,11 +490,11 @@ export default function run(c, $) {
       $.kills = R.copy((R.bool((R.lookup($.pd, "killnum") != null)) ? R.int(R.at($.pd, "killnum")) : 0));
       $.left_money = R.copy((R.bool((R.lookup($.pd, "money") != null)) ? R.int(R.at($.pd, "money")) : 0));
       $.pls_id = R.copy((R.bool(!R.eq($.death_pls, null, true)) ? R.int($.death_pls) : (R.bool((R.lookup($.pd, "pls") != null)) ? R.int(R.at($.pd, "pls")) : 0)));
-      $.msg = ("⟪024171⟫ " + R.str(R.at($.pd, "name")) + "⟪024172⟫ Lv." + R.str($.lvl) + "⟪024173⟫ " + R.str($.empty_cnt) + " ⟪024174⟫ " + R.str($.food_cnt) + " ⟪024175⟫ " + R.str($.kills) + " ⟪024176⟫ " + R.str($.left_money) + " ⟪024177⟫");
+      $.msg = event("obituary",{who:R.at($.pd,"name"),level:$.lvl,miss:$.empty_cnt,food:$.food_cnt,cash:$.left_money,kills:$.kills});
       $.db.array_insert((R.str($.tablepre) + "chat"), R.dict(["type", "2", "time", R.copy($.now), "send", "⟪024178⟫", "recv", "", "msg", R.copy($.msg)]));
-      $.tomb_lore = ("⟪024179⟫ " + R.str(R.at($.pd, "name")) + "⟪024172⟫ Lv." + R.str($.lvl) + "⟪024180⟫ " + R.str($.empty_cnt) + " ⟪024181⟫ " + R.str($.food_cnt) + " ⟪024182⟫ " + R.str($.left_money) + " ⟪024183⟫");
+      $.tomb_lore = event("headstone",{who:R.at($.pd,"name"),level:$.lvl,miss:$.empty_cnt,food:$.food_cnt,cash:$.left_money});
       $.db.array_insert((R.str($.tablepre) + "mapitem"), R.dict([
-        "itm", ("『" + R.str(R.at($.pd, "name")) + "⟪024184⟫"),
+        "itm", event("memorialStone",{name:R.at($.pd,"name")}),
         "itmk", "X",
         "itme", 1,
         "itms", 1,
@@ -516,7 +517,7 @@ export default function run(c, $) {
       }
       $.ragecost = R.int(c.f.get_skillvars("tl_sponsor", "ragecost"));
       if (R.bool((R.cmp(R.at($.data, "rage"), $.ragecost) < 0))) {
-        R.modify(R.slot($, "log"), ".", ("⟪019380⟫<span class=\"yellow\">" + R.str($.ragecost) + "</span>⟪019381⟫<br>"));
+        R.modify(R.slot($,"log"),".",event("ragePrice",{amount:'<span class="yellow">'+R.str($.ragecost)+'</span>'})+"<br>");
         return 0;
       }
       $.raw_para = R.copy((R.bool((R.lookup($.data, (R.str("itmpara") + R.str($.slot))) != null)) ? R.at($.data, (R.str("itmpara") + R.str($.slot))) : ""));
@@ -529,7 +530,7 @@ export default function run(c, $) {
       R.child(R.slot($, "para"), "sponsor").value = R.str(R.at($.data, "name"));
       R.child(R.slot($, "data"), (R.str("itmpara") + R.str($.slot))).value = R.copy((R.bool(c.f.is_array($.raw_para)) ? $.para : c.f.json_encode($.para, c.constant("JSON_UNESCAPED_UNICODE"))));
       $.safe_itm = R.copy(c.f.htmlspecialchars(R.at($.data, (R.str("itm") + R.str($.slot))), c.constant("ENT_QUOTES"), "UTF-8"));
-      R.modify(R.slot($, "log"), ".", ("<span class=\"lime\">⟪024187⟫<span class=\"yellow\">" + R.str($.safe_itm) + "</span>⟪024188⟫<span class=\"gold\">" + R.str(R.at($.data, "name")) + "</span>⟪024189⟫</span><br>"));
+      R.modify(R.slot($,"log"),".",'<span class="lime">'+R.str(event("sponsorMark",{item:'<span class="yellow">'+R.str($.safe_itm)+'</span>',name:'<span class="gold">'+R.str(R.at($.data,"name"))+'</span>'}))+'</span>'+"<br>");
       return 1;
       return null;
     } finally { R.release($); }
@@ -554,7 +555,7 @@ export default function run(c, $) {
         return null;
       }
       $.clean_item = R.copy(c.f.strip_tags(R.str($.item_name)));
-      $.ad_msg = ("⟪024190⟫" + R.str($.clean_item) + "⟪024191⟫" + R.str($.sponsor) + "⟪024192⟫");
+      $.ad_msg = event("sponsorShow",{item:$.clean_item,name:$.sponsor});
       $.db.array_insert((R.str($.tablepre) + "chat"), R.dict(["type", "2", "time", R.copy($.now), "send", "⟪024193⟫", "recv", "", "msg", R.copy($.ad_msg)]));
       return null;
     } finally { R.release($); }

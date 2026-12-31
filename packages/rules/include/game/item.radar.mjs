@@ -1,3 +1,4 @@
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · include/game/item.radar.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -10,7 +11,7 @@ export default function run(c, $) {
       if (R.bool((R.bool((R.cmp((R.lookup(R.lookup($.data, "clbpara", true), "tr_48", true) ?? 0), 3) < 0)) && R.bool(c.f.title_reward_has($.data, 48))))) {
         R.child(R.child(R.slot($, "data"), "clbpara"), "tr_48").value = R.add((R.lookup(R.lookup($.data, "clbpara", true), "tr_48", true) ?? 0), 1);
         R.increment(R.slot($, "charge"), 1, true);
-        R.modify(R.slot($, "log"), ".", "⟪021939⟫1⟪021940⟫<br>");
+        R.modify(R.slot($,"log"),".",event("radarRefund")+"<br>");
       }
       return null;
     } finally { R.release($); }
@@ -26,7 +27,7 @@ export default function run(c, $) {
       R.alias(R.slot($, "itms"), R.slot($, R.str((R.str("itms") + R.str($.itmn)))));
       R.alias(R.slot($, "itmsk"), R.slot($, R.str((R.str("itmsk") + R.str($.itmn)))));
       if (R.bool((R.cmp($.itme, 0) > 0))) {
-        R.modify(R.slot($, "log"), ".", ("⟪021941⟫<span class=\"red\">" + R.str($.itm) + "</span>⟪025703⟫<br>"));
+        R.modify(R.slot($,"log"),".",event("useTool",{item:'<span class="red">'+R.str($.itm)+'</span>'})+"<br>");
         c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/game/item2.func.php")), $, true, false);
         if (R.bool((R.bool((R.bool(c.f.newradar($.itmsk)) && R.bool(c.f.in_array($.itm, R.list(["⟦i00599⟧", "⟦i00976⟧"]), true)))) && R.bool(c.f.function_exists("daily_bingo_event"))))) {
           c.f.daily_bingo_event(R.slot($, "data"), 701);
@@ -35,11 +36,11 @@ export default function run(c, $) {
           c.f.item_radar_spend(R.slot($, "data"), R.slot($, "itme"));
         }
         if (R.bool((R.cmp($.itme, 0) <= 0))) {
-          R.modify(R.slot($, "log"), ".", (R.str($.itm) + R.str("⟪021942⟫<br>")));
+          R.modify(R.slot($,"log"),".",event("radarOff",{device:$.itm})+"<br>");
         }
       } else {
         $.itme = 0;
-        R.modify(R.slot($, "log"), ".", (R.str($.itm) + R.str("⟪021943⟫<br>")));
+        R.modify(R.slot($,"log"),".",event("radarEmpty",{device:$.itm})+"<br>");
       }
       return null;
     } finally { R.release($); }
@@ -55,7 +56,7 @@ export default function run(c, $) {
       R.alias(R.slot($, "itms"), R.slot($, R.str((R.str("itms") + R.str($.itmn)))));
       R.alias(R.slot($, "itmsk"), R.slot($, R.str((R.str("itmsk") + R.str($.itmn)))));
       if (R.bool((R.cmp($.itme, 0) > 0))) {
-        R.modify(R.slot($, "log"), ".", ("⟪021941⟫<span class=\"red\">" + R.str($.itm) + "</span>⟪025703⟫<br>"));
+        R.modify(R.slot($,"log"),".",event("useTool",{item:'<span class="red">'+R.str($.itm)+'</span>'})+"<br>");
         c.include((R.str(c.constant("GAME_ROOT")) + R.str("./include/game/item2.func.php")), $, true, false);
         if (R.bool((R.bool((R.bool(c.f.newradar($.itmsk)) && R.bool(c.f.in_array($.itm, R.list(["⟦i00599⟧", "⟦i00976⟧"]), true)))) && R.bool(c.f.function_exists("daily_bingo_event"))))) {
           c.f.daily_bingo_event(R.slot($, "data"), 701);
@@ -66,21 +67,21 @@ export default function run(c, $) {
         if (R.bool(R.eq($.club, 7))) {
           $.e_dice = R.copy(c.f.rand(0, 1));
           if (R.bool(R.eq($.e_dice, 1))) {
-            R.modify(R.slot($, "log"), ".", ("⟪001284⟫<span class=\"yellow\">" + R.str($.itm) + "</span>⟪021944⟫<br>"));
+            R.modify(R.slot($,"log"),".",event("radarCost",{device:'<span class="yellow">'+R.str($.itm)+'</span>'})+"<br>");
             c.f.item_radar_spend(R.slot($, "data"), R.slot($, "itme"));
           } else {
-            R.modify(R.slot($, "log"), ".", ("⟪021945⟫<span class=\"yellow\">" + R.str($.itm) + "</span>⟪021946⟫<br>"));
+            R.modify(R.slot($,"log"),".",event("radarQuick",{device:'<span class="yellow">'+R.str($.itm)+'</span>'})+"<br>");
           }
         } else {
-          R.modify(R.slot($, "log"), ".", ("⟪001284⟫<span class=\"yellow\">" + R.str($.itm) + "</span>⟪021944⟫<br>"));
+          R.modify(R.slot($,"log"),".",event("radarCost",{device:'<span class="yellow">'+R.str($.itm)+'</span>'})+"<br>");
           c.f.item_radar_spend(R.slot($, "data"), R.slot($, "itme"));
         }
         if (R.bool((R.cmp($.itme, 0) <= 0))) {
-          R.modify(R.slot($, "log"), ".", (R.str($.itm) + R.str("⟪021942⟫<br>")));
+          R.modify(R.slot($,"log"),".",event("radarOff",{device:$.itm})+"<br>");
         }
       } else {
         $.itme = 0;
-        R.modify(R.slot($, "log"), ".", (R.str($.itm) + R.str("⟪021943⟫<br>")));
+        R.modify(R.slot($,"log"),".",event("radarEmpty",{device:$.itm})+"<br>");
       }
       return null;
     } finally { R.release($); }
@@ -102,7 +103,7 @@ export default function run(c, $) {
         c.tick();
         if (R.bool((R.bool(R.eq($[R.str((R.str("itmk") + R.str($.i)))], (R.str("E") + R.str($.bat_kind)))) && R.bool($[R.str((R.str("itms") + R.str($.i)))])))) {
           if (R.bool((R.cmp($[R.str((R.str("itme") + R.str($.i)))], $.elec_cap) >= 0))) {
-            R.modify(R.slot($, "log"), ".", ("⟪010146⟫" + R.str($.i) + "⟪021079⟫<span class=\"yellow\">" + R.str($[R.str((R.str("itm") + R.str($.i)))]) + "</span>⟪021947⟫<br>"));
+            R.modify(R.slot($,"log"),".",event("batteryCap",{slot:$.i,device:'<span class="yellow">'+R.str($["itm"+R.str($.i)])+'</span>'})+"<br>");
           } else {
             R.modify(R.slot($, R.str((R.str("itme") + R.str($.i)))), "+", $.itme);
             if (R.bool((R.cmp($[R.str((R.str("itme") + R.str($.i)))], $.elec_cap) > 0))) {
@@ -113,7 +114,7 @@ export default function run(c, $) {
             if (R.bool((R.bool((R.cmp($.itme, 0) > 0)) && R.bool(c.f.function_exists("daily_bingo_event"))))) {
               c.f.daily_bingo_event(R.slot($, "data"), 706);
             }
-            R.modify(R.slot($, "log"), ".", ("⟪021948⟫" + R.str($.i) + "⟪021079⟫<span class=\"yellow\">" + R.str($[R.str((R.str("itm") + R.str($.i)))]) + "</span>⟪021949⟫"));
+            R.modify(R.slot($,"log"),".",event("batteryTop",{slot:$.i,device:'<span class="yellow">'+R.str($["itm"+R.str($.i)])+'</span>'}));
             break _loop1;
           }
         }
@@ -122,7 +123,7 @@ export default function run(c, $) {
         R.modify(R.slot($, "log"), ".", "⟪021950⟫<br>");
       }
       if (R.bool((R.bool((R.cmp($.itms, 0) <= 0)) && R.bool($.itm)))) {
-        R.modify(R.slot($, "log"), ".", ("<span class=\"red\">" + R.str($.itm) + "</span>⟪021479⟫<br>"));
+        R.modify(R.slot($,"log"),".",event("itemSpent",{item:'<span class="red">'+R.str($.itm)+'</span>'})+"<br>");
         $.itm = R.copy(($.itmk = R.copy(($.itmsk = ""))));
         $.itme = R.copy(($.itms = 0));
       }

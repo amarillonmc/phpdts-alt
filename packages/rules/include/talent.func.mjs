@@ -1,3 +1,4 @@
+import {event} from "../../engine/events.mjs"
 // BUFFALO · include/talent.func.php · f9b507c
 import * as R from "../../engine/values.mjs"
 
@@ -275,7 +276,7 @@ export default function run(c, $) {
         if (R.bool(!R.eq($.db.affected_rows(), 1, true))) {
           throw c.create("InvalidArgumentException", ["⟪024724⟫"]);
         }
-        return (R.str("⟪024725⟫") + R.str((R.bool($.cost) ? (R.str((R.str("⟪000600⟫ ") + R.str($.cost))) + R.str(" ⟪017386⟫")) : "")));
+        return R.bool($.cost)?event("talentPaid",{amount:$.cost}):event("talentSaved");
       } finally {
         c.f.roommng_release_create_lock($.lock);
       }

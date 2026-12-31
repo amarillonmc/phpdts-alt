@@ -1,3 +1,4 @@
+import {event} from "../../../../../engine/events.mjs"
 // BUFFALO · gamedata/ruleset/FLASH/include/flash.actions.php · f9b507c
 import * as R from "../../../../../engine/values.mjs"
 
@@ -102,7 +103,7 @@ export default function run(c, $) {
       R.child(R.slot($, "p"), "bid").value = 0;
       R.child(R.slot($, "s"), "target").value = 0;
       c.f.lost_searchmemory("all", R.slot($, "p"));
-      c.f.flash_say((R.str((R.str("⟪009869⟫") + R.str(R.at(R.at(c.globals, "plsinfo"), $.dest)))) + R.str("。")));
+      c.f.flash_say(event("flashArrival",{place:c.globals.plsinfo[$.dest]}));
       if (R.bool(c.f.in_array($.dest, c.f.flash_closed(), true))) {
         c.f.flash_say("⟪009870⟫");
       }
@@ -113,7 +114,7 @@ export default function run(c, $) {
         if (R.bool(c.f.function_exists("daily_bingo_visit"))) {
           c.f.daily_bingo_visit(R.slot($, "p"));
         }
-        c.f.flash_say((R.str((R.str("⟪009871⟫") + R.str(R.at(R.at(c.globals, "plsinfo"), $.bounce)))) + R.str("。")));
+        c.f.flash_say(event("flashBounce",{place:c.globals.plsinfo[$.bounce]}));
         c.f.flash_after_action(R.slot($, "p"), "move");
         return null;
       }
@@ -134,7 +135,7 @@ export default function run(c, $) {
                 R.child(R.slot($, "n"), "pls").value = R.copy($.dest);
                 c.f.player_save($.n);
                 $.jojo_here = (R.bool((R.bool(!R.bool(R.lookup($.s, "jojo_missing"))) && R.bool(($.j = R.copy(c.f.flash_npc("jojo")))))) && R.bool((R.cmp(R.at($.j, "hp"), 0) > 0)));
-                c.f.flash_say((R.str((R.str("⟪009872⟫") + R.str(R.at($.n, "name")))) + R.str("⟪009873⟫")));
+                c.f.flash_say(event("flashAmbush",{foe:$.n.name}));
                 if (R.bool($.jojo_here)) {
                   c.f.flash_say("⟪009874⟫");
                 }
@@ -170,7 +171,7 @@ export default function run(c, $) {
         if (R.bool($.candidates)) {
           $.enemy = R.copy(R.at($.candidates, c.f.array_rand($.candidates)));
           if (R.bool((R.bool((R.bool(!R.bool(R.lookup($.s, "jojo_missing"))) && R.bool(($.j = R.copy(c.f.flash_npc("jojo")))))) && R.bool((R.cmp(R.at($.j, "hp"), 0) > 0))))) {
-            c.f.flash_say((R.str((R.str("⟪009875⟫") + R.str(R.at($.enemy, "name")))) + R.str("！」")));
+            c.f.flash_say(event("flashRush",{foe:$.enemy.name}));
           }
           R.child(R.slot($, "p"), "action").value = "enemy";
           R.child(R.slot($, "p"), "bid").value = R.int(R.at($.enemy, "pid"));
@@ -301,8 +302,8 @@ export default function run(c, $) {
             if (R.bool((R.cmp($.count, 1) > 0))) {
               $.delta = R.copy(c.f.substr($.log, c.f.strlen($.step_before_log)));
               $.jojo_here = (R.bool((R.bool((R.bool(!R.bool(R.lookup(R.lookup(R.lookup($.p, "clbpara", true), "flash", true), "jojo_missing"))) && R.bool(($.j = R.copy(c.f.flash_npc("jojo")))))) && R.bool((R.cmp(R.at($.j, "hp"), 0) > 0)))) && R.bool(!R.bool(c.f.in_array($.start_pls, c.f.flash_closed(), true))));
-              $.nose = R.copy((R.bool($.jojo_here) ? (R.str(c.f.flash_html((R.bool((R.cmp($.steps, 1) > 0)) ? (R.str((R.str("⟪009883⟫ ") + R.str($.steps))) + R.str(" ⟪009884⟫")) : "⟪009885⟫"))) + R.str("<br>")) : ""));
-              $.badge = R.copy((R.bool((R.cmp($.steps, 1) > 0)) ? (R.str((R.str("<span class=\"grey\">⟪009886⟫ ") + R.str($.steps))) + R.str(" ⟪009887⟫</span><br>")) : ""));
+              $.nose=R.bool($.jojo_here)?c.f.flash_html($.steps>1?event("flashScent",{count:$.steps}):"⟪009885⟫")+"<br>":"";
+              $.badge=$.steps>1?'<span class="grey">'+event("flashSequence",{count:$.steps})+"</span><br>":"";
               $.log = (R.str((R.str((R.str($.saved_log) + R.str($.nose))) + R.str($.badge))) + R.str($.delta));
             }
             break _loop6;
@@ -317,7 +318,7 @@ export default function run(c, $) {
       R.modify(R.child(R.child(R.child(R.slot($, "p"), "clbpara"), "flash"), "actions"), "+", c.f.max(1, $.steps));
       if (R.bool((R.bool((R.bool((R.bool((R.bool((R.cmp($.count, 1) > 0)) && R.bool(c.f.flash_ready($.p)))) && R.bool(!R.bool(R.lookup($.p, "itms0"))))) && R.bool(!R.bool(R.lookup($.p, "action"))))) && R.bool(R.eq(R.int(R.at($.p, "pls")), $.start_pls, true))))) {
         $.jojo_here = (R.bool((R.bool((R.bool(!R.bool(R.lookup(R.lookup(R.lookup($.p, "clbpara", true), "flash", true), "jojo_missing"))) && R.bool(($.j = R.copy(c.f.flash_npc("jojo")))))) && R.bool((R.cmp(R.at($.j, "hp"), 0) > 0)))) && R.bool(!R.bool(c.f.in_array($.start_pls, c.f.flash_closed(), true))));
-        c.f.flash_say((R.bool($.jojo_here) ? (R.str((R.str("⟪009888⟫ ") + R.str($.steps))) + R.str(" ⟪009889⟫")) : (R.str((R.str("⟪009890⟫ ") + R.str($.steps))) + R.str(" ⟪009891⟫"))));
+        c.f.flash_say(event(R.bool($.jojo_here)?"flashSniffed":"flashNothing",{count:$.steps}));
       }
       return null;
     } finally { R.release($); }
@@ -370,7 +371,7 @@ export default function run(c, $) {
             R.child(R.slot($, "p"), "action").value = "enemy";
             R.child(R.slot($, "p"), "bid").value = R.int(R.at($.enemy, "pid"));
             R.child(R.slot($, "s"), "target").value = R.int(R.at($.enemy, "pid"));
-            c.f.flash_say((R.bool($.jojo_here) ? (R.str((R.str("⟪009894⟫ ") + R.str(R.at($.enemy, "name")))) + R.str(" ⟪009895⟫")) : (R.str((R.str("⟪009896⟫ ") + R.str(R.at($.enemy, "name")))) + R.str("！"))));
+            c.f.flash_say(event(R.bool($.jojo_here)?"flashIntercept":"flashInterceptSolo",{foe:$.enemy.name}));
             c.include((R.str(c.constant("GAME_ROOT")) + R.str("include/game/revbattle.func.php")), $, true, true);
             c.f["revbattle\\findenemy_rev"]($.enemy);
           } else {
@@ -403,7 +404,7 @@ export default function run(c, $) {
         }
       }
       if (R.bool((R.cmp($.cleared, 0) > 0))) {
-        c.f.flash_say((R.bool($.jojo_here) ? (R.str((R.str((R.str((R.str("⟪009900⟫ ") + R.str($.cleared))) + R.str(" ⟪009901⟫"))) + R.str((R.bool($.gold) ? (R.str((R.str("⟪009902⟫ ") + R.str($.gold))) + R.str(" ⟪009903⟫")) : "")))) + R.str("）")) : (R.str((R.str((R.str((R.str("⟪009904⟫ ") + R.str($.cleared))) + R.str(" ⟪009901⟫"))) + R.str((R.bool($.gold) ? (R.str((R.str("⟪009902⟫ ") + R.str($.gold))) + R.str(" ⟪009903⟫")) : "")))) + R.str("。"))));
+        c.f.flash_say(event(R.bool($.jojo_here)?"flashSweptWithJojo":"flashSwept",{count:$.cleared,cash:R.bool($.gold)?event("flashSweepFunds",{amount:$.gold}):""}));
       }
       return null;
     } finally { R.release($); }
@@ -454,15 +455,15 @@ export default function run(c, $) {
       c.f.flash_limit_stats(R.slot($, "j"));
       c.f.player_save($.j);
       if (R.bool(R.eq(c.f.strpos(R.at($.item, "itmk"), "W"), 0, true))) {
-        c.f.flash_say((R.str((R.str("⟪009908⟫") + R.str(R.at($.item, "itm")))) + R.str("⟪009909⟫")));
+        c.f.flash_say(event("flashFeedWeapon",{item:$.item.itm}));
       } else if (R.bool(c.f.preg_match("/^[DA]/", R.at($.item, "itmk")))) {
-        c.f.flash_say((R.str((R.str("⟪009910⟫") + R.str(R.at($.item, "itm")))) + R.str("⟪009911⟫")));
+        c.f.flash_say(event("flashFeedGear",{item:$.item.itm}));
       } else if (R.bool(c.objects.has(R.str(R.at($.item, "itm")), "medicine"))) {
-        c.f.flash_say((R.str((R.str("⟪009912⟫") + R.str(R.at($.item, "itm")))) + R.str("⟪009913⟫")));
+        c.f.flash_say(event("flashFeedMedicine",{item:$.item.itm}));
       } else if (R.bool(c.objects.has(R.str(R.at($.item, "itm")), "snack"))) {
-        c.f.flash_say((R.str((R.str("⟪009914⟫") + R.str(R.at($.item, "itm")))) + R.str("⟪009915⟫")));
+        c.f.flash_say(event("flashFeedSnack",{item:$.item.itm}));
       } else {
-        c.f.flash_say((R.str((R.str("⟪009916⟫") + R.str(R.at($.item, "itm")))) + R.str("⟪009917⟫")));
+        c.f.flash_say(event("flashFeedFood",{item:$.item.itm}));
       }
       if (R.bool(R.eq(R.at($.s, "fed"), 6, true))) {
         c.f.flash_story(R.slot($, "p"), "⟪009918⟫", "⟪009919⟫");
@@ -606,7 +607,7 @@ export default function run(c, $) {
           throw c.create("RuntimeException", ["⟪009940⟫"]);
         }
         c.f.flash_consume(R.slot($, "p"), $.slot);
-        c.f.flash_say((R.str((R.str("⟪009941⟫") + R.str($.count))) + R.str(" ⟪009942⟫")));
+        c.f.flash_say(event("flashMineswept",{count:$.count}));
         c.f.flash_update_quests(R.slot($, "p"));
         return true;
       }
@@ -711,7 +712,7 @@ export default function run(c, $) {
         throw c.create("RuntimeException", ["⟪009948⟫"]);
       }
       c.f.array_splice(R.child(R.slot($, "s"), "parcel"), $.idx, 1);
-      c.f.flash_say((R.str((R.str("⟪009949⟫ ") + R.str(R.at($.item, "itm")))) + R.str("。")));
+      c.f.flash_say(event("flashPickup",{item:$.item.itm}));
       return null;
     } finally { R.release($); }
   });
@@ -854,7 +855,7 @@ export default function run(c, $) {
           R.child(R.slot($, "s"), "stance").value = R.copy($.arg);
           R.child(R.slot($, "p"), "pose").value = R.copy((R.bool(R.eq($.arg, "attack", true)) ? 1 : 0));
           R.child(R.slot($, "p"), "tactic").value = R.copy((R.bool(R.eq($.arg, "attack", true)) ? 2 : 1));
-          c.f.flash_say((R.str((R.str("⟪009964⟫") + R.str((R.bool(R.eq($.arg, "attack", true)) ? "⟪009965⟫" : "⟪009966⟫")))) + R.str("。")));
+          c.f.flash_say(event("flashStrategy",{choice:$.arg==="attack"?"⟪009965⟫":"⟪009966⟫"}));
           break _loop16;
         }
         case R.eq(_loop16Test, "use"): {

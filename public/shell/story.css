@@ -1,0 +1,72 @@
+/* Let long pages scroll from their first line. Flex centering on overflow
+   would put the top of the prologue outside the reachable scroll range. */
+#shootings_container.dialog-box {
+  box-sizing:border-box; display:flex; flex-direction:column; align-items:center;
+  justify-content:flex-start; max-width:100%; min-width:0; overflow:auto;
+  padding:clamp(12px,2.1vw,25px); scroll-margin-top:94px; scrollbar-width:thin;
+}
+#shootings_container>.shootings {
+  box-sizing:border-box; flex:none; margin-block:auto; max-width:100%;
+  white-space:normal; overflow-wrap:anywhere; line-height:1.6;
+}
+#shootings_container .shootings :is(img,video,canvas) {
+  max-width:100%!important; height:auto!important; object-fit:contain; vertical-align:middle;
+}
+#shootings_container .shootings img {margin-bottom:8px}
+#opening.storyboard {max-width:980px!important; padding:14px; box-sizing:border-box}
+#opening.storyboard>p {margin:0}
+#opening.storyboard>center{
+  display:flex; flex-direction:column; align-items:center; height:100%; min-height:0;
+}
+#opening #shootings_container {flex:1; min-height:0; width:100%!important; overscroll-behavior:contain}
+html[data-page=end] #shootings_container {
+  width:min(900px,calc(100% - 28px))!important; height:auto!important; margin:4px auto;
+}
+html[data-page=end] .subtitle {
+  box-sizing:border-box; width:auto; max-width:100%; line-height:1.3; height:auto;
+  padding:6px; white-space:normal; overflow-wrap:anywhere;
+}
+#storyboard_control {
+  display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  align-items:center; width:min(430px,100%); box-sizing:border-box;
+  padding:10px 6px 0; margin-inline:auto; gap:clamp(6px,2vw,18px); flex:none;
+}
+#storyboard_control button.glow_buttons {
+  cursor:pointer; padding:7px 8px; width:100%; max-width:158px; min-height:38px; height:auto;
+  margin:0!important; min-width:0; box-sizing:border-box; white-space:normal;
+  overflow-wrap:anywhere; grid-row:1; font:inherit; line-height:1.36; color:inherit;
+}
+#storyboard_control #shooting_previous {grid-column:1; justify-self:end}
+#storyboard_control :is(#shooting_next,#shooting_ending) {grid-column:3; justify-self:start}
+#storyboard_control .bf-story-position {
+  grid-column:2; grid-row:1; white-space:nowrap; font:500 13px/1.1 system-ui,sans-serif;
+  letter-spacing:.03em; font-variant-numeric:tabular-nums; min-width:3.2em; text-align:center;
+}
+#storyboard_control button:focus-visible,#shootings_container:focus-visible {
+  outline:2px solid #78e1dd; outline-offset:2px
+}
+html[data-theme=universal] #shootings_container {
+  background:#121c29f2; border:1px solid #314055; border-radius:12px;
+}
+html[data-theme=universal] #shootings_container>.shootings {
+  font-size:clamp(14px,1vw,16px); line-height:1.73; color:#e7edf5;
+}
+html[lang^=en][data-theme=universal] #shootings_container>.shootings {max-width:min(100%,50em)}
+html[data-theme=universal] #storyboard_control button.glow_buttons {
+  color:#e6edf6; border:1px solid #415167; background:#1b293b;
+  font:600 14px/1.45 system-ui,sans-serif; text-shadow:none;
+}
+html[data-theme=universal] #storyboard_control button:is(#shooting_next,#shooting_ending) {
+  background:#ff8b5a; border-color:#ff8b5a; color:#181412;
+}
+html[data-theme=universal] #storyboard_control button:hover {filter:brightness(1.13)}
+@media(max-width:740px) {
+  #opening.storyboard {width:calc(100% - 18px)!important; height:86dvh!important; padding:10px}
+  html[data-page=end] #shootings_container {width:calc(100% - 16px)!important}
+  #storyboard_control button.glow_buttons {min-height:44px}
+  #storyboard_control .bf-story-position {font-size:12px}
+  #storyboard_control {padding-top:8px}
+}
+@media(max-height:500px) {
+  #opening.storyboard {height:calc(100dvh - 26px)!important; width:min(860px,95vw)!important; padding:8px}
+}

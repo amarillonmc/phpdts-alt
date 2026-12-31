@@ -1,3 +1,4 @@
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · include/game/revclubskills.func.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -227,7 +228,7 @@ export default function run(c, $) {
       $.cskill = R.copy(R.at($.cskills, $.sk));
       $.clog = R.copy((R.bool((R.lookup($.cskill, "clog") != null)) ? R.at($.cskill, "clog") : "⟪023229⟫<br>"));
       if (R.bool(($.choice != null))) {
-        if (R.bool(c.f.in_array($.choice, R.at(R.at($.cskills, $.sk), "choice")))) {
+        if (R.bool(Object.values(R.at(R.at($.cskills, $.sk), "choice")).some(v=>R.str(v)===R.str($.choice)))) {
           R.child(R.child(R.child(R.slot($, "clbpara"), "skillpara"), $.sk), "choice").value = R.copy($.choice);
         } else {
           R.modify(R.slot($, "log"), ".", "⟪023230⟫");
@@ -668,7 +669,7 @@ export default function run(c, $) {
       if (R.bool((R.bool(R.eq($.sk, "set_paper", true)) && R.bool(!R.bool($.shortdesc))))) {
         R.alias(R.slot($, "itemspkinfo"), R.slot(c.globals, "itemspkinfo"));
         $.choice = R.copy(c.f.get_skillpara($.sk, "choice", R.at($.data, "clbpara")));
-        R.modify(R.slot($, "sk_desc"), ".", (R.bool((R.lookup($.itemspkinfo, $.choice) != null)) ? (R.str((R.str("⟪023241⟫") + R.str(R.at($.itemspkinfo, $.choice)))) + R.str("」。")) : "⟪023242⟫"));
+        R.modify(R.slot($,"sk_desc"),".",R.lookup($.itemspkinfo,$.choice)!=null?event("sheetEnchant",{effect:R.at($.itemspkinfo,$.choice)}):"⟪023242⟫");
       }
       return $.sk_desc;
       return null;

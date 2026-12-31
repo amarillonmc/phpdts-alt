@@ -1,3 +1,4 @@
+import {event} from "../../../engine/events.mjs"
 // BUFFALO · include/fcg/draft.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -378,7 +379,7 @@ export default function run(c, $) {
         R.child(R.slot($, "m"), "run_id").value = R.copy(R.at($.r, "id"));
         R.child(R.slot($, "m"), "run_layer").value = R.copy(R.at($.r, "layer"));
         $.layer_lore = R.copy(c.f.fcg_draft_layer_lore(R.at($.r, "layer")));
-        c.f.fcg_log(R.slot($, "m"), (R.str((R.str((R.str((R.str((R.str("⟪018741⟫ ") + R.str(R.at($.r, "layer")))) + R.str(" ⟪018742⟫ "))) + R.str(R.at($.r, "hp")))) + R.str(" ⟪018743⟫"))) + R.str($.layer_lore)));
+        c.f.fcg_log(R.slot($,"m"),event("fcgDraftFloor",{floor:$.r.layer,hp:$.r.hp,lore:$.layer_lore}));
         R.child(R.slot($, "data"), "match").value = R.copy($.m);
         R.child(R.slot($, "data"), "live_match").value = null;
         R.child(R.child(R.slot($, "r"), "opponents")).value = R.copy(R.at($.r, "opponent"));

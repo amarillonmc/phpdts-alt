@@ -53,7 +53,7 @@ function location(file){
   if(/^bot\/revbot\.config\.php$/.test(file))return 'BUFFALO/bots'
   if(/^include\/(?:fcg|build|game)\/.+\.php$/.test(file))return 'BUFFALO/'+file.slice(8,-4)
 }
-export function dataTables(file,ast,registry){
+export function dataTables(file,ast,registry,{localized=true}={}){
   const result=new WeakMap()
   const dest=location(file)
   if(!dest||/\/(?:templates\/|admin|system\.php|banlist)/.test(file))return result
@@ -106,6 +106,22 @@ export function dataTables(file,ast,registry){
     result.set(value,'c.table('+JSON.stringify(dest)+','+JSON.stringify(key)+')')
   })
   if(R.size(values)){
+    if(localized&&dest==='BUFFALO/talent_1'){
+      const mapping={action_sp:'talentMove',supply_food:'talentFood',supply_drink:'talentDrink',
+        weapon_care:'talentCare',kill_sp:'talentKill',corpse_money:'talentLoot',rest_recovery:'talentRest'}
+      for(const [key,message] of Object.entries(mapping)){
+        if(typeof values.descs[key]!=='string')throw Error('Missing talent '+key)
+        unbindHint(values.descs[key])
+        values.descs[key]=message
+      }
+    }
+    const mercenary=values.cskills?.c11_merc
+    if(localized&&mercenary?.desc){
+      const wages="⟪001689⟫/⟪001690⟫<span class='yellow'>[:mst:]</span>⟪001684⟫"
+      if(!mercenary.desc.includes(wages))throw Error('Missing pay rule '+file)
+      unbindHint(wages)
+      mercenary.desc=mercenary.desc.replace(wages,'[:mercenaryPayRule:]')
+    }
     if(registry.has(dest))throw Error('Table path collision '+dest)
     registry.set(dest,{source:file,values})
   }
@@ -137,14 +153,24 @@ function linkTitleHints(data,ach){
     R.put(t,'title',t.title.replace(original,()=>caption.join(' · ')))
   }
 }
-export function writeTables(registry,replace){
+// In verification mode, compare the effective, ordered values to the
+// snapshot without touching editable resources. Balance edits are allowed.
+export function writeTables(registry,replace,checking=false){
+  const differences=[]
   const defs=[]
   let total=0
   for(const [id,{values}] of registry){
     const file=path.join('resources/rules',id+'.json')
-    fs.mkdirSync(path.dirname(file),{recursive:true})
+    if(!checking)fs.mkdirSync(path.dirname(file),{recursive:true})
     if(/^(?:BUFFALO|LAIKAADVENT|RAIDCAGEDBIRD|YELLOWKNIFE)\/titles_1$/.test(id)){
       linkTitleHints(values,registry.get(id.replace('titles_1','achievement_1')).values.ach_list)
+    }
+    // The failed-hack and player-kill hints are missing the end of one
+    // speaker's turn. A nested span hides the next speaker on narrow screens.
+    if(values.dinfo)for(const state of [14,25]){
+      const line=values.dinfo[state]
+      if(typeof line==='string')R.put(values.dinfo,state,
+        line.replace(/(<span class="redseed">[^<]+)<br>/g,'$1</span><br>'))
     }
     if(values.npcdescription)for(const kind of R.vals(values.npcdescription)){
       for(const row of R.vals(kind.sub))if(!Object.hasOwn(row,'description'))
@@ -171,8 +197,23 @@ export function writeTables(registry,replace){
     const keys=R.keys(values)
     total+=keys.length
     defs.push({id,keys})
-    if(replace===true||typeof replace==='string'&&replace.split(',').includes(id)||!fs.existsSync(file))fs.writeFileSync(file,encoded)
+    if(checking){
+      if(!fs.existsSync(file))throw Error('Missing resource '+id)
+      const current=readJsonCached(file)
+      if(!R.eq(values,current,true)){
+        const fields=[...new Set([...keys,...R.keys(current)])]
+        differences.push({id,fields:fields.filter(k=>!R.eq(values[k],current[k],true))})
+      }
+    }else if(replace===true||typeof replace==='string'&&replace.split(',').includes(id)||!fs.existsSync(file))fs.writeFileSync(file,encoded)
     else if(keys.some(key=>!Object.hasOwn(readJsonCached(file),key)))throw Error('Missing resource binding in '+id)
+  }
+  if(checking){
+    const sameIndex=JSON.stringify(JSON.parse(fs.readFileSync('resources/rules.json','utf8')))===JSON.stringify(defs)
+    const comparison={tables:defs.length,bindings:total,sameIndex,differences}
+    fs.writeFileSync('.work/report/rule-comparison.json',JSON.stringify(comparison,null,2)+'\n')
+    console.log('Compared editable resources',defs.length,'tables',total,'bindings. Changed tables:',differences.length)
+    if(!sameIndex)throw Error('Index mismatch for editable rule tables')
+    return
   }
   fs.writeFileSync('resources/rules.json',JSON.stringify(defs,null,2)+'\n')
   console.log('Editable rule resources',defs.length,'tables',total)

@@ -131,6 +131,42 @@ export function laika({log=()=>{},inspect=()=>{}}={}){
     assert.equal(ref.value.money,cash>=money?0:cash)
     assert.equal(!!s.pending,!success)
   }
+  // Crossing 2–3 milestones in a single action gives only one toll.
+  // Describe both the highest milestone and what can actually be lost.
+  const table=g.laika_mode_config.tax
+  let milestones=0
+  for(const name of R.keys(table.stat_thresholds)){
+    const list=R.vals(table.stat_thresholds[name])
+    for(let n=0;n<list.length;n++)for(const pay of [false,true]){
+      const ref=R.temp(player())
+      const d=ref.value
+      Object.assign(d,{mhp:400,hp:398,sp:120,msp:400,att:149,def:190,wp:99})
+      const field=({mastery:'wc',armor_power:'arbe',weapon_power:'wepe'})[name]??name
+      R.put(d,field,list[n]+5)
+      f.laika_init_state(ref)
+      const state=d.clbpara.laika
+      assert.equal(f.laika_check_stat_thresholds(ref),true,name)
+      const due=state.pending,rollback=due.rollback
+      assert.equal(rollback.threshold,list[0])
+      assert.deepEqual(R.vals(rollback.keys),list.slice(0,n+1).map(v=>name+':'+v))
+      const options=labels('laika_tax')
+      const tag='threshold.'+name+'.'+n
+      const choice=verify(tag,options.at(-1))
+      const intro=verify(tag+'.details',pages('laika_tax'))
+      for(const [i,lang] of langs.entries()){
+        assert.ok(choice[i].includes(catalog.render(table.stat_labels[name],lang)),choice[i])
+        assert.ok(choice[i].includes(String(list[0])),choice[i])
+        assert.ok(intro[i].includes(String(list[n])),intro[i])
+      }
+      const active=R.vals(due.demands).findIndex(d=>d.type==='condition')
+      assert.ok(active>=0)
+      assert.equal(f.laika_resolve_tax(ref,pay?active:options.length-1),pay)
+      assert.equal(d[field],pay?list[n]+5:list[0])
+      for(const k of R.vals(rollback.keys))assert.equal(Boolean(state.thresholds[k]),pay)
+      milestones++
+    }
+  }
+  assert.equal(milestones,54)
   const fees=new Set(),types=new Set()
   for(let n=0;n<21;n++){
     const ref=R.temp(player())
@@ -147,7 +183,7 @@ export function laika({log=()=>{},inspect=()=>{}}={}){
   }
   assert.equal(fees.size,3)
   assert.equal(types.size,3)
-  const report={pairs,blessings:pool.length,downsides:negatives.size,routeCases,fees:fees.size}
+  const report={pairs,milestones,blessings:pool.length,downsides:negatives.size,routeCases,fees:fees.size}
   log(report)
   return report
 }

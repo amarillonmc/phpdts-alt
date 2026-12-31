@@ -1,3 +1,4 @@
+import {event} from "../../../../../engine/events.mjs"
 // BUFFALO · gamedata/ruleset/FLASH/include/flash.state.php · f9b507c
 import * as R from "../../../../../engine/values.mjs"
 
@@ -178,14 +179,14 @@ export default function run(c, $) {
         c.f.flash_report(R.slot($, "p"), "saya");
       } else if (R.bool(!R.eq(c.objects.position($.ename, "faceless"), false, true))) {
         c.f.flash_report(R.slot($, "p"), "final");
-      } else if (R.bool(!R.eq(c.objects.position($.reason, "button"), false, true))) {
+      } else if (R.bool($.state===30 || c.objects.has($.reason,"button"))) {
         c.f.flash_report(R.slot($, "p"), "button");
       }
       R.child(R.slot($, "s"), "loss").value = R.copy(c.f.flash_snapshot($.p));
       R.child(R.slot($, "s"), "pending").value = true;
       R.child(R.slot($, "s"), "path").value = false;
       c.f.flash_stage(R.slot($, "p"));
-      c.f.flash_say((R.str((R.str("⟪010078⟫") + R.str($.reason))) + R.str("⟪010079⟫")));
+      c.f.flash_say(event("flashFallen",{cause:$.reason}));
       return null;
     } finally { R.release($); }
   });
@@ -207,7 +208,7 @@ export default function run(c, $) {
       c.f.flash_set_item(R.slot($, "p"), 0);
       c.f.flash_world_reset(R.slot($, "p"));
       $.step = R.copy(R.at(c.f.flash_cfg("ban_steps"), (R.num(R.at($.s, "deaths")) - R.num(1))));
-      c.f.flash_story(R.slot($, "p"), (R.str((R.str((R.str((R.str((R.str((R.str("⟪007132⟫ ") + R.str(R.at($.s, "deaths")))) + R.str(" ⟪010081⟫"))) + R.str($.step))) + R.str(" ⟪010082⟫ "))) + R.str(c.f.flash_tier($.p)))) + R.str(" ⟪010083⟫")), c.f.flash_revival_text(R.at($.s, "deaths")));
+      c.f.flash_story(R.slot($,"p"),event("flashAwake",{number:$.s.deaths,step:$.step,tier:c.f.flash_tier($.p)}),c.f.flash_revival_text($.s.deaths));
       return null;
     } finally { R.release($); }
   });
@@ -281,7 +282,13 @@ export default function run(c, $) {
         }
       }
       $.has_loss = (R.bool((R.bool(!R.bool(!R.bool(R.lookup($.lost, "equipment")))) || R.bool(!R.bool(!R.bool(R.lookup($.lost, "bag")))))) || R.bool((R.cmp(c.f.array_sum(R.at($.lost, "stats")), 0) > 0)));
-      if (R.bool($.has_loss)) {
+      if ($.has_loss || R.vals($.lost.skill).some(sk=>{
+      if(!c.globals.cskills?.[sk])return false
+      const now=$.p.clbpara
+      if(!R.vals(now.skill).includes(sk))return true
+      const prior=$.lost.skillpara?.[sk]
+      return R.keys(prior).some(k=>c.f.is_numeric(prior[k])&&R.num(prior[k])>R.num(now.skillpara?.[sk]?.[k]))
+    })) {
         $.qid = (R.str("FL_recover_") + R.str(R.at($.s, "deaths")));
         R.child(R.child(R.child(R.child(R.slot($, "p"), "clbpara"), "quest"), "active"), $.qid).value = R.dict(["accepted", true, "progress", 0, "loss", R.copy($.lost), "death", R.copy(R.at($.s, "deaths")), "need", R.add(2, R.int(c.f.floor(R.arithmetic(R.at($.s, "deaths"), "/", 2))))]);
       }

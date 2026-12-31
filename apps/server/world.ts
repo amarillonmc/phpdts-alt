@@ -8,6 +8,7 @@ import {prefix} from '../../packages/storage/projection.ts'
 import {Accounts,digest,participant} from './identity.ts'
 import {databaseOptions,type Settings} from './config.ts'
 import {validate} from './form.ts'
+import {fieldRequest} from './field-client.ts'
 import {go,json,htmlType,textType,Notice,value,type Caller,type Request,type Response,type Cookie} from './contracts.ts'
 import {failure} from './notices.ts'
 import {Catalog} from './catalog.ts'
@@ -23,8 +24,24 @@ const newsArchive=/^gamedata\/bak\/\d+_newsinfo\.html(?:\.gz)?$/
 export function putResources(ctx:Context,turn:Turn,arena:Arena){
   for(const [path,data] of ctx.writes){
     if(cached.test(path)){
-      if(data)arena.assets.set(path,data)
-      else arena.assets.delete(path)
+      // Publish only committed images. No upload or archive is evicted.
+      turn.afterCommit(()=>{
+        arena.assets.delete(path)
+        if(!data)return
+        arena.assets.set(path,data)
+        if(!path.startsWith('gamedata/city_cache/'))return
+        let total=0
+        const sizes=new Map<string,number>()
+        for(const [key,body] of arena.assets)if(key.startsWith('gamedata/city_cache/')&&body){
+          total+=body.byteLength
+          sizes.set(key,body.byteLength)
+        }
+        for(const [key,size] of sizes){
+          if(total<=64*1024*1024)break
+          arena.assets.delete(key)
+          total-=size
+        }
+      })
     }else if(newsArchive.test(path))turn.writes.set(path,data)
   }
 }
@@ -55,12 +72,14 @@ function serialize(ctx:Context,req:Request):Response{
   return {status:ctx.status,type,data:output,cookies:cookie}
 }
 function teamChat(req:Request,user:Caller,turn:Turn){
-  const players=prefix(user.room)+'players'
-  turn.view.ensure(players)
-  const row=turn.view.read('SELECT teamID FROM '+players+' WHERE name=? AND type=0',user.username)[0]
-  if(req.post.chattype==='1'&&!row?.teamID)throw new Notice('forbidden',403)
+  if(req.post.chattype==='1'&&req.post.sendmode==='send'){
+    const players=prefix(user.room)+'players'
+    turn.view.ensure(players)
+    const row=turn.view.read('SELECT teamID FROM '+players+' WHERE name=? AND type=0',user.username)[0]
+    if(!row?.teamID)throw new Notice('forbidden',403)
+  }
   const last=Number(req.post.lastcid??req.get.lastcid??0)
-  return {...req.post,lastcid:String(Number.isSafeInteger(last)&&last>=0?last:0),teamID:String(row?.teamID??'')}
+  return {...req.post,lastcid:String(Number.isSafeInteger(last)&&last>=0?last:0),teamID:''}
 }
 export class World {
   readonly store:WorldStore
@@ -122,6 +141,7 @@ export class World {
   // The HTTP caller may select a screen, never a program path or an actor.
   async handle(req:Request):Promise<Response>{
     try{
+      req=fieldRequest(req)
       validate(req)
       const admin=req.page==='admin'||req.page==='v1/admin'||req.page.startsWith('v1/admin/')
       if(req.page!=='v1/admin/files')this.catalog.validate(req)
@@ -134,8 +154,14 @@ export class World {
         }
         if(req.page==='game'&&req.post.mode==='quit')return this.accounts.logout(req,turn)
         if(req.page==='login'&&(req.post.mode==='quit'||req.get.mode==='quit'||req.post.mode==='logout'))return this.accounts.logout(req,turn)
+        if(req.page==='login'&&req.method==='POST')this.filters.checkAddress(req.ip)
         if(req.page==='login'||req.page==='register'&&req.method==='POST')return this.accounts.start(req,turn,user,this.catalog)
         if(req.page==='v1/recording'||req.page.startsWith('v1/replays'))return this.replays.route(turn,req,user)
+        if(req.page==='v1/panel'||req.page==='v1/terminal'){
+          if(req.method!=='GET')throw new Notice('method',405)
+          if(!user)throw new Notice('session',401)
+          req={...req,get:{},post:{}}
+        }
         if(req.page==='v1/me'){
           const u=user?turn.view.read('SELECT gender,icon,nick,credits,credits2,validgames,wingames FROM bra_users WHERE uid=?',user.uid)[0]:undefined
           return json({user:user?{...user,...u}:null,skin:req.skin,language:req.language,registration:this.registration})
@@ -189,8 +215,19 @@ export class World {
       locate:(names,filtered)=>this.catalog.locate(names,value(req.post,'csnm'),filtered,req.language),
       findItem:(item,query)=>this.catalog.matches(item,query,req.language),
       get:req.get,post:req.page==='command'?this.catalog.command(req.post,req.language):req.post,raw:req.raw,secure:req.secure,userAgent:req.userAgent,cookies:req.cookies}
+    if(req.page==='command'&&req.post.mode==='item'&&['nametag','supernametag'].includes(value(req.post,'usemode'))){
+      input.typedName=value(req.post,'rename')
+    }
+    if(req.page==='messages'&&req.method==='POST'&&req.post.selected!=null){
+      // Long inboxes send a compact list. The original handler intersects
+      // it with this user's current folder before applying any changes.
+      const ids=value(req.post,'selected')
+      if(ids&&!/^[1-9]\d{0,9}(?:,[1-9]\d{0,9})*$/.test(ids))throw new Notice('field_value')
+      input.post={mode:value(req.post,'mode'),reward_csrf:value(req.post,'reward_csrf')}
+      if(ids)for(const id of ids.split(','))input.post['sl'+id]='1'
+    }
     if(req.page==='vn_postitem'){
-      const recipes=view.read('SELECT iid,itm FROM bra_approved_recipes').map(row=>({iid:row.iid,itm:row.itm}))
+      const recipes=view.read("SELECT iid,itm FROM bra_approved_recipes WHERE class<>'hidden'").map(row=>({iid:row.iid,itm:row.itm}))
       input.post=this.catalog.recipe(req.post,req.language,recipes)
     }
     const forms=req.page==='vn_create'&&user&&req.session?digest(req.session):null

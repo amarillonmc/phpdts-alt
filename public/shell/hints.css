@@ -1,0 +1,14 @@
+html.bf-hints span:is([tooltip],[tooltip2]):hover::before{content:none!important;display:none!important}
+html.bf-hints span:is([tooltip],[tooltip2]){cursor:help}
+html.bf-hints span:is([tooltip],[tooltip2]) :is(input[type=button],button){-webkit-touch-callout:none}
+html #bf-hint{
+  position:fixed;inset:auto;margin:0;box-sizing:border-box;z-index:2147483640;
+  width:max-content;max-width:min(420px,calc(100vw - 20px));min-width:0;
+  max-height:65dvh;overflow:auto;overscroll-behavior:contain;
+  padding:.65rem .82rem;text-align:left;white-space:pre-line;overflow-wrap:anywhere;
+  border:1px solid #6f96a9;background:#101b28fa;color:#f1f7fa;border-radius:7px;
+  box-shadow:0 6px 26px #0008;font:400 14px/1.5 system-ui,sans-serif;
+  text-indent:0;text-shadow:none;-webkit-text-fill-color:currentColor;cursor:text
+}
+html #bf-hint:not([data-scroll]){pointer-events:none}
+html[data-theme=classic] #bf-hint{background:#100b19fa;border-color:#a66aab;color:#f5c2fa;font:14px/1.5 FusionPixel12px,system-ui,sans-serif}

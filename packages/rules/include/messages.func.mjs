@@ -159,7 +159,7 @@ export default function run(c, $) {
           } else if (R.bool((R.lookup($.mv, "dtimestamp") != null))) {
             R.child(R.slot($, "mv"), "encl_hint").value = "⟪024336⟫<br>⟪024337⟫";
           } else {
-            R.child(R.slot($, "mv"), "encl_hint").value = ("<a class='L5 b' onclick=\"$('message_sl" + R.str($.mi) + "').checked=true;$('message_sl" + R.str($.mi) + "').value='1';$('mode').value='check';postCmd('message_cmd', 'messages.php');event.stopPropagation();return false;\">⟪024338⟫<br>⟪024339⟫</a>");
+            R.child(R.slot($, "mv"), "encl_hint").value = "";
           }
           try {
             const _loop5Source = c.f.account_reward_describe(c.f.account_reward_decode(R.at($.mv, "enclosure")));

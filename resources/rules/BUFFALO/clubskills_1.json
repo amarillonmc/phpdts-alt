@@ -2435,7 +2435,7 @@
                 "active",
                 "limit"
             ],
-            "desc": "⟪001490⟫<span class=\"redseed\"> [^skillpara|c11_merc-active_t^]/[:maxactive_t:] </span>⟪000574⟫<br>\n\t\t⟪000600⟫<span class='yellow'>[:mcost:]</span>⟪001681⟫<br>\n\t\t⟪001685⟫<span class='gold' tooltip2='⟪001686⟫'>⟪001682⟫</span>⟪025707⟫\n\t\t⟪001687⟫<span class='gold' tooltip2='⟪001688⟫'>⟪001683⟫</span>⟪025706⟫<br>\n\t\t⟪001689⟫/⟪001690⟫<span class='yellow'>[:mst:]</span>⟪001684⟫<br>\n\t\t⟪001691⟫(⟪001692⟫)<br>",
+            "desc": "⟪001490⟫<span class=\"redseed\"> [^skillpara|c11_merc-active_t^]/[:maxactive_t:] </span>⟪000574⟫<br>\n\t\t⟪000600⟫<span class='yellow'>[:mcost:]</span>⟪001681⟫<br>\n\t\t⟪001685⟫<span class='gold' tooltip2='⟪001686⟫'>⟪001682⟫</span>⟪025707⟫\n\t\t⟪001687⟫<span class='gold' tooltip2='⟪001688⟫'>⟪001683⟫</span>⟪025706⟫<br>\n\t\t[:mercenaryPayRule:]<br>\n\t\t⟪001691⟫(⟪001692⟫)<br>",
             "input": "⟪001693⟫",
             "no_reload_page": 1,
             "log": "⟪001694⟫<br>",

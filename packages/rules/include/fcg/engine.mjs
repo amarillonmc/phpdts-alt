@@ -1,3 +1,5 @@
+import {event} from "../../../engine/events.mjs"
+import {cardLine} from "../../../engine/cards.mjs"
 // BUFFALO · include/fcg/engine.php · f9b507c
 import * as R from "../../../engine/values.mjs"
 
@@ -522,7 +524,7 @@ export default function run(c, $) {
         c.f.fcg_evo_observe_hand(R.slot($, "m"), $.side);
       }
       $.label = R.copy(R.at(R.dict(["W", "⟪018195⟫", "R", "⟪018196⟫", "Y", "⟪018197⟫", "G", "⟪018198⟫", "B", "⟪018199⟫"]), $.color));
-      c.f.fcg_log(R.slot($, "m"), (R.str((R.str((R.str((R.str((R.str("⟪018891⟫") + R.str($.label))) + R.str("⟪018892⟫ "))) + R.str(R.at($.m, "ai_gen")))) + R.str(" ⟪018893⟫"))) + R.str(R.at($.m, "ai_change"))));
+      c.f.fcg_log(R.slot($,"m"),event("fcgAdaptive",{label:$.label,gen:$.m.ai_gen,change:$.m.ai_change}));
     }
     R.child(R.slot($, "m"), "turn_modes").value = R.list([R.copy($.turn_mode), "instinct"]);
     c.f.fcg_reset_turn_timers(R.slot($, "m"), $.now);
@@ -949,7 +951,7 @@ export default function run(c, $) {
           R.child(R.slot($, "sub"), "ops").value = R.copy(R.at($.p, 1));
           c.f.fcg_effect(R.slot($, "m"), $.side, $.sub);
           c.f.fcg_trigger_build_mend(R.slot($, "a"));
-          c.f.fcg_log(R.slot($, "m"), (R.str((R.str((R.str(c.f.fcg_side_name($.m, $.side)) + R.str("⟪018895⟫"))) + R.str(R.at($.card, "name")))) + R.str("⟪018896⟫")));
+          c.f.fcg_log(R.slot($,"m"),cardLine(c,$.m,$.side,"fcgRebuild",{card:$.card.name}));
           if (R.bool(!R.bool($.by_gamble))) {
             c.f.fcg_finish(R.slot($, "m"));
           }
@@ -959,7 +961,7 @@ export default function run(c, $) {
       if (R.bool(!R.bool($.by_gamble))) {
         R.increment(R.child(R.slot($, "a"), "regen"), -1, true);
       }
-      c.f.fcg_log(R.slot($, "m"), (R.str((R.str(c.f.fcg_side_name($.m, $.side)) + R.str("⟪018897⟫"))) + R.str((R.bool($.by_gamble) ? "" : "⟪018898⟫"))));
+      c.f.fcg_log(R.slot($,"m"),cardLine(c,$.m,$.side,R.bool($.by_gamble)?"fcgGamble":"fcgDiscard"));
       return null;
     } finally { R.release($); }
   });
@@ -995,7 +997,7 @@ export default function run(c, $) {
       R.child(R.slot($, "d"), "field").value = null;
       R.child(R.child(R.slot($, "d"), "played_cards")).value = R.copy(R.at($.f, "id"));
       R.child(R.slot($, "m"), "last_card").value = R.copy(R.at($.f, "id"));
-      c.f.fcg_log(R.slot($, "m"), (R.str((R.str((R.str(c.f.fcg_side_name($.m, $.defender_side)) + R.str("⟪018899⟫"))) + R.str(R.at(R.at(c.f.fcg_cards(), R.at($.f, "id")), "name")))) + R.str("」！")));
+      c.f.fcg_log(R.slot($,"m"),cardLine(c,$.m,$.defender_side,"fcgReveal",{card:c.f.fcg_cards()[$.f.id].name}));
       if (R.bool((R.bool(R.eq(R.at($.f, "op"), "funnel_trap_1", true)) || R.bool(R.eq(R.at($.f, "op"), "funnel_trap_2", true))))) {
         c.f.fcg_hurt(R.slot($, "a"), (R.bool(R.eq(R.at($.f, "op"), "funnel_trap_2", true)) ? 14 : 10));
         if (R.bool(R.at($.a, "monster"))) {
@@ -1406,7 +1408,7 @@ export default function run(c, $) {
               c.f.fcg_draw(R.slot($, "a"));
               c.f.fcg_energy(R.slot($, "a"), "Y", $.cheat);
             }
-            c.f.fcg_log(R.slot($, "m"), (R.str((R.str(c.f.fcg_side_name($.m, $.side)) + R.str("⟪018900⟫"))) + R.str((R.bool($.jackpot) ? "⟪018901⟫" : "⟪018902⟫"))));
+            c.f.fcg_log(R.slot($,"m"),cardLine(c,$.m,$.side,R.bool($.jackpot)?"fcgJackpot":"fcgMiracle"));
             break _loop54;
           }
           case R.eq(_loop54Test, "sql_inject"): {
@@ -1641,7 +1643,7 @@ export default function run(c, $) {
               if (R.bool(c.f.fcg_can_pay_relay($.a, $.m_relay))) {
                 c.f.fcg_energy(R.slot($, "a"), R.at($.m_relay, "color"), (-R.num(R.at($.m_relay, "cost"))));
                 $.m_relayed = true;
-                c.f.fcg_log(R.slot($, "m"), (R.str((R.str((R.str((R.str(c.f.fcg_side_name($.m, $.side)) + R.str("⟪018903⟫"))) + R.str(R.at($.m_relay, "color")))) + R.str(R.at($.m_relay, "cost")))) + R.str("）。")));
+                c.f.fcg_log(R.slot($,"m"),cardLine(c,$.m,$.side,"fcgEcho",{color:$.m_relay.color,cost:$.m_relay.cost}));
               }
               c.f.fcg_effect(R.slot($, "m"), $.side, $.sp, true, $.m_relayed);
             }
@@ -1811,7 +1813,7 @@ export default function run(c, $) {
               c.f.fcg_draw(R.slot($, "a"));
               c.f.fcg_energy(R.slot($, "a"), "Y", $.cheat);
             }
-            c.f.fcg_log(R.slot($, "m"), (R.str((R.str(c.f.fcg_side_name($.m, $.side)) + R.str("⟪018900⟫"))) + R.str((R.bool($.jackpot) ? "⟪018901⟫" : "⟪018902⟫"))));
+            c.f.fcg_log(R.slot($,"m"),cardLine(c,$.m,$.side,R.bool($.jackpot)?"fcgJackpot":"fcgMiracle"));
             break _loop54;
           }
           case R.eq(_loop54Test, "set_funnel_trap_if_empty"): {
@@ -1861,7 +1863,7 @@ export default function run(c, $) {
               c.f.fcg_draw(R.slot($, "a"));
               c.f.fcg_energy(R.slot($, "a"), "Y", $.cheat);
             }
-            c.f.fcg_log(R.slot($, "m"), (R.str((R.str(c.f.fcg_side_name($.m, $.side)) + R.str("⟪018900⟫"))) + R.str((R.bool($.jackpot) ? "⟪018901⟫" : "⟪018902⟫"))));
+            c.f.fcg_log(R.slot($,"m"),cardLine(c,$.m,$.side,R.bool($.jackpot)?"fcgJackpot":"fcgMiracle"));
             break _loop54;
           }
           case R.eq(_loop54Test, "miracle_elevator"): {
@@ -1886,7 +1888,7 @@ export default function run(c, $) {
               c.f.fcg_draw(R.slot($, "a"));
               c.f.fcg_energy(R.slot($, "a"), "Y", $.cheat);
             }
-            c.f.fcg_log(R.slot($, "m"), (R.str((R.str(c.f.fcg_side_name($.m, $.side)) + R.str("⟪018900⟫"))) + R.str((R.bool($.jackpot) ? "⟪018901⟫" : "⟪018902⟫"))));
+            c.f.fcg_log(R.slot($,"m"),cardLine(c,$.m,$.side,R.bool($.jackpot)?"fcgJackpot":"fcgMiracle"));
             break _loop54;
           }
           case R.eq(_loop54Test, "hoard_extract"): {
@@ -1937,7 +1939,7 @@ export default function run(c, $) {
               if (R.bool(R.at($.a, "monster"))) {
                 R.child(R.child(R.slot($, "a"), "monster"), "wish_ephemeral").value = 1;
               }
-              c.f.fcg_log(R.slot($, "m"), (R.str((R.str((R.str((R.str((R.str(c.f.fcg_side_name($.m, $.side)) + R.str("⟪018904⟫"))) + R.str($.rel_name))) + R.str("⟪018905⟫"))) + R.str(R.at($.target, "name")))) + R.str("」！")));
+              c.f.fcg_log(R.slot($,"m"),cardLine(c,$.m,$.side,"fcgWish",{ally:$.rel_name,name:$.target.name}));
             } else {
               const _loop66Source = c.f.fcg_tokens(R.at($.card, "ops"));
               _loop66: for (const _loop66Key of R.keys(_loop66Source)) {
@@ -2222,7 +2224,7 @@ export default function run(c, $) {
           R.child(R.child(R.slot($, "b"), "surge"), $.max).value = R.add((R.lookup(R.lookup($.b, "surge", true), $.max, true) ?? 0), 1);
         }
       }
-      c.f.fcg_log(R.slot($, "m"), (R.str(c.f.fcg_side_name($.m, $.side)) + R.str((R.bool($.trap) ? "⟪018911⟫" : (R.str((R.str((R.str("⟪018912⟫") + R.str(R.at($.card, "name")))) + R.str("」。"))) + R.str((R.bool($.relayed) ? (R.str((R.str((R.str("⟪018913⟫ ") + R.str(R.at($.relay, "color")))) + R.str(R.at($.relay, "cost")))) + R.str("）")) : "")))))));
+      c.f.fcg_log(R.slot($,"m"),R.bool($.trap)?cardLine(c,$.m,$.side,"fcgSet"):R.bool($.relayed)?cardLine(c,$.m,$.side,"fcgRelay",{card:$.card.name,color:$.relay.color,cost:$.relay.cost}):cardLine(c,$.m,$.side,"fcgPlay",{card:$.card.name}));
       if (R.bool(!R.bool($.trap))) {
         R.child(R.slot($, "m"), "last_card").value = R.copy(R.at($.card, "id"));
       }
@@ -2388,7 +2390,7 @@ export default function run(c, $) {
         R.child(R.slot($, "s"), "field").value = null;
         R.child(R.child(R.slot($, "s"), "played_cards")).value = R.copy(R.at($.f, "id"));
         R.child(R.slot($, "m"), "last_card").value = R.copy(R.at($.f, "id"));
-        c.f.fcg_log(R.slot($, "m"), (R.str((R.str("「") + R.str(R.at(R.at(c.f.fcg_cards(), R.at($.f, "id")), "name")))) + R.str("⟪018915⟫")));
+        c.f.fcg_log(R.slot($,"m"),event("fcgCountdown",{card:c.f.fcg_cards()[$.f.id].name}));
         if (R.bool((R.bool(R.eq($.op, "generic", true)) && R.bool(!R.bool(!R.bool(R.lookup($.f, "sub_ops"))))))) {
           $.sub = R.copy(R.at(c.f.fcg_cards(), R.at($.f, "id")));
           R.child(R.slot($, "sub"), "ops").value = R.copy(R.at($.f, "sub_ops"));
@@ -2649,7 +2651,7 @@ export default function run(c, $) {
         $.i = R.copy(_loop86Source[_loop86Key]);
         c.f.fcg_field_turn(R.slot($, "m"), $.i);
       }
-      c.f.fcg_log(R.slot($, "m"), (R.str((R.str((R.str((R.str((R.str((R.str((R.str((R.str((R.str((R.str("⟪007132⟫ ") + R.str(R.at($.m, "turn")))) + R.str(" ⟪018916⟫"))) + R.str(c.f.fcg_side_name($.m, 0)))) + R.str("⟪018917⟫ "))) + R.str(R.at($.damage, 0)))) + R.str(" ⟪018918⟫"))) + R.str(c.f.fcg_side_name($.m, 1)))) + R.str("⟪018917⟫ "))) + R.str(R.at($.damage, 1)))) + R.str(" ⟪007189⟫")));
+      c.f.fcg_log(R.slot($,"m"),event("fcgRecap",{turn:$.m.turn,actor:c.f.fcg_side_name($.m,0),dealt:$.damage[0],other:c.f.fcg_side_name($.m,1),taken:$.damage[1]}));
       c.f.fcg_finish(R.slot($, "m"));
       const _loop87Source = R.at($.m, "sides");
       _loop87: for (const _loop87Key of R.keys(_loop87Source)) {
@@ -2715,7 +2717,7 @@ export default function run(c, $) {
         if (R.bool(!R.bool($.has_strike))) {
           R.child(R.child(R.child(R.child(R.slot($, "m"), "sides"), $.side), "played_cards")).value = R.copy(R.at(R.at($.s, "monster"), "id"));
           R.child(R.child(R.child(R.slot($, "m"), "sides"), $.side), "monster").value = null;
-          c.f.fcg_log(R.slot($, "m"), (R.str((R.str((R.str(c.f.fcg_side_name($.m, $.side)) + R.str("⟪018904⟫"))) + R.str(R.at(R.at($.cards, R.at(R.at($.s, "monster"), "id")), "name")))) + R.str("⟪018919⟫")));
+          c.f.fcg_log(R.slot($,"m"),cardLine(c,$.m,$.side,"fcgHone",{ally:$.cards[$.s.monster.id].name}));
           return null;
         }
       }
